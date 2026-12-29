@@ -526,13 +526,18 @@
 
     const timeline = buildTimeline(as, p, fwIds, coreS);
 
+    // Shown on screen and written into the export, so that the two cannot differ.
+    const warnings = [
+      ['supp', 'gap'].includes(as.id) && { national: true, text: 'National requirements are not in this catalogue. Pair this scope with the national regulation gap table.' },
+      fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') && { text: 'Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.' },
+      fwIds.includes('aiib-esf-2024') && fwIds.length > 1 && { text: 'AIIB can apply the policy of a cofinancing multilateral development bank, bilateral development organization (such as JICA) or development finance institution instead of its own ESF. Ask AIIB which policy governs the project. The AIIB disclosure rules apply in both cases.' },
+    ].filter(Boolean);
+
     const verb = as.studyMode === 'review' ? 'Review / confirm adequacy' : 'Conduct';
     const out = [];
     out.push(`<div class="warn"><b>${esc(SCOPE_NOTE)}</b></div>`);
     out.push(`<div class="panel"><h3 style="margin-top:0">${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
-      ${['supp', 'gap'].includes(as.id) ? `<div class="warn">National requirements are not in this catalogue. Pair this scope with the national regulation gap table.${natLink(' ')}</div>` : ''}
-      ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}
-      ${fwIds.includes('aiib-esf-2024') && fwIds.length > 1 ? '<div class="warn">AIIB can apply the policy of a cofinancing multilateral development bank, bilateral development organization (such as JICA) or development finance institution instead of its own ESF. Ask AIIB which policy governs the project. The AIIB disclosure rules apply in both cases.</div>' : ''}</div>`);
+      ${warnings.map(w => `<div class="warn">${esc(w.text)}${w.national ? natLink(' ') : ''}</div>`).join('')}</div>`);
     const exc = excTopics(p.id);
     if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4 style="margin-top:0">Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excNoList(fwIds).map(x => `<p>${esc(x)}</p>`).join('')}${excFws(fwIds).length ? excTable(exc, excFws(fwIds)) : ''}</div>`);
     out.push(`<div class="panel"><h4 style="margin-top:0">Applicable standards</h4><div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><td>${themeTag(t.id)}</td><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
@@ -551,6 +556,7 @@
     // markdown
     const md = [];
     md.push(`# Scope of Work — ${name}`, '', `> **${SCOPE_NOTE}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
+    if (warnings.length) md.push('## Confirm before use', '', ...warnings.map(w => `- ${w.text}`), '');
     if (fwIds.length) {
       md.push('## Exclusions to check first', '', `_Paraphrased from the lender sources, last checked ${D.exclusions.last_checked}. "Not listed" does not mean that the lender will finance it._`, '');
       excNoList(fwIds).forEach(x => md.push(`- ${x}`));
