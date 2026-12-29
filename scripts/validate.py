@@ -155,6 +155,31 @@ dupes("EHS section", ehs_ids)
 for x in ehs_linked - req_set: errors.append(f"ehs: unknown requirement {x}")
 for x in sorted(x04_ids - ehs_linked): warnings.append(f"{x}: tagged X04 but not linked in data/ehs.yml")
 
+# Sector standards: linked to requirements, never counted as a framework
+ss_ids = []
+for d in load("data/sector-standards.yml").get("documents", []):
+    for k in ("name", "short", "edition", "status", "url", "publisher", "project_types", "applies_when", "scope", "use", "status_note", "sections"):
+        if not d.get(k): errors.append(f"{d['id']}: missing {k}")
+    for x in d["project_types"]:
+        if x not in pt_ids: errors.append(f"{d['id']}: unknown project type {x}")
+    ss_ids.append(d["id"])
+    for s in d["sections"]:
+        ss_ids.append(s["id"])
+        for k in ("code", "title", "group", "summary", "themes", "items"):
+            if not s.get(k): errors.append(f"{s['id']}: missing {k}")
+        for k, known in (("themes", theme_ids), ("studies", study_ids), ("requirements", req_set), ("esia_sections", [c["id"] for c in es["chapters"]])):
+            for x in s.get(k) or []:
+                if x not in known: errors.append(f"{s['id']}: unknown {k} {x}")
+        for r in s["items"]:
+            ss_ids.append(r["id"])
+            for k in ("title", "summary", "evidence", "esdd_question", "status", "page"):
+                if not r.get(k): errors.append(f"{r['id']}: missing {k}")
+        for t in s.get("tables") or []:
+            if not t.get("page"): errors.append(f"{s['id']}: table without page")
+            for r in t["rows"]:
+                if len(r) != len(t["columns"]): errors.append(f"{s['id']}: table row {r[0]} does not match the columns")
+for x in sorted({x for x in ss_ids if ss_ids.count(x) > 1}): errors.append(f"duplicate sector standard id {x}")
+
 # Exclusions: every topic has a sourced rule for every framework
 exc = load("data/exclusions.yml")
 src = {s["id"]: s for s in exc.get("sources", [])}
@@ -183,6 +208,6 @@ n_rev = 0
 for w in warnings: print("WARN ", w)
 for e in errors: print("ERROR", e)
 print(f"\n{len(fw_ids)} frameworks, {len(std_ids)} standards, {len(req_ids)} requirements, "
-      f"{len(study_ids)} studies, {len(ehs_ids)} EHS sections, {len(exc.get('topics', []))} exclusion topics, {len(pt.get('project_types', []))} project types — "
+      f"{len(study_ids)} studies, {len(ehs_ids)} EHS sections, {len(ss_ids)} sector standard ids, {len(exc.get('topics', []))} exclusion topics, {len(pt.get('project_types', []))} project types — "
       f"{len(errors)} error(s), {len(warnings)} warning(s)")
 sys.exit(1 if errors else 0)

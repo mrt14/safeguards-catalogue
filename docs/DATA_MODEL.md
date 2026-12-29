@@ -38,6 +38,15 @@ Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah require
 - `other_guidelines` = daftar tautan ke panduan resmi yang tidak dirangkum. Saat ini kosong (`[]`) karena semuanya sudah dirangkum; isi lagi bila WBG menerbitkan panduan baru.
 - `general_requirements` = requirement tentang EHS Guidelines secara umum (level mana yang berlaku).
 
+## Sector standards (`sector-standards.yml`)
+
+Standar internasional untuk satu sektor atau jenis fasilitas (mis. GISTM). Bukan framework lender, jadi tidak masuk `frameworks.yml`, Crosswalk, Exclusions, atau hitungan requirement.
+
+- `documents[]`: `id`, `short`, `name`, `edition`, `status`, `publisher`, `url` (PDF resmi), `project_types[]`, `applies_when`, `scope`, `use[]`, `status_note`, `sections[]`.
+- `sections[]`: `id` (`GISTM-P5`), `code`, `title`, `group`, `summary`, `themes[]`, `studies[]`, `esia_sections[]`, `requirements[]` (ID requirement lender yang terkait), `tables[]`, `items[]`.
+- `items[]`: `id` (`GISTM-5.3`, nomor resmi), `page`, `title`, `summary`, `evidence[]`, `esdd_question`, `status`.
+- Menambah standar baru: tambah satu entri di `documents[]`. Halaman, ESDD, dan Scoping membacanya otomatis.
+
 ## Larangan pendanaan (`exclusions.yml`)
 
 - `sources[]`: dokumen resmi. `kind: list` = daftar larangan, `policy` = kebijakan atau ketentuan hukum. `pdf: true` berarti setiap aturan wajib punya halaman `p`.

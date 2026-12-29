@@ -12,6 +12,7 @@ Situs statis, tanpa build step: HTML + JS membaca YAML dari `data/` langsung di 
 | Crosswalk | Tema harmonisasi × framework, sistem kategorisasi, lensa lintas-isu, backlog lembaga. |
 | Exclusions | Yang tidak dibiayai tiap lender: daftar larangan IFC, ADB, dan AIIB, aturan World Bank, serta kebijakan batu bara, minyak, gas, dan nuklir, dengan sumber dan halaman. Filter tipe proyek, juga tampil di Scoping. Tautan langsung: `#exclusions/PT-OILGAS`. |
 | EHS Guidelines | WBG General EHS Guidelines (2007): tabel nilai batas dan praktik baik dengan halaman PDF, tertaut dua arah ke requirement lender. Acuan teknis, bukan framework. Ditambah seluruh 62 panduan sektor WBG dengan filter tipe proyek. Tautan langsung: `#ehs/EHS-GEN-1.7`, `#ehs/EHS-MINE`, `#ehs/PT-NICKEL`. |
+| Sector standards | Standar internasional untuk satu sektor, bukan framework lender. Isi: GISTM 2020 (tailing), 77 requirement dengan halaman PDF, tertaut dua arah ke requirement lender. Muncul juga di ESDD dan Scoping untuk tipe proyek terkait. Tautan langsung: `#sector/GISTM`, `#sector/GISTM-P5`, `#sector/PT-NICKEL`. |
 | ESDD | Matriks applicability project type × tema (C/L/S/N), risiko kunci, red flag, metode ESDD, format ESAP. |
 | ESIA | Struktur bab ESIA ↔ tema ↔ studi, sub-plan ESMP, aturan disclosure. |
 | Technical studies | Library studi ENV/BIO/SOC dengan trigger, lingkup, durasi, kendala musim. |

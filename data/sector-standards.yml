@@ -1,0 +1,300 @@
+# Sector standards: international standards for one sector or type of facility. NOT lender frameworks.
+# Text is PARAPHRASED. Table values are as published unless the title says shortened. page = page of the official PDF.
+# requirements, studies, esia_sections and project_types are links made for this catalogue, not part of the standard.
+last_checked: "2026-12-29"
+documents:
+  - id: GISTM
+    short: GISTM
+    name: Global Industry Standard on Tailings Management
+    edition: "2020"
+    dated: "2020-08"
+    status: in-force
+    publisher: "Global Tailings Review, convened by ICMM, UNEP and PRI"
+    url: https://www.icmm.com/website/publications/pdfs/environmental-stewardship/2020/global-industry-standard-on-tailings-management.pdf
+    page_url: https://www.icmm.com/our-principles/gistm
+    project_types: [PT-NICKEL]
+    scope: "Safety of mine tailings facilities over their whole life, closure included. 6 topics, 15 principles and 77 requirements. Only the requirements can be audited; the principles sum them up (p. 4)."
+    applies_when: "The mine or plant stores tailings on the surface or in an open pit, in a structure higher than 2.5 m or with more than 30,000 m3 of water and solids. A structure of class High or above counts at any size (p. 32)."
+    use:
+      - "This is not a lender policy and not a law. It binds a project if the loan agreement, a company commitment or national law says so. The requirements apply only where they do not conflict with the law (p. 4)."
+      - "Set the consequence class first (4.1). It decides the design loads, the independent review board and the review intervals."
+      - "The definition covers tailings on the surface and in open pits (p. 32). It does not name tailings placed in the sea; check the lender rules for that."
+      - "Whether a slag dump, an ash pond or a filtered stack counts is a question for the Engineer of Record. Do not assume that it is outside the standard."
+    status_note: "The ICMM page still offers the August 2020 edition (checked 29 December 2026). No revised edition was found by search; this is not proof that none is planned."
+    sections:
+      - id: GISTM-P1
+        code: Principle 1
+        title: "Rights of affected people"
+        group: "Topic I. Affected communities"
+        summary: "Respect human rights, engage affected people in every phase, and give them a way to complain."
+        themes: [T09, T07]
+        studies: [SOC-HRIA, SOC-IP, SOC-SEP]
+        esia_sections: [ESIA-08, ESIA-09, ESIA-14]
+        requirements: [IFC-PS1-SE-03, IFC-PS7-FPIC-01, WB-ESS7-FPIC-01, WB-ESS10-GM-01, ADB-ESS7-FPIC-01, ADB-ESS10-GRM-01, SPS-SR3-BCS-01, SPS-SR1-ENG-04, AIIB-ESS1-ENG-05, EP-P2-ASSESS-03, EP-P5-IP-02, JICA-IP-IPP-02, JICA-SOCIAL-GRM-01, EBRD-ESR1-ASSESS-02, EBRD-ESR7-FPIC-02, EBRD-ESR10-GRM-01]
+        items:
+          - { id: GISTM-1.1, page: 7, title: "Human rights due diligence", summary: "The operator checks human rights risks in line with the UN Guiding Principles and uses the result in its decisions, also for the case that the facility fails. An existing facility may start with the most serious issues.", evidence: ["Human rights due diligence report", "Decisions that used it"], esdd_question: "Does the human rights work also cover what happens if the facility fails?", status: source-checked }
+          - { id: GISTM-1.2, page: 7, title: "Consent of Indigenous Peoples", summary: "If a new facility may affect the land, resources or self-determination of indigenous or tribal peoples, the operator works to get their free, prior and informed consent and to keep it. It shows that it follows international guidance.", evidence: ["Agreed consent process", "Signed agreement", "Record of later talks"], esdd_question: "Is consent documented, and is it still valid today?", status: source-checked }
+          - { id: GISTM-1.3, page: 7, title: "Engagement in safety decisions", summary: "Affected people help to build the knowledge base and have a real part in decisions that touch public safety, in every phase. The operator gives them the information they need.", evidence: ["Engagement records", "Information shared", "Changes made after comments"], esdd_question: "What did people downstream learn about the risk, and what did they change?", status: source-checked }
+          - { id: GISTM-1.4, page: 7, title: "Grievance mechanism", summary: "There is a working complaints process for the tailings facility, outside the courts, and it leads to remedy.", evidence: ["Grievance procedure", "Complaint log", "Proof of remedy"], esdd_question: "Which complaints were about the tailings facility, and how were they solved?", status: source-checked }
+      - id: GISTM-P2
+        code: Principle 2
+        title: "Knowledge base"
+        group: "Topic II. Knowledge base"
+        summary: "Know the site, the tailings, the people downstream and the area a failure would reach."
+        themes: [T01, T04]
+        studies: [ENV-TAIL, ENV-GEO, ENV-HYD, SOC-SIA]
+        esia_sections: [ESIA-04, ESIA-06, ESIA-08]
+        requirements: [IFC-PS1-ESMS-02, WB-ESS1-ASSESS-04, ADB-ESS1-ASSESS-05, AIIB-ESS1-DAM-01, JICA-ASSESS-EIA-03, EBRD-ESR1-ASSESS-01]
+        items:
+          - { id: GISTM-2.1, page: 8, title: "Social, environmental and economic context", summary: "The operator documents the local context and updates it every five years or sooner, and after a material change. The record includes what is uncertain because of climate change.", evidence: ["Context study with date", "Update plan"], esdd_question: "Is the context study less than five years old?", status: source-checked }
+          - { id: GISTM-2.2, page: 8, title: "Site and tailings characterization", summary: "The site study covers climate, geology, geochemistry, water, ground conditions and earthquakes. The tailings themselves are tested regularly, because ore and process change.", evidence: ["Site investigation", "Laboratory tests of the tailings", "Test schedule"], esdd_question: "Do the tests match the ore that is processed today?", status: source-checked }
+          - { id: GISTM-2.3, page: 8, title: "Breach analysis", summary: "The breach analysis is based on credible ways to fail and shows the area that would be hit. For High, Very High and Extreme facilities with material that can flow, it should also give arrival times, depths, speeds and thickness of the deposit.", evidence: ["Breach analysis", "Inundation map", "Date of last update"], esdd_question: "Is there an inundation map, and how many minutes until the flow reaches the first house?", status: source-checked }
+          - { id: GISTM-2.4, page: 8, title: "People at risk", summary: "The breach analysis is used to find who could be exposed and who is most vulnerable. This is updated after a material change.", evidence: ["Count of people in the inundation area", "Vulnerability assessment"], esdd_question: "How many people live or work in the inundation area, day and night?", status: source-checked }
+      - id: GISTM-P3
+        code: Principle 3
+        title: "Use of the knowledge base"
+        group: "Topic II. Knowledge base"
+        summary: "Use this knowledge to choose the site and technology, assess impacts and adapt to climate change."
+        themes: [T01, T10]
+        studies: [ENV-CCRA, ENV-TAIL, SOC-SIA]
+        esia_sections: [ESIA-05, ESIA-10, ESIA-12]
+        requirements: [IFC-PS1-ESMS-08, WB-ESS1-ASSESS-09, ADB-ESS1-ASSESS-06, ADB-ESS4-GEN-07, SPS-SR1-EA-04, AIIB-ESS1-ASSESS-03, AIIB-ESS1-CLIM-01, EP-P2-CLIM-02, JICA-ASSESS-ALT-01, JICA-CLIM-GHG-03, EBRD-ESR1-ASSESS-04, EBRD-ESR4-COMM-08]
+        items:
+          - { id: GISTM-3.1, page: 9, title: "Climate change", summary: "Climate knowledge is evaluated, updated and used over the whole life of the facility, with adaptive management.", evidence: ["Climate study", "Design changes based on it"], esdd_question: "Which rainfall projection does the design use, and when was it last updated?", status: source-checked }
+          - { id: GISTM-3.2, page: 9, title: "Alternatives for site and technology", summary: "For a new facility, all feasible sites, technologies and strategies are compared. The goal is the least risk to people and nature, and as little tailings and water as possible in external facilities. An independent board or reviewer checks the analysis. Existing facilities review their technology from time to time, unless safely closed.", evidence: ["Alternatives analysis with criteria", "Independent review report"], esdd_question: "Were filtered tailings and in-pit placement compared with the chosen option?", status: source-checked }
+          - { id: GISTM-3.3, page: 9, title: "Impact assessment that includes failure", summary: "For a new facility, the assessment covers normal impacts and those of a possible failure, over the whole life. Material impacts lead to plans based on the mitigation hierarchy.", evidence: ["ESIA chapter on failure", "Mitigation plans"], esdd_question: "Does the ESIA assess a failure, or only normal operation?", status: source-checked }
+          - { id: GISTM-3.4, page: 9, title: "Update of the assessment", summary: "The assessment is updated after a material change to the facility or its surroundings. If the impacts have changed materially, management changes as well.", evidence: ["Updated assessment", "Change log"], esdd_question: "What has changed since the ESIA was approved?", status: source-checked }
+      - id: GISTM-P4
+        code: Principle 4
+        title: "Design criteria"
+        group: "Topic III. Design, construction, operation and monitoring"
+        summary: "Set the consequence class first. It decides the flood and earthquake loads, the reviews and the oversight."
+        themes: [T04]
+        studies: [ENV-TAIL, ENV-GEO, ENV-HYD]
+        esia_sections: [ESIA-02, ESIA-06, ESIA-10]
+        requirements: [IFC-PS4-CHS-02, WB-ESS4-DAM-01, ADB-ESS4-DAM-01, AIIB-ESS1-DAM-01, EBRD-ESR4-COMM-02]
+        tables:
+          - id: GISTM-T1
+            title: "Annex 2, Table 1 - Consequence classification: people"
+            page: 34
+            status: source-checked
+            columns: ["Class", "People at risk", "Loss of life"]
+            rows:
+              - ["Low", "None", "None expected"]
+              - ["Significant", "1-10", "Unspecified"]
+              - ["High", "10-100", "Possible (1-10)"]
+              - ["Very High", "100-1,000", "Likely (10-100)"]
+              - ["Extreme", "> 1,000", "Many (> 100)"]
+            note: "The highest class over all categories counts, including the losses in the next table."
+          - id: GISTM-T1b
+            title: "Annex 2, Table 1 - Consequence classification: other losses (shortened)"
+            page: 35
+            status: source-checked
+            columns: ["Class", "Environment", "Health, social and cultural", "Economic loss"]
+            rows:
+              - ["Low", "Minimal short-term loss", "Minimal disruption; no measurable health effect", "< US$1M"]
+              - ["Significant", "No significant habitat loss; restoration possible in 1-5 years", "Significant disruption; low likelihood of health effects", "< US$10M"]
+              - ["High", "Significant loss of critical habitat or rare species; 10-20 km2; restoration could take > 5 years", "500-1,000 people disrupted; possible short-term health effects", "< US$100M"]
+              - ["Very High", "Major loss of critical habitat or rare species; > 20 km2; restoration takes 5-20 years", "1,000 people disrupted for more than one year; possible significant long-term health effects", "< US$1B"]
+              - ["Extreme", "Catastrophic loss of critical habitat or rare species; > 20 km2; restoration impossible or > 20 years", "5,000 people disrupted for years; possible severe or long-term health effects", "> US$1B"]
+            note: "Shortened. The official table also covers water toxicity, acid drainage, heritage and types of infrastructure. Use it for a real classification."
+          - id: GISTM-T2
+            title: "Annex 2, Table 2 - Flood design criteria (annual exceedance probability)"
+            page: 36
+            status: source-checked
+            columns: ["Class", "Operation and active closure", "Passive closure"]
+            rows:
+              - ["Low", "1/200", "1/10,000"]
+              - ["Significant", "1/1,000", "1/10,000"]
+              - ["High", "1/2,475", "1/10,000"]
+              - ["Very High", "1/5,000", "1/10,000"]
+              - ["Extreme", "1/10,000", "1/10,000"]
+            note: "Minimum criteria. PMP or PMF may be used if they meet or exceed the values for Extreme or passive closure. Existing facilities: see 4.7."
+          - id: GISTM-T3
+            title: "Annex 2, Table 3 - Seismic design criteria (annual exceedance probability)"
+            page: 36
+            status: source-checked
+            columns: ["Class", "Operation and active closure", "Passive closure"]
+            rows:
+              - ["Low", "1/200", "1/10,000"]
+              - ["Significant", "1/1,000", "1/10,000"]
+              - ["High", "1/2,475", "1/10,000"]
+              - ["Very High", "1/5,000", "1/10,000"]
+              - ["Extreme", "1/10,000", "1/10,000"]
+            note: "Minimum criteria. The ground motion depends on the seismic setting; the Maximum Credible Earthquake can govern in some areas. Existing facilities: see 4.7."
+        items:
+          - { id: GISTM-4.1, page: 10, title: "Consequence classification", summary: "The class (Low to Extreme) follows from what lies downstream, using Annex 2, Table 1. The highest result over all loss categories counts. It is based on credible ways to fail and is documented.", evidence: ["Classification report", "Link to the breach analysis"], esdd_question: "Which loss category set the class, and who checked it?", status: source-checked }
+          - { id: GISTM-4.2, page: 10, title: "Design for Extreme, or ready to upgrade", summary: "A new facility is first designed for several classes, Extreme included. It is then built for Extreme, or for a lower class if an upgrade to Extreme stays feasible for its whole life. In the second case the class is reviewed at least every five years, and an upgrade is finished within three years. An independent board or reviewer checks this.", evidence: ["Preliminary designs by class", "Proof that an upgrade is feasible", "Review of the class"], esdd_question: "If the class goes up, is there space and money to upgrade within three years?", status: source-checked }
+          - { id: GISTM-4.3, page: 11, title: "Decision by the Accountable Executive", summary: "The Accountable Executive decides to build for the current class and to keep the upgrade option open. The decision is written down.", evidence: ["Signed decision"], esdd_question: "Who signed the decision not to build for Extreme?", status: source-checked }
+          - { id: GISTM-4.4, page: 11, title: "All criteria written down", summary: "Design criteria that reduce risk are chosen and recorded for every credible way to fail and every phase.", evidence: ["List of design criteria by failure mode"], esdd_question: "Is there a criterion for each failure mode, closure included?", status: source-checked }
+          - { id: GISTM-4.5, page: 11, title: "Realistic material properties", summary: "Criteria such as safety factors for slopes and seepage reflect how the materials are expected to behave in operation and how well risk management works.", evidence: ["Stability and seepage analyses", "Basis for material properties"], esdd_question: "Do the safety factors use measured or assumed strengths?", status: source-checked }
+          - { id: GISTM-4.6, page: 11, title: "Brittle failure", summary: "Sudden (brittle) failure modes, such as liquefaction, get conservative criteria that do not depend on what might trigger them.", evidence: ["Liquefaction assessment", "Post-peak strength analysis"], esdd_question: "Can the tailings or foundation lose strength suddenly?", status: source-checked }
+          - { id: GISTM-4.7, page: 11, title: "Existing facilities", summary: "Existing facilities meet these criteria too. If the Engineer of Record finds an upgrade not viable, and an independent review agrees, the Accountable Executive approves measures that cut both the chance and the consequences of failure as low as reasonably practicable (ALARP).", evidence: ["Gap analysis", "Independent review", "Approved measures"], esdd_question: "Which criteria does the existing facility not meet, and what was done instead?", status: source-checked }
+          - { id: GISTM-4.8, page: 11, title: "Design Basis Report", summary: "The Engineer of Record writes a report with all design assumptions, criteria and operating limits. It is reviewed independently and updated after every material change.", evidence: ["Design Basis Report", "Review comments"], esdd_question: "Is the Design Basis Report up to date with the last raise?", status: source-checked }
+      - id: GISTM-P5
+        code: Principle 5
+        title: "Robust design"
+        group: "Topic III. Design, construction, operation and monitoring"
+        summary: "Design every stage, closure included, so that the risk of failure is as low as reasonably practicable."
+        themes: [T04, T03, T05]
+        studies: [ENV-TAIL, ENV-HYD, ENV-WQ, SOC-LARP]
+        esia_sections: [ESIA-02, ESIA-05, ESIA-06, ESIA-10]
+        requirements: [IFC-PS4-CHS-02, IFC-PS5-GEN-04, WB-ESS4-DAM-01, WB-ESS5-GEN-03, ADB-ESS4-DAM-01, ADB-ESS5-GEN-01, AIIB-ESS1-DAM-01, EP-P8-COV-02, JICA-RES-RAP-01, EBRD-ESR5-SCOPE-03]
+        items:
+          - { id: GISTM-5.1, page: 12, title: "Use the result of the alternatives analysis", summary: "The design of a new facility follows the alternatives analysis. For an expansion, the operator studies better technologies and designs that lower the risk.", evidence: ["Design report", "Study for the expansion"], esdd_question: "Did the expansion repeat the old method without a study?", status: source-checked }
+          - { id: GISTM-5.2, page: 12, title: "Design for context and closure", summary: "The design takes in the local context, the class, the site, water, and mine operations, and shows that safe closure is possible. It should be updated as data come in.", evidence: ["Design report", "Updates"], esdd_question: "Does the design show that the facility can be closed safely?", status: source-checked }
+          - { id: GISTM-5.3, page: 12, title: "Water balance", summary: "A water balance model and water plans are kept up to date and include climate change and the wider river basin. The program must prevent unplanned releases.", evidence: ["Water balance model", "Water management plan"], esdd_question: "How much rain can the facility take before water is released?", status: source-checked }
+          - { id: GISTM-5.4, page: 12, title: "All failure modes", summary: "The design deals with every possible way to fail of the structure, foundation, abutments, reservoir and related works. Risk assessments must inform it.", evidence: ["Failure modes analysis", "Risk register"], esdd_question: "Which failure mode carries the highest risk today?", status: source-checked }
+          - { id: GISTM-5.5, page: 12, title: "Design for each stage", summary: "There is a design for each construction stage: start, every raise, final height and closure.", evidence: ["Stage drawings"], esdd_question: "Is there an approved design for the current height?", status: source-checked }
+          - { id: GISTM-5.6, page: 12, title: "Closure design", summary: "Closure is designed in enough detail to show that it works and to start parts of it during operation. The design should include progressive closure.", evidence: ["Closure design", "Progressive closure schedule"], esdd_question: "Which areas were closed or rehabilitated so far?", status: source-checked }
+          - { id: GISTM-5.7, page: 13, title: "Proof of ALARP and steps downstream", summary: "For High, Very High and Extreme facilities, the Accountable Executive confirms that the design meets ALARP and looks for further steps that reduce the harm downstream. For an existing facility this is repeated at every dam safety review, or at least every five years.", evidence: ["ALARP statement", "List of downstream measures"], esdd_question: "What was done downstream to protect people, apart from the dam itself?", status: source-checked }
+          - { id: GISTM-5.8, page: 13, title: "Resettlement to protect people", summary: "If all other measures are exhausted and people must be moved before any failure, the operator follows international resettlement standards.", evidence: ["Proof that other options failed", "Resettlement plan"], esdd_question: "Are people living in the inundation area who may have to move?", status: source-checked }
+      - id: GISTM-P6
+        code: Principle 6
+        title: "Construction and operation"
+        group: "Topic III. Design, construction, operation and monitoring"
+        summary: "Build and run the facility as designed, record what was built, and control every change."
+        themes: [T04, T01]
+        studies: [ENV-TAIL]
+        esia_sections: [ESIA-02, ESIA-13]
+        requirements: [IFC-PS1-ESMS-03, IFC-PS1-ESMS-07, WB-ESS4-DAM-03, ADB-ESS4-DAM-04, AIIB-ESS1-DAM-02, EP-P4-MGMT-01, EBRD-ESR1-MGMT-01]
+        items:
+          - { id: GISTM-6.1, page: 14, title: "Follow the design intent", summary: "The facility is built, run, monitored and closed as the design intends, by qualified people, under the tailings and the E&S management systems.", evidence: ["Management system", "Staff qualifications"], esdd_question: "Where does today's operation differ from the design?", status: source-checked }
+          - { id: GISTM-6.2, page: 14, title: "Quality control and check of design intent", summary: "Quality control and quality assurance are in place. A further check (CDIV) confirms that the design still works if real site conditions differ.", evidence: ["Quality records", "CDIV reports"], esdd_question: "What did the site show that the design did not expect?", status: source-checked }
+          - { id: GISTM-6.3, page: 14, title: "As-built report", summary: "Each material change leads to a detailed record of what was built, signed by the Engineer of Record and the responsible site engineer (RTFE).", evidence: ["Signed construction records reports"], esdd_question: "Are there signed as-built records for every raise?", status: source-checked }
+          - { id: GISTM-6.4, page: 14, title: "Operations manual (OMS)", summary: "An Operations, Maintenance and Surveillance manual is used and reviewed each year. It should set the critical controls. Everyone involved has access to it and is trained.", evidence: ["OMS manual with last review date", "Training records"], esdd_question: "Do shift workers know the critical controls and the limits?", status: source-checked }
+          - { id: GISTM-6.5, page: 14, title: "Change management", summary: "Every change is assessed, approved and recorded. The Engineer of Record regularly reports on the combined effect of all changes on risk (Deviance Accountability Report), and the Accountable Executive approves it.", evidence: ["Change register", "Deviance Accountability Report"], esdd_question: "What is the combined effect of all small changes since the start?", status: source-checked }
+          - { id: GISTM-6.6, page: 14, title: "New technology", summary: "New technology and knowledge are used to improve design, construction and operation.", evidence: ["Technology review"], esdd_question: "When did the operator last study better tailings technology?", status: source-checked }
+      - id: GISTM-P7
+        code: Principle 7
+        title: "Monitoring"
+        group: "Topic III. Design, construction, operation and monitoring"
+        summary: "Measure how the facility behaves, compare it with set limits, and act when a limit is passed."
+        themes: [T04, T01]
+        studies: [ENV-TAIL, ENV-WQ]
+        esia_sections: [ESIA-15]
+        requirements: [IFC-PS1-ESMS-06, WB-ESS1-MON-01, WB-ESS4-DAM-03, ADB-ESS1-MGMT-04, SPS-SR1-EA-15, AIIB-ESS1-DAM-02, EP-P9-MON-01, JICA-MON-MON-01, EBRD-ESR1-MON-01]
+        items:
+          - { id: GISTM-7.1, page: 15, title: "Performance monitoring program", summary: "One integrated program monitors the performance of the facility and its related structures, including E&S aspects.", evidence: ["Monitoring plan"], esdd_question: "Does the plan cover both the structure and the environment?", status: source-checked }
+          - { id: GISTM-7.2, page: 15, title: "Engineering monitoring", summary: "Instruments check the design assumptions and possible failure modes. The Observational Method is used for failures that develop slowly. Sudden failures are covered by conservative design instead.", evidence: ["Instrument list and map", "Link to failure modes"], esdd_question: "Which instrument would show each failure mode early?", status: source-checked }
+          - { id: GISTM-7.3, page: 15, title: "Measurable limits", summary: "Objectives, indicators and limits are specific and measurable. Data are recorded and evaluated often enough, and the program is updated.", evidence: ["Table of indicators and limits", "Data records"], esdd_question: "What are the alarm levels for pore pressure and movement?", status: source-checked }
+          - { id: GISTM-7.4, page: 15, title: "Analysis and quick response", summary: "Data are analyzed as often as the Engineer of Record advises. Deviations go to the Engineer of Record promptly. If values leave the expected range, a trigger action response plan (TARP) or critical control applies.", evidence: ["Trigger action response plans", "Examples of alarms and actions"], esdd_question: "When was a trigger last reached, and what happened?", status: source-checked }
+          - { id: GISTM-7.5, page: 15, title: "Yearly report", summary: "Monitoring results are reported once a year or more often. The responsible site engineer and the Engineer of Record approve the technical reports.", evidence: ["Annual monitoring report with approvals"], esdd_question: "Did both engineers approve the last report?", status: source-checked }
+      - id: GISTM-P8
+        code: Principle 8
+        title: "Policy and accountability"
+        group: "Topic IV. Management and governance"
+        summary: "The board commits in public. One executive is accountable, one engineer is responsible on site."
+        themes: [T01]
+        studies: [ENV-TAIL]
+        esia_sections: [ESIA-13]
+        requirements: [IFC-PS1-ESMS-01, IFC-PS1-ESMS-04, IFC-PS4-CHS-03, WB-ESS4-CHS-03, WB-ESS4-DAM-01, ADB-ESS4-DESIGN-04, ADB-ESS4-DAM-02, SPS-SR1-HS-04, AIIB-ESS1-DAM-02, EBRD-ESR1-MGMT-04, EBRD-ESR4-COMM-02]
+        items:
+          - { id: GISTM-8.1, page: 16, title: "Board policy", summary: "The board publishes a policy or commitment on safe tailings management, emergency response and recovery after failure.", evidence: ["Published policy with board approval"], esdd_question: "Did the board itself adopt the policy?", status: source-checked }
+          - { id: GISTM-8.2, page: 16, title: "Governance framework", summary: "There is a governance framework and a performance-based tailings management system. The E&S management system covers the relevant tailings topics.", evidence: ["Governance framework", "Tailings management system"], esdd_question: "How do the tailings system and the E&S system work together?", status: source-checked }
+          - { id: GISTM-8.3, page: 16, title: "Pay linked to safety", summary: "For roles with responsibility for tailings, bonus or performance review depends partly on how safe the facility is for the public.", evidence: ["Bonus criteria", "Performance review forms"], esdd_question: "Does a production bonus outweigh safety for the site manager?", status: source-checked }
+          - { id: GISTM-8.4, page: 16, title: "Accountable Executive", summary: "One or more executives answer directly to the CEO for tailings safety, training and emergency response. They speak regularly with the board and have planned contact with the Engineer of Record. The board records how it holds them to account.", evidence: ["Appointment letter", "Board minutes"], esdd_question: "Who is the Accountable Executive, and when did they last report to the board?", status: source-checked }
+          - { id: GISTM-8.5, page: 16, title: "Responsible engineer on site (RTFE)", summary: "Each site has a named engineer who answers for its integrity, knows the design, and is in regular contact with the Accountable Executive and the Engineer of Record.", evidence: ["Appointment letter", "CV"], esdd_question: "Is the RTFE employed full time on this site?", status: source-checked }
+          - { id: GISTM-8.6, page: 16, title: "Qualified people and succession", summary: "The operator sets the qualifications for all safety-critical roles, checks that the people have them, and plans who will follow them.", evidence: ["Qualification matrix", "Succession plan"], esdd_question: "Who takes over if the RTFE leaves tomorrow?", status: source-checked }
+          - { id: GISTM-8.7, page: 16, title: "Independent review board", summary: "Very High and Extreme facilities need an Independent Tailings Review Board. Others may use one senior independent reviewer. They are appointed early, report to the Accountable Executive, and confirm in writing that they avoid conflicts of interest.", evidence: ["Terms of reference", "Signed statements", "CVs"], esdd_question: "Are the reviewers free of any role in the design?", status: source-checked }
+      - id: GISTM-P9
+        code: Principle 9
+        title: "Engineer of Record"
+        group: "Topic IV. Management and governance"
+        summary: "One qualified engineer or firm stands behind the design over the whole life of the facility."
+        themes: [T04]
+        studies: [ENV-TAIL]
+        esia_sections: [ESIA-02, ESIA-13]
+        requirements: [WB-ESS4-DAM-01, ADB-ESS4-DAM-01, AIIB-ESS1-DAM-01, EBRD-ESR4-COMM-02]
+        items:
+          - { id: GISTM-9.1, page: 17, title: "Appointment", summary: "A firm with experience in comparable facilities acts as Engineer of Record and names a senior engineer. An in-house engineer is possible, and may leave the design to a firm. Closed facilities of class High or above also need one during active closure.", evidence: ["Contract with the firm", "CV of the engineer", "List of similar facilities"], esdd_question: "Has the engineer worked on a facility of this size and type?", status: source-checked }
+          - { id: GISTM-9.2, page: 17, title: "Written mandate", summary: "A written agreement sets out the authority and duties of the Engineer of Record and what the operator owes in return, also if the mine is sold.", evidence: ["Signed agreement"], esdd_question: "Can the Engineer of Record stop a raise?", status: source-checked }
+          - { id: GISTM-9.3, page: 17, title: "Quality of engineering work", summary: "A program manages the quality of engineering and how the Engineer of Record, the site engineer and the executive work together.", evidence: ["Quality program", "Meeting records"], esdd_question: "How often do the three meet?", status: source-checked }
+          - { id: GISTM-9.4, page: 17, title: "Choice not made by procurement", summary: "The Accountable Executive chooses the Engineer of Record. Procurement staff may advise but do not decide.", evidence: ["Record of the decision"], esdd_question: "Was the lowest price the deciding factor?", status: source-checked }
+          - { id: GISTM-9.5, page: 17, title: "Change of the Engineer of Record", summary: "A change follows a detailed plan to hand over data, knowledge and experience.", evidence: ["Handover plan", "Handover report"], esdd_question: "How often has the Engineer of Record changed, and what was lost?", status: source-checked }
+      - id: GISTM-P10
+        code: Principle 10
+        title: "Levels of review"
+        group: "Topic IV. Management and governance"
+        summary: "Check the facility at fixed intervals, inside and outside the company, and keep money for closure."
+        themes: [T04, T01]
+        studies: [ENV-TAIL]
+        esia_sections: [ESIA-10, ESIA-13, ESIA-15]
+        requirements: [IFC-PS1-ESMS-12, IFC-PS4-CHS-03, WB-ESS4-CHS-03, WB-ESS4-DAM-01, WB-ESS4-DAM-02, ADB-ESS4-DESIGN-04, ADB-ESS4-DAM-02, ADB-ESS4-DAM-03, SPS-SR1-EA-14, SPS-SR1-HS-04, AIIB-ESS1-MGMT-06, AIIB-ESS1-DAM-02, AIIB-ESS1-DAM-03, EP-P7-REV-01, EP-P8-COV-02, EBRD-ESR1-ASSESS-08, EBRD-ESR4-COMM-02]
+        items:
+          - { id: GISTM-10.1, page: 18, title: "Risk assessment every three years", summary: "A qualified team from several disciplines assesses the risks every three years or sooner, and after a material change. Independent reviewers see the result, and unacceptable risks are dealt with urgently.", evidence: ["Risk assessment with date", "Action list"], esdd_question: "Which risks were called unacceptable, and are they closed?", status: source-checked }
+          - { id: GISTM-10.2, page: 18, title: "Review of the management systems", summary: "Senior technical reviewers check the tailings system and the related parts of the E&S system. The outcome goes to the executive, the board and affected people. For High and above, this happens every three years or sooner.", evidence: ["Review report", "Proof that people were informed"], esdd_question: "Did affected people see the outcome?", status: source-checked }
+          - { id: GISTM-10.3, page: 18, title: "Internal audits", summary: "Internal audits check that company procedures and governance rules are followed.", evidence: ["Audit reports", "Corrective actions"], esdd_question: "What did the last internal audit find?", status: source-checked }
+          - { id: GISTM-10.4, page: 18, title: "Yearly performance review", summary: "The Engineer of Record or a senior independent reviewer reviews construction and performance every year, or more often if needed.", evidence: ["Annual performance review"], esdd_question: "Are all recommendations from last year closed?", status: source-checked }
+          - { id: GISTM-10.5, page: 18, title: "Independent dam safety review", summary: "An independent dam safety review takes place every 5 years for Very High and Extreme facilities and every 10 years for others, or sooner. The same contractor cannot do two in a row.", evidence: ["Dam safety review report", "Contractor independence statement"], esdd_question: "When was the last review, and when is the next one due?", status: source-checked }
+          - { id: GISTM-10.6, page: 19, title: "Ongoing senior review", summary: "For Very High and Extreme facilities, the independent board reviews siting, design, operation, water and risk at suitable intervals in all phases. For other classes, one senior independent reviewer can do this.", evidence: ["Board reports", "Response of the operator"], esdd_question: "How did the operator answer the last recommendations?", status: source-checked }
+          - { id: GISTM-10.7, page: 19, title: "Money for closure, and sale of the mine", summary: "Costs of planned and early closure, reclamation and post-closure are reviewed regularly to confirm that the money is there. The conclusion is published each year. Before a sale, the operator uses best efforts to consider if the buyer can keep to the standard.", evidence: ["Closure cost estimate", "Published statement", "Check of the buyer"], esdd_question: "Is there enough money if the mine closes next year?", status: source-checked }
+      - id: GISTM-P11
+        code: Principle 11
+        title: "Learning culture"
+        group: "Topic IV. Management and governance"
+        summary: "Workers know the risks, share what they see, and are thanked and protected for it."
+        themes: [T01, T02]
+        studies: [SOC-LAB]
+        esia_sections: [ESIA-13]
+        requirements: [IFC-PS1-ESMS-04, EBRD-ESR1-MGMT-04]
+        items:
+          - { id: GISTM-11.1, page: 20, title: "Training on failure prevention", summary: "People in every phase learn how their own job helps to prevent a failure.", evidence: ["Training program and records"], esdd_question: "Can a pump operator explain how their job prevents a failure?", status: source-checked }
+          - { id: GISTM-11.2, page: 20, title: "Knowledge of workers", summary: "The experience of workers is used in planning, design and operation.", evidence: ["Records of worker input"], esdd_question: "Which change came from a worker?", status: source-checked }
+          - { id: GISTM-11.3, page: 20, title: "Teams share data", summary: "Departments share data and knowledge and act together on safety.", evidence: ["Meeting records", "Shared data system"], esdd_question: "Does the mine plan team tell the tailings team about changes in ore?", status: source-checked }
+          - { id: GISTM-11.4, page: 20, title: "Lessons from incidents", summary: "Lessons from own and outside incidents are applied, above all on human and organizational factors.", evidence: ["Incident investigations", "List of lessons applied"], esdd_question: "What changed after the last incident?", status: source-checked }
+          - { id: GISTM-11.5, page: 20, title: "Reward people who report", summary: "Workers and contractors who report problems or ideas are recognized and protected. They get a quick answer on what was done.", evidence: ["Reward scheme", "Log of reports and answers"], esdd_question: "How many reports came in last year, and from contractors?", status: source-checked }
+      - id: GISTM-P12
+        code: Principle 12
+        title: "Concerns and whistleblowers"
+        group: "Topic IV. Management and governance"
+        summary: "Take concerns in confidence, investigate them, and never punish the person who speaks up."
+        themes: [T01, T02]
+        studies: [SOC-LAB]
+        esia_sections: [ESIA-14]
+        requirements: [AIIB-ESS1-LAB-03, EBRD-ESR2-PROT-04]
+        items:
+          - { id: GISTM-12.1, page: 20, title: "Process for concerns", summary: "The Accountable Executive sets up a confidential written process for concerns of workers and contractors on permits, safety, the facility or the environment. Concerns are investigated promptly.", evidence: ["Written procedure", "Case log"], esdd_question: "Do cases reach someone outside the site management?", status: source-checked }
+          - { id: GISTM-12.2, page: 20, title: "Protection from retaliation", summary: "The operator does not dismiss, disadvantage or punish a person who reports in good faith.", evidence: ["Whistleblower policy", "Case outcomes"], esdd_question: "What happened to the last person who reported a problem?", status: source-checked }
+      - id: GISTM-P13
+        code: Principle 13
+        title: "Emergency response"
+        group: "Topic V. Emergency response and recovery"
+        summary: "Plan for a failure together with the people and services who would face it, and practice."
+        themes: [T04, T09]
+        studies: [ENV-TAIL, SOC-SEP]
+        esia_sections: [ESIA-10, ESIA-13]
+        requirements: [IFC-PS1-ESMS-05, IFC-PS4-CHS-09, WB-ESS4-CHS-08, WB-ESS4-DAM-03, ADB-ESS4-ERP-01, ADB-ESS4-ERP-02, ADB-ESS4-DAM-04, SPS-SR1-HS-03, AIIB-ESS1-DAM-02, EBRD-ESR4-EMER-01]
+        items:
+          - { id: GISTM-13.1, page: 21, title: "Emergency plan (EPRP)", summary: "A plan for this site is based on credible flow failures. It is tested and updated in all phases. Workers help to shape it, and measures for the community are developed together with affected people.", evidence: ["Emergency plan", "Records of joint work with communities", "Test reports"], esdd_question: "Do people downstream know the siren and the way out?", status: source-checked }
+          - { id: GISTM-13.2, page: 21, title: "Capacity of public services", summary: "The operator works with authorities and first responders, checks what they can handle, finds gaps and helps to plan improvements.", evidence: ["Capacity assessment", "Joint plan"], esdd_question: "Can the local services evacuate this area in time?", status: source-checked }
+          - { id: GISTM-13.3, page: 21, title: "Yearly training and simulations", summary: "Resources are secured, and training and exercises take place each year. Where lives could be lost, there is a full simulation every three years or sooner.", evidence: ["Training records", "Simulation report"], esdd_question: "When was the last simulation, and did residents take part?", status: source-checked }
+          - { id: GISTM-13.4, page: 21, title: "Immediate response after a failure", summary: "After a catastrophic failure, the operator acts at once to save lives, bring aid and limit environmental harm.", evidence: ["Response resources", "Contracts with aid providers"], esdd_question: "Which resources are ready within the first hour?", status: source-checked }
+      - id: GISTM-P14
+        code: Principle 14
+        title: "Recovery after a failure"
+        group: "Topic V. Emergency response and recovery"
+        summary: "Prepare for the long recovery before anything happens, and let affected people take part."
+        themes: [T04, T09, T05]
+        studies: [ENV-TAIL, SOC-LRP]
+        esia_sections: [ESIA-13, ESIA-15]
+        requirements: [EBRD-ESR4-EMER-01]
+        items:
+          - { id: GISTM-14.1, page: 22, title: "Preparation with public agencies", summary: "Before any failure, the operator takes reasonable steps to talk with agencies and organizations that would take part in recovery.", evidence: ["Meeting records", "Outline of a recovery strategy"], esdd_question: "Has recovery been discussed with the authorities at all?", status: source-checked }
+          - { id: GISTM-14.2, page: 22, title: "Impact assessment after a failure", summary: "After a catastrophic failure, impacts are assessed as soon as people are safe and their basic needs are met.", evidence: ["Method for a rapid assessment"], esdd_question: "Is there baseline data to measure the damage against?", status: source-checked }
+          - { id: GISTM-14.3, page: 22, title: "Recovery plans", summary: "With agencies and stakeholders, the operator makes and carries out plans for reconstruction and recovery. The plans are public if the authorities allow it.", evidence: ["Recovery plan", "Date of publication"], esdd_question: "Who would pay for the recovery, and is it insured?", status: source-checked }
+          - { id: GISTM-14.4, page: 22, title: "Affected people take part", summary: "Affected people can take part in recovery works and in monitoring.", evidence: ["Participation plan"], esdd_question: "How would people take part in decisions and jobs?", status: source-checked }
+          - { id: GISTM-14.5, page: 22, title: "Public monitoring of recovery", summary: "Results are monitored against the indicators of the recovery plan and reported in public. Activities are adapted to findings and feedback.", evidence: ["Public monitoring reports"], esdd_question: "Who checks that the recovery works?", status: source-checked }
+      - id: GISTM-P15
+        code: Principle 15
+        title: "Public information"
+        group: "Topic VI. Public disclosure"
+        summary: "Publish the main facts about each facility and answer questions."
+        themes: [T09]
+        studies: [SOC-SEP]
+        esia_sections: [ESIA-00, ESIA-09]
+        requirements: [IFC-PS1-SE-05, IFC-PS1-SE-09, WB-ESS10-DISC-01, ADB-ESS10-DISC-02, SPS-SR1-ENG-01, AIIB-ESS1-ENG-01, EP-P5-ENG-03, EBRD-ESR10-DISC-01]
+        items:
+          - { id: GISTM-15.1, page: 23, title: "What to publish", summary: "For a new facility: a plain summary of why this site and design were chosen, the impact assessment and plans, and the class. For an existing one, updated each year: description, class, risks, people at risk, design and heights, review findings, monitoring, a summary of the emergency plan, review dates, and proof of money for closure. Local authorities get enough breach data to plan.", evidence: ["Web page or report by facility", "Date of the last update", "Data sent to authorities"], esdd_question: "Is the class of each facility on the website today?", status: source-checked }
+          - { id: GISTM-15.2, page: 24, title: "Answers to requests", summary: "Requests for more safety information get a timely answer. If the operator refuses, it explains why.", evidence: ["Log of requests and answers"], esdd_question: "Which requests were refused, and why?", status: source-checked }
+          - { id: GISTM-15.3, page: 24, title: "Public databases", summary: "The operator commits to work with credible global databases on tailings facilities.", evidence: ["Entry in a public database"], esdd_question: "Is the facility listed in a public tailings database?", status: source-checked }
