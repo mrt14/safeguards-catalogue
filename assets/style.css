@@ -192,7 +192,7 @@ textarea{width:100%;padding:8px 10px;border:1px solid #7b868f;border-radius:6px;
 .filters p#sBgHint{margin:4px 0 0}
 .bg{white-space:pre-line;overflow-wrap:anywhere;margin:8px 0}
 @media (max-width:860px){textarea{font-size:16px}}
-/* Catalogue set as a reference document (sample): no boxes, paragraph references in their own column. */
+/* Set as a reference document: rules instead of boxes; Catalogue paragraph references in their own column. */
 .doc .filters,.doc .panel{background:none;border:0;border-radius:0;padding:0}
 .doc .panel{border-top:2px solid var(--ink);padding:12px 0 8px}
 .doc .std{border-top:1px solid var(--ink);margin:22px 0 0}
@@ -214,3 +214,4 @@ textarea{width:100%;padding:8px 10px;border:1px solid #7b868f;border-radius:6px;
 }
 .scopehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .scopehead h3{margin:0}
+.doc details.panel:not(.fw){border-top-width:1px;margin-bottom:6px}
