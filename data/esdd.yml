@@ -32,15 +32,15 @@ report_outline:
 
 # Document request list per theme (used to build the request letter in Scoping).
 document_requests:
-  T01: [National EIA and environmental approval, "Permits register (land use, environmental, building, operating)", Corporate E&S policy and ESMS manual, E&S organogram and staff CVs, { d: "Environmental monitoring reports submitted to regulators", records: true }, { d: "Previous audits and lender reports", records: true }, Associated facilities list]
+  T01: [{ d: National EIA and environmental approval, first: "1.1" }, { d: "Permits register (land use, environmental, building, operating)", first: "1.1" }, Corporate E&S policy and ESMS manual, E&S organogram and staff CVs, { d: "Environmental monitoring reports submitted to regulators", records: true, first: "1.4" }, { d: "Previous audits and lender reports", records: true }, Associated facilities list]
   T02: [HR policy and employee handbook, Collective labor agreement / company work regulations, "Workforce profile (direct, contractor, foreign workers)", { d: "Worker grievance mechanism and log", records: true }, { d: "OHS management system and statistics (LTIFR, fatalities)", records: true }, Worker accommodation standards, Contractor and supplier codes of conduct]
   T03: [{ d: "Emission and effluent monitoring data", records: true }, { d: "Hazardous waste manifests and licences", records: true }, { d: "Water abstraction permits and consumption data", records: true }, { d: "GHG data / energy consumption", records: true }, Hazardous materials inventory and SDS]
   T04: [{ d: "Emergency response plan and drill records", records: true }, Community H&S risk assessment, Traffic management plan, Security arrangements and contracts (incl. MoUs with public security forces), { d: Dam and tailings safety documentation, types: [PT-HYDRO, PT-NICKEL] }]
-  T05: [Land acquisition records and maps, Valuation reports (licensed appraiser), Compensation payment records, Census / affected household list, Land-related grievances and disputes, Government land acquisition documents where applicable]
+  T05: [{ d: Land acquisition records and maps, first: "1.1" }, Valuation reports (licensed appraiser), Compensation payment records, Census / affected household list, Land-related grievances and disputes, Government land acquisition documents where applicable]
   T06: [Biodiversity baseline studies, Protected area / KBA overlay maps, Forest land status and forest use permits, Biodiversity management or offset plans]
   T07: [Social baseline / mapping of Indigenous Peoples and customary communities, Consultation records with IP communities, Agreements with customary institutions]
   T08: [Cultural heritage survey, Chance find procedure, Records of grave or sacred site relocation]
-  T09: [Stakeholder engagement plan, Consultation and socialization records, Community grievance mechanism and log, CSR / community development program]
+  T09: [{ d: Stakeholder engagement plan, first: "1.1" }, { d: Consultation and socialization records, first: "1.1" }, Community grievance mechanism and log, CSR / community development program]
   T10: [{ d: "GHG inventory", records: true }, Climate risk assessment, Design criteria for climate hazards]
   T11: [FI ESMS manual, Exclusion list, Portfolio breakdown by sector and risk, E&S staff and training records]
 
@@ -54,3 +54,19 @@ design_inputs:
     - { d: Module and polysilicon supply chain traceability records, types: [PT-SOLAR] }
   T02:
     - Estimated construction workforce and accommodation plan
+
+# Source for items marked `first`: the value is the section of the guideline that asks for the document.
+# A practice guide for lender due diligence of Category A projects, not a lender requirement. It does not cover ESIA preparation.
+request_guideline:
+  name: FIRST for Sustainability, Guideline for ESDD for Category A projects
+  url: "https://firstforsustainability.org/sites/default/files/2025-08/Guideline%20for%20ESDD%20for%20Category%20A%20projects.pdf"
+
+# Added to the request when existing documents are reviewed (ESDD, gap analysis, audit).
+review_inputs:
+  T01:
+    - { d: Project report, first: "1.1" }
+    - { d: Environmental screening report (if available), first: "1.1" }
+    - { d: Environmental management plan (if separate from the EIA), first: "1.1" }
+    - { d: Contracts that assign environmental and social responsibilities, first: "1.1" }
+  T05:
+    - { d: Resettlement action plan (if available), first: "1.1" }
