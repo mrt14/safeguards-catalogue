@@ -205,7 +205,7 @@
         <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
         <label for="eTheme">Theme</label><select id="eTheme"><option value="">All themes</option>${themes.map(t => `<option value="${t.id}" ${UI.ehsTheme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
-        <label class="check"><input type="checkbox" id="eTables" ${UI.ehsTables ? 'checked' : ''}> Only sections with limit tables</label>
+        <label class="check"><input type="checkbox" id="eTables" ${UI.ehsTables ? 'checked' : ''}> Only sections with tables</label>
         <div id="eLimits"></div>
       </aside><section id="ehsList"></section></div>`;
     $('#ePt').onchange = e => { UI.ehsPt = e.target.value; renderEhs(); };
@@ -226,7 +226,7 @@
     const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${page(d, t.page)}</h4>${t.unit ? `<div class="kv">Unit: ${esc(t.unit)}</div>` : ''}
       <div class="scroll"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${t.note ? `<p class="kv">${esc(t.note)}${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener">WHO page ↗</a>` : ''}</p>` : ''}</div>`;
-    const section = (d, s) => { const nT = (s.tables || []).filter(t => t.page).length; return `<details class="cat" id="${esc(s.id)}" ${UI.ehsQ || UI.ehsTables || focusId === s.id ? 'open' : ''}><summary>${esc(ehsNo(s.id))} ${esc(s.title)}<span class="count">${nT ? `${nT} limit table${nT > 1 ? 's' : ''}` : ''}</span></summary>
+    const section = (d, s) => { const nT = (s.tables || []).filter(t => t.page).length; return `<details class="cat" id="${esc(s.id)}" ${UI.ehsQ || UI.ehsTables || focusId === s.id ? 'open' : ''}><summary>${esc(ehsNo(s.id))} ${esc(s.title)}<span class="count">${nT ? `${nT} table${nT > 1 ? 's' : ''}` : ''}</span></summary>
       <div class="req"><div class="t">${badge(s.status)} ${s.themes.map(themeTag).join('')} ${page(d, s.page)}</div><p>${esc(s.summary)}</p>
         ${(s.tables || []).map(t => table(d, t)).join('')}
         ${s.points.length ? `<ul class="tight">${s.points.map(p => `<li>${esc(p.t)} ${page(d, p.p)}</li>`).join('')}</ul>` : ''}
@@ -236,7 +236,7 @@
     const use = d => `<div class="warn"><b>Before you use a number</b><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>`;
     // A guideline is open when it is the target, when a filter is on, or when it belongs to the selected project type.
     const panel = (d, open) => { const b = body(d); if (!b && filtering) return ''; const nT = d.chapters.flatMap(c => c.sections).flatMap(s => s.tables || []).filter(t => t.page).length;
-      return `<details class="panel ehs-doc" id="${esc(d.id)}" ${open || filtering || focusDoc === d.id ? 'open' : ''}><summary><b>${esc(d.name)}</b> (${esc(d.edition)}) ${badge(d.status)}<span class="count">${nT ? `${nT} limit table${nT > 1 ? 's' : ''}` : 'No limit table'}</span></summary>
+      return `<details class="panel ehs-doc" id="${esc(d.id)}" ${open || filtering || focusDoc === d.id ? 'open' : ''}><summary><b>${esc(d.name)}</b> (${esc(d.edition)}) ${badge(d.status)}<span class="count">${nT ? `${nT} table${nT > 1 ? 's' : ''}` : 'No table'}</span></summary>
         ${d.scope ? `<p>${esc(d.scope)}</p>` : ''}
         <p class="kv"><a href="${esc(d.url)}" target="_blank" rel="noopener">Official PDF ↗</a>${d.project_types ? ` · Used for: ${d.project_types.map(id => `<a href="#ehs/${esc(id)}">${esc(IDX.pt[id].name)}</a>`).join(', ')}` : ` · <a href="${esc(d.page_url)}" target="_blank" rel="noopener">EHS Guidelines page ↗</a>`}</p>
         ${use(d)}${d.status_note ? `<p class="kv">${esc(d.status_note)} <a href="${esc(d.status_url)}" target="_blank" rel="noopener">Update page ↗</a></p>` : ''}
@@ -244,7 +244,7 @@
     const general = docs.filter(d => !d.project_types), sector = docs.filter(d => d.project_types);
     const note = D.ehsSectors.project_type_notes[UI.ehsPt];
     const others = D.ehsSectors.other_guidelines.map(g => ({ ...g, items: g.items.filter(i => !UI.ehsQ || i.name.toLowerCase().includes(UI.ehsQ)) })).filter(g => g.items.length);
-    const secHtml = [...new Set(sector.map(d => d.group))].map(g => { const l = sector.filter(d => d.group === g).map(d => panel(d, !!UI.ehsPt && !ehsChoose(UI.ehsPt))).join(''); return l ? `${UI.ehsPt ? '' : `<h4>${esc(g)}</h4>`}${l}` : ''; }).join('');
+    const secHtml = [...new Set(sector.map(d => d.group))].map(g => { const l = sector.filter(d => d.group === g).map(d => panel(d, !!UI.ehsPt && !ehsChoose(UI.ehsPt))).join(''); return l ? `${UI.ehsPt && !ehsChoose(UI.ehsPt) ? '' : `<h4>${esc(g)}</h4>`}${l}` : ''; }).join('');
     const genHtml = general.map(d => panel(d, false)).join('');
     const showOthers = others.length && !UI.ehsTheme && !UI.ehsTables && (!UI.ehsPt || ['PT-MFG', 'PT-FI'].includes(UI.ehsPt) || UI.ehsQ);
     $('#ehsList').innerHTML = `${note ? `<div class="warn">${esc(note)}</div>` : ''}
@@ -254,7 +254,7 @@
       ${showOthers ? `<div class="panel" id="ehsOthers"><h3 style="margin-top:0">Other official sector guidelines</h3><p class="kv">Linked only. Their limits are not in this catalogue.</p>
         <div class="grid g3">${others.map(g => `<div><b>${esc(g.group)}</b><ul class="tight">${g.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)} ↗</a> <span class="kv">${esc(i.edition)}</span></li>`).join('')}</ul></div>`).join('')}</div></div>` : ''}`;
     const lim = docs.map(d => [d, d.chapters.flatMap(c => c.sections).flatMap(s => (s.tables || []).filter(t => t.page).map(t => [s, t]))]).filter(([, l]) => l.length);
-    $('#eLimits').innerHTML = `<h4>Limit tables</h4>${lim.map(([d, l]) => `<details ${(UI.ehsPt && !ehsChoose(UI.ehsPt)) || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
+    $('#eLimits').innerHTML = `<h4>Tables (limits and benchmarks)</h4>${lim.map(([d, l]) => `<details ${(UI.ehsPt && !ehsChoose(UI.ehsPt)) || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
   }
 
   views.crosswalk = () => {
