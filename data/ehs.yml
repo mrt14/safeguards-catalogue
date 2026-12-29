@@ -1,0 +1,474 @@
+# WBG Environmental, Health and Safety (EHS) Guidelines: technical reference layer.
+# NOT a lender framework: IFC PS, WB ESF and ADB refer to it for performance levels.
+# Text is PARAPHRASED. Table values are as published. p = page of the official PDF.
+# status source-checked covers summary, points and tables. requirements and studies are links made for this catalogue.
+documents:
+  - id: EHS-GEN
+    name: General EHS Guidelines
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-general-ehs-guidelines-en.pdf
+    page_url: https://www.ifc.org/ehsguidelines
+    use:
+      - "If national limits differ from these levels, the stricter one applies. A less strict level needs a full, detailed, site-specific justification in the environmental assessment (p. 1)."
+      - "Use this document together with the industry sector guideline for the project. Complex projects may need several (p. 1)."
+      - "National limits are not shown here. A value in these tables is not the project limit until it has been compared with national law."
+    status_note: "The World Bank Group is updating the EHS Guidelines in phases. As of September 2026 the update page listed sector guidelines only, and no draft of the General EHS Guidelines."
+    status_url: https://www.ifc.org/EHSguidelinesupdate
+    omitted: "Not reproduced: the technique annexes, Table 2.7.1 (examples of personal protective equipment) and Table 2.9.1 (accident reporting classes). See the official PDF."
+    chapters:
+      - name: "1. Environmental"
+        sections:
+          - id: EHS-GEN-1.1
+            title: Air emissions and ambient air quality
+            page: 3
+            themes: [T03, T10]
+            status: source-checked
+            summary: "Applies to any project with air emissions in any phase. Emissions must not push ambient air above national standards or, where there are none, the current WHO guidelines or another recognized source."
+            points:
+              - { t: "One project should use only part of the air quality standard, so that later development stays possible. The suggested share is 25%.", p: 4 }
+              - { t: "Examples of a significant source, as net increase in an airshed: PM10 50 t/year, NOx 500 t/year, SO2 500 t/year, or combustion with 50 MWth heat input or more.", p: 4 }
+              - { t: "In poor airsheds or next to ecologically sensitive areas, the increase is kept as small as feasible. Offsets are in place before final commissioning.", p: 5 }
+              - { t: "Good practice stack height: HG = H + 1.5L, where H is the height of nearby structures and L the lesser of their height or width.", p: 16 }
+              - { t: "Baseline monitoring before development separates existing conditions from project impacts.", p: 10 }
+              - { t: "Small boilers, turbines and engines have a stack test every year. Continuous monitoring depends on size, pollutant and control equipment.", p: 11 }
+              - { t: "Open burning of solid waste is avoided. Oil is not recommended for dust control on roads.", p: 8 }
+              - { t: "New systems do not use CFCs, halons or other listed ozone depleting substances.", p: 9 }
+            tables:
+              - id: T1.1.1
+                title: "Table 1.1.1 - WHO ambient air quality guidelines (2005 values)"
+                page: 4
+                unit: "µg/m³"
+                columns: [Pollutant, Averaging period, Guideline, Interim target 1, Interim target 2, Interim target 3]
+                rows:
+                  - [SO2, 24-hour, "20", "125", "50", "-"]
+                  - [SO2, 10-minute, "500", "-", "-", "-"]
+                  - [NO2, 1-year, "40", "-", "-", "-"]
+                  - [NO2, 1-hour, "200", "-", "-", "-"]
+                  - [PM10, 1-year, "20", "70", "50", "30"]
+                  - [PM10, 24-hour, "50", "150", "100", "75"]
+                  - [PM2.5, 1-year, "10", "35", "25", "15"]
+                  - [PM2.5, 24-hour, "25", "75", "50", "37.5"]
+                  - [Ozone, 8-hour daily maximum, "100", "160", "-", "-"]
+                note: "The 24-hour PM value is the 99th percentile. Interim targets are steps toward the guideline."
+              - id: WHO2021
+                title: "For comparison - WHO guideline levels, 2021 update"
+                status: draft
+                unit: "µg/m³"
+                columns: [Pollutant, Averaging period, WHO 2005 (Table 1.1.1), WHO 2021]
+                rows:
+                  - [PM2.5, 1-year, "10", "5"]
+                  - [PM2.5, 24-hour, "25", "15"]
+                  - [PM10, 1-year, "20", "15"]
+                  - [PM10, 24-hour, "50", "45"]
+                  - [NO2, 1-year, "40", "10"]
+                  - [NO2, 24-hour, "-", "25"]
+                  - [Ozone, Peak season, "-", "60"]
+                  - [Ozone, 8-hour, "100", "100"]
+                  - [SO2, 24-hour, "20", "40"]
+                note: "Not part of the EHS Guidelines. The 2007 text refers to the current WHO guidelines, but its table holds the 2005 values, so agree with the lender which set applies. These 2021 values come from secondary sources and have not been matched to the WHO document."
+                url: https://www.who.int/news-room/questions-and-answers/item/who-global-air-quality-guidelines
+              - id: T1.1.2
+                title: "Table 1.1.2 - Small combustion facilities, 3 to 50 MWth"
+                page: 7
+                unit: "mg/Nm³ unless indicated"
+                columns: [Technology and fuel, PM, SO2, NOx, "Dry gas, excess O2 (%)"]
+                rows:
+                  - ["Engine, gas", N/A, N/A, "200 spark ignition; 400 dual fuel; 1,600 compression ignition", "15"]
+                  - ["Engine, liquid", "50, or up to 100 if justified", "1.5% sulfur, or up to 3.0% if justified", "Bore under 400 mm: 1,460, or up to 1,600 if justified for energy efficiency. Bore 400 mm or more: 1,850", "15"]
+                  - ["Turbine, natural gas, 3 to under 15 MWth", N/A, N/A, "42 ppm electric generation; 100 ppm mechanical drive", "15"]
+                  - ["Turbine, natural gas, 15 to under 50 MWth", N/A, N/A, "25 ppm", "15"]
+                  - ["Turbine, other fuels, 3 to under 15 MWth", N/A, "0.5% sulfur, or lower (e.g. 0.2%) if available without significant excess fuel cost", "96 ppm electric generation; 150 ppm mechanical drive", "15"]
+                  - ["Turbine, other fuels, 15 to under 50 MWth", N/A, "0.5% sulfur, or lower (0.2%) if available without significant excess fuel cost", "74 ppm", "15"]
+                  - ["Boiler, gas", N/A, N/A, "320", "3"]
+                  - ["Boiler, liquid", "50, or up to 150 if justified", "2,000", "460", "3"]
+                  - ["Boiler, solid", "50, or up to 150 if justified", "2,000", "650", "6"]
+                note: "For plants that run more than 500 hours a year with annual capacity use above 30%. N/A = no guideline. Stricter levels should apply in degraded airsheds or near ecologically sensitive areas. Solid fuel includes biomass. Nm³ at 1 atm and 0°C."
+            studies: [ENV-AQ, ENV-GHG]
+            requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, IFC-PS3-GEN-02, WB-ESS3-PP-01, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, SPS-SR1-PP-02, SPS-SR1-PP-04]
+          - id: EHS-GEN-1.2
+            title: Energy conservation
+            page: 18
+            themes: [T03, T10]
+            status: source-checked
+            summary: "Applies to projects that use energy for heating, cooling, processes, compressed air or lighting. Energy flows are measured, compared with targets and reviewed regularly."
+            points:
+              - { t: "An energy program includes a mass and energy balance, performance targets and regular review against benchmarks.", p: 18 }
+              - { t: "Look first at reducing demand, then at supply: distribution losses, conversion efficiency and cleaner sources.", p: 18 }
+            studies: [ENV-GHG]
+            requirements: [IFC-PS3-RE-02, WB-ESS3-RE-01, ADB-ESS3-GEN-03, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+          - id: EHS-GEN-1.3
+            title: Wastewater and ambient water quality
+            page: 25
+            themes: [T03]
+            status: source-checked
+            summary: "Applies to process, utility and sanitary wastewater and to stormwater, whether discharged to surface water, sewers or land. Discharges must not push receiving water above local criteria or, where there are none, another recognized source."
+            points:
+              - { t: "The discharge raises the temperature of the receiving water by no more than 3°C at the edge of a scientifically set mixing zone.", p: 26 }
+              - { t: "Process wastewater follows the sector guideline. Without one, use the guideline of a sector with similar processes and effluent.", p: 26 }
+              - { t: "National or local sanitary standards apply first. Table 1.3.1 is used where there are none.", p: 26 }
+              - { t: "Effluent is not diluted to meet a limit.", p: 31 }
+              - { t: "Septic systems are for sanitary sewage only, not industrial wastewater.", p: 27 }
+              - { t: "Stormwater is kept apart from process and sanitary wastewater, and the first flush gets priority for treatment.", p: 28 }
+            tables:
+              - id: T1.3.1
+                title: "Table 1.3.1 - Indicative values for treated sanitary sewage"
+                page: 30
+                columns: [Parameter, Unit, Guideline value]
+                rows:
+                  - [pH, pH, 6 - 9]
+                  - [BOD, mg/l, "30"]
+                  - [COD, mg/l, "125"]
+                  - [Total nitrogen, mg/l, "10"]
+                  - [Total phosphorus, mg/l, "2"]
+                  - [Oil and grease, mg/l, "10"]
+                  - [Total suspended solids, mg/l, "50"]
+                  - [Total coliform bacteria, MPN/100 ml, "400"]
+                note: "Not for centralized municipal treatment plants, which fall under the Water and Sanitation guideline. MPN = most probable number."
+            studies: [ENV-WQ]
+            requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, IFC-PS3-GEN-02, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, SPS-SR1-PP-02]
+          - id: EHS-GEN-1.4
+            title: Water conservation
+            page: 33
+            themes: [T03]
+            status: source-checked
+            summary: "Programs match the size and cost of water use, and aim for a continuous reduction."
+            points:
+              - { t: "Water flows are metered, mainly where use is highest, and compared with targets.", p: 33 }
+              - { t: "Options include rainwater use, reuse of treated wastewater, local recirculation and dry processes.", p: 33 }
+            studies: [ENV-HYD]
+            requirements: [IFC-PS3-RE-02, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-03, ADB-ESS3-GEN-06]
+          - id: EHS-GEN-1.5
+            title: Hazardous materials management
+            page: 36
+            themes: [T03, T04]
+            status: source-checked
+            summary: "Applies to any quantity of hazardous material used, stored or handled. Projects at or above threshold quantities also follow the rules for major hazards."
+            points:
+              - { t: "Tank storage of 1,000 liters or more in total has secondary containment for the larger of 110% of the largest tank or 25% of combined tank volume.", p: 40 }
+              - { t: "Drum storage of 1,000 liters or more in total stands on an impervious surface that holds at least 25% of the stored volume.", p: 41 }
+              - { t: "A hazard assessment covers types and amounts, spill scenarios, uncontrolled reactions, and distance to settlements and water. Specialists use methods such as HAZOP, FMEA or HAZID.", p: 37 }
+              - { t: "Where spills are possible, a spill prevention and control plan forms part of the emergency plan.", p: 38 }
+              - { t: "Incompatible materials are stored in separate areas.", p: 40 }
+            studies: [ENV-WASTE]
+            requirements: [IFC-PS3-PP-06, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, IFC-PS4-CHS-05, WB-ESS3-PP-06, WB-ESS3-PP-07, WB-ESS4-CHS-07, ADB-ESS3-HAZ-01, ADB-ESS3-HAZ-02, ADB-ESS3-HAZ-03, ADB-ESS3-HAZ-04, ADB-ESS4-DESIGN-06, SPS-SR1-PP-04, SPS-SR1-PP-05]
+          - id: EHS-GEN-1.6
+            title: Waste management
+            page: 46
+            themes: [T03]
+            status: source-checked
+            summary: "Applies to projects that produce, store or handle waste. Prevention comes first, then reduction, reuse, recovery, recycling, removal and last disposal. Waste facilities follow their own sector guideline."
+            points:
+              - { t: "Liquid waste stored in volumes above 220 liters has secondary containment for at least 110% of the largest container or 25% of total capacity, whichever is greater.", p: 49 }
+              - { t: "Hazardous and non-hazardous waste are kept apart, and incompatible wastes do not touch.", p: 47 }
+              - { t: "Off-site shipments are labeled and travel with a manifest. Contractors hold all required permits.", p: 49 }
+              - { t: "Underground tanks and pipes are avoided for hazardous waste.", p: 49 }
+            studies: [ENV-WASTE]
+            requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, ADB-ESS4-DESIGN-06, SPS-SR1-PP-03]
+          - id: EHS-GEN-1.7
+            title: Noise
+            page: 52
+            themes: [T03, T04]
+            status: source-checked
+            summary: "Covers noise beyond the property boundary. Noise at the nearest off-site receptor stays within Table 1.7.1, or raises background levels by no more than 3 dB. Control at source is preferred."
+            points:
+              - { t: "Aircraft flyovers and passing trains are left out when background noise is established.", p: 53 }
+              - { t: "Monitoring may last 48 hours, with monitors about 1.5 m above ground and at least 3 m from reflecting surfaces. The sound level meter is Type 1 or Type 2.", p: 53 }
+              - { t: "Noise barriers have no gaps and a surface density of at least 10 kg/m².", p: 52 }
+            tables:
+              - id: T1.7.1
+                title: "Table 1.7.1 - Noise level guidelines"
+                page: 53
+                unit: "one-hour LAeq, dBA, measured outdoors"
+                columns: [Receptor, "Day, 07:00-22:00", "Night, 22:00-07:00"]
+                rows:
+                  - ["Residential, institutional, educational", "55", "45"]
+                  - ["Industrial, commercial", "70", "70"]
+                note: "Based on the WHO Guidelines for Community Noise (1999), which also cover indoor levels."
+            studies: [ENV-NV]
+            requirements: [IFC-PS3-PP-01, IFC-PS3-GEN-02, IFC-PS4-CHS-01, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS4-GEN-04, SPS-SR1-PP-01, SPS-SR1-HS-02]
+          - id: EHS-GEN-1.8
+            title: Contaminated land
+            page: 54
+            themes: [T03]
+            status: source-checked
+            summary: "Land is contaminated when hazardous materials or oil exceed background or natural levels. Action is needed where contaminants, receptors and exposure pathways exist together, now or under future land use."
+            points:
+              - { t: "Once contamination is suspected or confirmed, the cause of the release is found and corrected.", p: 54 }
+              - { t: "The action plan reduces the contaminant source whenever possible, not only exposure.", p: 57 }
+              - { t: "Where fill is used as a cap, at least 1 m of clean soil prevents contact.", p: 58 }
+            studies: [ENV-SOIL]
+            requirements: [IFC-PS3-PP-03, WB-ESS3-PP-02, ADB-ESS3-PP-02]
+      - name: "2. Occupational health and safety"
+        sections:
+          - id: EHS-GEN-2.1
+            title: General facility design and operation
+            page: 61
+            themes: [T02]
+            status: source-checked
+            summary: "Workplaces are structurally safe, protect against the climate, and have enough space, exits, light, clean air, drinking water, toilets and first aid."
+            points:
+              - { t: "Every work area has at least two exits, clearly marked and never blocked.", p: 61 }
+              - { t: "Shutdown and evacuation procedures are practiced every year.", p: 61 }
+              - { t: "Qualified first aid is available at all times. Remote sites have written procedures for trauma and serious illness.", p: 63 }
+              - { t: "Water for drinking, food preparation and washing meets drinking water standards.", p: 62 }
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-GEN-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+          - id: EHS-GEN-2.2
+            title: Communication and training
+            page: 63
+            themes: [T02]
+            status: source-checked
+            summary: "New workers get safety orientation. Workers and contractors are trained on hazards, controls and emergencies before a new assignment."
+            points:
+              - { t: "Contracts and monitoring make sure that contracted and subcontracted labor is trained before work begins.", p: 64 }
+              - { t: "Visitors do not enter hazard areas without an escort.", p: 63 }
+              - { t: "Emergency services know which hazardous materials are on site and join a site visit every year.", p: 64 }
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-02, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+          - id: EHS-GEN-2.3
+            title: Physical hazards
+            page: 64
+            themes: [T02]
+            status: source-checked
+            summary: "Covers moving machinery, noise, vibration, electricity, eye hazards, hot work, site traffic, temperature, ergonomics, work at height and lighting."
+            points:
+              - { t: "Without hearing protection, exposure stays at or below 85 dB(A) for 8 hours a day, and peaks at or below 140 dB(C).", p: 65 }
+              - { t: "Each 3 dB(A) increase halves the allowed exposure time.", p: 65 }
+              - { t: "Fall protection is needed where a worker could fall more than 2 m, or from any height into machinery, water or hazardous substances.", p: 68 }
+              - { t: "Machinery is locked out and tagged out for service or maintenance.", p: 65 }
+              - { t: "After hot work outside fixed stations, a fire watch stays for up to one hour.", p: 67 }
+              - { t: "Vibration limits are those of ACGIH; no values are given here.", p: 66 }
+            tables:
+              - id: T2.3.1
+                title: "Table 2.3.1 - Noise limits for working environments"
+                page: 66
+                unit: "dB(A)"
+                columns: [Location or activity, "LAeq, 8 h", "LAmax, fast"]
+                rows:
+                  - ["Heavy industry, no need for speech", "85", "110"]
+                  - ["Light industry, less need for speech", 50 - 65, "110"]
+                  - ["Open offices, control rooms, service counters", 45 - 50, "-"]
+                  - ["Individual offices, no disturbing noise", 40 - 45, "-"]
+                  - ["Classrooms, lecture halls", 35 - 40, "-"]
+                  - [Hospitals, 30 - 35, "40"]
+              - id: T2.3.2
+                title: "Table 2.3.2 - No approach zones for high voltage lines"
+                page: 67
+                columns: [Phase-to-phase voltage, Minimum distance]
+                rows:
+                  - ["750 V to 150 kV", 3 m]
+                  - ["Above 150 kV to 250 kV", 4.5 m]
+                  - ["Above 250 kV", 6 m]
+              - id: T2.3.3
+                title: "Table 2.3.3 - Minimum workplace lighting"
+                page: 69
+                unit: lux
+                columns: [Location or activity, Light intensity]
+                rows:
+                  - [Emergency light, "10"]
+                  - [Outdoor non-working areas, "20"]
+                  - ["Orientation and short visits: machine storage, garage, warehouse", "50"]
+                  - ["Occasional visual tasks: corridors, stairs, lobby", "100"]
+                  - ["Medium precision: simple assembly, welding, packing", "200"]
+                  - ["Precision: reading, sorting, checking, offices", "500"]
+                  - ["High precision: difficult assembly, sewing, color inspection", "1,000 - 3,000"]
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+          - id: EHS-GEN-2.4
+            title: Chemical hazards
+            page: 69
+            themes: [T02]
+            status: source-checked
+            summary: "Hazardous substances are replaced where possible, then controlled at source. As few workers as possible are exposed."
+            points:
+              - { t: "Dust, vapor and gas in workplace air stay below the ACGIH threshold limit values, with adjustment for shifts longer than 8 hours.", p: 70 }
+              - { t: "New buildings and renovation avoid asbestos. Facilities with asbestos have a management plan, and only specially trained people remove it.", p: 71 }
+              - { t: "Safety data sheets are in a language that workers understand and within their reach.", p: 70 }
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, IFC-PS3-PP-06, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, SPS-SR1-PP-04]
+          - id: EHS-GEN-2.5
+            title: Biological hazards
+            page: 71
+            themes: [T02]
+            status: source-checked
+            summary: "Harmful biological agents are avoided or replaced with safer ones where the work allows. Otherwise exposure is kept as low as possible and below recognized limits."
+            points: []
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+          - id: EHS-GEN-2.6
+            title: Radiological hazards
+            page: 73
+            themes: [T02]
+            status: source-checked
+            summary: "Work with ionizing radiation follows recognized international safety standards. Shielding and limiting the source come before protective equipment."
+            points: []
+            tables:
+              - id: T2.6.1
+                title: "Table 2.6.1 - Dose limits for workplace radiation"
+                page: 73
+                unit: "mSv per year"
+                columns: [Exposure, "Workers, 19 or older", "Apprentices and students, 16-18"]
+                rows:
+                  - ["Effective dose, average over five consecutive years", "20", "-"]
+                  - ["Effective dose, single year", "50", "6"]
+                  - ["Equivalent dose, lens of the eye", "150", "50"]
+                  - ["Equivalent dose, hands, feet or skin", "500", "150"]
+                note: "Values as published in 2007. Check the current IAEA standard before use."
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+          - id: EHS-GEN-2.7
+            title: Personal protective equipment
+            page: 73
+            themes: [T02]
+            status: source-checked
+            summary: "Protective equipment is the last resort, used where other controls cannot remove or sufficiently reduce a hazard. It fits the worker, is maintained, and is part of regular training."
+            points: []
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+          - id: EHS-GEN-2.8
+            title: Special hazard environments
+            page: 74
+            themes: [T02]
+            status: source-checked
+            summary: "Covers confined spaces and people who work alone or in isolation."
+            points:
+              - { t: "Before entry to a permit-required confined space, oxygen is between 19.5% and 23%, and flammable gas is at or below 25% of the lower explosive limit.", p: 75 }
+              - { t: "A safety watch stays outside. Breathing apparatus, life lines, first aid and rescue equipment are at hand.", p: 75 }
+              - { t: "A lone worker has verbal contact at least once an hour and a way to call for help.", p: 75 }
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+          - id: EHS-GEN-2.9
+            title: Monitoring of occupational health and safety
+            page: 75
+            themes: [T02]
+            status: source-checked
+            summary: "The employer inspects controls, measures the workplace environment, watches worker health where needed, and records training, accidents, diseases and near misses."
+            points:
+              - { t: "Every reported accident, disease, dangerous occurrence and near miss is investigated with help from a competent person.", p: 76 }
+              - { t: "Contractors hand over adequate training records before they start.", p: 76 }
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-02, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - name: "3. Community health and safety"
+        sections:
+          - id: EHS-GEN-3.1
+            title: Water quality and availability
+            page: 77
+            themes: [T04, T03]
+            status: source-checked
+            summary: "Drinking water sources are protected so that they meet national standards or, where there are none, the current WHO drinking water guidelines."
+            points:
+              - { t: "The project does not reduce water needed for personal hygiene. The overall target is 100 liters per person per day; lower levels may cover basic health needs.", p: 78 }
+              - { t: "Effects of water abstraction are assessed with field tests and models, including seasons and future demand.", p: 77 }
+            studies: [ENV-WQ, ENV-HYD]
+            requirements: [IFC-PS3-RE-03, IFC-PS4-CHS-01, WB-ESS3-RE-02, ADB-ESS3-GEN-06, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+          - id: EHS-GEN-3.2
+            title: Structural safety of project infrastructure
+            page: 78
+            themes: [T04]
+            status: source-checked
+            summary: "Design accounts for earthquakes, tsunamis, wind, floods, landslides and fire, uses recognized building codes, and keeps the public away from major hazards."
+            points:
+              - { t: "The responsible engineers and architects certify that the structural criteria are suitable.", p: 78 }
+              - { t: "Buffer strips or other separation protect the public from major hazards, noise and odor.", p: 78 }
+            studies: [ENV-GEO]
+            requirements: [IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+          - id: EHS-GEN-3.3
+            title: Life and fire safety
+            page: 79
+            themes: [T04]
+            status: source-checked
+            summary: "New buildings open to the public follow local codes and an internationally accepted life and fire safety standard. A qualified professional prepares a master plan."
+            points:
+              - { t: "Existing buildings due for renovation follow the same rules as new ones, after a full review.", p: 81 }
+              - { t: "A qualified professional certifies at completion that construction followed the accepted design.", p: 81 }
+            studies: []
+            requirements: [IFC-PS4-CHS-02, WB-ESS4-CHS-02]
+          - id: EHS-GEN-3.4
+            title: Traffic safety
+            page: 81
+            themes: [T04]
+            status: source-checked
+            summary: "Safety measures protect project workers and road users, above all the most vulnerable, on private and public roads."
+            points:
+              - { t: "Drivers are licensed, trip duration is limited and rosters prevent fatigue. Trucks have speed control.", p: 82 }
+              - { t: "If traffic rises significantly, the project works with communities and authorities on signs, visibility and safety near schools.", p: 82 }
+            studies: [ENV-TRAFFIC]
+            requirements: [IFC-PS4-CHS-04, ADB-ESS4-DESIGN-05, SPS-SR1-HS-02]
+          - id: EHS-GEN-3.5
+            title: Transport of hazardous materials
+            page: 82
+            themes: [T04, T03]
+            status: source-checked
+            summary: "Transport follows national law and international rules: IATA for air, IMDG for sea, UN Model Regulations for land, and the Basel and Rotterdam Conventions where they apply."
+            points:
+              - { t: "At or above threshold quantities, the project prepares a hazardous materials transportation plan.", p: 83 }
+              - { t: "Each route or material has a compliance audit at least every three years.", p: 83 }
+              - { t: "Emergency response is on call 24 hours a day.", p: 83 }
+            studies: [ENV-TRAFFIC]
+            requirements: [IFC-PS4-CHS-05, WB-ESS4-CHS-07, ADB-ESS4-DESIGN-06]
+          - id: EHS-GEN-3.6
+            title: Disease prevention
+            page: 85
+            themes: [T04, T02]
+            status: source-checked
+            summary: "Covers communicable and vector-borne disease, mainly from labor mobility, poor sanitation and standing water. Prevention combines behavior and environmental measures."
+            points:
+              - { t: "Measures include screening and treatment of workers, health awareness, immunization and confidential care, with attention to migrant workers.", p: 85 }
+              - { t: "Vector control removes breeding sites near settlements and unusable standing water.", p: 85 }
+            studies: [SOC-HIA, SOC-INF]
+            requirements: [IFC-PS4-CHS-01, ADB-ESS4-GEN-04]
+          - id: EHS-GEN-3.7
+            title: Emergency preparedness and response
+            page: 86
+            themes: [T04, T02]
+            status: source-checked
+            summary: "Every project has an emergency plan in proportion to its risks, with roles, communication, procedures, resources, training and business continuity."
+            points:
+              - { t: "Warning systems are tested at least yearly, and fire alarms monthly.", p: 86 }
+              - { t: "Emergency training takes place at least once a year, and the plan is updated after exercises as needed.", p: 88 }
+              - { t: "If a community could be at risk, the company sets up ways to warn it and explain how to stay safe.", p: 86 }
+            studies: []
+            requirements: [IFC-PS2-OHS-02, IFC-PS4-CHS-05, WB-ESS4-CHS-07, ADB-ESS4-GEN-01]
+      - name: "4. Construction and decommissioning"
+        sections:
+          - id: EHS-GEN-4.1
+            title: Environment during construction and decommissioning
+            page: 89
+            themes: [T03, T06]
+            status: source-checked
+            summary: "Covers noise, erosion, dust, waste, fuel, wastewater and contaminated land on work sites."
+            points:
+              - { t: "Earthworks avoid heavy rain where practical, exposed areas are stabilized and replanted promptly, and sediment is held on site.", p: 89 }
+              - { t: "Work in streams takes place at low flow and avoids critical periods for wildlife, such as migration and spawning.", p: 90 }
+              - { t: "Fuel tanks have secondary containment, and refueling areas have impervious surfaces.", p: 91 }
+              - { t: "All workers have access to adequate sanitation at every site.", p: 91 }
+              - { t: "Asbestos, PCBs and other hazardous building materials are identified and removed before demolition.", p: 91 }
+            studies: [ENV-AQ, ENV-NV, ENV-WQ]
+            requirements: [IFC-PS3-GEN-01, WB-ESS1-ASSESS-08, ADB-ESS3-PP-01, SPS-SR1-PP-01]
+          - id: EHS-GEN-4.2
+            title: Occupational health and safety on work sites
+            page: 92
+            themes: [T02]
+            status: source-checked
+            summary: "Covers lifting, slips and falls, work at height, falling objects, moving machinery, dust, confined spaces and excavations."
+            points:
+              - { t: "Fall prevention applies at 2 m or more, or at any height above machinery, water or hazardous substances. Barriers hold 200 pounds; fall arrest systems and anchor points hold 5,000 pounds.", p: 92 }
+              - { t: "Vehicles, machines and walking areas are kept apart, with speed limits and trained flag-people.", p: 93 }
+              - { t: "Excavations are stabilized and have safe ways in and out.", p: 94 }
+            studies: [SOC-LAB]
+            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+          - id: EHS-GEN-4.3
+            title: Community health and safety near work sites
+            page: 94
+            themes: [T04]
+            status: source-checked
+            summary: "Communities are protected from hazards on sites under construction or decommissioning, including people who enter without permission."
+            points:
+              - { t: "Access is limited with fences, signs and information for the community, first at high-risk structures.", p: 94 }
+              - { t: "Openings, trenches and hazardous materials are made safe where access control is not enough.", p: 94 }
+            studies: [SOC-HIA, ENV-TRAFFIC]
+            requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+# Requirements about the EHS Guidelines as a whole (which level applies, how to justify a less strict one).
+general_requirements: [IFC-PS3-GEN-01, IFC-PS3-GEN-02, WB-ESS1-ASSESS-02, WB-ESS1-ASSESS-08, ADB-ESS1-ASSESS-03, ADB-ESS3-GEN-01, ADB-ESS3-GEN-02, SPS-SR1-PP-01]

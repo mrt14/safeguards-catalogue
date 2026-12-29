@@ -20,6 +20,7 @@ pt = load("data/project-types.yml")
 st = load("data/studies.yml")
 es = load("data/esia.yml")
 ed = load("data/esdd.yml")
+ehs = load("data/ehs.yml")
 
 fw_ids = [f["id"] for f in fw.get("frameworks", [])]
 theme_ids = {t["id"] for t in th.get("themes", [])}
@@ -36,7 +37,7 @@ def dupes(name, ids):
 
 dupes("framework", fw_ids); dupes("study", study_ids)
 
-std_ids, req_ids = [], []
+std_ids, req_ids, x04_ids = [], [], set()
 for f in fw.get("frameworks", []):
     data = load(f["standards_file"])
     if data.get("framework") != f["id"]:
@@ -56,6 +57,7 @@ for f in fw.get("frameworks", []):
                     if x not in study_ids: errors.append(f"{r['id']}: unknown study {x}")
                 for x in r.get("esia_sections", []) or []:
                     if x not in chap_ids: errors.append(f"{r['id']}: unknown ESIA chapter {x}")
+                if "X04" in (r.get("cross_cutting") or []): x04_ids.add(r["id"])
                 for x in r.get("cross_cutting", []) or []:
                     if x not in cc_ids: errors.append(f"{r['id']}: unknown cross-cutting {x}")
 dupes("standard", std_ids); dupes("requirement", req_ids)
@@ -113,10 +115,32 @@ for m in es.get("management_plans", []):
 for k in (ed.get("document_requests") or {}):
     if k not in theme_ids: errors.append(f"esdd.document_requests: unknown theme {k}")
 
+# EHS Guidelines: technical reference layer linked to requirements
+req_set, ehs_ids, ehs_linked = set(req_ids), [], set(ehs.get("general_requirements") or [])
+for d in ehs.get("documents", []):
+    for s in (s for c in d.get("chapters", []) for s in c.get("sections", [])):
+        ehs_ids.append(s["id"]); ehs_linked |= set(s.get("requirements") or [])
+        for k in ("title", "summary", "status", "page", "themes"):
+            if not s.get(k): errors.append(f"{s['id']}: missing {k}")
+        for x in s.get("themes", []):
+            if x not in theme_ids: errors.append(f"{s['id']}: unknown theme {x}")
+        for x in s.get("studies") or []:
+            if x not in study_ids: errors.append(f"{s['id']}: unknown study {x}")
+        for p in s.get("points") or []:
+            if not p.get("t") or not p.get("p"): errors.append(f"{s['id']}: point needs t and p")
+        for t in s.get("tables") or []:
+            for r in t["rows"]:
+                if len(r) != len(t["columns"]): errors.append(f"{s['id']} {t['id']}: row {r[0]} does not match the columns")
+                if not all(isinstance(v, str) for v in r): errors.append(f"{s['id']} {t['id']}: quote the numbers in row {r[0]}")
+            if not t.get("page") and t.get("status") != "draft": errors.append(f"{s['id']} {t['id']}: a table without a source page must be draft")
+dupes("EHS section", ehs_ids)
+for x in ehs_linked - req_set: errors.append(f"ehs: unknown requirement {x}")
+for x in sorted(x04_ids - ehs_linked): warnings.append(f"{x}: tagged X04 but not linked in data/ehs.yml")
+
 n_rev = 0
 for w in warnings: print("WARN ", w)
 for e in errors: print("ERROR", e)
 print(f"\n{len(fw_ids)} frameworks, {len(std_ids)} standards, {len(req_ids)} requirements, "
-      f"{len(study_ids)} studies, {len(pt.get('project_types', []))} project types — "
+      f"{len(study_ids)} studies, {len(ehs_ids)} EHS sections, {len(pt.get('project_types', []))} project types — "
       f"{len(errors)} error(s), {len(warnings)} warning(s)")
 sys.exit(1 if errors else 0)

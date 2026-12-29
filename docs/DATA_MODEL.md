@@ -24,6 +24,16 @@ esdd.yml ── document_requests per tema
 | `esia.yml` | Bab ESIA, sub-plan ESMP, aturan disclosure | `chapters[].themes`, `disclosure[].days {kategori: hari atau [min, max]}` dan `timeline_note` (hari sebelum Board; dipakai timeline Scoping, kosongkan bila belum terverifikasi) |
 | `esdd.yml` | Metode ESDD | `stages`, `rating_scale`, `esap_fields`, `report_outline`, `document_requests{tema: [...]}` |
 
+## EHS Guidelines (`ehs.yml`)
+
+Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah requirement, atau filter framework.
+
+- `documents[]` → `chapters[]` → `sections[]`. ID section: `EHS-GEN-1.7` (nomor mengikuti dokumen resmi). Panduan sektor nanti menjadi `documents[]` baru.
+- `summary` dan `points[] {t, p}` diparafrase; `p` = halaman PDF resmi.
+- `tables[]`: `columns`, `rows` (semua nilai ditulis sebagai teks berkutip), `unit`, `page`, `note`. Tabel tanpa `page` wajib `status: draft`.
+- `requirements[]` = requirement lender yang memakai section itu; tampil dua arah. Requirement baru dengan lensa `X04` harus ditautkan di sini (validator memberi peringatan).
+- `general_requirements` = requirement tentang EHS Guidelines secara umum (level mana yang berlaku).
+
 ## Konvensi ID
 
 - Framework: `<lembaga>-<instrumen>-<tahun>` → `ifc-ps-2012`, `adb-esf-2024`

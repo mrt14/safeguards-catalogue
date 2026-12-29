@@ -10,6 +10,7 @@ Situs statis, tanpa build step: HTML + JS membaca YAML dari `data/` langsung di 
 |---|---|
 | Catalogue | Framework → standar → kategori → requirement. Filter per sektor, tipe proyek, tingkat applicability, framework, tema, status, kata kunci. Tautan langsung: `#catalogue/PT-HYDRO`. |
 | Crosswalk | Tema harmonisasi × framework, sistem kategorisasi, lensa lintas-isu, backlog lembaga. |
+| EHS Guidelines | WBG General EHS Guidelines (2007): tabel nilai batas dan praktik baik dengan halaman PDF, tertaut dua arah ke requirement lender. Acuan teknis, bukan framework. Panduan sektor belum dimuat. Tautan langsung: `#ehs/EHS-GEN-1.7`. |
 | ESDD | Matriks applicability project type × tema (C/L/S/N), risiko kunci, red flag, metode ESDD, format ESAP. |
 | ESIA | Struktur bab ESIA ↔ tema ↔ studi, sub-plan ESMP, aturan disclosure. |
 | Technical studies | Library studi ENV/BIO/SOC dengan trigger, lingkup, durasi, kendala musim. |
@@ -55,6 +56,7 @@ Katalog ini hanya memuat standar lender dan bersifat netral negara. Regulasi nas
 - **Parafrase, jangan salin teks standar.** Tautkan ke sumber resmi. Repo publik.
 - Item mulai sebagai `draft`. Ubah ke `source-checked` setelah dicocokkan dengan dokumen sumber.
 - Pertanyaan ESDD, daftar bukti, dan tautan studi adalah panduan katalog, bukan teks lender.
+- Nilai batas di `data/ehs.yml` harus sama persis dengan PDF resmi dan disertai halamannya. Baku mutu nasional tidak dimuat di sini.
 - Level applicability adalah **default untuk scoping**, bukan penentuan. Konteks lokasi menentukan.
 - ADB: SPS 2009 tetap berlaku untuk proyek dengan concept note disetujui sebelum 1 Jan 2026; ESF untuk sesudahnya.
 - IFC PS 2012 sedang direview; edisi baru ditambahkan sebagai framework baru, bukan menimpa.

@@ -12,11 +12,12 @@
     studies: 'data/studies.yml',
     esia: 'data/esia.yml',
     esdd: 'data/esdd.yml',
+    ehs: 'data/ehs.yml',
   };
 
   const D = {};          // loaded data
   const IDX = {};        // lookups
-  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '' };
+  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '', ehsQ: '', ehsTheme: '', ehsTables: false };
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -47,6 +48,10 @@
           IDX.reqs.push({ ...r, framework: fid, standard: s.id, category: c.id, theme: r.theme_override || s.theme });
       }
     }
+    IDX.req = Object.fromEntries(IDX.reqs.map(r => [r.id, r]));
+    IDX.ehsByReq = {};
+    for (const d of D.ehs.documents) for (const c of d.chapters) for (const s of c.sections)
+      for (const id of s.requirements || []) (IDX.ehsByReq[id] ||= []).push(s);
   }
 
   /* ---------- helpers ---------- */
@@ -164,7 +169,60 @@
       ${r.studies?.length ? `<dt>Studies</dt><dd>${r.studies.map(studyTag).join('')}</dd>` : ''}
       ${r.esia_sections?.length ? `<dt>ESIA</dt><dd>${r.esia_sections.map(chapTag).join('')}</dd>` : ''}
       ${r.cross_cutting?.length ? `<dt>Cross-cutting</dt><dd>${r.cross_cutting.map(c => `<span class="tag" title="${esc(IDX.cc[c]?.note)}">${c} ${esc(IDX.cc[c]?.name)}</span>`).join('')}</dd>` : ''}
+      ${ehsLinks(r.id)}
       </dl></div>`;
+  }
+
+  /* ---------- WBG EHS Guidelines: technical reference layer, not a framework ---------- */
+  const ehsCode = id => id.replace(/^EHS-/, '').replace('GEN-', 'General ');
+  function ehsLinks(reqId) {
+    const secs = IDX.ehsByReq[reqId] || [], gen = (D.ehs.general_requirements || []).includes(reqId);
+    if (!secs.length && !gen) return '';
+    return `<dt>EHS Guidelines</dt><dd>${gen ? '<a class="tag" href="#ehs">How the levels apply</a>' : ''}${secs.map(s => `<a class="tag" href="#ehs/${esc(s.id)}" title="${esc(s.title)}">${esc(ehsCode(s.id))} ${esc(s.title)}</a>`).join('')}</dd>`;
+  }
+
+  views.ehs = focusId => {
+    if (focusId) { UI.ehsQ = ''; UI.ehsTheme = ''; UI.ehsTables = false; }
+    const secs = D.ehs.documents.flatMap(d => d.chapters.flatMap(c => c.sections));
+    const themes = D.themes.themes.filter(t => secs.some(s => s.themes.includes(t.id)));
+    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF and ADB refer to it for limits on air, water, noise, waste and safety. Each section links to the lender requirements that use it.</p>
+      <div class="grid g2"><aside class="panel filters">
+        <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, 110%" value="${esc(UI.ehsQ)}">
+        <label for="eTheme">Theme</label><select id="eTheme"><option value="">All themes</option>${themes.map(t => `<option value="${t.id}" ${UI.ehsTheme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
+        <label class="check"><input type="checkbox" id="eTables" ${UI.ehsTables ? 'checked' : ''}> Only sections with limit tables</label>
+        <h4>Limit tables</h4><ul class="tight">${secs.flatMap(s => (s.tables || []).filter(t => t.page).map(t => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`)).join('')}</ul>
+      </aside><section id="ehsList"></section></div>`;
+    $('#eQ').oninput = e => { UI.ehsQ = e.target.value.toLowerCase(); renderEhs(); };
+    $('#eTheme').onchange = e => { UI.ehsTheme = e.target.value; renderEhs(); };
+    $('#eTables').onchange = e => { UI.ehsTables = e.target.checked; renderEhs(); };
+    renderEhs(focusId);
+    // After route() has reset the scroll position.
+    if (focusId) setTimeout(() => { const el = document.getElementById(focusId); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('.top').offsetHeight - 12); });
+  };
+
+  function renderEhs(focusId) {
+    const page = (d, p) => p ? `<a class="kv" href="${esc(d.url)}#page=${p}" target="_blank" rel="noopener">p. ${p}</a>` : '';
+    const match = s => (!UI.ehsTheme || s.themes.includes(UI.ehsTheme)) && (!UI.ehsTables || s.tables?.length)
+      && (!UI.ehsQ || JSON.stringify([s.id, s.title, s.summary, s.points, s.tables]).toLowerCase().includes(UI.ehsQ));
+    const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${page(d, t.page)}</h4>${t.unit ? `<div class="kv">Unit: ${esc(t.unit)}</div>` : ''}
+      <div class="scroll"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      ${t.note ? `<p class="kv">${esc(t.note)}${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener">WHO page ↗</a>` : ''}</p>` : ''}</div>`;
+    const section = (d, s) => `<details class="cat" id="${esc(s.id)}" ${UI.ehsQ || UI.ehsTables || focusId === s.id ? 'open' : ''}><summary>${esc(s.id.replace('EHS-GEN-', ''))} ${esc(s.title)}<span class="count">${s.tables?.length ? `${s.tables.filter(t => t.page).length} limit table(s)` : ''}</span></summary>
+      <div class="req"><div class="t">${badge(s.status)} ${s.themes.map(themeTag).join('')} ${page(d, s.page)}</div><p>${esc(s.summary)}</p>
+        ${(s.tables || []).map(t => table(d, t)).join('')}
+        ${s.points.length ? `<ul class="tight">${s.points.map(p => `<li>${esc(p.t)} ${page(d, p.p)}</li>`).join('')}</ul>` : ''}
+        <dl>${s.studies?.length ? `<dt>Studies</dt><dd>${s.studies.map(studyTag).join('')}</dd>` : ''}
+        ${D.frameworks.frameworks.map(f => { const rs = s.requirements.map(id => IDX.req[id]).filter(r => r?.framework === f.id); return rs.length ? `<dt>${esc(f.short)}</dt><dd>${rs.map(r => `<div>${esc(r.title)} <span class="kv">${esc(r.id)} · ${esc(r.ref)}</span></div>`).join('')}</dd>` : ''; }).join('')}</dl></div></details>`;
+    const out = D.ehs.documents.map(d => {
+      const chapters = d.chapters.map(c => { const l = c.sections.filter(match); return l.length ? `<h3>${esc(c.name)}</h3>${l.map(s => section(d, s)).join('')}` : ''; }).join('');
+      return `<div class="panel"><h3 style="margin-top:0">${esc(d.name)} (${esc(d.edition)}) ${badge(d.status)}</h3>
+        <p class="kv"><a href="${esc(d.url)}" target="_blank" rel="noopener">Official PDF ↗</a> · <a href="${esc(d.page_url)}" target="_blank" rel="noopener">EHS Guidelines page ↗</a></p>
+        <div class="warn"><b>Before you use a number</b><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>
+        <p class="kv">${esc(d.status_note)} <a href="${esc(d.status_url)}" target="_blank" rel="noopener">Update page ↗</a></p>
+        ${chapters || '<p class="empty">No section matches these filters.</p>'}<p class="kv">${esc(d.omitted)}</p></div>`;
+    });
+    out.push('<div class="panel"><h3 style="margin-top:0">Industry sector guidelines</h3><p class="kv">Not included yet. The sector guideline for the project applies together with the General EHS Guidelines, and its emission and effluent limits are not shown here.</p></div>');
+    $('#ehsList').innerHTML = out.join('');
   }
 
   views.crosswalk = () => {
@@ -384,7 +442,7 @@
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
       <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
       <h4>Frameworks and editions</h4><div class="scroll"><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td>${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
-      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
+      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>EHS Guidelines: limits are shown as published, with the page of the official PDF. They are a technical reference used by the lender standards, not a separate framework.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
   };
 
   /* ---------- router ---------- */
