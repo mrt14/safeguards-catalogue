@@ -1,5 +1,5 @@
 # WBG Environmental, Health and Safety (EHS) Guidelines: technical reference layer.
-# NOT a lender framework: IFC PS, WB ESF, ADB, AIIB and the Equator Principles refer to it for performance levels.
+# NOT a lender framework: IFC PS, WB ESF, ADB, AIIB, the Equator Principles and JICA refer to it for performance levels.
 # Text is PARAPHRASED. Table values are as published. p = page of the official PDF.
 # status source-checked covers summary, points and tables. requirements and studies are links made for this catalogue.
 documents:
@@ -471,4 +471,4 @@ documents:
             studies: [SOC-HIA, ENV-TRAFFIC]
             requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, ADB-ESS4-GEN-04, SPS-SR1-HS-02, AIIB-ESS1-HS-01]
 # Requirements about the EHS Guidelines as a whole (which level applies, how to justify a less strict one).
-general_requirements: [IFC-PS3-GEN-01, IFC-PS3-GEN-02, WB-ESS1-ASSESS-02, WB-ESS1-ASSESS-08, ADB-ESS1-ASSESS-03, ADB-ESS3-GEN-01, ADB-ESS3-GEN-02, SPS-SR1-PP-01, AIIB-ESS1-PP-01, EP-P3-STD-01]
+general_requirements: [IFC-PS3-GEN-01, IFC-PS3-GEN-02, WB-ESS1-ASSESS-02, WB-ESS1-ASSESS-08, ADB-ESS1-ASSESS-03, ADB-ESS3-GEN-01, ADB-ESS3-GEN-02, SPS-SR1-PP-01, AIIB-ESS1-PP-01, EP-P3-STD-01, JICA-ASSESS-TOPIC-02]

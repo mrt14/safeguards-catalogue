@@ -166,6 +166,40 @@ frameworks:
         - { code: B, meaning: "Potential limited impacts, few and mostly site-specific and reversible; higher-risk B is treated much like A" }
         - { code: C, meaning: "Minimal or no adverse impacts" }
 
+  - id: jica-gl-2022
+    institution: JICA
+    short: JICA GL
+    name: Guidelines for Environmental and Social Considerations
+    edition: "2022"
+    approved: "2022-01-04"
+    effective: "2022-04-01"
+    status: in-force
+    status_note: >-
+      Covers projects requested from 1 April 2022; older requests use the 2010 version. JICA is reviewing how
+      the guidelines work in practice. It changed two FAQ answers in September and October 2026, so far only in
+      Japanese, and more working group results are due (checked 29 December 2026). The Japanese text decides.
+    applies_also: wb-esf-2018
+    applies_also_label: compared with
+    applies_also_note: >-
+      The JICA Guidelines are short, with little detail on labor and heritage. JICA checks that a project does not
+      differ significantly from World Bank policies: the ESF standards or the IFC Performance Standards. Use the
+      WB ESF items for the detail.
+    url: https://www.jica.go.jp/english/about/policy/environment/guideline/index.html
+    standards_file: data/standards/jica-gl-2022.yml
+    companion_docs:
+      - Answers to Frequently Asked Questions (January 2022, with revisions of 18 September and 30 October 2026 in Japanese)
+      - Objection Procedures based on the Guidelines (January 2022)
+      - JICA environmental checklists, screening form and monitoring form
+      - World Bank ESF (benchmark) and IFC EHS Guidelines (reference for monitoring)
+    used_by: [JICA loan aid, grant aid, technical cooperation and private sector investment finance]
+    categorization:
+      basis: Extent of the impacts, with lists of sensitive sectors, characteristics and areas
+      levels:
+        - { code: A, meaning: "Likely significant adverse impacts, or complex, unprecedented, wide or irreversible ones" }
+        - { code: B, meaning: "Smaller impacts, mostly site-specific, manageable with common measures" }
+        - { code: C, meaning: "Minimal or little adverse impact" }
+        - { code: FI, meaning: "Funds go through an intermediary; sub-projects not known before JICA approval" }
+
 # Link to the separate national regulation catalogue (shared theme ids T01-T11, ESIA-nn).
 # Leave url empty until it is published; the UI hides the link when empty.
 links:
@@ -173,5 +207,4 @@ links:
 
 # Planned (not yet catalogued) - keep as backlog so the UI can show "coming soon"
 planned:
-  - { id: jica-gl-2022, institution: JICA, note: "JICA Guidelines for Environmental and Social Considerations" }
   - { id: ebrd-esp-2024, institution: EBRD, note: "Environmental and Social Policy, PR1-PR10" }

@@ -1,6 +1,6 @@
 # International Safeguards Catalogue
 
-Katalog safeguards internasional (IFC PS 2012, World Bank ESF 2018, ADB ESF 2024, ADB SPS 2009, AIIB ESF 2024, Equator Principles EP4 2020) dengan applicability untuk proyek ESDD tipikal, struktur ESIA, dan studi teknis (lingkungan, biodiversitas, sosial). Dipakai juga untuk menyusun lingkup proposal.
+Katalog safeguards internasional (IFC PS 2012, World Bank ESF 2018, ADB ESF 2024, ADB SPS 2009, AIIB ESF 2024, Equator Principles EP4 2020, JICA Guidelines 2022) dengan applicability untuk proyek ESDD tipikal, struktur ESIA, dan studi teknis (lingkungan, biodiversitas, sosial). Dipakai juga untuk menyusun lingkup proposal.
 
 Situs statis, tanpa build step: HTML + JS membaca YAML dari `data/` langsung di browser.
 

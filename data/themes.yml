@@ -19,6 +19,7 @@ themes:
       adb-sps-2009: [SPS-SR1]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P1, EP-P2, EP-P3, EP-P4, EP-P7, EP-P8, EP-P9, IFC-PS1]
+      jica-gl-2022: [JICA-PROC, JICA-ASSESS, JICA-MON]
     note: SPS SR1 covers environmental assessment; social assessment spread across SR2/SR3. EP4 applies IFC PS1 and adds an independent review, covenants and monitoring.
 
   - id: T02
@@ -32,8 +33,9 @@ themes:
       adb-sps-2009: [SPS-SR1]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS2]
-    partial: { adb-sps-2009: true, aiib-esf-2024: true }
-    note: SPS had no stand-alone labor standard (OHS under SR1; core labor standards via policy). ADB ESF ESS2 is new. AIIB covers labor in one part of ESS1, for project workers only; it has no rules for primary suppliers.
+      jica-gl-2022: [JICA-ASSESS]
+    partial: { adb-sps-2009: true, aiib-esf-2024: true, jica-gl-2022: true }
+    note: SPS had no stand-alone labor standard (OHS under SR1; core labor standards via policy). ADB ESF ESS2 is new. AIIB covers labor in one part of ESS1, for project workers only; it has no rules for primary suppliers. JICA only lists working conditions as a topic to assess; other JICA rules cover the detail.
 
   - id: T03
     name: Resource efficiency and pollution prevention
@@ -46,6 +48,8 @@ themes:
       adb-sps-2009: [SPS-SR1]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS3]
+      jica-gl-2022: [JICA-ASSESS]
+    partial: { jica-gl-2022: true }
 
   - id: T04
     name: Community health, safety and security
@@ -58,7 +62,8 @@ themes:
       adb-sps-2009: [SPS-SR1]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS4]
-    partial: { adb-sps-2009: true }
+      jica-gl-2022: [JICA-ASSESS]
+    partial: { adb-sps-2009: true, jica-gl-2022: true }
 
   - id: T05
     name: Land acquisition, land-use restriction and involuntary resettlement
@@ -71,6 +76,8 @@ themes:
       adb-sps-2009: [SPS-SR2]
       aiib-esf-2024: [AIIB-ESS2]
       ep4-2020: [IFC-PS5]
+      jica-gl-2022: [JICA-RES]
+    note: JICA asks for a Resettlement Action Plan only for large-scale resettlement and gives no number.
 
   - id: T06
     name: Biodiversity and living natural resources
@@ -83,6 +90,7 @@ themes:
       adb-sps-2009: [SPS-SR1]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P2, EP-P10, IFC-PS6]
+      jica-gl-2022: [JICA-BIO, JICA-ASSESS]
 
   - id: T07
     name: Indigenous Peoples
@@ -95,7 +103,8 @@ themes:
       adb-sps-2009: [SPS-SR3]
       aiib-esf-2024: [AIIB-ESS3]
       ep4-2020: [EP-P5, IFC-PS7]
-    note: The key word differs. AIIB ESS3 asks for consultation with broad support, and for consent only where national law requires it. SPS also works with broad community support. IFC, WB ESF and ADB ESF ask for consent in defined cases.
+      jica-gl-2022: [JICA-IP]
+    note: The key word differs. AIIB ESS3 asks for consultation with broad support, and for consent only where national law requires it. SPS also works with broad community support. IFC, WB ESF and ADB ESF ask for consent in defined cases. JICA asks for efforts to obtain consent.
 
   - id: T08
     name: Cultural heritage
@@ -108,8 +117,9 @@ themes:
       adb-sps-2009: [SPS-SR1]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS8]
-    partial: { aiib-esf-2024: true }
-    note: SPS treats physical cultural resources under SR1. AIIB has one section in ESS1.
+      jica-gl-2022: [JICA-ASSESS]
+    partial: { aiib-esf-2024: true, jica-gl-2022: true }
+    note: SPS treats physical cultural resources under SR1. AIIB has one section in ESS1. JICA has no detailed procedure for heritage.
 
   - id: T09
     name: Stakeholder engagement, disclosure and grievance
@@ -122,6 +132,7 @@ themes:
       adb-sps-2009: [SPS-SR1, SPS-SR2, SPS-SR3]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P5, EP-P6, EP-P10, IFC-PS1]
+      jica-gl-2022: [JICA-SOCIAL]
     partial: { ifc-ps-2012: true, adb-sps-2009: true }
     note: IFC handles engagement inside PS1; SPS spreads consultation across SR1-SR3; AIIB handles it in ESS1.
 
@@ -136,6 +147,7 @@ themes:
       adb-sps-2009: [SPS-SR1]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P2, EP-P10, IFC-PS3]
+      jica-gl-2022: [JICA-CLIM]
     partial: { ifc-ps-2012: true, wb-esf-2018: true, adb-sps-2009: true, aiib-esf-2024: true }
     note: Only ADB ESF has a stand-alone climate standard. IFC PS3 covers GHG; physical climate risk sits in PS1 risk identification. AIIB covers both in ESS1. EP4 asks for a climate risk assessment and, above 100,000 t CO2e a year, an analysis of alternatives.
 
@@ -150,6 +162,7 @@ themes:
       adb-sps-2009: [SPS-SR4]
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: []
+      jica-gl-2022: [JICA-FI]
     partial: { ifc-ps-2012: true, adb-esf-2024: true, aiib-esf-2024: true }
     note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in ESF Part IV, section J (corporate finance in section K). AIIB FI requirements sit in the ESP and ESS1. EP4 covers project financing only, not credit lines to banks or funds.
 

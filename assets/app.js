@@ -156,7 +156,7 @@
     const rows = D.frameworks.frameworks.filter(f => UI.fw.has(f.id)).map(f => {
       const reqs = IDX.reqs.filter(r => r.framework === f.id && reqMatches(r, true));
       const empty = D.standards[f.id].filter(s => levelOk(s.theme) && (!UI.theme || s.theme === UI.theme)).flatMap(s => s.categories || []).filter(c => !c.requirements?.length).length;
-      return `<tr><td>${esc(fwShort(f.id))} ${esc(f.edition)}${f.applies_also ? ` <span class="kv">plus ${esc(fwShort(f.applies_also))}</span>` : ''}</td>${p ? `<td>${esc(p.typical_category[f.id] || '—')}</td>` : ''}${shown.map(l => `<td>${reqs.filter(r => levelOf(r.theme) === l).length}</td>`).join('')}<td>${empty || '—'}</td></tr>`;
+      return `<tr><td>${esc(fwShort(f.id))} ${esc(f.edition)}${f.applies_also ? ` <span class="kv">${esc(f.applies_also_label || 'plus')} ${esc(fwShort(f.applies_also))}</span>` : ''}</td>${p ? `<td>${esc(p.typical_category[f.id] || '—')}</td>` : ''}${shown.map(l => `<td>${reqs.filter(r => levelOf(r.theme) === l).length}</td>`).join('')}<td>${empty || '—'}</td></tr>`;
     });
     return `<div class="panel" id="sectorPanel"><h3 style="margin-top:0">${esc(p ? p.name : UI.sector)}</h3>
       <p class="kv">${p ? `Sector: ${esc(p.sector)} · <a href="#scoping/${p.id}">Studies, timeline and document list</a>` : `Project types: ${pts.map(x => `<a href="#catalogue/${x.id}">${esc(x.name)}</a>`).join(' · ')}`}</p>
@@ -202,7 +202,7 @@
     else if (focusDoc?.project_types && UI.ehsPt && !focusDoc.project_types.includes(UI.ehsPt)) UI.ehsPt = '';
     const themes = D.themes.themes.filter(t => secs.some(s => s.themes.includes(t.id)));
     const pts = D.projectTypes.project_types, sectors = [...new Set(pts.map(p => p.sector))];
-    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB, AIIB and the Equator Principles refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
+    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB, AIIB, the Equator Principles and JICA refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
       <div class="grid g2"><aside class="panel filters">
         <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
@@ -432,7 +432,7 @@
     const steps = [
       `Studies: ${range(studies)} weeks${hi.path.length ? ` (longest chain: ${hi.path.map(s => s.name).join(' → ')})` : ''}`,
       `Impact assessment, ESMP and reporting: ${range(ANALYSIS_WEEKS)} weeks`,
-      ...(known.length ? [`Disclosure before lender Board: ${range(dw)} weeks (${known.map(d => `${fwShort(d.fid)} ${range(d.weeks)}`).join('; ')})`] : []),
+      ...(known.length ? [`Disclosure before lender Board or signing: ${range(dw)} weeks (${known.map(d => `${fwShort(d.fid)} ${range(d.weeks)}`).join('; ')})`] : []),
     ];
     const notes = [];
     if (unknown.length) notes.push(`Disclosure period NOT included for ${unknown.map(d => fwShort(d.fid)).join(', ')}: no fixed number of days recorded for this category. See the disclosure rules in the ESIA tab and confirm with the lender.`);
