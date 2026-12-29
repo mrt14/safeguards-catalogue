@@ -80,6 +80,24 @@ project_types:
     red_flags: [Dredge disposal at sea without plume modelling, Fishers not counted as economically displaced]
     studies: { core: [ENV-MARINE, BIO-HAB, SOC-SIA, SOC-SEP, ENV-WQ], conditional: [BIO-CHA, SOC-LRP, ENV-CCRA, ENV-HYD] }
 
+  - id: PT-AIRPORT
+    name: Airport / airline
+    sector: Transport
+    applicability: { T01: C, T02: C, T03: C, T04: C, T05: L, T06: L, T07: S, T08: S, T09: C, T10: L, T11: N }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    key_risks: [Aircraft noise over homes and schools, Land acquisition for runways and safety zones, Bird strikes and wetland loss, Fuel spills and firefighting foam in soil, Flooding and heat on runways, Security forces]
+    red_flags: [No noise contours for future traffic, New homes allowed under the flight path, "Expansion of a site with old fuel or foam contamination"]
+    studies: { core: [ENV-NV, ENV-AQ, BIO-AVI, BIO-HAB, ENV-HYD, SOC-SIA, SOC-SEP], conditional: [SOC-LARP, SOC-LAGAP, SOC-LRP, ENV-SOIL, ENV-WQ, ENV-GHG, ENV-CCRA, ENV-TRAFFIC, SOC-SEC, SOC-HIA] }
+
+  - id: PT-RAIL
+    name: Railway / metro
+    sector: Transport
+    applicability: { T01: C, T02: C, T03: L, T04: C, T05: C, T06: L, T07: S, T08: L, T09: C, T10: L, T11: N }
+    typical_category: { ifc-ps-2012: "A (B for upgrades within the right-of-way)", wb-esf-2018: High-Substantial, adb-esf-2024: High-Substantial }
+    key_risks: [Land acquisition and settlers on railway land, "Noise and vibration near homes", Level crossings and trespassing, Barrier to people and wildlife, Dangerous goods, "Tunnel and station construction in cities"]
+    red_flags: [People living on the right-of-way not counted, Level crossings kept without a safety study, Freight case depends on coal]
+    studies: { core: [SOC-LARP, SOC-SIA, SOC-SEP, ENV-NV, ENV-TRAFFIC, BIO-HAB], conditional: [SOC-LAGAP, SOC-LRP, SOC-CH, SOC-INF, SOC-GBV, SOC-IP, BIO-CHA, ENV-HYD, ENV-GEO, ENV-AQ, ENV-GHG, ENV-WASTE] }
+
   - id: PT-NICKEL
     name: Nickel mining and processing (RKEF / HPAL)
     sector: Mining and metals
@@ -97,6 +115,24 @@ project_types:
     key_risks: ["Blowout, fire and explosion", Oil spills to land or sea, "Flaring, venting and methane", Produced water and drilling waste, "Pipeline right-of-way and land access", Fishers excluded from safety zones, "Access roads opening forest", H2S exposure of workers and communities]
     red_flags: [Lender policy excludes upstream oil or gas, Routine flaring without a reduction plan, No oil spill modelling or tested response plan, "Old wells, pits or spills without a site survey", Seismic survey in marine mammal habitat without observers]
     studies: { core: [ENV-AQ, ENV-WQ, ENV-GHG, ENV-WASTE, BIO-HAB, SOC-SIA, SOC-SEP, SOC-LAB], conditional: [ENV-MARINE, ENV-NV, ENV-SOIL, ENV-GEO, BIO-BASE, BIO-CHA, BIO-AQ, SOC-LARP, SOC-LRP, SOC-IP, SOC-CH, SOC-SEC, ENV-CIA] }
+
+  - id: PT-TELECOM
+    name: Telecommunications (towers, fiber, data centers)
+    sector: Telecommunications
+    applicability: { T01: C, T02: C, T03: L, T04: L, T05: S, T06: S, T07: S, T08: S, T09: L, T10: S, T11: N }
+    typical_category: { ifc-ps-2012: B, wb-esf-2018: Moderate, adb-esf-2024: Moderate }
+    key_risks: ["Falls and road accidents of tower crews, mostly contractors", Many small land leases, "Community worries about antennas", Batteries and electronic waste, Bird collisions, "Power and water use of data centers"]
+    red_flags: [Contractor deaths not reported, "Tower sites leased without clear owner consent", Submarine cable through coral or fishing grounds]
+    studies: { core: [SOC-LAB, SOC-SEP, ENV-WASTE], conditional: [SOC-SIA, SOC-LAGAP, SOC-IP, SOC-HIA, BIO-HAB, BIO-AVI, ENV-MARINE, ENV-NV, ENV-GHG, ENV-LVIA] }
+
+  - id: PT-TOURISM
+    name: Tourism and hotels
+    sector: Tourism
+    applicability: { T01: C, T02: C, T03: L, T04: L, T05: L, T06: L, T07: S, T08: L, T09: C, T10: L, T11: N }
+    typical_category: { ifc-ps-2012: "B (A if in or near critical habitat)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    key_risks: [Water use in competition with communities, "Loss of coast, reef and beach access", Sewage and waste beyond local capacity, "Sexual exploitation, also of children", Seasonal and informal labor, Pressure on sacred and heritage sites]
+    red_flags: [Land bought from customary owners without records, "Beach or fishing access closed", Casino in the project]
+    studies: { core: [SOC-SIA, SOC-SEP, BIO-HAB, ENV-HYD, ENV-WQ], conditional: [ENV-MARINE, BIO-CHA, BIO-BASE, SOC-LARP, SOC-LAGAP, SOC-LRP, SOC-IP, SOC-CH, SOC-GBV, SOC-LAB, ENV-CCRA, ENV-WASTE] }
 
   - id: PT-AGRI
     name: Palm oil / plantation agribusiness

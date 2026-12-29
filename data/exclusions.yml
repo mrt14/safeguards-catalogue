@@ -184,7 +184,7 @@ topics:
   - id: EXC-GAMBLING
     name: "Gambling and casinos"
     group: Products
-    project_types: [PT-FI]
+    project_types: [PT-FI, PT-TOURISM]
     rules:
       ifc-ps-2012:
         - { s: excluded, t: "Gambling, casinos and similar businesses. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
@@ -296,7 +296,7 @@ topics:
   - id: EXC-COALMINE
     name: "Coal mining, storage and transport"
     group: Energy
-    project_types: [PT-PORT, PT-FI]
+    project_types: [PT-PORT, PT-FI, PT-RAIL]
     rules:
       ifc-ps-2012:
         - { s: restricted, t: "Coal mining falls under the same rule as coal power: only in rare circumstances.", src: WBG-ENERGY-2013, p: 33 }
@@ -311,7 +311,7 @@ topics:
   - id: EXC-OIL
     name: "Oil"
     group: Energy
-    project_types: [PT-OILGAS, PT-PORT, PT-FI]
+    project_types: [PT-OILGAS, PT-PORT, PT-FI, PT-RAIL]
     rules:
       ifc-ps-2012:
         - { s: excluded, t: "No finance for upstream oil after 2019.", src: WBG-OILGAS-2017 }

@@ -11,7 +11,7 @@ Situs statis, tanpa build step: HTML + JS membaca YAML dari `data/` langsung di 
 | Catalogue | Framework → standar → kategori → requirement. Filter per sektor, tipe proyek, tingkat applicability, framework, tema, status, kata kunci. Tautan langsung: `#catalogue/PT-HYDRO`. |
 | Crosswalk | Tema harmonisasi × framework, sistem kategorisasi, lensa lintas-isu, backlog lembaga. |
 | Exclusions | Yang tidak dibiayai tiap lender: daftar larangan IFC dan ADB, aturan World Bank, serta kebijakan batu bara, minyak, gas, dan nuklir, dengan sumber dan halaman. Filter tipe proyek, juga tampil di Scoping. Tautan langsung: `#exclusions/PT-OILGAS`. |
-| EHS Guidelines | WBG General EHS Guidelines (2007): tabel nilai batas dan praktik baik dengan halaman PDF, tertaut dua arah ke requirement lender. Acuan teknis, bukan framework. Ditambah 45 panduan sektor dengan filter tipe proyek, dan daftar tautan 17 panduan lain. Tautan langsung: `#ehs/EHS-GEN-1.7`, `#ehs/EHS-MINE`, `#ehs/PT-NICKEL`. |
+| EHS Guidelines | WBG General EHS Guidelines (2007): tabel nilai batas dan praktik baik dengan halaman PDF, tertaut dua arah ke requirement lender. Acuan teknis, bukan framework. Ditambah 54 panduan sektor dengan filter tipe proyek, dan daftar tautan 8 panduan lain. Tautan langsung: `#ehs/EHS-GEN-1.7`, `#ehs/EHS-MINE`, `#ehs/PT-NICKEL`. |
 | ESDD | Matriks applicability project type × tema (C/L/S/N), risiko kunci, red flag, metode ESDD, format ESAP. |
 | ESIA | Struktur bab ESIA ↔ tema ↔ studi, sub-plan ESMP, aturan disclosure. |
 | Technical studies | Library studi ENV/BIO/SOC dengan trigger, lingkup, durasi, kendala musim. |
