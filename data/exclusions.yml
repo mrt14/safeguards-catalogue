@@ -171,7 +171,7 @@ topics:
   - id: EXC-TOBACCO
     name: "Tobacco"
     group: Products
-    project_types: [PT-MFG, PT-AGRI, PT-FI]
+    project_types: [PT-MFG, PT-AGRI, PT-FI, PT-CROPS]
     rules:
       ifc-ps-2012:
         - { s: excluded, t: "Production or trade. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
@@ -236,7 +236,7 @@ topics:
   - id: EXC-FOREST
     name: "Logging and timber"
     group: Nature
-    project_types: [PT-AGRI, PT-FI]
+    project_types: [PT-AGRI, PT-FI, PT-CROPS, PT-LIVESTOCK]
     rules:
       ifc-ps-2012:
         - { s: intermediaries, t: "Excluded for banks and funds that IFC finances: commercial logging in primary tropical moist forest, and wood that does not come from sustainably managed forests. Direct projects follow PS6.", src: IFC-LIST }

@@ -1426,6 +1426,494 @@ documents:
           - { t: "Staff are trained on microbiological contamination.", p: 12 }
         studies: [SOC-HIA]
         requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+  - id: EHS-ANNUAL
+    name: "Annual Crop Production"
+    edition: "2016"
+    dated: "2016-03-30"
+    status: in-force
+    group: "Farming and aquaculture"
+    url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-annual-crop-production-ehs-guidelines-en.pdf
+    project_types: [PT-CROPS]
+    scope: "Large-scale cereals, pulses, roots, oil crops, fiber crops, vegetables and fodder, from planting to storage."
+    use:
+      - "The document sets no limits for water, soil or air. It gives indicators, and each project measures against its own baseline."
+      - "Oil palm, rubber, coffee and other perennial crops follow the Perennial Crop guideline. Factories that process the crop follow their own guideline."
+      - "The guideline does not cover land tenure or resettlement. These come from the lender standards, and often decide the case for large farm projects."
+    sections:
+      - id: EHS-ANNUAL-1.1a
+        title: "Soil, nutrients and crop residues"
+        page: 3
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Bare soil on slopes erodes, and too much fertilizer ends up in rivers and groundwater."
+        points:
+          - { t: "Low or zero tillage and terraces protect sloping land.", p: 3 }
+          - { t: "Fertilizer follows soil and leaf analysis.", p: 4 }
+          - { t: "Strips without treatment protect rivers and ponds.", p: 5 }
+          - { t: "Crop residues return to the soil or become compost.", p: 5 }
+        studies: [ENV-SOIL, ENV-WQ]
+        requirements: [IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-ANNUAL-1.1b
+        title: "Irrigation water"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "Irrigation takes the largest share of water. The plan compares need with what the watershed can supply."
+        points:
+          - { t: "Irrigation follows a plan and a water logbook.", p: 7 }
+          - { t: "Efficient systems, such as drip, are used where feasible.", p: 7 }
+          - { t: "Too much irrigation is avoided, because it washes nutrients into groundwater.", p: 7 }
+          - { t: "Canals are lined or closed to reduce losses.", p: 7 }
+        studies: [ENV-HYD, ENV-WQ]
+        requirements: [IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-ANNUAL-1.1c
+        title: "Pests and pesticides"
+        page: 8
+        themes: [T03]
+        status: source-checked
+        summary: "Pesticides are the last step of integrated pest management, not the first."
+        points:
+          - { t: "A pesticide management plan covers purchase, storage, use and disposal.", p: 9 }
+          - { t: "Pesticides in WHO classes 1a and 1b, and those in Annexes A and B of the Stockholm Convention, are not used.", p: 9 }
+          - { t: "WHO class II products need controls, training and equipment.", p: 9 }
+          - { t: "Stores can be locked, hold spills and stand far from water and homes.", p: 9 }
+          - { t: "Containers are rinsed three times and never reused.", p: 11 }
+        studies: [ENV-SOIL, ENV-WQ, ENV-WASTE]
+        requirements: [IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-ANNUAL-1.1d
+        title: "Biodiversity and genetically modified crops"
+        page: 11
+        themes: [T06]
+        status: source-checked
+        summary: "The choice of site matters more than any later measure."
+        points:
+          - { t: "Early screening avoids critical and natural habitat and areas of high conservation value.", p: 11 }
+          - { t: "Planting takes place on modified or degraded land.", p: 12 }
+          - { t: "Assessment and planning need one to two years before land is converted.", p: 12 }
+          - { t: "Genetically modified crops follow national rules or, without them, the Cartagena Protocol.", p: 13 }
+        studies: [BIO-HAB, BIO-BASE, BIO-HCV]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-ANNUAL-1.1e
+        title: "Air and greenhouse gases"
+        page: 14
+        themes: [T10, T03]
+        status: source-checked
+        summary: "Land conversion, fertilizer and flooded rice fields are the largest sources of greenhouse gases."
+        points:
+          - { t: "Fields are not burned to clear land or residues.", p: 14 }
+          - { t: "Natural forest and peatland are not converted.", p: 16 }
+          - { t: "Rice fields are drained during the season to cut methane.", p: 15 }
+        studies: [ENV-GHG, ENV-AQ]
+        requirements: [IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-ANNUAL-1.2
+        title: "Worker safety"
+        page: 16
+        themes: [T02]
+        status: source-checked
+        summary: "Machines cause most deaths. Heat, pesticides, dust in silos and snakes are other hazards."
+        points:
+          - { t: "Workers who handle pesticides are trained and have health checks.", p: 25 }
+          - { t: "Fields stay closed after spraying for the time on the label.", p: 21 }
+          - { t: "Protective clothing stays at the workplace and is cleaned there.", p: 21 }
+          - { t: "Grain dust is controlled to prevent explosions.", p: 19 }
+        tables:
+          - id: AN-T1
+            title: "Section 1.2 - Organic dust"
+            page: 18
+            unit: "mg/m³"
+            columns: ["Exposure", "Example limit"]
+            rows:
+              - ["Inhalable particles, without respirator", "10"]
+            note: "The document gives this value in the text, as an example from ACGIH."
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-ANNUAL-1.3
+        title: "Community safety"
+        page: 21
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Neighbors can be affected by spray drift, smoke, manure odor and farm traffic."
+        points:
+          - { t: "People and animals stay out of areas where pesticides are used.", p: 22 }
+          - { t: "Harvest waits until residues fall to the permitted level.", p: 22 }
+          - { t: "Spraying from the air is avoided where possible.", p: 21 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-LIVE
+    name: "Mammalian Livestock Production"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Farming and aquaculture"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-mammalian-livestock-production-ehs-guidelines-en.pdf
+    project_types: [PT-LIVESTOCK]
+    scope: "Cattle ranches, feedlots, dairy farms and pig farms."
+    use:
+      - "The effluent limits apply to intensive farms with a discharge point. Manure on land follows a nutrient plan, not these limits."
+      - "Manure figures come from Denmark and the United States. Use local feed and climate data for design."
+      - "Animal welfare is not covered. IFC has a separate Good Practice Note."
+    sections:
+      - id: EHS-LIVE-1.1a
+        title: "Manure and carcasses"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Manure is the central issue. The farm needs enough land, or another outlet, for all its nutrients."
+        points:
+          - { t: "A nutrient plan matches manure with what crops can take up.", p: 3 }
+          - { t: "Storage holds 9-12 months of manure, or enough to avoid spreading too much.", p: 4 }
+          - { t: "Storage does not leak and stands far from water.", p: 4 }
+          - { t: "Dead animals are collected quickly and do not enter animal feed.", p: 5 }
+        tables:
+          - id: LV-T2
+            title: "Table 2 - Manure and nutrients"
+            page: 16
+            unit: "per animal per year, at storage"
+            columns: ["Animal and housing", "Manure (tons)", "N (kg)", "P (kg)", "K (kg)"]
+            rows:
+              - ["Dairy cow, heavy, liquid manure", "22.8", "124.1", "21.5", "118.7"]
+              - ["Dairy cow, heavy, deep litter", "15.2", "128.4", "23.8", "168.2"]
+              - ["Dairy cow, small, liquid manure", "18.2", "102.2", "18.5", "100.1"]
+              - ["Dairy cow, small, deep litter", "12.6", "105.9", "20.1", "141.3"]
+              - ["Sow with 23 piglets, liquid manure", "5.4", "24.0", "6.6", "9.6"]
+            note: "Selection. Danish values, for estimates only. The full table also has cows that are tied up, piglets and growing pigs."
+          - id: LV-T3
+            title: "Table 3 - Nitrogen lost from manure"
+            page: 17
+            unit: "pounds N per head per year"
+            columns: ["System", "Excreted", "Lost to air", "Left for crops"]
+            rows:
+              - ["Pigs, open lagoon", "18.3", "15.2", "3.1"]
+              - ["Pigs, covered lagoon", "18.3", "8.2", "10.1"]
+              - ["Pigs, deep pit, worked into soil", "18.3", "6.4", "11.9"]
+              - ["Dairy, flush barn, surface spreading", "220", "180.2", "39.8"]
+              - ["Dairy, daily spreading, worked into soil", "220", "25.7", "194.3"]
+              - ["Beef, solid storage, worked into soil", "102", "21.5", "80.5"]
+            note: "Selection. One pound is 0.45 kg."
+        studies: [ENV-WASTE, ENV-SOIL, ENV-WQ]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-LIVE-1.1b
+        title: "Wastewater"
+        page: 5
+        themes: [T03]
+        status: source-checked
+        summary: "Runoff from pens, silage and manure stores reaches rivers from many points."
+        points:
+          - { t: "Clean rainwater is diverted around dirty areas.", p: 5 }
+          - { t: "Manure is not spread in buffer zones along water.", p: 5 }
+          - { t: "Cleaning water from milking is used again.", p: 5 }
+        tables:
+          - id: LV-T1
+            title: "Table 1 - Effluent levels"
+            page: 14
+            unit: "As stated"
+            columns: ["Parameter", "Unit", "Guideline"]
+            rows:
+              - ["pH", "-", "6-9"]
+              - ["BOD5", "mg/L", "50"]
+              - ["COD", "mg/L", "250"]
+              - ["Total nitrogen", "mg/L", "10"]
+              - ["Total phosphorus", "mg/L", "2"]
+              - ["Oil and grease", "mg/L", "10"]
+              - ["Total suspended solids", "mg/L", "50"]
+              - ["Temperature increase", "°C", "<3"]
+              - ["Total coliform bacteria", "MPN/100 mL", "400"]
+              - ["Active ingredients, antibiotics", "-", "Set per site"]
+            note: "For direct discharge to surface water. The temperature applies at the edge of the mixing zone."
+        studies: [ENV-WQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-LIVE-1.1c
+        title: "Odor, methane and dust"
+        page: 6
+        themes: [T03, T10, T04]
+        status: source-checked
+        summary: "Odor causes most complaints. Methane from animals and manure makes livestock a large source of greenhouse gases."
+        points:
+          - { t: "Distance to neighbors is considered when the site is chosen.", p: 6 }
+          - { t: "Manure is placed a few centimeters below the soil surface.", p: 6 }
+          - { t: "Biogas from manure is captured where possible.", p: 7 }
+          - { t: "Better feed lowers methane per animal product.", p: 7 }
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02, IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+      - id: EHS-LIVE-1.1d
+        title: "Pasture, habitat and pesticides"
+        page: 8
+        themes: [T06, T03]
+        status: source-checked
+        summary: "Overgrazing and new pasture damage soil, rivers and forest."
+        points:
+          - { t: "Fences keep animals out of rivers.", p: 10 }
+          - { t: "Grazing rotates with the season and the state of the land.", p: 10 }
+          - { t: "Land with critical habitat is not converted.", p: 10 }
+          - { t: "Pesticides in WHO classes 1a and 1b are avoided.", p: 9 }
+        studies: [BIO-HAB, BIO-BASE]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05]
+      - id: EHS-LIVE-1.2
+        title: "Animal disease and worker safety"
+        page: 10
+        themes: [T02, T04]
+        status: source-checked
+        summary: "Disease moves with animals, vehicles and people. Gas in manure pits can kill within minutes."
+        points:
+          - { t: "New animals stay in quarantine, and vehicles and shoes are disinfected.", p: 10 }
+          - { t: "Manure tanks are covered and fenced.", p: 11 }
+          - { t: "Entry to pits and silos follows a confined space procedure.", p: 13 }
+        studies: [SOC-LAB, SOC-HIA]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+      - id: EHS-LIVE-1.3
+        title: "Food safety and antibiotics"
+        page: 13
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Routine use of antibiotics can create resistant bacteria that reach people."
+        points:
+          - { t: "A veterinarian reviews the herd at least once a year and helps to write a health plan.", p: 13 }
+          - { t: "Antibiotics are used as prescribed and stored under lock.", p: 14 }
+          - { t: "Manure is not spread on grazing land or food crops that are eaten directly.", p: 13 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+  - id: EHS-PFARM
+    name: "Poultry Production"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Farming and aquaculture"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-poultry-production-ehs-guidelines-en.pdf
+    project_types: [PT-LIVESTOCK]
+    scope: "Intensive farms for chickens, ducks and turkeys, for meat and eggs."
+    use:
+      - "Bird flu is the risk that can close the farm. Ask for the biosecurity plan before anything else."
+      - "Energy and water values come from Europe. The document says that they need adjustment for hot climates."
+      - "Slaughterhouses follow the Poultry Processing guideline. Animal welfare is in a separate IFC Good Practice Note."
+    sections:
+      - id: EHS-PFARM-1.1a
+        title: "Manure and carcasses"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Manure can hold the bird flu virus for months in cool, moist conditions."
+        points:
+          - { t: "Manure stays dry and under a roof.", p: 4 }
+          - { t: "Storage holds 9-12 months of manure.", p: 4 }
+          - { t: "A nutrient plan covers the whole farm.", p: 3 }
+          - { t: "Only birds that died without disease are composted.", p: 4 }
+        tables:
+          - id: PF-T5
+            title: "Table 5 - Nitrogen lost from manure"
+            page: 15
+            unit: "pounds N per head per year"
+            columns: ["System", "Excreted", "Lost to air", "Left for crops"]
+            rows:
+              - ["Spread on the surface", "0.9", "0.38", "0.51"]
+              - ["Worked into the soil", "0.9", "0.25", "0.65"]
+              - ["With alum, worked into the soil", "0.9", "0.28", "0.62"]
+            note: "One pound is 0.45 kg."
+        studies: [ENV-WASTE, ENV-SOIL]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+      - id: EHS-PFARM-1.1b
+        title: "Wastewater and water use"
+        page: 5
+        themes: [T03]
+        status: source-checked
+        summary: "Cleaning between flocks and runoff from manure are the main streams."
+        points:
+          - { t: "Drinkers are maintained so that they do not spill.", p: 5 }
+          - { t: "Clean rainwater is diverted around dirty areas.", p: 5 }
+          - { t: "Hot water or steam cuts cleaning water by half.", p: 3 }
+        tables:
+          - id: PF-T1
+            title: "Table 1 - Effluent levels"
+            page: 13
+            unit: "As stated"
+            columns: ["Parameter", "Unit", "Guideline"]
+            rows:
+              - ["pH", "-", "6-9"]
+              - ["BOD5", "mg/L", "50"]
+              - ["COD", "mg/L", "250"]
+              - ["Total nitrogen", "mg/L", "10"]
+              - ["Total phosphorus", "mg/L", "2"]
+              - ["Oil and grease", "mg/L", "10"]
+              - ["Total suspended solids", "mg/L", "50"]
+              - ["Temperature increase", "°C", "<3"]
+              - ["Total coliform bacteria", "MPN/100 mL", "400"]
+              - ["Active ingredients, antibiotics", "-", "Set per site"]
+            note: "For direct discharge to surface water. The temperature applies at the edge of the mixing zone."
+          - id: PF-T4
+            title: "Table 4 - Water use"
+            page: 15
+            unit: "As stated"
+            columns: ["Type", "Per kg of feed (L)", "Per bird per cycle (L)", "Per bird place per year (L)"]
+            rows:
+              - ["Broiler", "1.7-1.9", "4.5-11", "40-70"]
+              - ["Laying hen", "1.8-2.0", "10", "83-120"]
+            note: "European values, for comparison only."
+        studies: [ENV-WQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-PFARM-1.1c
+        title: "Ammonia, odor, dust and energy"
+        page: 6
+        themes: [T03, T10, T04]
+        status: source-checked
+        summary: "Ammonia and odor depend on how wet the manure is and how often it is removed."
+        points:
+          - { t: "Distance to neighbors is considered when the site is chosen.", p: 6 }
+          - { t: "Dust is collected at feed grinding.", p: 6 }
+        tables:
+          - id: PF-T2
+            title: "Table 2 - Ammonia from housing"
+            page: 14
+            unit: "g NH3 per livestock unit per hour"
+            columns: ["Housing", "Average"]
+            rows:
+              - ["Laying hens, cages with deep pit", "6.9"]
+              - ["Laying hens, cages with belt cleaned weekly", "2.9"]
+              - ["All birds on litter", "5.5"]
+            note: "For comparison only, not a limit."
+          - id: PF-T3
+            title: "Table 3 - Energy use"
+            page: 14
+            unit: "Wh per bird per day"
+            columns: ["Activity", "Broilers", "Laying hens"]
+            rows:
+              - ["Local heating", "13-20", "-"]
+              - ["Feeding", "0.4-0.6", "0.5-0.8"]
+              - ["Ventilation", "0.10-0.14", "0.13-0.45"]
+              - ["Lighting", "-", "0.15-0.40"]
+              - ["Egg preservation, per egg", "-", "0.30-0.35"]
+            note: "European values, for comparison only."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, IFC-PS3-RE-02, WB-ESS3-RE-01, ADB-ESS3-GEN-03, IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+      - id: EHS-PFARM-1.1d
+        title: "Biosecurity and pesticides"
+        page: 7
+        themes: [T04, T03]
+        status: source-checked
+        summary: "The farm keeps out wild birds, dirty vehicles and visitors."
+        points:
+          - { t: "Wild birds cannot reach the feed.", p: 9 }
+          - { t: "Each farm keeps one age group, and is emptied before the next.", p: 9 }
+          - { t: "Vehicles that visit several farms are restricted and disinfected.", p: 9 }
+          - { t: "Pesticides in WHO classes 1a and 1b are avoided.", p: 8 }
+        studies: [SOC-HIA]
+        requirements: [IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05]
+      - id: EHS-PFARM-1.2
+        title: "Worker safety"
+        page: 10
+        themes: [T02]
+        status: source-checked
+        summary: "Dust, bird flu and gas in confined spaces are the main hazards, especially for crews that catch birds."
+        points:
+          - { t: "Crews that catch birds have fitted masks with filters.", p: 11 }
+          - { t: "Workers know the signs and risks of disease from birds.", p: 11 }
+          - { t: "Openings to manure tanks are covered or fenced.", p: 10 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+      - id: EHS-PFARM-1.3
+        title: "Food safety and antibiotics"
+        page: 12
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Residues and resistant bacteria can reach people through meat and eggs."
+        points:
+          - { t: "Drug residues are checked against the Codex limits.", p: 12 }
+          - { t: "A veterinarian reviews the flock at least once a year.", p: 12 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+  - id: EHS-AQUA
+    name: "Aquaculture"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Farming and aquaculture"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-aquaculture-ehs-guidelines-en.pdf
+    project_types: [PT-AQUA]
+    scope: "Commercial farming of fish, shrimp, shellfish and seaweed in ponds, tanks and cages."
+    use:
+      - "The effluent table is written for discharge from ponds and tanks. Open cages have no outlet, so the impact is judged in the water body."
+      - "Mangroves and rights of coastal communities follow the lender standards. This guideline touches them only briefly."
+      - "Fish processing has its own guideline."
+    sections:
+      - id: EHS-AQUA-1.1a
+        title: "Habitat and site"
+        page: 2
+        themes: [T06, T03]
+        status: source-checked
+        summary: "Ponds often replace mangroves and wetlands. Poor soil leads to ponds that are abandoned after a few years."
+        points:
+          - { t: "The site is surveyed and avoids unique or protected habitat, such as mangroves.", p: 2 }
+          - { t: "Soil is tested for permeability, acidity and pyrite before construction.", p: 3 }
+          - { t: "Salt water ponds are separated from farmland by embankments.", p: 3 }
+        studies: [BIO-HAB, BIO-BASE, ENV-SOIL]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03]
+      - id: EHS-AQUA-1.1b
+        title: "Escapes, wild stock and feed"
+        page: 3
+        themes: [T06]
+        status: source-checked
+        summary: "Fish that escape can spread disease or displace wild species. Feed made from wild fish adds pressure on the sea."
+        points:
+          - { t: "Screens and gravel filters keep fish from leaving the ponds.", p: 4 }
+          - { t: "Cages are built for the worst weather at the site and nets are inspected.", p: 4 }
+          - { t: "Young fish come from breeding in captivity where possible, not from the wild.", p: 4 }
+          - { t: "Alternatives to fish meal and fish oil are considered.", p: 4 }
+        studies: [BIO-AQ, BIO-BASE]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+      - id: EHS-AQUA-1.1c
+        title: "Water, feed and chemicals"
+        page: 5
+        themes: [T03]
+        status: source-checked
+        summary: "Uneaten feed, waste and fertilizer load the water with nutrients."
+        points:
+          - { t: "Feeding is adjusted to what the fish eat.", p: 6 }
+          - { t: "When a pond is emptied, the last 10-15 percent holds most of the pollution and is treated.", p: 7 }
+          - { t: "Cages and nets are cleaned without antifouling chemicals.", p: 7 }
+        tables:
+          - id: AQ-T1
+            title: "Table 1 - Effluent levels"
+            page: 12
+            unit: "As stated"
+            columns: ["Parameter", "Unit", "Guideline"]
+            rows:
+              - ["pH", "-", "6-9"]
+              - ["BOD5", "mg/L", "50"]
+              - ["COD", "mg/L", "250"]
+              - ["Total nitrogen", "mg/L", "10"]
+              - ["Total phosphorus", "mg/L", "2"]
+              - ["Oil and grease", "mg/L", "10"]
+              - ["Total suspended solids", "mg/L", "50"]
+              - ["Temperature increase", "°C", "<3"]
+              - ["Total coliform bacteria", "MPN/100 mL", "400"]
+              - ["Active ingredients, antibiotics", "-", "Set per site"]
+            note: "For direct discharge to surface water. The temperature applies at the edge of the mixing zone."
+        studies: [ENV-WQ, BIO-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-AQUA-1.2
+        title: "Worker safety"
+        page: 8
+        themes: [T02]
+        status: source-checked
+        summary: "Drowning, electric shock near water and heavy lifts are the main hazards."
+        points:
+          - { t: "Life jackets are worn at sea and at exposed sites.", p: 9 }
+          - { t: "Electrical equipment is waterproof and grounded.", p: 9 }
+          - { t: "Loads over 25 kg are lifted with equipment.", p: 8 }
+          - { t: "Workers near ponds have health checks and mosquito nets.", p: 9 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+      - id: EHS-AQUA-1.3
+        title: "Community health and food safety"
+        page: 9
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Water use, salt, mosquitoes and antibiotics can affect people around the farm."
+        points:
+          - { t: "Salt water does not enter drinking or irrigation water.", p: 10 }
+          - { t: "Vaccines limit the use of antibiotics.", p: 10 }
+          - { t: "Where suitable, pens rest for at least four weeks at the end of each cycle.", p: 10 }
+          - { t: "Safe walkways reduce the risk of drowning for neighbors.", p: 11 }
+        studies: [SOC-HIA, SOC-SEP, ENV-HYD]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
   - id: EHS-WASTE
     name: "Waste Management Facilities"
     edition: "2007"
@@ -5816,12 +6304,6 @@ documents:
         requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
 # Official guidelines that are linked but not summarized here.
 other_guidelines:
-  - group: Farming and aquaculture
-    items:
-      - { name: "Annual Crop Production", edition: "2016", url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-annual-crop-production-ehs-guidelines-en.pdf }
-      - { name: "Aquaculture", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-aquaculture-ehs-guidelines-en.pdf }
-      - { name: "Mammalian Livestock Production", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-mammalian-livestock-production-ehs-guidelines-en.pdf }
-      - { name: "Poultry Production", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-poultry-production-ehs-guidelines-en.pdf }
   - group: Forestry
     items:
       - { name: "Board and Particle-based Products", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-board-and-particle-based-products-ehs-guidelines-en.pdf }
@@ -5835,7 +6317,10 @@ project_type_notes:
   PT-SOLAR: "There is no final guideline for solar power. The consultation on a draft Solar Power guideline is closed and the final text is pending (September 2026). Use the General EHS Guidelines and, for the grid connection, the transmission guideline."
   PT-HYDRO: "There is no dedicated guideline for hydropower. Use the General EHS Guidelines, the transmission guideline and, for quarries, the Construction Materials Extraction guideline. Dam safety and environmental flow come from the lender standards."
   PT-NICKEL: "Four guidelines apply together: mining, smelting, thermal power for captive plants above 50 MWth, and ports. None of them has separate limits for laterite nickel processes."
-  PT-MFG: "Choose the guideline(s) that match what the factory makes; they do not all apply together. The General EHS Guidelines always apply. Wood and paper products have their own guidelines in the list below, and so do farms and fish ponds that supply a food factory. Captive power plants above 50 MWth follow the Thermal Power guideline."
+  PT-AGRI: "The Perennial Crop guideline covers plantations, and the Vegetable Oil guideline covers the mill. For rice, corn, sugar cane or vegetables, select the project type for annual crops."
+  PT-CROPS: "For a farm with trees such as oil palm, rubber or coffee, select the plantation project type. Mills and factories follow the manufacturing guidelines."
+  PT-LIVESTOCK: "Use the guideline for the animals on the farm: one covers cattle and pigs, the other covers poultry. Slaughterhouses and dairies follow the manufacturing guidelines."
+  PT-MFG: "Choose the guideline(s) that match what the factory makes; they do not all apply together. The General EHS Guidelines always apply. Wood and paper products have their own guidelines in the list below. Farms and fish ponds that supply a food factory have their own project types. Captive power plants above 50 MWth follow the Thermal Power guideline."
   PT-OILGAS: "Choose the guideline(s) for the parts of the chain in the project: onshore, offshore, LNG, gas processing, refining, terminals, city gas networks or fuel stations. An integrated project can need several. The General EHS Guidelines always apply. Jetties and dredging follow the Ports guideline."
   PT-PORT: "The Ports guideline always applies. Add the Terminals guideline for oil and fuel storage, the Shipping guideline if the project owns or operates ships, and the Construction Materials Extraction guideline for its own quarry."
   PT-AIRPORT: "The Airports guideline applies to an airport. Add the Airlines guideline only for an airline or an aircraft maintenance hangar."

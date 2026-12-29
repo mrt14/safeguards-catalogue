@@ -143,6 +143,33 @@ project_types:
     red_flags: [New planting without HCV/HCS, Planting on peat, Unresolved land conflicts, Third-party FFB without traceability]
     studies: { core: [BIO-HCV, BIO-HAB, SOC-SIA, SOC-LAGAP, SOC-LAB, SOC-SEP, ENV-GHG], conditional: [SOC-IP, BIO-CHA, ENV-WQ, SOC-SEC] }
 
+  - id: PT-CROPS
+    name: Annual crops and irrigation (rice, corn, sugar cane, vegetables)
+    sector: Agribusiness
+    applicability: { T01: C, T02: C, T03: C, T04: L, T05: L, T06: L, T07: L, T08: S, T09: C, T10: C, T11: N }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    key_risks: [Large land areas with customary or informal users, Water taken from other users, Conversion of forest and peat or wetland, "Pesticides and fertilizer runoff", "Seasonal, migrant and child labor", Dam or canal safety, "Methane from flooded rice"]
+    red_flags: [Land allocated by the state while people still use it, "No water balance for the dry season", Planting on peat, Banned pesticides in use]
+    studies: { core: [SOC-SIA, SOC-LAGAP, SOC-LAB, SOC-SEP, BIO-HAB, ENV-HYD, ENV-WQ], conditional: [SOC-LARP, SOC-LRP, SOC-IP, BIO-HCV, BIO-CHA, ENV-SOIL, ENV-GHG, ENV-CCRA] }
+
+  - id: PT-LIVESTOCK
+    name: Livestock and poultry farms
+    sector: Agribusiness
+    applicability: { T01: C, T02: C, T03: C, T04: C, T05: S, T06: L, T07: S, T08: S, T09: C, T10: L, T11: N }
+    typical_category: { ifc-ps-2012: "B (A for large new sites or habitat conversion)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    key_risks: ["Manure beyond the capacity of the land", Odor complaints from neighbors, "Animal disease that can infect people", Antibiotic resistance, Methane, "Forest loss for pasture and feed (soy, corn)", "Contract farmers with weak terms"]
+    red_flags: [No land or buyer for the manure, Farm close to homes without odor study, Feed or cattle without origin data]
+    studies: { core: [ENV-WQ, ENV-WASTE, ENV-AQ, SOC-LAB, SOC-SEP], conditional: [SOC-SIA, SOC-HIA, SOC-LAGAP, SOC-IP, BIO-HAB, BIO-HCV, ENV-GHG, ENV-SOIL, ENV-HYD] }
+
+  - id: PT-AQUA
+    name: Aquaculture (ponds and cages)
+    sector: Agribusiness
+    applicability: { T01: C, T02: C, T03: C, T04: L, T05: L, T06: C, T07: S, T08: S, T09: C, T10: L, T11: N }
+    typical_category: { ifc-ps-2012: "B (A if mangroves or critical habitat)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    key_risks: [Mangrove and wetland loss, "Nutrients and chemicals in open water", "Escapes and disease in wild stock", Fishers lose access to water, Salt in wells and farmland, "Wild fish used as feed", "Labor abuse in the supply chain, including fishing vessels"]
+    red_flags: [Ponds dug in mangroves, "Fishers not counted as economically displaced", Banned antibiotics found in exports]
+    studies: { core: [BIO-HAB, BIO-AQ, ENV-WQ, SOC-SIA, SOC-SEP, SOC-LAB], conditional: [ENV-MARINE, ENV-SOIL, ENV-HYD, BIO-CHA, SOC-LRP, SOC-LAGAP, SOC-IP, ENV-CCRA] }
+
   - id: PT-MFG
     name: Manufacturing / industrial (brownfield)
     sector: Manufacturing
