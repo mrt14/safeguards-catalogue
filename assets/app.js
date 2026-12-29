@@ -261,10 +261,10 @@
     const days = D.esia.disclosure.find(d => d.framework === fid)?.days;
     if (!days) return { fid, weeks: null };
     const proxy = !p.typical_category[fid];
-    const cats = String(p.typical_category[fid] || p.typical_category['ifc-ps-2012'] || '').match(/\b[ABC]\b/g);
+    const cats = String(p.typical_category[fid] || p.typical_category['ifc-ps-2012'] || '').match(/\b[ABC]\b|High|Substantial|Moderate|Low/g);
     if (!cats) return { fid, weeks: null };
-    if (!cats.some(c => days[c])) return { fid, weeks: null }; // e.g. only category B, no rule recorded
-    const w = cats.map(c => Math.ceil((days[c] || 0) / 7));
+    if (!cats.some(c => days[c])) return { fid, weeks: null }; // category without a fixed period
+    const w = cats.flatMap(c => days[c] || 0).map(n => Math.ceil(n / 7));
     return { fid, weeks: [Math.min(...w), Math.max(...w)], proxy };
   }
 
@@ -283,8 +283,9 @@
       ...(known.length ? [`Disclosure before lender Board: ${range(dw)} weeks (${known.map(d => `${fwShort(d.fid)} ${range(d.weeks)}`).join('; ')})`] : []),
     ];
     const notes = [];
-    if (unknown.length) notes.push(`Disclosure period NOT included for ${unknown.map(d => fwShort(d.fid)).join(', ')}: no fixed number of days in the catalogue. Confirm with the lender.`);
+    if (unknown.length) notes.push(`Disclosure period NOT included for ${unknown.map(d => fwShort(d.fid)).join(', ')}: no fixed number of days recorded for this category. See the disclosure rules in the ESIA tab and confirm with the lender.`);
     if (known.some(d => d.proxy)) notes.push(`No typical category recorded for ${known.filter(d => d.proxy).map(d => fwShort(d.fid)).join(', ')}; the IFC category is used as a proxy.`);
+    if (known.some(d => d.fid === 'adb-esf-2024')) notes.push('ADB ESF High Risk: 120 days (18 weeks) for sovereign, 60 days (9 weeks) for nonsovereign operations.');
     if (known.length) notes.push('Disclosure periods are draft and must be checked against the lender\'s current policy.');
     if (as.studyMode === 'conduct-gap') notes.push('Assumes the national EIA baseline is reused where adequate; seasonal gaps still need new surveys.');
     notes.push('The minimum assumes survey seasons are open at mobilization. Conditional studies are not included and can extend the total.');
@@ -343,7 +344,7 @@
   views.about = () => {
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
       <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
-      <h4>Frameworks and editions</h4><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td>${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table>
+      <h4>Frameworks and editions</h4><div class="scroll"><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td>${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
       <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li>Every requirement starts as <b>draft</b>; set <b>reviewed</b> with reviewer and date after checking the source document.</li><li>Applicability levels are defaults; the project's context decides.</li><li>Item <b>draft</b> must not be quoted in proposals or client deliverables.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
   };
 

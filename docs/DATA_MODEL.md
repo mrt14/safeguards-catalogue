@@ -21,7 +21,7 @@ esdd.yml ── document_requests per tema
 | `themes.yml` | Tema + crosswalk + lensa lintas-isu | `map: {framework_id: [standard_id]}`, `partial` |
 | `project-types.yml` | Tipe proyek tipikal ESDD | `applicability {T01..T11: C/L/S/N}`, `typical_category`, `key_risks`, `red_flags`, `studies.core/conditional` |
 | `studies.yml` | Studi teknis | `domain`, `themes`, `when`, `scope`, `duration_weeks [min,max]`, `season_constraint`, `depends_on`, `esia_sections` |
-| `esia.yml` | Bab ESIA, sub-plan ESMP, aturan disclosure | `chapters[].themes`, `disclosure[].days {A,B,C}` (hari sebelum Board; dipakai timeline Scoping, kosongkan bila belum terverifikasi) |
+| `esia.yml` | Bab ESIA, sub-plan ESMP, aturan disclosure | `chapters[].themes`, `disclosure[].days {kategori: hari atau [min, max]}` (hari sebelum Board; dipakai timeline Scoping, kosongkan bila belum terverifikasi) |
 | `esdd.yml` | Metode ESDD | `stages`, `rating_scale`, `esap_fields`, `report_outline`, `document_requests{tema: [...]}` |
 
 ## Konvensi ID
