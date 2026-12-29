@@ -99,7 +99,7 @@
     const pts = D.projectTypes.project_types.filter(p => !UI.sector || p.sector === UI.sector);
     const fws = D.frameworks.frameworks;
     const html = [];
-    html.push(`<h2>Catalogue</h2><p class="lead">Browse requirements by framework → standard → category. Choose a sector or project type to see what typically applies. Filters apply across frameworks. Every item points to a harmonized theme, the ESDD question to ask, the evidence to request, and the studies / ESIA chapters it feeds.</p>`);
+    html.push(`<h2>Catalogue</h2><p class="lead">Browse framework → standard → category. Filter by sector or project type to see what typically applies. Each item gives its theme, ESDD question, evidence, studies and ESIA chapters.</p>`);
     html.push(`<div class="grid g2"><aside class="panel filters">
       <label for="fQ">Search</label><input type="search" id="fQ" placeholder="e.g. critical habitat, FPIC, ESCP" value="${esc(UI.q)}">
       ${foldOpen()}
