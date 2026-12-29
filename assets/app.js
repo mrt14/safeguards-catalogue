@@ -409,7 +409,7 @@
     $('#view').innerHTML = `<h2>ESDD — applicability by project type</h2>
       <p class="lead">Default applicability by theme and project type. Click a row for key risks, red flags, typical categorization and the standards per framework.</p>
       <div class="warn">These are <b>priors for scoping</b>, not determinations. Site context (habitat, land history, presence of Indigenous Peoples, security context) overrides the default level. Record the override and the reason in the ESDD report.</div>
-      <div class="legend">${Object.entries(lv).map(([k, v]) => `<span><i style="background:${v.color}"></i>${k} — ${esc(v.label)}</span>`).join('')}</div>
+      ${levelLegend()}
       <div class="panel scroll tall" tabindex="0" role="region" aria-label="Scrollable table"><table class="matrix pin" aria-label="Applicability of each theme by project type"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
       <div id="ptDetail"></div>
       <h3>ESDD method</h3>
@@ -517,6 +517,8 @@
       <ol class="tight">${STEPS.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ol>
       <h3>What each piece of work involves</h3>
       <div class="grid g3 work">${WORK.map(([n, q, who, work, out, not]) => `<section><h4>${esc(n)}</h4><p><b>${esc(q)}</b></p><dl><dt>Commissioned by</dt><dd>${esc(who)}</dd><dt>Main work</dt><dd>${esc(work)}</dd><dt>Output</dt><dd>${esc(out)}</dd><dt>Not enough when</dt><dd>${esc(not)}</dd></dl></section>`).join('')}</div></details>`;
+
+  const levelLegend = () => `<div class="legend">${Object.entries(D.projectTypes.levels).map(([k, v]) => `<span><i style="background:${v.color}"></i>${k} — ${esc(v.label)}</span>`).join('')}</div>`;
 
   const whichHtml = () => `<details class="panel which" ${matchMedia('(min-width:861px)').matches ? 'open' : ''}><summary><b>Which assignment does the client need?</b></summary>
       <div class="scroll"><table aria-label="Which assignment fits which situation"><thead><tr><th scope="col">Situation</th><th scope="col">Assignment</th><th scope="col">Basis</th></tr></thead><tbody>${WHICH.map(([w, id, label, basis]) => `<tr><th scope="row">${esc(w)}</th><td>${id ? `<button type="button" class="link" data-as="${id}">${esc(label)}</button>` : esc(label)}</td><td class="kv">${esc(basis)}</td></tr>`).join('')}</tbody></table></div>
@@ -628,7 +630,7 @@
       ${warnings.map(w => `<div class="warn">${esc(w.text)}${w.national ? natLink(' ') : ''}</div>`).join('')}</div>`);
     const exc = excTopics(p.id);
     if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4>Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excNoList(fwIds).map(x => `<p>${esc(x)}</p>`).join('')}${excFws(fwIds).length ? excTable(exc, excFws(fwIds)) : ''}</div>`);
-    out.push(`<div class="panel"><h4>Applicable standards</h4><div class="scroll"><table aria-label="Applicable standards by framework"><thead><tr><th scope="col">Theme</th><th scope="col">Level</th>${fwIds.map(f => `<th scope="col">${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><th scope="row">${themeTag(t.id)}</th><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
+    out.push(`<div class="panel"><h4>Applicable standards</h4>${levelLegend()}<div class="scroll"><table aria-label="Applicable standards by framework"><thead><tr><th scope="col">Theme</th><th scope="col">Level</th>${fwIds.map(f => `<th scope="col">${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><th scope="row">${themeTag(t.id)}</th><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
     out.push(`<div class="grid g3">
       <div class="panel"><h4>Studies — ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
         <b>Conditional (if screening triggers)</b><ul class="tight">${condS.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul></div>
