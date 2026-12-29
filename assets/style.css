@@ -168,3 +168,7 @@ a.tag{min-height:24px;line-height:22px}
 .checks{display:grid}
 .filters .checks label.chk{display:flex;margin:0;font-weight:400;color:var(--ink)}
 .xtog{column-gap:18px}
+/* Compact lender list in the side panels: two columns, rows still 24px for touch (WCAG 2.5.8). */
+.checks{grid-template-columns:1fr 1fr;column-gap:10px}
+.checks .chk{min-height:26px;gap:6px;white-space:nowrap}
+.checks .chk input{margin:0}
