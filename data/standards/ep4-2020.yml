@@ -1,0 +1,158 @@
+# Equator Principles, fourth version (EP4, July 2020). Ten principles that banks apply to project financing.
+# EP4 has no technical standards of its own: outside Designated Countries it applies the IFC Performance Standards
+# and the WBG EHS Guidelines. Those requirements are in ifc-ps-2012.yml and are not repeated here.
+# Refs give the principle and the page of the official PDF (printed page + 2).
+framework: ep4-2020
+standards:
+  - id: EP-P1
+    code: P1
+    title: "Review and Categorisation"
+    theme: T01
+    objective: "The bank rates the project by its environmental and social risk, so that the depth of review fits the risk."
+    applies_when: "All projects within the scope of the Equator Principles."
+    categories:
+      - id: EP-P1-SCOPE
+        name: "Which loans are covered"
+        requirements:
+          - { id: EP-P1-SCOPE-01, ref: "Scope (p. 7) - Which loans are covered", title: "Products and thresholds", summary: "Project finance and advice on it are covered from US$10 million total project cost. A project-related corporate loan is covered if most of it goes to a project that the client controls, the total loan and the bank's own share are each at least US$50 million, and it runs for two years or more. Shorter bridge loans count if such financing will replace them.", evidence: ["Term sheet", "Total project cost", "Share of each bank"], esdd_question: "Which product is it, and does it pass the thresholds?", studies: [], esia_sections: [ESIA-01], status: source-checked }
+          - { id: EP-P1-SCOPE-02, ref: "Scope (p. 7) - Which loans are covered", title: "Refinancing and acquisition", summary: "Refinancing or buying a project is covered if the project was first financed under the Equator Principles, its scale and scope have not changed materially, and it was not completed when the loan was signed. Existing obligations are carried into the new documents.", evidence: ["Original loan documents", "List of open obligations"], esdd_question: "Was the project financed under the Equator Principles before, and which obligations are still open?", studies: [], esia_sections: [ESIA-01], cross_cutting: [X05], status: source-checked }
+          - { id: EP-P1-SCOPE-03, ref: "Scope (p. 7) - Which loans are covered", title: "Expansions and upgrades", summary: "The principles are not applied backwards to old projects, but they do apply to the financing of an expansion or upgrade.", evidence: ["Description of the expansion", "Permits"], esdd_question: "Is this a new project, or an expansion of an existing one?", studies: [], esia_sections: [ESIA-01, ESIA-02], cross_cutting: [X05], status: source-checked }
+          - { id: EP-P1-SCOPE-04, ref: "Approach (p. 8) - Which loans are covered", title: "Early advice and bridge loans", summary: "For advice and bridge loans, the bank asks the client to confirm that it will follow the principles when it seeks long-term financing. For a Category A or B bridge loan, the client also confirms that it will do an assessment, or the independent review starts if works are expected during the loan.", evidence: ["Client confirmation", "Scope of the independent review"], esdd_question: "Has the client confirmed in writing that it will follow the principles?", studies: [], esia_sections: [ESIA-01], status: source-checked }
+      - id: EP-P1-CAT
+        name: "Category A, B or C"
+        requirements:
+          - { id: EP-P1-CAT-01, ref: "Principle 1 (p. 10) - Category A, B or C", title: "Categorization", summary: "The bank assigns A, B or C with the IFC approach, and includes human rights, climate and biodiversity. A stands for impacts that may be significant and diverse, irreversible or unprecedented; B for limited and mostly reversible ones; C for minimal ones.", evidence: ["Categorization memo of the bank"], esdd_question: "Which category did the bank assign, and does it reflect human rights, climate and biodiversity?", studies: [], esia_sections: [ESIA-01, ESIA-04], status: source-checked }
+          - { id: EP-P1-CAT-02, ref: "Principle 1, footnote 2 (p. 10) - Category A, B or C", title: "Higher-risk Category B", summary: "Category B covers a wide range. Banks treat higher-risk B projects much like A, and can use a lighter approach for the others. This decides whether requirements marked \"as appropriate\" apply.", evidence: ["Written view of the bank on the risk level"], esdd_question: "If it is Category B, does the bank see it as higher risk?", studies: [], esia_sections: [ESIA-01, ESIA-04], status: source-checked }
+  - id: EP-P2
+    code: P2
+    title: "Environmental and Social Assessment"
+    theme: T01
+    objective: "The client assesses the risks and impacts of the project to a level that satisfies the bank."
+    applies_when: "All projects. An ESIA is needed for Category A and, as appropriate, Category B."
+    categories:
+      - id: EP-P2-ASSESS
+        name: "Assessment documents"
+        requirements:
+          - { id: EP-P2-ASSESS-01, ref: "Principle 2 (p. 11) - Assessment documents", title: "ESIA or focused assessment", summary: "Category A, and B where appropriate, needs an ESIA and sometimes special studies. Other projects can use a limited assessment. The documents propose measures to reduce harm to workers, communities and the environment, and to compensate or remedy what remains.", evidence: ["ESIA", "Special studies"], esdd_question: "Does the assessment fit the category, and does it cover workers as well as communities?", studies: [SOC-SIA], esia_sections: [ESIA-04, ESIA-10], status: source-checked }
+          - { id: EP-P2-ASSESS-02, ref: "Exhibit II (p. 34) - Assessment documents", title: "Topics to consider", summary: "An illustrative list names 25 topics, such as baseline, alternatives, legal requirements, biodiversity, water, cumulative impacts, labor, gender, land, heritage and security. Not every topic applies to every project.", evidence: ["Scoping report", "Checklist against Exhibit II"], esdd_question: "Were all 25 topics screened, and are the reasons given for those left out?", studies: [ENV-CIA, SOC-SIA], esia_sections: [ESIA-04, ESIA-06, ESIA-07, ESIA-08, ESIA-11], cross_cutting: [X01], status: source-checked }
+          - { id: EP-P2-ASSESS-03, ref: "Principle 2 (p. 11); Exhibit II item 15 (p. 35) - Assessment documents", title: "Human rights", summary: "The assessment covers possible harm to human rights and uses the UN Guiding Principles. If no impact is found, it explains how that conclusion was reached and which groups were considered.", evidence: ["Human rights assessment", "Method and groups considered"], esdd_question: "Is there a human rights assessment, or a reasoned explanation of why there is no impact?", studies: [SOC-HRIA], esia_sections: [ESIA-08, ESIA-10], cross_cutting: [X02], status: source-checked }
+      - id: EP-P2-CLIM
+        name: "Climate change risk assessment"
+        requirements:
+          - { id: EP-P2-CLIM-01, ref: "Principle 2 (p. 11) - Climate change risk assessment", title: "When a climate assessment is needed", summary: "Physical climate risks are assessed for all Category A and, as appropriate, B projects. Transition risks are assessed for every project in any location with expected Scope 1 and 2 emissions above 100,000 tonnes of CO2e a year. That second test does not depend on the category.", evidence: ["Climate change risk assessment", "Emission estimate"], esdd_question: "What are the expected Scope 1 and 2 emissions, and which of the two assessments is needed?", studies: [ENV-CCRA, ENV-GHG], esia_sections: [ESIA-12], theme_override: T10, status: source-checked }
+          - { id: EP-P2-CLIM-02, ref: "Annex A (p. 21) - Climate change risk assessment", title: "Content of the climate assessment", summary: "The assessment states the present and future climate risks to the operation, and the plans and systems that manage them. Where appropriate, it also looks at how the project fits the national climate commitments.", evidence: ["Climate change risk assessment", "Comparison with the national climate target"], esdd_question: "Does the assessment name the risks, the plans to manage them, and the fit with the national target?", studies: [ENV-CCRA], esia_sections: [ESIA-12], theme_override: T10, status: source-checked }
+          - { id: EP-P2-CLIM-03, ref: "Annex A (p. 20) - Climate change risk assessment", title: "Analysis of lower-emission alternatives", summary: "Above 100,000 tonnes, the client compares feasible and cost-effective options to cut emissions in design, construction and operation, including other fuels or energy sources. High-carbon sectors, such as thermal power, cement, steel and base metal smelting, also compare technologies used in the industry and region.", evidence: ["Alternatives analysis", "Reasons for rejected options"], esdd_question: "Were cleaner fuels and technologies compared, and is each rejection explained?", studies: [ENV-GHG], esia_sections: [ESIA-05, ESIA-12], theme_override: T10, status: source-checked }
+      - id: EP-P2-SITE
+        name: "Sites that may not be financed"
+        requirements:
+          - { id: EP-P2-SITE-01, ref: "Exhibit II, footnote 17 (p. 34) - Sites that may not be financed", title: "World Heritage and AZE sites", summary: "Some areas may be unacceptable for financing, except for projects meant to conserve them. Examples are World Heritage Sites listed as natural or mixed, and places that meet the Alliance for Zero Extinction (AZE) criteria. They are raised with the bank as early as possible.", evidence: ["Overlay map with World Heritage and AZE sites", "Early notice to the bank"], esdd_question: "Does the project touch a World Heritage or AZE site?", studies: [BIO-CHA, BIO-HAB], esia_sections: [ESIA-05, ESIA-07], theme_override: T06, status: source-checked }
+  - id: EP-P3
+    code: P3
+    title: "Applicable Environmental and Social Standards"
+    theme: T01
+    objective: "Set the standards that the project is measured against."
+    applies_when: "Category A and B projects. The host country decides which standards apply."
+    categories:
+      - id: EP-P3-STD
+        name: "IFC standards or national law"
+        requirements:
+          - { id: EP-P3-STD-01, ref: "Principle 3 (p. 12) - IFC standards or national law", title: "Non-Designated Countries", summary: "Compliance with the relevant IFC Performance Standards and the World Bank Group EHS Guidelines is required. Indonesia falls in this group: it is not on the list of Designated Countries dated 1 December 2026.", evidence: ["Compliance table for PS1 to PS8", "Comparison with EHS Guidelines"], esdd_question: "Is there a compliance table for each Performance Standard and the relevant EHS Guidelines?", studies: [], esia_sections: [ESIA-03], cross_cutting: [X04], status: source-checked }
+          - { id: EP-P3-STD-02, ref: "Principle 3 (p. 12); Exhibit I (p. 26) - IFC standards or national law", title: "Designated Countries", summary: "In an OECD country that the World Bank also lists as high income, national law is the standard. The bank still checks specific risks and can use Performance Standards as guidance. The list is reviewed every quarter.", evidence: ["List of Designated Countries", "Risk review of the bank"], esdd_question: "Is the country on the current list, and which Performance Standards does the bank still want to use?", studies: [], esia_sections: [ESIA-03], cross_cutting: [X05], status: source-checked }
+          - { id: EP-P3-STD-03, ref: "Principle 3 (p. 12) - IFC standards or national law", title: "National law comes first", summary: "The assessment first covers compliance with national environmental and social laws, regulations and permits. The Performance Standards come on top, not instead.", evidence: ["Legal register", "Permits"], esdd_question: "Are all permits in place, and where do the Performance Standards ask for more?", studies: [], esia_sections: [ESIA-03], cross_cutting: [X05], status: source-checked }
+          - { id: EP-P3-STD-04, ref: "Principle 3 (p. 12) - IFC standards or national law", title: "Justified deviation", summary: "The review confirms full compliance with the applicable standards or explains a justified deviation. These standards are the minimum, and a bank can set more requirements.", evidence: ["List of deviations with reasons", "Extra requirements of the bank"], esdd_question: "Is every deviation written down, with reasons that all banks accept?", studies: [], esia_sections: [ESIA-03], status: source-checked }
+  - id: EP-P4
+    code: P4
+    title: "Environmental and Social Management System and Equator Principles Action Plan"
+    theme: T01
+    objective: "Turn the results of the assessment into a working system and a list of agreed actions."
+    applies_when: "Category A and B projects."
+    categories:
+      - id: EP-P4-MGMT
+        name: "System and plans"
+        requirements:
+          - { id: EP-P4-MGMT-01, ref: "Principle 4 (p. 13) - System and plans", title: "ESMS and ESMP", summary: "The client keeps a management system (ESMS) and prepares a management plan (ESMP). The plan covers the issues found in the assessment and the actions needed to meet the applicable standards.", evidence: ["ESMS manual", "ESMP"], esdd_question: "Is the system working for the project, not only on paper at the head office?", studies: [], esia_sections: [ESIA-13], status: source-checked }
+          - { id: EP-P4-MGMT-02, ref: "Principle 4 (p. 13); Exhibit I (p. 28) - System and plans", title: "Equator Principles Action Plan", summary: "If standards are not met, client and bank agree on an action plan (EPAP). It lists the gaps and the actions in order of priority, usually in a table.", evidence: ["Action plan with owner and deadline"], esdd_question: "Does each gap have an action, an owner and a deadline before the loan is signed?", studies: [], esia_sections: [ESIA-13], status: source-checked }
+  - id: EP-P5
+    code: P5
+    title: "Stakeholder Engagement"
+    theme: T09
+    objective: "Keep up an effective dialogue with affected communities, workers and other stakeholders."
+    applies_when: "Category A and B projects."
+    categories:
+      - id: EP-P5-ENG
+        name: "Engagement and disclosure"
+        requirements:
+          - { id: EP-P5-ENG-01, ref: "Principle 5 (p. 13) - Engagement and disclosure", title: "Ongoing engagement", summary: "The client shows that engagement is structured, continuous and suited to the culture. It includes workers. The approach fits the language, the way communities decide, and the needs of vulnerable groups, without pressure.", evidence: ["Stakeholder engagement plan", "Meeting records"], esdd_question: "Does engagement also cover workers and vulnerable groups, in their own language?", studies: [SOC-SEP], esia_sections: [ESIA-09], cross_cutting: [X03], status: source-checked }
+          - { id: EP-P5-ENG-02, ref: "Principle 5 (p. 13); Exhibit I (p. 30) - Engagement and disclosure", title: "Informed consultation and participation", summary: "If communities could suffer significant harm, consultation goes deeper. Their views on measures, benefits and implementation become part of the decisions.", evidence: ["Consultation records", "List of changes made after consultation"], esdd_question: "What did the project change because of community views?", studies: [SOC-SEP], esia_sections: [ESIA-09, ESIA-10], status: source-checked }
+          - { id: EP-P5-ENG-03, ref: "Principle 5 (p. 13) - Engagement and disclosure", title: "Early disclosure", summary: "Risks and impacts are disclosed early in the assessment, in any case before construction starts, and then regularly. Documents are easy to reach in the local language. EP4 sets no fixed number of days.", evidence: ["Disclosure log", "Local language documents"], esdd_question: "Was the assessment disclosed before the first construction works?", studies: [SOC-SEP], esia_sections: [ESIA-09], cross_cutting: [X03], status: source-checked }
+      - id: EP-P5-IP
+        name: "Indigenous Peoples"
+        requirements:
+          - { id: EP-P5-IP-01, ref: "Principle 5 (p. 14) - Indigenous Peoples", title: "Consultation in every case", summary: "Every project that affects Indigenous Peoples needs informed consultation and participation. It also follows the rights given by national law, including laws that carry out international obligations.", evidence: ["Screening for Indigenous Peoples", "Consultation records", "Legal review"], esdd_question: "Are Indigenous Peoples affected, and which national rights do they have?", studies: [SOC-IP, SOC-SEP], esia_sections: [ESIA-08, ESIA-09], cross_cutting: [X05], theme_override: T07, status: source-checked }
+          - { id: EP-P5-IP-02, ref: "Principle 5 (p. 14) - Indigenous Peoples", title: "Four cases that need FPIC", summary: "Consent (FPIC) under IFC PS7 is needed in four cases: impacts on customary land and resources, relocation, significant impacts on critical cultural heritage, and commercial use of cultural heritage.", evidence: ["FPIC agreement", "Record of negotiations"], esdd_question: "Does one of the four cases apply, and is the consent documented?", studies: [SOC-IP, SOC-CH], esia_sections: [ESIA-09, ESIA-10], theme_override: T07, status: source-checked }
+          - { id: EP-P5-IP-03, ref: "Principle 5 (p. 14) - Indigenous Peoples", title: "Independent check of the consent process", summary: "When one of these cases applies, an independent consultant compares the process and its result with national law and IFC PS7. This holds worldwide, also in Designated Countries.", evidence: ["Report of the independent consultant"], esdd_question: "Did an independent consultant confirm the process and the result?", studies: [SOC-IP], esia_sections: [ESIA-09], theme_override: T07, status: source-checked }
+          - { id: EP-P5-IP-04, ref: "Principle 5 (p. 15) - Indigenous Peoples", title: "If consent is unclear", summary: "If negotiations were in good faith and documented, but it is not clear that consent was reached, the bank decides with advice from the consultant. It can accept a justified deviation or ask for more action.", evidence: ["Decision of the bank", "Corrective actions"], esdd_question: "Is there doubt about the consent, and who decided what happens next?", studies: [SOC-IP], esia_sections: [ESIA-09], theme_override: T07, status: source-checked }
+          - { id: EP-P5-IP-05, ref: "Principle 5 (p. 14) - Indigenous Peoples", title: "Engagement led by the government", summary: "If the government runs the engagement, the client works with the agency as far as it allows, so that the result is consistent with IFC PS7.", evidence: ["Agreement with the agency", "Gap analysis"], esdd_question: "What did the government do, and which gaps does the client close?", studies: [SOC-IP, SOC-SEP], esia_sections: [ESIA-03, ESIA-09], cross_cutting: [X05], theme_override: T07, status: source-checked }
+  - id: EP-P6
+    code: P6
+    title: "Grievance Mechanism"
+    theme: T09
+    objective: "Receive and solve complaints from communities and workers."
+    applies_when: "Category A and, as appropriate, Category B projects."
+    categories:
+      - id: EP-P6-GRM
+        name: "Grievance mechanism"
+        requirements:
+          - { id: EP-P6-GRM-01, ref: "Principle 6 (p. 15) - Grievance mechanism", title: "Mechanisms for communities and workers", summary: "The client sets up mechanisms for communities and for workers as part of the ESMS. They are clear, fast, free of charge and suited to the culture, and nobody is punished for a complaint. Courts stay open to everyone.", evidence: ["Grievance procedures", "Case log"], esdd_question: "Do communities and workers each have a mechanism, and do they know it?", studies: [SOC-SEP, SOC-LAB], esia_sections: [ESIA-14], status: source-checked }
+  - id: EP-P7
+    code: P7
+    title: "Independent Review"
+    theme: T01
+    objective: "An independent consultant helps the bank check compliance."
+    applies_when: "Category A and, as appropriate, Category B projects."
+    categories:
+      - id: EP-P7-REV
+        name: "Independent review"
+        requirements:
+          - { id: EP-P7-REV-01, ref: "Principle 7 (p. 15) - Independent review", title: "Independent consultant", summary: "An independent consultant reviews the assessment, the plans, the system and the engagement records. The consultant proposes an action plan or comments on it, and points out justified deviations.", evidence: ["Independent review report", "Terms of reference"], esdd_question: "Is the review done, and does it cover every applicable Performance Standard?", studies: [], esia_sections: [ESIA-13, ESIA-15], status: source-checked }
+          - { id: EP-P7-REV-02, ref: "Principle 7 (p. 15); Exhibit I (p. 29) - Independent review", title: "Independence and expertise", summary: "The consultant has no direct tie to the client, is acceptable to the bank, and has experience with the risks of this type of project.", evidence: ["Statement of independence", "CVs"], esdd_question: "Did the consultant also write the ESIA?", studies: [], esia_sections: [ESIA-15], status: source-checked }
+          - { id: EP-P7-REV-03, ref: "Principle 7 (p. 16) - Independent review", title: "Review by another institution", summary: "For Category B, the bank can consider due diligence by a development bank or an OECD export credit agency when it decides whether a separate review is needed.", evidence: ["Due diligence report of the other lender"], esdd_question: "Is there a review by another lender that the banks can use?", studies: [], esia_sections: [ESIA-15], status: source-checked }
+  - id: EP-P8
+    code: P8
+    title: "Covenants"
+    theme: T01
+    objective: "Make the environmental and social commitments binding in the loan documents."
+    applies_when: "All projects; extra covenants for Category A and B."
+    categories:
+      - id: EP-P8-COV
+        name: "Covenants"
+        requirements:
+          - { id: EP-P8-COV-01, ref: "Principle 8 (p. 16) - Covenants", title: "Compliance with national law", summary: "For every category, including C, the client commits in the loan documents to follow national environmental and social law, including permits, in all material respects.", evidence: ["Loan agreement", "Compliance certificate"], esdd_question: "Does the loan agreement contain the covenant, also for Category C?", studies: [], esia_sections: [ESIA-03], cross_cutting: [X05], status: source-checked }
+          - { id: EP-P8-COV-02, ref: "Principle 8 (p. 16) - Covenants", title: "Plans, reports and decommissioning", summary: "For Category A and B, the client also commits to follow the ESMP and the action plan, to report at least once a year, and to decommission facilities under an agreed plan where this applies.", evidence: ["Loan agreement", "Annual reports", "Decommissioning plan"], esdd_question: "Are the plans, the yearly report and decommissioning all in the loan agreement?", studies: [], esia_sections: [ESIA-13, ESIA-15], status: source-checked }
+          - { id: EP-P8-COV-03, ref: "Principle 8 (p. 16) - Covenants", title: "If the client does not comply", summary: "The bank works with the client on corrections. If the problem remains after an agreed period, the bank can use its legal remedies, up to declaring a default.", evidence: ["Corrective action plan", "Letters from the bank"], esdd_question: "Which breaches are open, and when does the agreed period end?", studies: [], esia_sections: [ESIA-15], status: source-checked }
+  - id: EP-P9
+    code: P9
+    title: "Independent Monitoring and Reporting"
+    theme: T01
+    objective: "Check compliance during the life of the loan."
+    applies_when: "Category A and, as appropriate, Category B projects."
+    categories:
+      - id: EP-P9-MON
+        name: "Monitoring"
+        requirements:
+          - { id: EP-P9-MON-01, ref: "Principle 9 (p. 17) - Monitoring", title: "Independent monitoring", summary: "Independent monitoring runs from financial close for as long as the loan lasts. An independent consultant does it, or experienced external experts verify the client's own data.", evidence: ["Monitoring reports", "Contract of the consultant"], esdd_question: "Who monitors after financial close, and how often?", studies: [], esia_sections: [ESIA-15], status: source-checked }
+          - { id: EP-P9-MON-02, ref: "Principle 9 (p. 17) - Monitoring", title: "Governments and other lenders", summary: "For loans to governments, the bank can monitor with its own staff. Monitoring by a development bank or an OECD export credit agency can also be taken into account.", evidence: ["Monitoring agreement between lenders"], esdd_question: "Can lenders share one monitoring program?", studies: [], esia_sections: [ESIA-15], status: source-checked }
+  - id: EP-P10
+    code: P10
+    title: "Reporting and Transparency"
+    theme: T09
+    objective: "Make key information about the project and the bank public."
+    applies_when: "Category A and, as appropriate, Category B projects."
+    categories:
+      - id: EP-P10-REP
+        name: "Client and bank reporting"
+        requirements:
+          - { id: EP-P10-REP-01, ref: "Principle 10 (p. 18) - Client and bank reporting", title: "ESIA summary online", summary: "At least a summary of the ESIA is available online. It includes human rights and climate risks where relevant. Refinancing and acquisition finance are exempt.", evidence: ["Link to the ESIA summary"], esdd_question: "Is the summary online, with human rights and climate?", studies: [SOC-SEP], esia_sections: [ESIA-00, ESIA-09], cross_cutting: [X02], status: source-checked }
+          - { id: EP-P10-REP-02, ref: "Principle 10 (p. 18); Annex A (p. 21) - Client and bank reporting", title: "Yearly report on emissions", summary: "Projects above 100,000 tonnes of CO2e a year publish their Scope 1 and 2 emissions every year during operation. Banks encourage this from 25,000 tonnes. Calculations follow the GHG Protocol or a consistent national method.", evidence: ["Published emission report", "Calculation method"], esdd_question: "Who will calculate and publish emissions each year of operation?", studies: [ENV-GHG], esia_sections: [ESIA-12, ESIA-15], theme_override: T10, status: source-checked }
+          - { id: EP-P10-REP-03, ref: "Principle 10 (p. 18) - Client and bank reporting", title: "Sharing of biodiversity data", summary: "The bank encourages the client to share biodiversity data that is not commercially sensitive with GBIF and national databases. This is encouraged, not required.", evidence: ["Data set shared with GBIF", "Agreement on data use"], esdd_question: "Can the survey data be shared, and in which format was it collected?", studies: [BIO-BASE], esia_sections: [ESIA-07], theme_override: T06, status: source-checked }
+          - { id: EP-P10-REP-04, ref: "Principle 10 (p. 18); Annex B (p. 24) - Client and bank reporting", title: "Reporting by the bank", summary: "Each bank publishes its transactions and practice once a year. Names of project finance deals are published with the consent of the client.", evidence: ["Consent of the client", "Annual report of the bank"], esdd_question: "Did the client agree that the project name is published?", studies: [], esia_sections: [ESIA-09], status: source-checked }

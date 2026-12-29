@@ -61,9 +61,10 @@ Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah require
 2. Buat `data/standards/<id>.yml` dengan `framework: <id>`.
 3. Isi kolom `<id>` di setiap tema pada `themes.yml` (`map`, dan `partial` bila perlu).
 4. Tambah `typical_category.<id>` di project type yang relevan.
-5. Tambah aturan `<id>` di setiap topik `exclusions.yml` beserta sumbernya, dan aturan disclosure di `esia.yml`.
+5. Tambah aturan `<id>` di setiap topik `exclusions.yml` beserta sumbernya (atau catatan di `no_list` bila lembaga itu tidak punya daftar larangan), dan aturan disclosure di `esia.yml`.
 6. Tautkan requirement berlensa `X04` di `ehs.yml`.
-7. `python3 scripts/validate.py` harus lolos.
+7. Bila lembaga itu memakai standar lembaga lain, isi `applies_also` dan `applies_also_note` di `frameworks.yml`, lalu petakan temanya ke standar tersebut (contoh: EP4 ke IFC PS).
+8. `python3 scripts/validate.py` harus lolos.
 
 Applicability, studi, ESIA, dan scoping otomatis ikut bekerja karena semuanya lewat tema.
 

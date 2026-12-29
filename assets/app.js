@@ -129,6 +129,7 @@
       if (!UI.fw.has(f.id)) continue;
       const stds = D.standards[f.id] || [];
       out.push(`<div class="panel"><h3 style="margin-top:0">${esc(f.institution)} — ${esc(f.name)} (${esc(f.edition)}) ${badge(f.status)}</h3><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source ↗</a></p>`);
+      if (f.applies_also) out.push(`<div class="warn">${esc(f.applies_also_note)}${UI.fw.has(f.applies_also) ? '' : ` <button type="button" data-also="${esc(f.applies_also)}">Show ${esc(fwShort(f.applies_also))}</button>`}</div>`);
       for (const s of stds) {
         const cats = (s.categories || []).map(c => {
           const reqs = (c.requirements || []).map(r => ({ ...r, theme: r.theme_override || s.theme, status: r.status })).filter(r => reqMatches(r));
@@ -144,7 +145,7 @@
       }
       out.push('</div>');
     }
-    $('#catList').onclick = e => { if (e.target.id === 'showScreen') { UI.lvl = 'CLS'; views.catalogue(); } };
+    $('#catList').onclick = e => { if (e.target.id === 'showScreen') { UI.lvl = 'CLS'; views.catalogue(); } if (e.target.dataset.also) { UI.fw.add(e.target.dataset.also); views.catalogue(); } };
     $('#catList').innerHTML = UI.fw.size ? out.join('') : '<p class="empty">Select at least one framework.</p>';
   }
 
@@ -155,7 +156,7 @@
     const rows = D.frameworks.frameworks.filter(f => UI.fw.has(f.id)).map(f => {
       const reqs = IDX.reqs.filter(r => r.framework === f.id && reqMatches(r, true));
       const empty = D.standards[f.id].filter(s => levelOk(s.theme) && (!UI.theme || s.theme === UI.theme)).flatMap(s => s.categories || []).filter(c => !c.requirements?.length).length;
-      return `<tr><td>${esc(fwShort(f.id))} ${esc(f.edition)}</td>${p ? `<td>${esc(p.typical_category[f.id] || '—')}</td>` : ''}${shown.map(l => `<td>${reqs.filter(r => levelOf(r.theme) === l).length}</td>`).join('')}<td>${empty || '—'}</td></tr>`;
+      return `<tr><td>${esc(fwShort(f.id))} ${esc(f.edition)}${f.applies_also ? ` <span class="kv">plus ${esc(fwShort(f.applies_also))}</span>` : ''}</td>${p ? `<td>${esc(p.typical_category[f.id] || '—')}</td>` : ''}${shown.map(l => `<td>${reqs.filter(r => levelOf(r.theme) === l).length}</td>`).join('')}<td>${empty || '—'}</td></tr>`;
     });
     return `<div class="panel" id="sectorPanel"><h3 style="margin-top:0">${esc(p ? p.name : UI.sector)}</h3>
       <p class="kv">${p ? `Sector: ${esc(p.sector)} · <a href="#scoping/${p.id}">Studies, timeline and document list</a>` : `Project types: ${pts.map(x => `<a href="#catalogue/${x.id}">${esc(x.name)}</a>`).join(' · ')}`}</p>
@@ -201,7 +202,7 @@
     else if (focusDoc?.project_types && UI.ehsPt && !focusDoc.project_types.includes(UI.ehsPt)) UI.ehsPt = '';
     const themes = D.themes.themes.filter(t => secs.some(s => s.themes.includes(t.id)));
     const pts = D.projectTypes.project_types, sectors = [...new Set(pts.map(p => p.sector))];
-    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB and AIIB refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
+    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB, AIIB and the Equator Principles refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
       <div class="grid g2"><aside class="panel filters">
         <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
@@ -263,12 +264,14 @@
   const excSource = id => D.exclusions.sources.find(s => s.id === id);
   const excRef = r => { const s = excSource(r.src); return s ? ` <a class="kv" href="${esc(s.url)}${r.p ? `#page=${r.p}` : ''}" target="_blank" rel="noopener" title="${esc(s.name)}">${r.p ? `p. ${r.p}` : 'source'} ↗</a>` : ''; };
   const excBadge = r => `<span class="badge x-${esc(r.s)}">${esc(D.exclusions.statuses[r.s])}</span>`;
+  const excFws = ids => ids.filter(f => !D.exclusions.no_list?.[f]);
+  const excNoList = ids => ids.map(f => D.exclusions.no_list?.[f]).filter(Boolean);
   const excTable = (topics, fwIds) => `<div class="scroll"><table class="exc"><thead><tr><th>Activity</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${[...new Set(topics.map(t => t.group))].map(g => `<tr><th colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${topics.filter(t => t.group === g).map(t => `<tr id="${esc(t.id)}"><td><b>${esc(t.name)}</b></td>${fwIds.map(f => `<td>${t.rules[f].map(r => `<div class="exc-r">${excBadge(r)} ${esc(r.t)}${excRef(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
 
   views.exclusions = arg => {
-    const X = D.exclusions, pt = IDX.pt[arg] ? arg : '', fws = D.frameworks.frameworks.map(f => f.id), topics = excTopics(pt);
+    const X = D.exclusions, pt = IDX.pt[arg] ? arg : '', all = D.frameworks.frameworks.map(f => f.id), fws = excFws(all), topics = excTopics(pt);
     $('#view').innerHTML = `<h2>Exclusions</h2><p class="lead">What each lender does not finance. Check this first: an excluded activity stops the project before any standard applies.</p>
-      <div class="warn"><ul class="tight">${X.caveats.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+      <div class="warn"><ul class="tight">${[...X.caveats, ...excNoList(all)].map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
       <div class="panel filters"><label for="xPt" style="margin-top:0">Project type</label><select id="xPt" style="max-width:420px"><option value="">All activities</option>${D.projectTypes.project_types.map(p => `<option value="${esc(p.id)}" ${p.id === pt ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         ${pt ? `<p class="kv">${topics.length} of ${X.topics.length} activities to check first for this project type. The selection was made for this catalogue; the full list always applies.</p>` : ''}</div>
       <div class="panel">${excTable(topics, fws)}</div>
@@ -463,7 +466,7 @@
       ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}
       ${fwIds.includes('aiib-esf-2024') && fwIds.length > 1 ? '<div class="warn">AIIB can apply the policy of a cofinancing development bank instead of its own ESF. Ask AIIB which policy governs the project. The AIIB disclosure rules apply in both cases.</div>' : ''}</div>`);
     const exc = excTopics(p.id);
-    if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4 style="margin-top:0">Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excTable(exc, fwIds)}</div>`);
+    if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4 style="margin-top:0">Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excNoList(fwIds).map(x => `<p>${esc(x)}</p>`).join('')}${excFws(fwIds).length ? excTable(exc, excFws(fwIds)) : ''}</div>`);
     out.push(`<div class="panel"><h4 style="margin-top:0">Applicable standards</h4><div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><td>${themeTag(t.id)}</td><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
     out.push(`<div class="grid g3">
       <div class="panel"><h4 style="margin-top:0">Studies — ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
@@ -481,7 +484,8 @@
     md.push(`# Scope of Work — ${name}`, '', `> **${SCOPE_NOTE}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
     if (fwIds.length) {
       md.push('## Exclusions to check first', '', `_Paraphrased from the lender sources, last checked ${D.exclusions.last_checked}. "Not listed" does not mean that the lender will finance it._`, '');
-      exc.forEach(t => { md.push(`- **${t.name}**`); fwIds.forEach(f => t.rules[f].forEach(r => md.push(`  - ${fwShort(f)}: ${D.exclusions.statuses[r.s]}. ${r.t}${r.src ? ` (${excSource(r.src).name}${r.p ? `, p. ${r.p}` : ''})` : ''}`))); });
+      excNoList(fwIds).forEach(x => md.push(`- ${x}`));
+      if (excFws(fwIds).length) exc.forEach(t => { md.push(`- **${t.name}**`); excFws(fwIds).forEach(f => t.rules[f].forEach(r => md.push(`  - ${fwShort(f)}: ${D.exclusions.statuses[r.s]}. ${r.t}${r.src ? ` (${excSource(r.src).name}${r.p ? `, p. ${r.p}` : ''})` : ''}`))); });
       md.push('');
     }
     md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);

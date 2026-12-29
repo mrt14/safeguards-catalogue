@@ -135,6 +135,37 @@ frameworks:
         - { code: C, meaning: "Minimal or no adverse impacts" }
         - { code: FI, meaning: "Funds go through a financial intermediary that decides on their use" }
 
+  - id: ep4-2020
+    institution: Equator Principles
+    short: EP4
+    name: Fourth version, EP4
+    edition: "2020"
+    approved: "2019-11"
+    effective: "2020-10-01"
+    status: in-force
+    status_note: >-
+      Used by banks, not by one lender. Text of July 2020, mandatory for signatory banks from 1 October 2020;
+      the official website shows no newer version (checked 29 December 2026). Each bank adds its own policy.
+    applies_also: ifc-ps-2012
+    applies_also_note: >-
+      EP4 has no technical standards of its own. Outside Designated Countries, so also in Indonesia, projects must
+      meet the IFC Performance Standards and the WBG EHS Guidelines. Read the IFC PS items together with these.
+    url: https://equator-principles.com/app/uploads/The-Equator-Principles_EP4_July2020.pdf
+    standards_file: data/standards/ep4-2020.yml
+    companion_docs:
+      - IFC Performance Standards (2012) and WBG EHS Guidelines
+      - EP4 Implementation Note (September 2020)
+      - Guidance Note on Climate Change Risk Assessment (May 2023)
+      - Guidance Note on Human Rights Assessment (September 2020)
+      - Guidance Note on evaluating projects with affected Indigenous Peoples (September 2020)
+    used_by: [Signatory banks and export credit agencies]
+    categorization:
+      basis: Size of the potential risks and impacts, based on the IFC process
+      levels:
+        - { code: A, meaning: "Potential significant adverse impacts that are diverse, irreversible or unprecedented" }
+        - { code: B, meaning: "Potential limited impacts, few and mostly site-specific and reversible; higher-risk B is treated much like A" }
+        - { code: C, meaning: "Minimal or no adverse impacts" }
+
 # Link to the separate national regulation catalogue (shared theme ids T01-T11, ESIA-nn).
 # Leave url empty until it is published; the UI hides the link when empty.
 links:
@@ -142,6 +173,5 @@ links:
 
 # Planned (not yet catalogued) - keep as backlog so the UI can show "coming soon"
 planned:
-  - { id: ep4-2020, institution: Equator Principles, note: "Largely inherits IFC PS + EHS Guidelines; adds EP-specific reporting, climate (TCFD), human rights" }
   - { id: jica-gl-2022, institution: JICA, note: "JICA Guidelines for Environmental and Social Considerations" }
   - { id: ebrd-esp-2024, institution: EBRD, note: "Environmental and Social Policy, PR1-PR10" }

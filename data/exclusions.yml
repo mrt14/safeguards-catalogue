@@ -3,6 +3,9 @@
 # project_types = where the topic is worth checking first (choice of this catalogue).
 # See docs/DATA_MODEL.md.
 last_checked: "2026-12-29"
+# Frameworks without rules of their own. They get this note instead of a column.
+no_list:
+  ep4-2020: "The Equator Principles have no exclusion list. Each bank uses its own list and sector policies, for example on coal, so ask every bank in the loan."
 caveats:
   - "IFC, ADB and AIIB have an exclusion list. The World Bank has no such list for investment projects, so ask the project team and read the legal agreement."
   - "The IFC list does not name coal, oil or gas; those rules are in energy policies. ADB has them in both. AIIB lists coal, and has its oil, gas and nuclear rules in its energy strategy. Energy policies change more often than the standards. Upstream gas is still under debate at the World Bank Group."

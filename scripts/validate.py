@@ -158,6 +158,9 @@ for x in sorted(x04_ids - ehs_linked): warnings.append(f"{x}: tagged X04 but not
 # Exclusions: every topic has a sourced rule for every framework
 exc = load("data/exclusions.yml")
 src = {s["id"]: s for s in exc.get("sources", [])}
+no_list = exc.get("no_list") or {}
+for f in no_list:
+    if f not in fw_ids: errors.append(f"no_list: unknown framework {f}")
 dupes("exclusion source", [s["id"] for s in exc.get("sources", [])])
 dupes("exclusion topic", [t["id"] for t in exc.get("topics", [])])
 for s in src.values():
@@ -167,7 +170,7 @@ for t in exc.get("topics", []):
     if t["project_types"] != "all":
         for x in t["project_types"]:
             if x not in pt_ids: errors.append(f"{t['id']}: unknown project type {x}")
-    if set(t["rules"]) != set(fw_ids): errors.append(f"{t['id']}: needs a rule for every framework")
+    if set(t["rules"]) != set(fw_ids) - set(no_list): errors.append(f"{t['id']}: needs a rule for every framework that is not in no_list")
     for f, rules in t["rules"].items():
         for r in rules:
             if r["s"] not in exc["statuses"]: errors.append(f"{t['id']} {f}: unknown status {r['s']}")
