@@ -170,6 +170,15 @@ project_types:
     red_flags: [Ponds dug in mangroves, "Fishers not counted as economically displaced", Banned antibiotics found in exports]
     studies: { core: [BIO-HAB, BIO-AQ, ENV-WQ, SOC-SIA, SOC-SEP, SOC-LAB], conditional: [ENV-MARINE, ENV-SOIL, ENV-HYD, BIO-CHA, SOC-LRP, SOC-LAGAP, SOC-IP, ENV-CCRA] }
 
+  - id: PT-FOREST
+    name: Forestry and timber plantations
+    sector: Agribusiness
+    applicability: { T01: C, T02: C, T03: L, T04: L, T05: L, T06: C, T07: C, T08: L, T09: C, T10: C, T11: N }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    key_risks: [Conversion of natural forest, "Customary forest and Indigenous Peoples", "Concessions that overlap with villages", Peat drainage and fire, "Illegal logging along new roads", Fatal accidents in logging, "Contractors and seasonal labor in remote camps"]
+    red_flags: [Logging in primary or old-growth forest, New planting on peat, "No certificate and no dated plan to get one", Concession disputed by communities]
+    studies: { core: [BIO-HCV, BIO-HAB, BIO-BASE, SOC-SIA, SOC-LAGAP, SOC-IP, SOC-LAB, SOC-SEP, ENV-GHG], conditional: [BIO-CHA, SOC-CH, SOC-LRP, SOC-SEC, ENV-HYD, ENV-SOIL, ENV-WQ, ENV-TRAFFIC, ENV-CIA] }
+
   - id: PT-MFG
     name: Manufacturing / industrial (brownfield)
     sector: Manufacturing
