@@ -541,13 +541,13 @@
         <label for="sName">Project name (optional)</label><input type="text" id="sName" placeholder="e.g. 100 MWp Solar PV, NTB">
         <label for="sBg">Project background (optional)</label><textarea id="sBg" rows="5" aria-describedby="sBgHint" placeholder="Owner, location, capacity, status of permits and works, lender timetable">${esc(UI.bg || '')}</textarea>
         <p class="kv" id="sBgHint">Stays in your browser and is cleared when you reload the page.</p>
-        <div style="margin-top:14px"><button id="sCopy">Copy markdown</button></div>
       </aside><section id="sOut"></section></div>`;
     $('#sBg').addEventListener('input', e => { UI.bg = e.target.value; renderScope(); });
     ['sPt', 'sAs', 'sS', 'sName'].forEach(i => $('#' + i).addEventListener('input', renderScope));
     $('#sFw').onclick = e => { if (e.target.dataset.fw) renderScope(); };
     $('.which').onclick = e => { const id = e.target.dataset.as; if (!id) return; $('#sAs').value = id; renderScope(); $('#sAs').focus(); };
-    $('#sCopy').onclick = () => { navigator.clipboard?.writeText(window.__scopeMd || '').then(() => { $('#sCopy').textContent = 'Copied'; setTimeout(() => ($('#sCopy').textContent = 'Copy markdown'), 1500); }); };
+    // The button is redrawn with the summary card, so the click is handled on the container.
+    $('#sOut').onclick = e => { const b = e.target.closest('#sCopy'); if (b) navigator.clipboard?.writeText(window.__scopeMd || '').then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy markdown'), 1500); }); };
     renderScope();
   };
 
@@ -633,7 +633,7 @@
     const span = timeline.min ? `${timeline.min}–${timeline.max} weeks` : 'Not estimated';
     const out = [];
     out.push(`<div class="warn"><b>${esc(SCOPE_NOTE)}</b></div>`);
-    out.push(`<div class="panel"><h3>${esc(name)} — ${esc(as.name)}</h3><p><span class="tag">Sector: ${esc(p.sector)}</span> <span class="tag">Project type: ${esc(p.name)}</span></p>${bg ? `<p class="bg">${esc(bg)}</p>` : ''}<p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'}<br>Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
+    out.push(`<div class="panel"><div class="scopehead"><h3>${esc(name)} — ${esc(as.name)}</h3><button type="button" id="sCopy">Copy markdown</button></div><p><span class="tag">Sector: ${esc(p.sector)}</span> <span class="tag">Project type: ${esc(p.name)}</span></p>${bg ? `<p class="bg">${esc(bg)}</p>` : ''}<p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'}<br>Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
       ${warnings.map(w => `<div class="warn">${esc(w.text)}${w.national ? natLink(' ') : ''}</div>`).join('')}</div>`);
     const exc = excTopics(p.id);
     if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4>Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excNoList(fwIds).map(x => `<p>${esc(x)}</p>`).join('')}${excFws(fwIds).length ? excTable(exc, excFws(fwIds)) : ''}</div>`);

@@ -212,3 +212,5 @@ textarea{width:100%;padding:8px 10px;border:1px solid #7b868f;border-radius:6px;
   .doc .ref b,.doc .ref span{display:inline;margin-right:8px}
   .doc .req dl{grid-template-columns:minmax(0,1fr)}
 }
+.scopehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.scopehead h3{margin:0}
