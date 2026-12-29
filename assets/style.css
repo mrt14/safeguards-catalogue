@@ -188,3 +188,7 @@ a.tag{min-height:24px;line-height:22px}
 .work h4{margin:0;font-size:15px}
 .work p{margin:2px 0 6px}
 .work dl{margin:0} .work dt{color:var(--muted);font-size:13px;margin-top:6px} .work dd{margin:0}
+textarea{width:100%;padding:8px 10px;border:1px solid #7b868f;border-radius:6px;font:inherit;background:#fff;resize:vertical}
+.filters p#sBgHint{margin:4px 0 0}
+.bg{white-space:pre-line;overflow-wrap:anywhere;margin:8px 0}
+@media (max-width:860px){textarea{font-size:16px}}
