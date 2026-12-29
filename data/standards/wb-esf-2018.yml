@@ -12,7 +12,7 @@ standards:
       - id: WB-ESS1-ESCP
         name: Environmental and Social Commitment Plan (ESCP)
         requirements:
-          - { id: WB-ESS1-ESCP-01, ref: "ESS1 - ESCP", title: Legally binding ESCP, summary: "Material measures and actions, with timing, are set out in an ESCP that forms part of the legal agreement; changes require Bank agreement.", evidence: [Signed ESCP, ESCP progress reports], esdd_question: "Which ESCP actions are overdue, and what is their status?", studies: [], esia_sections: [ESIA-13], status: draft }
+          - { id: WB-ESS1-ESCP-01, ref: "ESS1 paras. 36-44; Annex 2 - ESCP", title: Legally binding ESCP, summary: "Material measures and actions, each with a completion date, are set out in an ESCP that is agreed with the Bank and forms part of the legal agreement. Changes to the ESCP require Bank approval, and the updated ESCP is disclosed.", evidence: [Signed ESCP, ESCP progress reports], esdd_question: "Which ESCP actions are overdue, and what is their status?", studies: [], esia_sections: [ESIA-13], status: draft }
       - { id: WB-ESS1-ASSESS, name: E&S assessment and instruments (ESIA, ESMF, ESMP, SESA, ESA audit), requirements: [] }
       - { id: WB-ESS1-BFW, name: Use of Borrower framework, requirements: [] }
       - { id: WB-ESS1-MON, name: Monitoring and reporting, requirements: [] }
@@ -23,7 +23,7 @@ standards:
     objective: Promote safety and health at work, fair treatment, protection of vulnerable workers, and prevention of forced and child labor.
     applies_when: Direct, contracted, community and primary supply workers.
     categories:
-      - { id: WB-ESS2-LMP, name: Labor Management Procedures (LMP), requirements: [{ id: WB-ESS2-LMP-01, ref: "ESS2 - Labor management procedures", title: Written LMP, summary: "Borrower develops and implements written labor management procedures covering the worker categories in the project.", evidence: [LMP], esdd_question: "Is an LMP in place and applied to contractors?", studies: [SOC-LAB], esia_sections: [ESIA-13], status: draft }] }
+      - { id: WB-ESS2-LMP, name: Labor Management Procedures (LMP), requirements: [{ id: WB-ESS2-LMP-01, ref: "ESS2 para. 9 (contractors: paras. 31-33) - Labor management procedures", title: Written LMP, summary: "Borrower develops and implements written labor management procedures showing how ESS2 and national law apply to each category of project worker and how third parties must manage their workers.", evidence: [LMP], esdd_question: "Is an LMP in place and applied to contractors?", studies: [SOC-LAB], esia_sections: [ESIA-13], status: draft }] }
       - { id: WB-ESS2-OHS, name: Occupational health and safety, requirements: [] }
       - { id: WB-ESS2-COMM, name: Community workers, requirements: [] }
       - { id: WB-ESS2-SUP, name: Primary supply workers, requirements: [] }

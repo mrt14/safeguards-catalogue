@@ -22,18 +22,18 @@ standards:
         name: Environmental and Social Management System (ESMS)
         requirements:
           - id: IFC-PS1-ESMS-01
-            ref: "PS1 - Policy"
-            title: E&S policy
-            summary: Client defines an E&S policy stating objectives and principles, endorsed by senior management and communicated across the organization.
+            ref: "PS1 para. 6 - Policy"
+            title: "E&S policy"
+            summary: "Client establishes an overarching policy with the E&S objectives and principles that guide the project. It commits to applicable law, is consistent with the Performance Standards, names who is responsible for conformance and execution, and is communicated to all levels of the organization."
             evidence: [Signed E&S / HSE policy, Board or management approval record]
-            esdd_question: Is there a corporate E&S policy covering the project, and does it commit to the applicable lender standards?
+            esdd_question: "Is there a policy that covers this project (not only a general corporate one), commits to national law and the Performance Standards, and names who is responsible?"
             studies: []
             esia_sections: []
             status: draft
           - id: IFC-PS1-ESMS-02
-            ref: "PS1 - Identification of risks and impacts"
+            ref: "PS1 paras. 7-12 - Identification of risks and impacts"
             title: Risk and impact identification (incl. area of influence)
-            summary: A process to identify E&S risks and impacts covering the project area of influence, associated facilities, cumulative impacts and primary supply chain, proportionate to the risk.
+            summary: "A process to identify E&S risks and impacts, proportionate to the project and based on recent baseline data. It covers the area of influence, associated facilities, cumulative impacts, GHG and climate risks, and disadvantaged or vulnerable groups. Primary supply chain risks are included where the client can reasonably exercise control."
             evidence: [ESIA or E&S risk assessment, AoI map, associated facilities list]
             esdd_question: Does the assessment cover the full area of influence, associated facilities and cumulative impacts?
             studies: [ENV-CIA]
@@ -41,7 +41,7 @@ standards:
             cross_cutting: [X06]
             status: draft
           - id: IFC-PS1-ESMS-03
-            ref: "PS1 - Management programs"
+            ref: "PS1 paras. 13-16 - Management programs"
             title: Management programs and mitigation hierarchy
             summary: Mitigation and performance measures that apply the mitigation hierarchy, documented in management plans with actions, responsibilities, timelines and budgets.
             evidence: [ESMP / ESMMP, Sub-plans, ESAP]
@@ -50,16 +50,16 @@ standards:
             esia_sections: [ESIA-13]
             status: draft
           - id: IFC-PS1-ESMS-04
-            ref: "PS1 - Organizational capacity and competency"
+            ref: "PS1 paras. 17-19 (contractors: para. 14) - Organizational capacity and competency"
             title: Organizational capacity and competency
-            summary: Defined E&S roles, reporting lines, competent staff and contractor management sufficient to implement the ESMS.
+            summary: "An organizational structure with defined E&S roles, responsibilities and authority, designated personnel, management sponsorship and sufficient resources. Responsible staff have the knowledge and experience to implement the ESMS. Management programs may extend to contractors under the client's control or influence."
             evidence: [Organogram, E&S staff CVs, Contractor E&S requirements in contracts]
             esdd_question: Who is accountable for E&S at site and at corporate level, and are contractors bound by E&S requirements?
             studies: []
             esia_sections: [ESIA-15]
             status: draft
           - id: IFC-PS1-ESMS-05
-            ref: "PS1 - Emergency preparedness and response"
+            ref: "PS1 paras. 20-21 - Emergency preparedness and response"
             title: Emergency preparedness and response
             summary: Emergency response arrangements proportionate to the hazards, coordinated with local authorities and affected communities where relevant.
             evidence: [Emergency Response Plan, Drill records]
@@ -68,9 +68,9 @@ standards:
             esia_sections: [ESIA-13]
             status: draft
           - id: IFC-PS1-ESMS-06
-            ref: "PS1 - Monitoring and review"
+            ref: "PS1 paras. 22-24 - Monitoring and review"
             title: Monitoring, review and reporting
-            summary: Procedures to monitor ESMS performance and compliance, with periodic management review and, for higher-risk projects, external experts.
+            summary: "Procedures to monitor the effectiveness of the management program and legal compliance, with corrective actions and periodic performance reviews by senior management. For projects with significant impacts, external experts verify the monitoring information."
             evidence: [Monitoring reports, Audit reports, Management review minutes]
             esdd_question: Is monitoring data available, and does it show compliance with applicable limits?
             studies: []
@@ -80,7 +80,7 @@ standards:
         name: Stakeholder engagement
         requirements:
           - id: IFC-PS1-SE-01
-            ref: "PS1 - Stakeholder analysis and engagement planning"
+            ref: "PS1 paras. 26-28 - Stakeholder analysis and engagement planning"
             title: Stakeholder analysis and engagement plan
             summary: Identify stakeholders (incl. vulnerable groups) and plan engagement proportionate to risk, documented in a stakeholder engagement plan.
             evidence: [Stakeholder map, SEP]
@@ -90,7 +90,7 @@ standards:
             theme_override: T09
             status: draft
           - id: IFC-PS1-SE-02
-            ref: "PS1 - Consultation / Informed Consultation and Participation"
+            ref: "PS1 paras. 30-31 - Consultation / Informed Consultation and Participation"
             title: Consultation and ICP
             summary: Meaningful consultation with affected communities; for projects with potentially significant adverse impacts, an Informed Consultation and Participation (ICP) process.
             evidence: [Consultation records, Attendance lists, Issues-and-responses log]
@@ -100,11 +100,11 @@ standards:
             theme_override: T09
             status: draft
           - id: IFC-PS1-SE-03
-            ref: "PS1 - External communications and grievance mechanisms"
+            ref: "PS1 para. 35 - Grievance mechanism for Affected Communities"
             title: Grievance mechanism for affected communities
-            summary: An accessible, culturally appropriate grievance mechanism for affected communities, scaled to risk, with records of grievances and resolution.
+            summary: "A grievance mechanism for affected communities, scaled to project risks. It resolves concerns promptly, is culturally appropriate and accessible, is free of cost and retribution, and does not block access to judicial or administrative remedies. Communities are told about it during engagement."
             evidence: [Grievance procedure, Grievance log]
-            esdd_question: Is there a functioning community grievance mechanism, and what do the logs show?
+            esdd_question: "Is there a functioning community grievance mechanism, free of cost and retribution, and what do the logs show?"
             studies: []
             esia_sections: [ESIA-14]
             theme_override: T09
@@ -125,9 +125,9 @@ standards:
         name: Supply chain
         requirements:
           - id: IFC-PS2-SC-01
-            ref: "PS2 - Supply chain"
+            ref: "PS2 paras. 27-29 - Supply chain"
             title: Child and forced labor risk in primary supply chain
-            summary: Where there is a high risk of child or forced labor in the primary supply chain, the client identifies those risks and takes steps to remedy them, shifting suppliers over time if needed.
+            summary: "Where there is a high risk of child or forced labor in the primary supply chain, the client identifies the risk, remedies any cases found and monitors the chain on an ongoing basis. Where there is a high risk of significant safety issues for supply chain workers, suppliers must act to prevent or correct life-threatening situations. Where remedy is not possible, the client shifts to compliant suppliers over time."
             evidence: [Supply chain risk screening, Supplier code of conduct, Traceability documentation]
             esdd_question: Has the client screened primary suppliers (e.g. solar polysilicon, palm FFB, nickel ore) for forced or child labor risk?
             studies: [SOC-LAB]
@@ -146,11 +146,11 @@ standards:
         name: Resource efficiency (GHG, water)
         requirements:
           - id: IFC-PS3-RE-01
-            ref: "PS3 - Greenhouse gases"
-            title: GHG quantification
-            summary: For projects expected to emit more than 25,000 tCO2e per year, quantify scope 1 and scope 2 emissions annually; consider options to reduce emissions.
+            ref: "PS3 paras. 7-8 - Greenhouse gases"
+            title: "GHG reduction options and quantification"
+            summary: "All projects consider alternatives and implement technically and financially feasible, cost-effective options to reduce GHG emissions in design and operation. Projects that produce or are expected to produce more than 25,000 tCO2e per year also quantify, every year, direct emissions and indirect emissions from off-site energy used."
             evidence: [GHG inventory, Calculation methodology]
-            esdd_question: Do expected emissions exceed 25,000 tCO2e/yr, and is there an annual inventory?
+            esdd_question: "Were GHG reduction options assessed? Do current or expected emissions exceed 25,000 tCO2e/yr and, if so, is there an annual inventory?"
             studies: [ENV-GHG]
             esia_sections: [ESIA-12]
             theme_override: T10
@@ -178,21 +178,21 @@ standards:
         name: General (design, compensation, engagement, grievance, planning)
         requirements:
           - id: IFC-PS5-GEN-01
-            ref: "PS5 - Compensation and benefits for displaced persons"
+            ref: "PS5 paras. 9, 27-28 - Compensation and benefits for displaced persons"
             title: Compensation at full replacement cost
-            summary: Displaced persons receive compensation for loss of assets at full replacement cost, plus other assistance; land-based compensation is preferred where livelihoods are land-based.
+            summary: "Displaced persons receive compensation for lost assets at full replacement cost, plus assistance to improve or restore living standards or livelihoods. Land-based compensation is offered, where feasible, when livelihoods are land-based or land is collectively owned. The client takes possession only after compensation has been made available. Occupants without a recognizable claim to land are compensated for assets other than land."
             evidence: [Valuation methodology, Compensation records, Payment receipts]
-            esdd_question: Did compensation reach full replacement cost, or is a top-up required to close the gap with national valuation?
+            esdd_question: "Did compensation reach full replacement cost, or is a top-up needed? Was it available before the land was taken, and were occupants without title covered?"
             studies: [SOC-LARP, SOC-LAGAP]
             esia_sections: [ESIA-08]
             cross_cutting: [X05]
             status: draft
           - id: IFC-PS5-GEN-02
-            ref: "PS5 - Resettlement and livelihood restoration planning"
+            ref: "PS5 paras. 12, 14, 19, 25 - Resettlement and livelihood restoration planning"
             title: Census, cut-off date and RAP/LRP
-            summary: A census establishes eligibility and a cut-off date; a Resettlement Action Plan and/or Livelihood Restoration Plan sets out entitlements, budget and monitoring.
+            summary: "A census identifies displaced persons and eligibility. A documented and disseminated cut-off date applies; the client sets it where there is no government procedure. Physical displacement requires a Resettlement Action Plan, whatever the number of people. Economic displacement only requires a Livelihood Restoration Plan. Implementation is monitored."
             evidence: [Census and asset inventory, Cut-off notice, RAP / LRP]
-            esdd_question: Was a census done and a cut-off date publicly communicated before acquisition?
+            esdd_question: "Was a census done and the cut-off date publicized before acquisition, and is the plan type (RAP or LRP) right for the displacement?"
             studies: [SOC-LARP, SOC-LRP]
             esia_sections: [ESIA-08, ESIA-13]
             status: draft
@@ -201,9 +201,9 @@ standards:
         name: Private sector responsibilities under government-managed resettlement
         requirements:
           - id: IFC-PS5-GOV-01
-            ref: "PS5 - Private sector responsibilities under government-managed resettlement"
+            ref: "PS5 paras. 30-32 - Private sector responsibilities under government-managed resettlement"
             title: Supplemental action where government acquires land
-            summary: Where government is responsible for land acquisition, the client collaborates to achieve outcomes consistent with PS5 and prepares a supplemental plan to fill gaps.
+            summary: "Where government is responsible for land acquisition and resettlement, the client collaborates, as far as the agency permits, to reach outcomes consistent with PS5. If government measures fall short, the client prepares a Supplemental Resettlement Plan (physical displacement) or an E&S Action Plan (economic displacement only)."
             evidence: [Government land acquisition documents, Gap analysis, Supplemental RAP]
             esdd_question: Was land acquired by government under national expropriation law, and has the gap to PS5 been assessed?
             studies: [SOC-LAGAP]
@@ -222,29 +222,29 @@ standards:
         name: Protection and conservation of biodiversity (habitats)
         requirements:
           - id: IFC-PS6-HAB-01
-            ref: "PS6 - Natural habitat"
+            ref: "PS6 paras. 13-15 - Natural habitat"
             title: No significant conversion of natural habitat unless conditions are met
-            summary: Significant conversion or degradation of natural habitat is avoided unless no viable alternatives exist, consultation has occurred, and mitigation achieves no net loss where feasible.
+            summary: "No significant conversion or degradation of natural habitat unless there is no viable alternative in the region on modified habitat, stakeholder views have been established through consultation, and impacts are mitigated under the mitigation hierarchy. Mitigation is designed to achieve no net loss where feasible."
             evidence: [Habitat map, Alternatives analysis, Mitigation / offset plan]
             esdd_question: How many hectares of natural habitat are affected, and is no net loss demonstrated?
             studies: [BIO-HAB, BIO-BAP]
             esia_sections: [ESIA-07]
             status: draft
           - id: IFC-PS6-HAB-02
-            ref: "PS6 - Critical habitat"
+            ref: "PS6 paras. 16-19 - Critical habitat"
             title: Critical habitat requirements (net gain)
-            summary: Activities in critical habitat are allowed only if specific conditions are met, including no measurable adverse impact on the values for which it was designated, and net gains for those values; a Biodiversity Action Plan is expected.
+            summary: "No project activities in critical habitat unless all are demonstrated: no viable alternative in the region outside critical habitat; no measurable adverse impact on the biodiversity values for which it was designated; no net reduction in Critically Endangered or Endangered species populations; and a long-term biodiversity monitoring program. The mitigation strategy is set out in a Biodiversity Action Plan designed to achieve net gains."
             evidence: [Critical Habitat Assessment, BAP, Long-term biodiversity monitoring program]
-            esdd_question: Has a Critical Habitat Assessment been done against PS6 criteria, and if CH is triggered, is net gain credibly designed?
+            esdd_question: "Has a Critical Habitat Assessment been done against PS6 criteria? If triggered, are all four conditions demonstrated and is net gain credibly designed?"
             studies: [BIO-CHA, BIO-BAP, BIO-BASE]
             esia_sections: [ESIA-07]
             status: draft
-          - { id: IFC-PS6-HAB-03, ref: "PS6 - Legally protected and internationally recognized areas", title: Protected and internationally recognized areas, summary: "Projects in such areas must be legally permitted, consistent with management plans, consult managers and stakeholders, and implement additional conservation programs.", evidence: [Protected area overlay map, Consultation with PA manager], esdd_question: "Does the footprint or AoI overlap a protected area, KBA, IBA or World Heritage site?", studies: [BIO-HAB, BIO-CHA], esia_sections: [ESIA-07], status: draft }
-          - { id: IFC-PS6-HAB-04, ref: "PS6 - Invasive alien species", title: Invasive alien species, summary: "No intentional introduction of new invasive alien species; prevent accidental introduction (e.g. ballast water, imported materials).", evidence: [Biosecurity procedures], esdd_question: "Are there biosecurity controls for imported materials, vessels and revegetation stock?", studies: [], esia_sections: [ESIA-07], status: draft }
+          - { id: IFC-PS6-HAB-03, ref: "PS6 para. 20 - Legally protected and internationally recognized areas", title: Protected and internationally recognized areas, summary: "The natural and critical habitat requirements apply as relevant. The client also shows the development is legally permitted, follows recognized management plans, consults area managers, communities and other stakeholders, and adds conservation programs as appropriate. Internationally recognized areas are limited to Natural World Heritage Sites, Man and the Biosphere Reserves, Key Biodiversity Areas and Ramsar wetlands.", evidence: [Protected area overlay map, Consultation with PA manager], esdd_question: "Is the project located in a legally protected or proposed protected area, Natural World Heritage Site, Biosphere Reserve, KBA or Ramsar wetland?", studies: [BIO-HAB, BIO-CHA], esia_sections: [ESIA-07], status: draft }
+          - { id: IFC-PS6-HAB-04, ref: "PS6 paras. 21-23 - Invasive alien species", title: Invasive alien species, summary: "No new alien species are introduced unless allowed under the regulatory framework, and none with a high risk of invasive behavior even if allowed. Introductions are risk-assessed. The client prevents accidental introduction (soil, ballast, plant materials) and avoids spreading alien species that are already established.", evidence: [Biosecurity procedures], esdd_question: "Are planned introductions (e.g. revegetation species) risk-assessed, and are there biosecurity controls for soil, ballast, plant material and vessels?", studies: [], esia_sections: [ESIA-07], status: draft }
       - id: IFC-PS6-ES
         name: Management of ecosystem services
         requirements:
-          - { id: IFC-PS6-ES-01, ref: "PS6 - Management of ecosystem services", title: Priority ecosystem services, summary: "Systematic review to identify priority ecosystem services the project affects or depends on, and mitigation of impacts on them.", evidence: [Ecosystem services review], esdd_question: "Have priority ecosystem services (water, fisheries, NTFP) been identified with affected communities?", studies: [BIO-ESR], esia_sections: [ESIA-07, ESIA-08], status: draft }
+          - { id: IFC-PS6-ES-01, ref: "PS6 paras. 24-25 - Management of ecosystem services", title: Priority ecosystem services, summary: "Systematic review to identify priority ecosystem services the project affects or depends on, and mitigation of impacts on them.", evidence: [Ecosystem services review], esdd_question: "Have priority ecosystem services (water, fisheries, NTFP) been identified with affected communities?", studies: [BIO-ESR], esia_sections: [ESIA-07, ESIA-08], status: draft }
       - { id: IFC-PS6-LNR, name: Sustainable management of living natural resources, requirements: [] }
       - { id: IFC-PS6-SC, name: Supply chain, requirements: [] }
 
@@ -259,7 +259,7 @@ standards:
       - id: IFC-PS7-FPIC
         name: Circumstances requiring FPIC
         requirements:
-          - { id: IFC-PS7-FPIC-01, ref: "PS7 - Circumstances requiring Free, Prior, and Informed Consent", title: FPIC triggers, summary: "FPIC is required where there are impacts on lands and natural resources subject to traditional ownership or customary use, relocation of IPs from such lands, or significant impacts on critical cultural heritage.", evidence: [IP screening, FPIC process documentation, Agreement record], esdd_question: "Do any FPIC triggers apply (customary land, relocation, critical cultural heritage)?", studies: [SOC-IP], esia_sections: [ESIA-08, ESIA-09], status: draft }
+          - { id: IFC-PS7-FPIC-01, ref: "PS7 paras. 11-17 - Circumstances requiring Free, Prior, and Informed Consent", title: FPIC triggers, summary: "FPIC is required for: adverse impacts on lands and natural resources under traditional ownership or customary use; relocation from such lands; unavoidable significant impacts on critical cultural heritage; and commercial use of Indigenous Peoples' cultural heritage, knowledge or practices. The process and the evidence of agreement are documented. Unanimity is not necessarily required.", evidence: [IP screening, FPIC process documentation, Agreement record], esdd_question: "Do any of the four FPIC triggers apply (customary land or resources, relocation, critical cultural heritage, commercial use of cultural heritage)?", studies: [SOC-IP], esia_sections: [ESIA-08, ESIA-09], status: draft }
       - { id: IFC-PS7-MIT, name: Mitigation and development benefits, requirements: [] }
       - { id: IFC-PS7-GOV, name: Private sector responsibilities where government is responsible for managing IP issues, requirements: [] }
 
@@ -273,5 +273,5 @@ standards:
       - id: IFC-PS8-PROT
         name: Protection of cultural heritage in project design and execution
         requirements:
-          - { id: IFC-PS8-PROT-01, ref: "PS8 - Chance find procedures", title: Chance find procedure, summary: "A chance find procedure applies during construction where cultural heritage may be encountered.", evidence: [Chance Find Procedure, Contractor briefing records], esdd_question: "Is a chance find procedure included in contractor requirements?", studies: [SOC-CH], esia_sections: [ESIA-13], status: draft }
+          - { id: IFC-PS8-PROT-01, ref: "PS8 para. 8 - Chance find procedures", title: Chance find procedure, summary: "Where cultural heritage is expected in the project area, during construction or operations, the ESMS includes a chance find procedure. Finds are not disturbed further until competent professionals have assessed them and actions consistent with PS8 are identified.", evidence: [Chance Find Procedure, Contractor briefing records], esdd_question: "Is a chance find procedure in place and in contractor requirements, including a stop-work rule until a specialist has assessed the find?", studies: [SOC-CH], esia_sections: [ESIA-13], status: draft }
       - { id: IFC-PS8-USE, name: "Project's use of cultural heritage", requirements: [] }
