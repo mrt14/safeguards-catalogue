@@ -225,7 +225,7 @@
     else if (focusDoc?.project_types && UI.ehsPt && !focusDoc.project_types.includes(UI.ehsPt)) UI.ehsPt = '';
     const themes = D.themes.themes.filter(t => secs.some(s => s.themes.includes(t.id)));
     const pts = D.projectTypes.project_types, sectors = [...new Set(pts.map(p => p.sector))];
-    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB, AIIB, the Equator Principles and JICA refer to it for limits on air, water, noise, waste and safety. The EBRD policy does not name it and uses EU standards instead. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
+    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group limits and good practice, not a lender framework. IFC PS, WB ESF, ADB, AIIB, EP and JICA refer to it; EBRD uses EU standards. Apply the general and sector guidelines.</p>
       <div class="grid g2"><aside class="panel filters">
         <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
         ${foldOpen()}
@@ -294,7 +294,7 @@
     const docs = D.sectorStd.documents, focus = docs.flatMap(d => [d, ...d.sections]).find(x => x.id === arg), pts = D.projectTypes.project_types.filter(p => ssFor(p.id).length);
     if (focus) { UI.ssPt = UI.ssTheme = UI.ssQ = ''; } else if (IDX.pt[arg]) UI.ssPt = ssFor(arg).length ? arg : '';
     const themes = D.themes.themes.filter(t => docs.some(d => d.sections.some(s => s.themes.includes(t.id))));
-    $('#view').innerHTML = `<h2>Sector standards</h2><p class="lead">International standards for one sector or one type of facility. They are not lender frameworks: they bind a project when a loan agreement, a company commitment or national law refers to them.</p>
+    $('#view').innerHTML = `<h2>Sector standards</h2><p class="lead">Standards for one sector or facility type, not lender frameworks. They bind a project when a loan agreement, company commitment or national law refers to them.</p>
       <div class="grid g2"><aside class="panel filters">
         <label for="ssQ">Search</label><input type="search" id="ssQ" placeholder="e.g. dam break, disclosure" value="${esc(UI.ssQ)}">
         ${foldOpen()}
@@ -391,7 +391,7 @@
       const ids = t.map?.[f.id] || []; const part = t.partial?.[f.id];
       return `<td>${ids.map(id => `<b>${esc(IDX.std[id]?.code || id)}</b> <span class="kv">${esc(IDX.std[id]?.title || '')}</span>`).join('<br>') || '<span class="kv">—</span>'}${part ? '<br><span class="badge draft">Partial</span>' : ''}</td>`;
     }).join('')}<td class="kv">${esc(t.note || '')}</td></tr>`).join('');
-    $('#view').innerHTML = `<h2>Crosswalk</h2><p class="lead">The harmonized themes are the spine of the catalogue: applicability, studies and ESIA chapters are mapped to themes, and each theme maps to the standard of each framework. To add a lender, add one column here.</p>
+    $('#view').innerHTML = `<h2>Crosswalk</h2><p class="lead">See which standard of each framework covers each harmonized theme. Themes also link applicability, studies and ESIA chapters.</p>
       <div class="panel scroll tall" tabindex="0" role="region" aria-label="Scrollable table"><table class="cross pin" aria-label="Themes and the matching standard of each framework"><thead><tr><th scope="col">Theme</th>${fws.map(f => `<th scope="col">${esc(f.short)} ${esc(f.edition)} ${badge(f.status)}</th>`).join('')}<th scope="col">Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="panel"><h3>Categorization systems</h3><div class="scroll"><table aria-label="Categorization systems"><thead><tr><th scope="col">Framework</th><th scope="col">Basis</th><th scope="col">Levels</th></tr></thead><tbody>${fws.map(f => `<tr><th scope="row">${esc(f.short)} ${esc(f.edition)}</th><td>${esc(f.categorization.basis)}</td><td>${f.categorization.levels.map(l => `<b>${esc(l.code)}</b>${l.meaning ? ' — ' + esc(l.meaning) : ''}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div></div>
       <div class="panel"><h3>Cross-cutting lenses</h3><ul class="tight">${D.themes.cross_cutting.map(c => `<li><b>${c.id} ${esc(c.name)}</b> — <span class="kv">${esc(c.note)}</span></li>`).join('')}</ul></div>
@@ -404,7 +404,7 @@
     const body = pts.map(p => `<tr data-pt="${p.id}" class="${UI.ptSel === p.id ? 'sel' : ''}"><th scope="row"><button type="button" class="link" aria-pressed="${UI.ptSel === p.id}">${esc(p.name)}</button><br><span class="kv">${esc(p.sector)}</span></th>${th.map(t => { const l = p.applicability[t.id] || 'N'; return `<td class="lv" style="${lvStyle(l)}" title="${esc(lv[l]?.label)}">${l}</td>`; }).join('')}</tr>`).join('');
     const e = D.esdd;
     $('#view').innerHTML = `<h2>ESDD — applicability by project type</h2>
-      <p class="lead">Default applicability of each theme for typical ESDD project types. Click a row for key risks, red flags, typical categorization and the standards that apply under each framework.</p>
+      <p class="lead">Default applicability by theme and project type. Click a row for key risks, red flags, typical categorization and the standards per framework.</p>
       <div class="warn">These are <b>priors for scoping</b>, not determinations. Site context (habitat, land history, presence of Indigenous Peoples, security context) overrides the default level. Record the override and the reason in the ESDD report.</div>
       <div class="legend">${Object.entries(lv).map(([k, v]) => `<span><i style="background:${v.color}"></i>${k} — ${esc(v.label)}</span>`).join('')}</div>
       <div class="panel scroll tall" tabindex="0" role="region" aria-label="Scrollable table"><table class="matrix pin" aria-label="Applicability of each theme by project type"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
@@ -443,7 +443,7 @@
   views.esia = () => {
     const E = D.esia;
     $('#view').innerHTML = `<h2>ESIA — structure mapped to standards and studies</h2>
-      <p class="lead">Lender-grade ESIA outline. Each chapter shows the themes it must satisfy and the studies that feed it. National EIA requirements and gaps are maintained in a separate catalogue.${natLink(' See: ')}</p>
+      <p class="lead">Lender-grade ESIA outline: themes and studies for each chapter. National EIA requirements and gaps are in a separate catalogue.${natLink(' See: ')}</p>
       <div class="panel scroll"><table class="wide" aria-label="ESIA chapters"><thead><tr><th scope="col">#</th><th scope="col">Chapter</th><th scope="col">Content</th><th scope="col">Themes</th><th scope="col">Fed by studies</th></tr></thead><tbody>
       ${E.chapters.map(c => { const st = D.studies.studies.filter(s => (s.esia_sections || []).includes(c.id)); return `<tr><td>${esc(c.no)}</td><th scope="row">${esc(c.title)}<br><span class="kv">${esc(c.id)}</span></th><td>${esc(c.content)}</td><td>${c.themes.map(themeTag).join('')}</td><td>${st.map(s => studyTag(s.id)).join('')}</td></tr>`; }).join('')}
       </tbody></table></div>
@@ -458,7 +458,7 @@
     const doms = D.studies.domains;
     const list = D.studies.studies.filter(s => !UI.studyDom || s.domain === UI.studyDom);
     $('#view').innerHTML = `<h2>Technical studies</h2>
-      <p class="lead">Environment, biodiversity and social studies with triggers, scope, indicative duration and seasonality. Studies flagged <span class="season">seasonal</span> usually set the ESIA critical path and cannot be compressed by adding staff.</p>
+      <p class="lead">Triggers, scope, indicative duration and seasonality of each study. <span class="season">Seasonal</span> studies usually set the ESIA critical path; more staff cannot shorten them.</p>
       <div class="chips" id="domChips" style="margin-bottom:12px">${chip('d', '', !UI.studyDom, 'All')}${doms.map(d => chip('d', d.id, UI.studyDom === d.id, d.name)).join('')}</div>
       <div class="grid g3">${list.map(s => {
         const usedBy = D.projectTypes.project_types.filter(p => p.studies.core.includes(s.id) || p.studies.conditional.includes(s.id)).map(p => p.name);
@@ -486,7 +486,7 @@
   views.scoping = (presetPt) => {
     const pts = D.projectTypes.project_types, fws = D.frameworks.frameworks;
     $('#view').innerHTML = `<h2>Scoping / Proposal builder</h2>
-      <p class="lead">Select lender framework(s), project type and assignment. The builder lists applicable standards, studies, management plans, a document request list and an indicative timeline, and exports a markdown scope for the proposal.</p>
+      <p class="lead">Choose lenders, project type and assignment to get standards, studies, plans, document requests and an indicative timeline. Export the scope as markdown.</p>
       <div class="grid g2"><aside class="panel filters">
         <div class="flabel" id="sFwL">Lender framework(s)</div><div class="chips" id="sFw" role="group" aria-labelledby="sFwL">${fws.map(f => chip('fw', f.id, ['ifc-ps-2012', 'adb-esf-2024'].includes(f.id), `${f.short} ${f.edition}`)).join('')}</div>
         <label for="sPt">Project type</label><select id="sPt">${pts.map(p => `<option value="${p.id}" ${presetPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
