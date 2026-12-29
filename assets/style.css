@@ -215,3 +215,17 @@ code{font-family:var(--mono);font-size:.92em}
     --lv-C:#0f1e2e; --lv-on-C:#ffffff; --lv-L:#4a6b85; --lv-on-L:#ffffff; --lv-S:#d4e2ec; --lv-on-S:#0f1e2e; --lv-N:#ffffff; --lv-on-N:#0f1e2e;
   }
 }
+
+/* Side-by-side exclusions (Accessible & Ethical layout) */
+.xbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin:0 0 14px}
+.xtog{display:flex;flex-wrap:wrap;gap:8px}
+.xtog .chip{min-height:44px;padding:0 14px;font-weight:700}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+table.cmp{min-width:1000px;font-size:15px;border:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:12px;vertical-align:top;text-align:left}
+table.cmp thead th{background:var(--soft);border-bottom:2px solid var(--ink)}
+table.cmp tbody th[scope=row]{width:16%;font-weight:700}
+table.cmp td+td{border-left:1px solid var(--rule)}
+.xcell{margin:0 0 12px} .xcell p{margin:6px 0 0} .xcell .kv{margin-top:4px}
+@media print{.xcmp,.xbar{display:none!important}}

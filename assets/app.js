@@ -346,11 +346,15 @@
   const excFws = ids => ids.filter(f => !D.exclusions.no_list?.[f]);
   const excNoList = ids => ids.map(f => D.exclusions.no_list?.[f]).filter(Boolean);
   const excGroups = topics => [...new Set(topics.map(t => t.group))].map(g => [g, topics.filter(t => t.group === g)]);
-  // Overview: one status list per lender. A cell opens the rules of that lender in a row below it.
-  const excMatrix = (topics, fwIds) => `<div class="scroll tall" tabindex="0" role="region" aria-label="Status by activity and lender"><table class="xm pin" aria-label="Status by activity and lender"><thead><tr><th scope="col">Activity</th>${fwIds.map(f => `<th scope="col">${esc(IDX.fw[f].short)}<br><span class="kv">${esc(IDX.fw[f].edition)}</span></th>`).join('')}</tr></thead><tbody>${excGroups(topics).map(([g, l]) => `<tr><th scope="colgroup" class="xg" colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${l.map(t => `<tr><th scope="row">${esc(t.name)}</th>${fwIds.map(f => { const k = `${t.id}/${f}`, on = UI.exc === k;
-    return `<td><button type="button" class="xc" data-x="${esc(k)}" aria-expanded="${on}"${on ? ' aria-controls="excDetail"' : ''}>${Object.keys(D.exclusions.statuses).filter(s => t.rules[f].some(r => r.s === s)).map(excStatus).join('')}</button></td>`; }).join('')}</tr>${fwIds.some(f => UI.exc === `${t.id}/${f}`) ? excDetail(t, UI.exc.split('/')[1], fwIds.length + 1) : ''}`).join('')}`).join('')}</tbody></table></div>`;
-  const excDetail = (t, f, span) => `<tr class="xd" id="excDetail"><td colspan="${span}"><div class="xd-in"><h3>${esc(t.name)}, ${esc(IDX.fw[f].short)} ${esc(IDX.fw[f].edition)}</h3>${t.rules[f].map(r => { const src = excSource(r.src);
-    return `<div class="xr">${excStatus(r.s)}<div><p>${esc(r.t)}</p>${src ? `<p class="kv"><a href="${esc(src.url)}${r.p ? `#page=${r.p}` : ''}" target="_blank" rel="noopener">${esc(src.name)}${r.p ? `, p. ${r.p}` : ''} ↗</a></p>` : ''}</div></div>`; }).join('')}</div></td></tr>`;
+  // Side by side: the lenders picked in the toggles, one column each; rows are activities.
+  const XCMP_DEFAULT = ['ifc-ps-2012', 'adb-esf-2024', 'aiib-esf-2024', 'ebrd-esp-2024'];
+  const excKey = (t, f) => [...new Set(t.rules[f].map(r => r.s))].sort().join('|');
+  const excSrc = r => { const s = excSource(r.src); return s ? `<p class="kv">Source: <a href="${esc(s.url)}${r.p ? `#page=${r.p}` : ''}" target="_blank" rel="noopener">${esc(s.name)}${r.p ? `, p. ${r.p}` : ''}</a></p>` : ''; };
+  const excCompare = (topics, ids) => {
+    const rows = topics.filter(t => !UI.xDiff || new Set(ids.map(f => excKey(t, f))).size > 1);
+    const body = excGroups(rows).map(([g, l]) => `<tr><th scope="colgroup" colspan="${ids.length + 1}">${esc(g)}</th></tr>${l.map(t => `<tr><th scope="row">${esc(t.name)}</th>${ids.map(f => `<td>${t.rules[f].map(r => `<div class="xcell">${excStatus(r.s)}<p>${esc(r.t)}</p>${excSrc(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('');
+    return `<div class="scroll tall xcmp" tabindex="0" role="region" aria-label="Exclusions side by side"><table class="cmp" aria-label="Exclusions side by side"><thead><tr><th scope="col">Activity</th>${ids.map(f => `<th scope="col">${esc(IDX.fw[f].short)}<br><span class="kv">${esc(IDX.fw[f].edition)}</span></th>`).join('')}</tr></thead><tbody>${body || `<tr><td colspan="${ids.length + 1}">No activity differs between these lenders.</td></tr>`}</tbody></table></div>`;
+  };
   const excTable = (topics, fwIds) => `<div class="scroll tall" tabindex="0" role="region" aria-label="Exclusion rules by activity and lender"><table class="exc pin" style="--cols:${fwIds.length + 1}" aria-label="Exclusion rules by activity and lender"><thead><tr><th scope="col">Activity</th>${fwIds.map(f => `<th scope="col">${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${[...new Set(topics.map(t => t.group))].map(g => `<tr><th scope="colgroup" colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${topics.filter(t => t.group === g).map(t => `<tr id="${esc(t.id)}"><th scope="row">${esc(t.name)}</th>${fwIds.map(f => `<td>${t.rules[f].map(r => `<div class="exc-r">${excBadge(r)} ${esc(r.t)}${excRef(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
 
   views.exclusions = arg => {
@@ -361,15 +365,22 @@
       <div class="warn"><ul class="tight">${[...X.caveats, ...excNoList(all)].map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
       <div class="panel" id="xBox"></div>
       <div class="panel"><h3>Official sources</h3><p class="kv">Last checked: ${esc(X.last_checked)}. Text is paraphrased; the official text decides.</p><div class="scroll"><table aria-label="Official sources"><thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Date</th><th scope="col">Applies to</th></tr></thead><tbody>${X.sources.map(s => `<tr><th scope="row"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><br><span class="kv">${s.kind === 'list' ? 'Exclusion list' : 'Policy or legal text'}</span></th><td>${s.frameworks.map(f => esc(fwShort(f))).join(', ')}</td><td>${esc(s.dated)}</td><td>${esc(s.applies)}</td></tr>`).join('')}</tbody></table></div></div>`;
-    // The full text is always in the page for printing; on screen the reader chooses.
-    const draw = () => { $('#xBox').innerHTML = `<div class="resbar"><span>${UI.excFull ? 'Every rule in full.' : 'Select a status to read the rule and its source.'}</span><button type="button" class="ghost" id="xFull">${UI.excFull ? 'Show overview' : 'Show full text'}</button></div>
-      ${UI.excFull ? '' : `<div class="x-over">${excMatrix(topics, fws)}</div>`}<div class="${UI.excFull ? '' : 'x-print'}">${excTable(topics, fws)}</div>`; };
+    // Screen: side by side. Print and "Show full text": every lender in one table.
+    if (!UI.xCmp) UI.xCmp = XCMP_DEFAULT;
+    const draw = () => {
+      const ids = fws.filter(f => UI.xCmp.includes(f));
+      $('#xBox').innerHTML = `<div class="resbar"><span>${UI.excFull ? 'Every rule in full.' : 'Pick lenders to compare. Each status has a label and an icon, not only a colour.'}</span><button type="button" class="ghost" id="xFull">${UI.excFull ? 'Show side by side' : 'Show full text'}</button></div>
+      ${UI.excFull ? '' : `<div class="xbar"><div role="group" aria-label="Lenders to compare" class="xtog">${fws.map(f => `<button type="button" class="chip${UI.xCmp.includes(f) ? ' on' : ''}" data-f="${esc(f)}" aria-pressed="${UI.xCmp.includes(f)}">${esc(IDX.fw[f].short)} ${esc(IDX.fw[f].edition)}</button>`).join('')}</div><label class="chk"><input type="checkbox" id="xDiff"${UI.xDiff ? ' checked' : ''}> Only rows where lenders differ</label></div>${excCompare(topics, ids)}`}
+      <div class="${UI.excFull ? '' : 'x-print'}">${excTable(topics, fws)}</div>`;
+    };
     $('#xBox').onclick = e => {
       if (e.target.id === 'xFull') { UI.excFull = !UI.excFull; draw(); $('#xFull').focus(); return; }
-      const b = e.target.closest('.xc'); if (!b) return;
-      const { x } = b.dataset, box = $('.x-over .tall'), at = [box.scrollLeft, box.scrollTop];
-      UI.exc = UI.exc === x ? '' : x; draw(); $('.x-over .tall').scrollTo(...at); $(`.xc[data-x="${x}"]`).focus({ preventScroll: true });
+      const b = e.target.closest('[data-f]'); if (!b) return;
+      const f = b.dataset.f;
+      if (UI.xCmp.includes(f)) { if (UI.xCmp.length > 1) UI.xCmp = UI.xCmp.filter(x => x !== f); } else UI.xCmp = [...UI.xCmp, f];
+      draw(); $(`[data-f="${f}"]`)?.focus({ preventScroll: true });
     };
+    $('#xBox').onchange = e => { if (e.target.id === 'xDiff') { UI.xDiff = e.target.checked; draw(); $('#xDiff').focus(); } };
     draw();
     $('#xPt').onchange = e => { location.hash = `exclusions${e.target.value ? `/${e.target.value}` : ''}`; };
   };
