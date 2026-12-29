@@ -42,13 +42,13 @@ select,input[type=search],input[type=text]{width:100%;padding:8px 10px;border:1p
 .badge.legacy{background:#f1e4e4;color:#8b2c2c}
 .badge.in-force{background:#e5f4e7;color:#2e7d32}
 .badge.tbv{background:#ece8f6;color:#4b3a8c}
-.std{border-left:4px solid var(--accent);padding-left:12px;margin:16px 0}
+.std{border-top:1px solid var(--line);padding-top:12px;margin:16px 0}
 .std h3{margin:0}
 .std .obj{color:var(--muted);font-size:13.5px;margin:4px 0 8px}
-details.cat{border:1px solid var(--line);border-radius:6px;margin:6px 0;background:#fafbfb}
-details.cat>summary{cursor:pointer;padding:7px 10px;font-weight:600;font-size:14px}
+details.cat{border-top:1px solid var(--line);margin:0}
+details.cat>summary{cursor:pointer;padding:7px 0;font-weight:600;font-size:14px}
 details.cat>summary .count{color:var(--muted);font-weight:400;font-size:12px;margin-left:6px}
-.req{border-top:1px dashed var(--line);padding:9px 12px}
+.req{border-top:1px solid var(--line);padding:9px 0 9px 14px}
 .req .t{font-weight:600}
 .req .meta{font-size:12.5px;color:var(--muted)}
 .req dl{display:grid;grid-template-columns:120px 1fr;gap:3px 10px;font-size:13px;margin:6px 0 0}
@@ -125,7 +125,6 @@ table.wide{min-width:820px}
   select,input[type=search],input[type=text]{font-size:16px}
   .chip{padding:7px 12px}
   .req dl{grid-template-columns:minmax(0,1fr);gap:0} .req dt{margin-top:7px;font-weight:600} .req dd{margin:0}
-  .std{padding-left:10px}
   .scroll.tall{max-height:75vh}
   .pin td:first-child,.pin th:first-child{min-width:124px;max-width:124px} .pin th[colspan]{max-width:none}
   .scroll table:not(.matrix):not(.exc):not(.cross){min-width:600px}
@@ -159,3 +158,11 @@ table.cmp{min-width:900px} table.cmp tbody th[scope=row]{width:16%;font-weight:6
 .xcell{margin:0 0 8px} .xcell p{margin:3px 0 0}
 .x-print{display:none}
 @media print{.x-print{display:block} .xcmp,.xbar{display:none!important}}
+
+.note,details.how{margin:10px 0;font-size:13.5px}
+.note{border-left:0;color:var(--muted)}
+details.how>summary{cursor:pointer;color:var(--accent);font-weight:600}
+/* Targets of at least 24px (WCAG 2.5.8). */
+summary{min-height:24px}
+a.tag{min-height:24px;line-height:22px}
+@media print{details.how>*{display:block}}

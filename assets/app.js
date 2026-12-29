@@ -49,7 +49,7 @@
       for (const s of stds) {
         IDX.std[s.id] = { ...s, framework: fid };
         for (const c of s.categories || []) for (const r of c.requirements || [])
-          IDX.reqs.push({ ...r, framework: fid, standard: s.id, category: c.id, theme: r.theme_override || s.theme });
+          IDX.reqs.push({ ...r, framework: fid, standard: s.id, category: c.id, theme: r.theme_override || s.theme, stdTheme: s.theme });
       }
     }
     IDX.req = Object.fromEntries(IDX.reqs.map(r => [r.id, r]));
@@ -65,7 +65,8 @@
   const themeTag = id => { const t = IDX.theme[id]; return t ? `<span class="tag theme" style="--c:${t.color}" title="${esc(t.name)}">${t.id} ${esc(t.short)}</span>` : `<span class="tag">${esc(id)}</span>`; };
   const studyTag = id => { const s = IDX.study[id]; return `<a class="tag" href="#studies/${esc(id)}" title="${esc(s?.name || 'unknown')}">${esc(id)}</a>`; };
   const chapTag = id => { const c = IDX.chapter[id]; return `<span class="tag" title="${esc(c?.title || '')}">${esc(id)}</span>`; };
-  const badge = s => s ? `<span class="badge ${esc(s)}">${esc(s === 'in-force' ? 'In force' : s[0].toUpperCase() + s.slice(1))}</span>` : '';
+  // Only exceptions get a badge: "source-checked" and "in force" are the normal state.
+  const badge = s => s && s !== 'source-checked' && s !== 'in-force' ? `<span class="badge ${esc(s)}">${esc(s === 'in-force' ? 'In force' : s[0].toUpperCase() + s.slice(1))}</span>` : '';
   // Filters fold away on narrow screens; from 861px they are always open (see style.css).
   const WIDE = window.matchMedia('(min-width:861px)');
   const foldOpen = () => `<details class="fold" ${WIDE.matches || UI.fold ? 'open' : ''}><summary>Filters</summary>`;
@@ -127,7 +128,7 @@
   function statsLine() {
     const n = IDX.reqs.length, chk = IDX.reqs.filter(r => r.status !== 'draft').length;
     const nStd = Object.keys(IDX.std).length;
-    return `<span class="stat"><b>${nStd}</b>standards</span><span class="stat"><b>${n}</b>requirements</span><span class="stat"><b>${chk}</b>source-checked</span>`;
+    return `<span class="stat"><b>${nStd}</b>standards</span><span class="stat"><b>${n}</b>requirements</span>${chk < n ? `<span class="stat"><b>${n - chk}</b>not source-checked</span>` : ''}`;
   }
 
   function reqMatches(r, anyLevel = false) {
@@ -150,10 +151,10 @@
       const stds = D.standards[f.id] || [];
       const n = count(f);
       out.push(`<details class="panel fw" data-id="${esc(f.id)}" ${isOpen(f) ? 'open' : ''}><summary><h3>${esc(f.institution)} — ${esc(f.name)} (${esc(f.edition)})</h3>${badge(f.status)}<span class="count">${n ? `${n} item${n === 1 ? '' : 's'}` : 'No matching items'}</span></summary><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source ↗</a></p>`);
-      if (f.applies_also) out.push(`<div class="warn">${esc(f.applies_also_note)}${UI.fw.has(f.applies_also) ? '' : ` <button type="button" data-also="${esc(f.applies_also)}">Show ${esc(fwShort(f.applies_also))}</button>`}</div>`);
+      if (f.applies_also) out.push(`<div class="note">${esc(f.applies_also_note)}${UI.fw.has(f.applies_also) ? '' : ` <button type="button" data-also="${esc(f.applies_also)}">Show ${esc(fwShort(f.applies_also))}</button>`}</div>`);
       for (const s of stds) {
         const cats = (s.categories || []).map(c => {
-          const reqs = (c.requirements || []).map(r => ({ ...r, theme: r.theme_override || s.theme, status: r.status })).filter(r => reqMatches(r));
+          const reqs = (c.requirements || []).map(r => ({ ...r, theme: r.theme_override || s.theme, stdTheme: s.theme, status: r.status })).filter(r => reqMatches(r));
           // Hide a category when its items are filtered out. Show an empty one only if its standard passes the filters.
           const stdOk = (!UI.theme || s.theme === UI.theme) && levelOk(s.theme);
           if (!reqs.length && (c.requirements?.length || UI.q || UI.status || !stdOk)) return '';
@@ -161,7 +162,7 @@
             ${reqs.length ? reqs.map(reqHtml).join('') : '<div class="empty">No requirement items yet — to be populated.</div>'}</details>`;
         }).join('');
         if (!cats.trim()) continue;
-        out.push(`<div class="std" style="border-color:${IDX.theme[s.theme]?.color}"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
+        out.push(`<div class="std"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
           <p class="obj"><b>Objective:</b> ${esc(s.objective)}<br><b>Applies when:</b> ${esc(s.applies_when || '')}</p>${cats}</div>`);
       }
       out.push('</details>');
@@ -190,7 +191,7 @@
   }
 
   function reqHtml(r) {
-    return `<div class="req"><div class="t">${esc(r.title)} ${badge(r.status)} ${r.theme ? themeTag(r.theme) : ''} ${lvTag(r.theme)}</div>
+    return `<div class="req"><div class="t">${esc(r.title)} ${badge(r.status)} ${r.theme && r.theme !== r.stdTheme ? `${themeTag(r.theme)} ${lvTag(r.theme)}` : ''}</div>
       <div class="meta">${esc(r.id)} · ${esc(r.ref || '')}</div>
       <dl><dt>Requirement</dt><dd>${esc(r.summary)}</dd>
       ${r.esdd_question ? `<dt>ESDD question</dt><dd>${esc(r.esdd_question)}</dd>` : ''}
@@ -260,7 +261,7 @@
         <dl>${s.studies?.length ? `<dt>Studies</dt><dd>${s.studies.map(studyTag).join('')}</dd>` : ''}
         ${D.frameworks.frameworks.map(f => { const rs = s.requirements.map(id => IDX.req[id]).filter(r => r?.framework === f.id); return rs.length ? `<dt>${esc(f.short)}</dt><dd>${rs.map(r => `<div>${esc(r.title)} <span class="kv">${esc(r.id)} · ${esc(r.ref)}</span></div>`).join('')}</dd>` : ''; }).join('')}</dl></div></details>`; };
     const body = d => d.chapters.map(c => { const l = c.sections.filter(s => match(s, d)); return l.length ? `${c.name ? `<h3>${esc(c.name)}</h3>` : ''}${l.map(s => section(d, s)).join('')}` : ''; }).join('');
-    const use = d => `<div class="warn"><b>Before you use a number</b><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>`;
+    const use = d => `<details class="how"><summary>Before you use a number</summary><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details>`;
     // A guideline is open when it is the target, when a filter is on, or when it belongs to the selected project type.
     const panel = (d, open) => { const b = body(d); if (!b && filtering) return ''; const nT = d.chapters.flatMap(c => c.sections).flatMap(s => s.tables || []).filter(t => t.page).length;
       return `<details class="panel ehs-doc" id="${esc(d.id)}" ${open || filtering || focusDoc === d.id ? 'open' : ''}><summary><b>${esc(d.name)}</b> (${esc(d.edition)}) ${badge(d.status)}<span class="count">${nT ? `${nT} table${nT > 1 ? 's' : ''}` : 'No table'}</span></summary>
@@ -274,7 +275,7 @@
     const secHtml = [...new Set(sector.map(d => d.group))].map(g => { const l = sector.filter(d => d.group === g).map(d => panel(d, !!UI.ehsPt && !ehsChoose(UI.ehsPt))).join(''); return l ? `${UI.ehsPt && !ehsChoose(UI.ehsPt) ? '' : `<h4>${esc(g)}</h4>`}${l}` : ''; }).join('');
     const genHtml = general.map(d => panel(d, false)).join('');
     const showOthers = others.length && !UI.ehsTheme && !UI.ehsTables && (!UI.ehsPt || ehsChoose(UI.ehsPt) || UI.ehsPt === 'PT-FI' || UI.ehsQ);
-    $('#ehsList').innerHTML = `${note ? `<div class="warn">${esc(note)}</div>` : ''}
+    $('#ehsList').innerHTML = `${note ? `<div class="note">${esc(note)}</div>` : ''}
       ${genHtml ? `<h3>General, for every project</h3>${genHtml}` : ''}
       ${secHtml ? `<h3>Industry sector guidelines${UI.ehsPt ? `: ${esc(IDX.pt[UI.ehsPt].name)}` : ''}</h3>${secHtml}` : ''}
       ${!genHtml && !secHtml && !showOthers ? '<div class="panel"><p class="empty">No section matches these filters.</p></div>' : ''}
@@ -326,7 +327,7 @@
       const groups = [...new Set(d.sections.map(s => s.group))].map(g => { const b = d.sections.filter(s => s.group === g).map(s => section(d, s)).join(''); return b ? `<h4>${esc(g)}</h4>${b}` : ''; }).join('');
       return groups ? `<div class="panel" id="${esc(d.id)}"><h3>${esc(d.name)} (${esc(d.edition)}) ${badge(d.status)}</h3><p>${esc(d.scope)}</p>
         <p class="kv">${esc(d.publisher)} · <a href="${esc(d.url)}" target="_blank" rel="noopener">Official PDF ↗</a> · Used for: ${d.project_types.map(id => `<a href="#sector/${esc(id)}">${esc(IDX.pt[id].name)}</a>`).join(', ')}</p>
-        <p><b>Applies when:</b> ${esc(d.applies_when)}</p><div class="warn"><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div><p class="kv">${esc(d.status_note)}</p>${groups}</div>` : '';
+        <p><b>Applies when:</b> ${esc(d.applies_when)}</p><details class="how"><summary>Before you rely on it</summary><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></details><p class="kv">${esc(d.status_note)}</p>${groups}</div>` : '';
     }).join('') || '<div class="panel"><p class="empty">Nothing matches these filters.</p></div>';
   }
 
@@ -363,7 +364,8 @@
     $('#view').innerHTML = `<h2>Exclusions</h2><p class="lead">What each lender does not finance. Check this first: an excluded activity stops the project before any standard applies.</p>
       <div class="panel filters"><label for="xPt">Project type</label><select id="xPt" style="max-width:420px"><option value="">All activities</option>${D.projectTypes.project_types.map(p => `<option value="${esc(p.id)}" ${p.id === pt ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         ${pt ? `<p class="kv">${topics.length} of ${X.topics.length} activities to check first for this project type. The selection was made for this catalogue; the full list always applies.</p>` : ''}</div>
-      <div class="warn"><ul class="tight">${[...X.caveats, ...excNoList(all)].map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+      <p><b>"Not listed" does not mean that the lender will finance it.</b></p>
+      <details class="how"><summary>How to read these lists (${[...X.caveats, ...excNoList(all)].length} notes)</summary><ul class="tight">${[...X.caveats, ...excNoList(all)].map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
       <div class="panel" id="xBox"></div>
       <div class="panel"><h3>Official sources</h3><p class="kv">Last checked: ${esc(X.last_checked)}. Text is paraphrased; the official text decides.</p><div class="scroll"><table aria-label="Official sources"><thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Date</th><th scope="col">Applies to</th></tr></thead><tbody>${X.sources.map(s => `<tr><th scope="row"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><br><span class="kv">${s.kind === 'list' ? 'Exclusion list' : 'Policy or legal text'}</span></th><td>${s.frameworks.map(f => esc(fwShort(f))).join(', ')}</td><td>${esc(s.dated)}</td><td>${esc(s.applies)}</td></tr>`).join('')}</tbody></table></div></div>`;
     // Screen: side by side. Print and "Show full text": every lender in one table.
@@ -623,7 +625,7 @@
   views.about = () => {
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
       <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
-      <h3>Frameworks and editions</h3><div class="scroll"><table aria-label="Frameworks and editions"><tr><th scope="col">Framework</th><th scope="col">Edition</th><th scope="col">Effective</th><th scope="col">Status</th><th scope="col">Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><th scope="row">${esc(f.institution)} — ${esc(f.name)}</th><td>${esc(f.edition)}</td><td class="nw">${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
+      <h3>Frameworks and editions</h3><div class="scroll"><table aria-label="Frameworks and editions"><tr><th scope="col">Framework</th><th scope="col">Edition</th><th scope="col">Effective</th><th scope="col">Status</th><th scope="col">Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><th scope="row">${esc(f.institution)} — ${esc(f.name)}</th><td>${esc(f.edition)}</td><td class="nw">${esc(f.effective)}</td><td>${f.status === 'in-force' ? '<span class="badge in-force">In force</span>' : badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
       <h3>Content rules</h3><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>EHS Guidelines: limits are shown as published, with the page of the official PDF. They are a technical reference used by the lender standards, not a separate framework. The link between a project type and its sector guidelines was made for this catalogue.</li><li>Sector standards, such as the tailings standard, are not lender frameworks. They are kept apart and linked to the lender requirements; the links were made for this catalogue.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
   };
 
