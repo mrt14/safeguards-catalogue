@@ -71,7 +71,8 @@
   const foldOpen = () => `<details class="fold" ${WIDE.matches || UI.fold ? 'open' : ''}><summary>Filters</summary>`;
   const chip = (attr, val, on, label) => `<button type="button" class="chip ${on ? 'on' : ''}" aria-pressed="${on}" data-${attr}="${esc(val)}">${esc(label)}</button>`;
   const setChip = (el, on) => { el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); };
-  const lvStyle = l => `background:var(--lv-${l});color:var(--lv-on-${l})`;
+  const lvColor = l => D.projectTypes.levels[l]?.color || '#fff';
+  const lvStyle = l => `background:${lvColor(l)};color:${['C','L'].includes(l) ? '#fff' : '#222'}`;
   const natLink = (pre = '') => { const l = D.frameworks.links?.national_catalogue; return l?.url ? `${pre}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : ''; };
   // The first cell names its row.
   const rowCells = r => r.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('');
@@ -160,7 +161,7 @@
             ${reqs.length ? reqs.map(reqHtml).join('') : '<div class="empty">No requirement items yet — to be populated.</div>'}</details>`;
         }).join('');
         if (!cats.trim()) continue;
-        out.push(`<div class="std"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
+        out.push(`<div class="std" style="border-color:${IDX.theme[s.theme]?.color}"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
           <p class="obj"><b>Objective:</b> ${esc(s.objective)}<br><b>Applies when:</b> ${esc(s.applies_when || '')}</p>${cats}</div>`);
       }
       out.push('</details>');
@@ -647,14 +648,6 @@
   new ResizeObserver(measure).observe($('.top')); measure();
   WIDE.addEventListener('change', () => document.querySelectorAll('.fold').forEach(d => { d.open = WIDE.matches || UI.fold; }));
   document.addEventListener('toggle', e => { if (e.target.classList?.contains('fold') && !WIDE.matches) UI.fold = e.target.open; }, true);
-
-  // Theme: follow the system, or a fixed choice kept on this device.
-  const THEMES = ['auto', 'light', 'dark'], LABEL = { auto: 'Tema: otomatis', light: 'Tema: terang', dark: 'Tema: gelap' };
-  const themeBtn = $('#theme');
-  const applyTheme = t => { if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; themeBtn.textContent = LABEL[t]; };
-  let themeNow = localStorage.getItem('theme') || 'auto';
-  applyTheme(THEMES.includes(themeNow) ? themeNow : 'auto');
-  themeBtn.onclick = () => { themeNow = THEMES[(THEMES.indexOf(themeNow) + 1) % 3]; localStorage.setItem('theme', themeNow); applyTheme(themeNow); };
 
   // The hash is the router's, so the skip link moves the focus itself.
   $('.skip').onclick = e => { e.preventDefault(); $('#view').focus(); };
