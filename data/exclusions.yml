@@ -381,9 +381,9 @@ topics:
     rules:
       ifc-ps-2012:
         - { s: not-listed, t: "Radioactive materials were removed from the list in December 2025.", src: IFC-LIST }
-        - { s: restricted, t: "The Group is returning to nuclear energy step by step, starting with advice on safety and regulation.", src: WBG-NUCLEAR-2025 }
+        - { s: restricted, t: "The Group is returning to nuclear energy in three areas: advice on safety and regulation, longer life for existing reactors, and small modular reactors. It supports only countries where the IAEA trusts the laws and oversight.", src: WBG-NUCLEAR-2025 }
       wb-esf-2018:
-        - { s: restricted, t: "The Group is returning to nuclear energy step by step, starting with advice on safety and regulation.", src: WBG-NUCLEAR-2025 }
+        - { s: restricted, t: "The Group is returning to nuclear energy in three areas: advice on safety and regulation, longer life for existing reactors, and small modular reactors. It supports only countries where the IAEA trusts the laws and oversight.", src: WBG-NUCLEAR-2025 }
         - { s: policy-loans, t: "Radioactive materials, nuclear reactors and their parts.", src: WB-GC-2025, p: 99 }
       adb-esf-2024:
         - { s: excluded, t: "Production or trade of radioactive materials. Medical and measuring equipment, and nuclear fuel to start or close nuclear power plants, are allowed. The ban on nuclear reactors was deleted in November 2025.", src: ADB-LIST-2025, p: 3 }
@@ -462,6 +462,8 @@ topics:
       ebrd-esp-2024:
         - { s: excluded, t: "Upstream oil, dedicated oil transport and storage, and oil-fired power.", src: EBRD-ENERGY-2023, p: 41 }
         - { s: restricted, t: "Existing refineries only for large emission cuts, clean-up, closure or a switch to low-carbon fuels, without more crude oil intake. Fuel stations only for non-fossil transport.", src: EBRD-ENERGY-2023, p: 41 }
+        - { s: restricted, t: "An investor presentation allows upstream oil work that cuts emissions or flaring. The energy strategy has no such exception, so ask EBRD.", src: EBRD-FOCUS-2026, p: 20 }
+        - { s: intermediaries, t: "Banks and funds may not finance new investments in upstream oil. If the sub-projects are known in advance, the ban also covers production, processing, transport, storage and power generation, except power for own use.", src: EBRD-ENERGY-2023, p: 42 }
   - id: EXC-GAS
     name: "Natural gas"
     group: Energy
@@ -485,4 +487,5 @@ topics:
         - { s: restricted, t: "LNG terminals, storage, pipelines, gas power and distribution only if they pass a set of climate and technology conditions.", src: AIIB-ENERGY-2022, p: 24 }
       ebrd-esp-2024:
         - { s: excluded, t: "Upstream gas.", src: EBRD-ENERGY-2023, p: 42 }
-        - { s: restricted, t: "Pipelines, LNG, storage, distribution and gas-fired power or heat only in exceptional cases, if they pass a set of climate conditions and have a plan to cut methane leaks.", src: EBRD-ENERGY-2023, p: 42 }
+        - { s: restricted, t: "Pipelines, LNG, storage, distribution and gas-fired power or heat only in exceptional cases, if they pass a set of climate conditions and have a plan to cut methane leaks. Page 15 has the rule on exceptional cases.", src: EBRD-ENERGY-2023, p: 42 }
+        - { s: intermediaries, t: "Banks and funds may not finance new investments in upstream gas. If the sub-projects are known in advance, the ban also covers production, processing, transport, storage and power generation, except power for own use.", src: EBRD-ENERGY-2023, p: 42 }
