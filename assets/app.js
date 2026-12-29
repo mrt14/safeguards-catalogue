@@ -486,10 +486,24 @@
     { id: 'gap', name: 'Gap analysis only (national EIA vs lender standards)', studyMode: 'review' },
   ];
 
+  // Which assignment fits: [situation, assignment id (none = not offered by the builder), label, basis].
+  const WHICH = [
+    ['A lender is deciding whether to finance. Runs alongside the client work below.', 'esdd', 'ESDD', 'EP4 Principle 7: independent review for Category A and, as appropriate, B'],
+    ['New project or major expansion with potentially significant impacts (Category A), not yet assessed', 'esia', 'Full ESIA', 'IFC PS1 para. 7; AIIB ESP sec. 20; EBRD Policy para. 7.4–7.8'],
+    ['A national EIA is approved, permits are issued or works have started before the lender joins', 'gap', 'Gap analysis first', 'ADB ESS1 para. 39; AIIB ESP sec. 28; EBRD ESR1 para. 5'],
+    ['The gap analysis shows missing studies, consultation or disclosure', 'supp', 'Supplementary ESIA', 'ADB ESS1 para. 39; WB ESS1 para. 17'],
+    ['Existing assets, no major new expansion', 'esdd', 'ESDD with E&S audit and corrective action plan', 'ADB ESS1 para. 20; ADB SPS SR1 para. 10; IFC PS1 para. 7'],
+    ['Limited, site-specific impacts (Category B). Category C needs screening or a short review only.', '', 'Focused assessment or IEE, scope agreed with the lender', 'IFC PS1 para. 7; ADB SPS paras. 49–52; JICA sec. 1.3'],
+  ];
+  const whichHtml = () => `<details class="panel which" ${matchMedia('(min-width:861px)').matches ? 'open' : ''}><summary><b>Which assignment does the client need?</b></summary>
+      <div class="scroll"><table aria-label="Which assignment fits which situation"><thead><tr><th scope="col">Situation</th><th scope="col">Assignment</th><th scope="col">Basis</th></tr></thead><tbody>${WHICH.map(([w, id, label, basis]) => `<tr><th scope="row">${esc(w)}</th><td>${id ? `<button type="button" class="link" data-as="${id}">${esc(label)}</button>` : esc(label)}</td><td class="kv">${esc(basis)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="kv">A working guide, not a lender rule: the lender sets the category and the type of assessment. "Gap analysis" and "Supplementary ESIA" are consulting names for the check and the further assessment the lenders describe. Select an assignment to load it below.</p></details>`;
+
   views.scoping = (presetPt) => {
     const pts = D.projectTypes.project_types, fws = D.frameworks.frameworks;
     $('#view').innerHTML = `<h2>Use Case</h2>
       <p class="lead">Choose lenders, project type and assignment to get standards, studies, plans, document requests and an indicative timeline. Export the scope as markdown.</p>
+      ${whichHtml()}
       <div class="grid g2"><aside class="panel filters">
         <div class="flabel" id="sFwL">Lender framework(s)</div><div class="checks" id="sFw" role="group" aria-labelledby="sFwL">${fws.map(f => check('fw', f.id, ['ifc-ps-2012', 'adb-esf-2024'].includes(f.id), `${f.short} ${f.edition}`)).join('')}</div>
         <label for="sPt">Project type</label><select id="sPt">${pts.map(p => `<option value="${p.id}" ${presetPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
@@ -500,6 +514,7 @@
       </aside><section id="sOut"></section></div>`;
     ['sPt', 'sAs', 'sS', 'sName'].forEach(i => $('#' + i).addEventListener('input', renderScope));
     $('#sFw').onclick = e => { if (e.target.dataset.fw) renderScope(); };
+    $('.which').onclick = e => { const id = e.target.dataset.as; if (!id) return; $('#sAs').value = id; renderScope(); $('#sAs').focus(); };
     $('#sCopy').onclick = () => { navigator.clipboard?.writeText(window.__scopeMd || '').then(() => { $('#sCopy').textContent = 'Copied'; setTimeout(() => ($('#sCopy').textContent = 'Copy markdown'), 1500); }); };
     renderScope();
   };

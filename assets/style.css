@@ -172,3 +172,14 @@ a.tag{min-height:24px;line-height:22px}
 .checks{grid-template-columns:1fr 1fr;column-gap:10px}
 .checks .chk{min-height:26px;gap:6px;white-space:nowrap}
 .checks .chk input{margin:0}
+.which th[scope=row]{width:48%}
+.which .scroll{margin-top:8px}
+.which p{margin:8px 0 0}
+@media (max-width:860px){
+  /* One block per situation, so nothing is cut off sideways. */
+  .which .scroll table{display:block;min-width:0!important;border-width:0}
+  .which thead{display:none}
+  .which tbody,.which tr,.which th,.which td{display:block}
+  .which tbody th[scope=row],.which td{width:auto;border:0;padding:0;background:none}
+  .which tr{border-top:1px solid var(--line);padding:8px 0}
+}
