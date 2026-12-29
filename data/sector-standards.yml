@@ -298,3 +298,417 @@ documents:
           - { id: GISTM-15.1, page: 23, title: "What to publish", summary: "For a new facility: a plain summary of why this site and design were chosen, the impact assessment and plans, and the class. For an existing one, updated each year: description, class, risks, people at risk, design and heights, review findings, monitoring, a summary of the emergency plan, review dates, and proof of money for closure. Local authorities get enough breach data to plan.", evidence: ["Web page or report by facility", "Date of the last update", "Data sent to authorities"], esdd_question: "Is the class of each facility on the website today?", status: source-checked }
           - { id: GISTM-15.2, page: 24, title: "Answers to requests", summary: "Requests for more safety information get a timely answer. If the operator refuses, it explains why.", evidence: ["Log of requests and answers"], esdd_question: "Which requests were refused, and why?", status: source-checked }
           - { id: GISTM-15.3, page: 24, title: "Public databases", summary: "The operator commits to work with credible global databases on tailings facilities.", evidence: ["Entry in a public database"], esdd_question: "Is the facility listed in a public tailings database?", status: source-checked }
+  - id: HSS
+    short: HSS
+    name: Hydropower Sustainability Standard
+    edition: "1.2"
+    dated: "2023-10"
+    status: in-force
+    publisher: "Hydropower Sustainability Alliance"
+    url: https://static1.squarespace.com/static/645122e2ac6c1a215629849c/t/65cb9b35c96d5c732383287e/1707842363049/HS+Standard+-+October+2023+-+EN.pdf
+    page_url: https://www.hs-alliance.org/hs-standard-review
+    project_types: [PT-HYDRO]
+    scope: "Certification standard for single hydropower projects: 12 topics, each with minimum requirements (good practice) and advanced requirements (best practice), for preparation, implementation and operation. Shown here as 76 minimum requirements and one advanced table per topic."
+    applies_when: "Any hydropower project, new or existing: run-of-river, storage, pumped storage, or a multipurpose dam that also makes power. No limit on size, age or location (p. 24)."
+    use:
+      - "This is voluntary certification, not a lender policy and not a law. It does not replace national law (p. 13), and a certificate does not prove that a lender standard is met."
+      - "Choose the stage first. Each requirement below says what counts in preparation, implementation and operation."
+      - "Check consent and emissions separately for each lender. Consent is tied here to rights at risk (HSS-7.4), and the emissions test uses power density (HSS-12.1); lenders use other triggers."
+      - "The numbers HSS-1.1 and so on were made for this catalogue. The standard numbers only its topics. A page link opens the page where the requirement starts."
+      - "Details of the assessment process are in the separate Assurance System document, which is not included here."
+    status_note: "Version 1.2 is in force but will be replaced. The Alliance closed the second consultation on version 2.0 on 13 November 2026 and plans to launch it in April 2027 (review page checked 29 December 2026). Check the version before you use this for a new project."
+    sections:
+      - id: HSS-0
+        code: Start here
+        title: "Scope, stages and certification"
+        group: "Scope and certification"
+        summary: "What can be certified, at which stage, and what each label means. Read this first."
+        themes: [T01]
+        studies: [ENV-CIA]
+        esia_sections: [ESIA-01, ESIA-02, ESIA-05]
+        requirements: [IFC-PS1-ESMS-02, WB-ESS1-ASSESS-05, ADB-ESS1-SCOPE-01, ADB-ESS1-SCOPE-02, SPS-SR1-EA-05, SPS-SR1-EA-09, AIIB-ESS1-ASSESS-04, AIIB-ESS1-ASSESS-05, EP-P1-SCOPE-03, JICA-ASSESS-EIA-03, EBRD-ESR1-SCOPE-04, EBRD-ESR1-SCOPE-05]
+        tables:
+          - id: HSS-T0
+            title: "Labels and thresholds"
+            page: 63
+            status: source-checked
+            columns: ["Label", "Minimum requirements", "Advanced requirements"]
+            rows:
+              - ["Certified", "All, on each relevant topic", "None needed"]
+              - ["Certified - Silver", "All, on each relevant topic", "At least 30% on each relevant topic"]
+              - ["Certified - Gold", "All, on each relevant topic", "At least 60% on each relevant topic"]
+            note: "One weak topic blocks the higher label. In the example on p. 62, a project with 100% on three topics but 0% on several others gets no label above Certified."
+        items:
+          - { id: HSS-0.1, page: 24, title: "Which projects can be certified", summary: "Run-of-river, storage and pumped storage projects, and multipurpose dams that also make power. New or existing, any size, age or place. One assessment may cover several stations built as one cascade if they share owner, stage, documents and site visit.", evidence: ["Project description", "List of stations and owners"], esdd_question: "Is this one project or a cascade, and does one owner control all of it?", status: source-checked }
+          - { id: HSS-0.2, page: 24, title: "Associated facilities", summary: "Facilities that would not be built without the project, and that the project cannot run without, are part of the assessment. Examples are access roads and transmission lines close by. This holds even if someone else pays for them or runs them. First-tier suppliers, such as an outside quarry, are looked at in some topics only.", evidence: ["List of associated facilities with owner", "Map"], esdd_question: "Who builds the transmission line and the access road, and is their impact assessed?", status: source-checked }
+          - { id: HSS-0.3, page: 24, title: "Three stages, assessed one by one", summary: "Preparation comes before the construction contracts. Implementation covers construction, resettlement and the plans, up to commissioning. Operation covers the running plant. A certificate is valid for its own stage only: a good result in operation says nothing about how the project was prepared or built.", evidence: ["Certificate with its stage", "Project schedule"], esdd_question: "Which stage does the certificate cover, and is that the stage the lender is financing?", status: source-checked }
+          - { id: HSS-0.4, page: 26, title: "Refurbishment of old plants", summary: "A major refurbishment is normally assessed with the requirements for preparation and implementation. Small works to repair or improve equipment count as normal operation, unless they change sustainability issues in a significant way.", evidence: ["Scope of the refurbishment", "Reason for the stage chosen"], esdd_question: "Does the refurbishment change flows, reservoir level or land take?", status: source-checked }
+          - { id: HSS-0.5, page: 26, title: "Topics that do not apply", summary: "The accredited assessor can mark a topic as not relevant if evidence supports it, for example when nobody is resettled. The requirements of that topic then drop out.", evidence: ["Reason for each topic left out"], esdd_question: "What evidence supports each topic marked as not relevant?", status: source-checked }
+          - { id: HSS-0.6, page: 26, title: "Legacy issues", summary: "Legacy issues are old impacts that were never solved, from this project, from earlier ones or already present at the site. At minimum level a project answers for its own impacts. An operating plant starts from the present condition, but past promises on communities, benefits and resettlement are still checked.", evidence: ["Register of old promises", "Status of each"], esdd_question: "Which promises made when the dam was built are still open?", status: source-checked }
+          - { id: HSS-0.7, page: 60, title: "Certified, Silver and Gold", summary: "An accredited assessor checks the project and the report is published. Certified: every minimum requirement is met on every relevant topic. Silver and Gold also need a share of the advanced requirements on each topic, not on average (see table).", evidence: ["Published assessment report", "Certificate"], esdd_question: "Which label was given, and which topic had the lowest score?", status: source-checked }
+      - id: HSS-1
+        code: HS-1
+        title: "Environmental and social assessment and management"
+        group: "Performance requirements (12 topics)"
+        summary: "Assess impacts, need and siting early, manage them with funded plans, and keep the promises."
+        themes: [T01, T03]
+        studies: [BIO-BASE, SOC-SIA, ENV-CIA, ENV-AQ, ENV-NV, ENV-WASTE]
+        esia_sections: [ESIA-04, ESIA-05, ESIA-06, ESIA-08, ESIA-10, ESIA-11, ESIA-13, ESIA-15]
+        requirements: [IFC-PS1-ESMS-02, IFC-PS1-ESMS-03, IFC-PS1-ESMS-06, IFC-PS1-ESMS-09, IFC-PS1-SE-05, WB-ESS1-ASSESS-01, WB-ESS1-ASSESS-02, WB-ESS1-ASSESS-05, WB-ESS1-ASSESS-09, WB-ESS1-MON-01, WB-ESS3-PP-05, ADB-ESS1-ASSESS-01, ADB-ESS1-ASSESS-04, ADB-ESS1-ASSESS-06, ADB-ESS1-MGMT-04, ADB-ESS3-WASTE-01, SPS-SR1-EA-03, SPS-SR1-EA-04, SPS-SR1-EA-11, SPS-SR1-EA-15, SPS-SR1-PP-03, AIIB-ESS1-ASSESS-02, AIIB-ESS1-ASSESS-03, AIIB-ESS1-MGMT-01, AIIB-ESS1-MGMT-04, AIIB-ESS1-PP-02, EP-P2-ASSESS-01, EP-P2-ASSESS-02, EP-P4-MGMT-01, EP-P8-COV-01, JICA-ASSESS-EIA-01, JICA-ASSESS-EIA-03, JICA-ASSESS-ALT-01, JICA-ASSESS-ALT-02, JICA-MON-MON-01, EBRD-ESR1-ASSESS-01, EBRD-ESR1-ASSESS-03, EBRD-ESR1-ASSESS-04, EBRD-ESR1-MGMT-01, EBRD-ESR1-MGMT-03, EBRD-ESR1-MON-01, EBRD-ESR3-RES-04]
+        tables:
+          - id: HSS-A1
+            title: "Advanced requirements (best practice), shortened"
+            page: 28
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "Preparation", "Looks at broad issues, risks and opportunities. The social assessment includes human rights. Need is discussed with planners and key stakeholders, with weight on sustainable development of the basin. Options consider basin design and integrated water management."]
+              - ["Assessment", "Implementation, Operation", "Monitoring looks at links between issues and at new risks and opportunities. The same holds for waste, noise and air in construction."]
+              - ["Management", "All", "The project can foresee and answer new risks. Plans sit in a management system checked by a third party, such as ISO 14001. Preparation also uses independent review."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all, not only no major ones."]
+              - ["Outcomes", "Preparation", "Harm is also compensated, and the plans improve on the situation before the project or help with wider issues. The project is a priority option, and its site and design are the best fit for sustainability."]
+              - ["Outcomes", "Implementation, Operation", "Harm is also compensated. During construction, improvements are achieved or on track, and the project helps with waste issues it did not cause."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-1.1, page: 28, title: "Assessment of impacts", summary: "Preparation: experts assess the impacts of building and running the plant. This includes associated facilities, a scoping of cumulative impacts, what third parties can do, and primary suppliers. A written baseline shows the situation before the project. Implementation: the same scope, with monitoring during construction. Operation: a system finds new issues, and monitoring follows them.", evidence: ["ESIA with baseline", "Cumulative impact scoping", "Monitoring reports"], esdd_question: "Does the baseline allow a comparison after the project is built?", status: source-checked }
+          - { id: HSS-1.2, page: 29, title: "Need for the project", summary: "Preparation: the developer studies the need for water and energy, the other ways to meet it, and the policies that apply. It can show that the project fits them.", evidence: ["Needs and options study", "Reference to energy and basin plans"], esdd_question: "Which other options could meet the same need, and why were they not chosen?", status: source-checked }
+          - { id: HSS-1.3, page: 29, title: "Siting and design", summary: "Preparation: environmental and social points are part of the first layouts, not added later. The options for site and design go through an optimisation. The final choice shows that it reacted to those points.", evidence: ["Comparison of sites, dam heights and layouts", "Decision record"], esdd_question: "What changed in the site or design because of environmental or social findings?", status: source-checked }
+          - { id: HSS-1.4, page: 29, title: "Waste, noise and air in construction", summary: "Implementation: experts identify waste, noise and air issues, and the project monitors and manages them. Impacts are avoided, reduced and mitigated without significant gaps, and waste is handled responsibly. A plan for waste in operation is ready.", evidence: ["Waste, noise and dust plans", "Monitoring results"], esdd_question: "Where does spoil and construction waste go, and who checks it?", status: source-checked }
+          - { id: HSS-1.5, page: 30, title: "Management plans and system", summary: "Preparation: plans for building and running the plant have no significant gaps. They also cover construction waste, noise, air, land disturbance and rehabilitation. Implementation: processes manage the issues and the promises, and operation plans are ready. The assessment and the main plans are public at both stages. Operation: a working management system deals with the issues.", evidence: ["ESMP", "Proof of publication", "ESMS documents"], esdd_question: "Are the assessment and the main plans public?", status: source-checked }
+          - { id: HSS-1.6, page: 31, title: "Compliance and funding", summary: "Implementation and operation: the plans are on track with no major breach, and the promises are kept or on track. This includes the money promised for environmental and social work.", evidence: ["Compliance register", "Budget against spending"], esdd_question: "Was the promised environmental and social budget really spent?", status: source-checked }
+          - { id: HSS-1.7, page: 31, title: "Results and ability to pay", summary: "Preparation: the plans avoid, reduce and mitigate harm. Implementation and operation: this is what happens in practice. In operation, land disturbed by the project has been rehabilitated or its damage mitigated. At each stage there is proof that the environmental and social work can be paid for.", evidence: ["Impact monitoring", "Financial model with E&S costs", "Photos of rehabilitated land"], esdd_question: "Who pays for environmental and social work if costs rise?", status: source-checked }
+      - id: HSS-2
+        code: HS-2
+        title: "Labour and working conditions"
+        group: "Performance requirements (12 topics)"
+        summary: "Treat workers fairly and keep them safe, contractors and agencies included."
+        themes: [T02]
+        studies: [SOC-LAB, SOC-INF]
+        esia_sections: [ESIA-08, ESIA-10, ESIA-13]
+        requirements: [IFC-PS2-WC-02, IFC-PS2-WC-10, IFC-PS2-PW-01, IFC-PS2-PW-02, IFC-PS2-OHS-02, IFC-PS2-TP-01, IFC-PS2-TP-02, WB-ESS2-TERMS-01, WB-ESS2-TERMS-04, WB-ESS2-TERMS-06, WB-ESS2-TERMS-07, WB-ESS2-OHS-03, ADB-ESS2-GEN-02, ADB-ESS2-GRM-01, ADB-ESS2-TP-01, ADB-ESS2-PW-03, ADB-ESS4-OHS-01, SPS-SR1-HS-01, AIIB-ESS1-LAB-01, AIIB-ESS1-LAB-02, AIIB-ESS1-LAB-03, AIIB-ESS1-LAB-04, EP-P6-GRM-01, JICA-ASSESS-TOPIC-01, EBRD-ESR2-WORK-01, EBRD-ESR2-WORK-05, EBRD-ESR2-CHAIN-01, EBRD-ESR2-PROT-01, EBRD-ESR2-PROT-02, EBRD-ESR4-OHS-01, EBRD-ESR4-OHS-05]
+        tables:
+          - id: HSS-A2
+            title: "Advanced requirements (best practice), shortened"
+            page: 32
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "Looks at broad issues, risks and opportunities."]
+              - ["Management", "All", "The project can foresee and answer new risks and opportunities."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "All", "The project proves that it respects these labour rights. At minimum level it is enough that no conflict is found."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-2.1, page: 32, title: "Labour and safety assessment", summary: "Preparation: the developer assesses staffing, labour and occupational health and safety needs, with the risks and measures. Implementation: new issues are found in time, and checks show if the measures work. Operation: the assessment is updated from time to time.", evidence: ["Labour and OHS risk assessment", "Date of last update"], esdd_question: "Does the assessment cover the construction workforce at its peak?", status: source-checked }
+          - { id: HSS-2.2, page: 33, title: "Labour policies and plans", summary: "Preparation: policies, plans and processes exist for building and running the plant. Implementation and operation: they are in use. At every stage they also cover contractors, subcontractors and labour agents.", evidence: ["Labour plan", "OHS plan", "Contract clauses"], esdd_question: "How do the labour rules reach the subcontractors and the labour agents?", status: source-checked }
+          - { id: HSS-2.3, page: 33, title: "Labour compliance", summary: "Implementation and operation: the labour plans are on track with no major breach, and promises to workers are kept or on track.", evidence: ["Labour audits", "Accident statistics", "Corrective actions"], esdd_question: "Which labour or safety breaches were found in the last year?", status: source-checked }
+          - { id: HSS-2.4, page: 33, title: "Labour rights", summary: "All stages: nothing in the policies, plans or practice is found to conflict with labour rights that are recognised internationally.", evidence: ["Comparison with ILO core conventions", "Interviews with workers"], esdd_question: "Can workers join a union and complain without fear?", status: source-checked }
+      - id: HSS-3
+        code: HS-3
+        title: "Water quality and sediments"
+        group: "Performance requirements (12 topics)"
+        summary: "Keep the water clean and manage erosion and sediment, upstream and downstream."
+        themes: [T03, T06]
+        studies: [ENV-WQ, ENV-HYD, ENV-SOIL, ENV-GEO]
+        esia_sections: [ESIA-06, ESIA-10, ESIA-13, ESIA-15]
+        requirements: [IFC-PS3-PP-01, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, ADB-ESS3-GEN-08, SPS-SR1-PP-01, SPS-SR1-PP-02, AIIB-ESS1-PP-01, JICA-ASSESS-TOPIC-02, EBRD-ESR3-POLL-01, EBRD-ESR3-RES-03]
+        tables:
+          - id: HSS-A3
+            title: "Advanced requirements (best practice), shortened"
+            page: 33
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "Looks at broad issues or links between them, with risks and opportunities."]
+              - ["Management", "All", "The project can foresee and answer new risks and opportunities."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "Preparation, Implementation", "Harm is also compensated, and the project improves on the earlier situation or helps with issues it did not cause."]
+              - ["Outcomes", "Operation", "Water in the affected area is of high quality, and the plant helps with wider water issues. Erosion and sediment cause no lasting problem for the plant or the area."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-3.1, page: 33, title: "Water quality assessment", summary: "Preparation: water quality issues are assessed. Implementation: experts identify the issues for construction and operation, and monitoring fits them. Operation: new and continuing issues are known, and where measures are needed, monitoring shows if they work.", evidence: ["Water quality baseline", "Reservoir water quality study", "Monitoring data"], esdd_question: "What will happen to oxygen and temperature in the reservoir and downstream?", status: source-checked }
+          - { id: HSS-3.2, page: 33, title: "Erosion and sediment assessment", summary: "Preparation: the assessment covers the harm the project may cause and the harm sediment may do to the project. It explains how much sediment the river carries and how it moves. Implementation and operation: issues are identified and monitored.", evidence: ["Sediment study", "Erosion survey", "Monitoring data"], esdd_question: "How fast will the reservoir fill with sediment, and what happens to the river bed downstream?", status: source-checked }
+          - { id: HSS-3.3, page: 34, title: "Plans and measures", summary: "Preparation: plans for both water quality and sediment cover construction and operation. Implementation: the processes work, promises are met and plans for operation are ready. Operation: measures are in place for the issues found.", evidence: ["Water quality plan", "Sediment management plan", "Flushing rules"], esdd_question: "Is there a rule for sediment flushing, and who is warned before it?", status: source-checked }
+          - { id: HSS-3.4, page: 35, title: "Compliance", summary: "Implementation and operation: the water and sediment plans are on track with no major breach, and the related promises are kept or on track.", evidence: ["Compliance register", "Laboratory results"], esdd_question: "How often did results exceed the limit, and what was done?", status: source-checked }
+          - { id: HSS-3.5, page: 35, title: "Results", summary: "Preparation: the plans avoid, reduce and mitigate harm from the project, and also problems that come from outside and may hurt it. Implementation and operation: harm to water quality, erosion and sedimentation are avoided, reduced and mitigated.", evidence: ["Trend of water quality", "River bed surveys"], esdd_question: "Is the water downstream as good as before the project?", status: source-checked }
+      - id: HSS-4
+        code: HS-4
+        title: "Community impacts and infrastructure safety"
+        group: "Performance requirements (12 topics)"
+        summary: "Improve the lives of affected communities, share benefits, and protect people from dam failure and disease."
+        themes: [T04, T05]
+        studies: [SOC-SIA, SOC-LRP, SOC-HIA, SOC-INF, ENV-HYD, ENV-GEO]
+        esia_sections: [ESIA-08, ESIA-10, ESIA-13, ESIA-14, ESIA-15]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, IFC-PS4-CHS-03, IFC-PS4-CHS-07, IFC-PS4-CHS-08, IFC-PS4-CHS-09, IFC-PS5-GEN-05, IFC-PS5-DISP-08, IFC-PS5-DISP-10, WB-ESS4-CHS-01, WB-ESS4-CHS-06, WB-ESS4-CHS-08, WB-ESS4-DAM-01, WB-ESS4-DAM-02, WB-ESS4-DAM-03, WB-ESS5-DISP-04, WB-ESS5-DISP-05, ADB-ESS1-ASSESS-10, ADB-ESS4-GEN-04, ADB-ESS4-GEN-05, ADB-ESS4-ERP-01, ADB-ESS4-DAM-01, ADB-ESS4-DAM-02, ADB-ESS4-DAM-03, ADB-ESS4-DAM-04, ADB-ESS5-INV-04, SPS-SR1-HS-02, SPS-SR1-HS-03, SPS-SR1-HS-04, SPS-SR2-GEN-02, SPS-SR2-ENT-05, SPS-SR2-ENT-06, AIIB-ESS1-HS-01, AIIB-ESS1-HS-02, AIIB-ESS1-DAM-01, AIIB-ESS1-DAM-02, AIIB-ESS1-DAM-03, AIIB-ESS1-LAND-02, AIIB-ESS2-ENT-02, EP-P2-ASSESS-02, JICA-ASSESS-TOPIC-04, EBRD-ESR4-COMM-01, EBRD-ESR4-COMM-02, EBRD-ESR4-COMM-08, EBRD-ESR4-EMER-01, EBRD-ESR5-COMP-05, EBRD-ESR5-COMP-06]
+        tables:
+          - id: HSS-A4
+            title: "Advanced requirements (best practice), shortened"
+            page: 36
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "Looks at broad issues or links between them, with risks and opportunities. Safety work uses a wide range of scenarios."]
+              - ["Management", "All", "The project can foresee and answer new risks. Safety information reaches the public widely, in time and in a form people can use. In preparation, the emergency plans get an independent review."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes: communities", "All", "Measures lead to long-term self-sufficiency. In preparation, the project also helps with community issues it did not cause."]
+              - ["Outcomes: benefits", "All", "Benefits are significant and last."]
+              - ["Outcomes: safety", "All", "The project helps to solve safety issues it did not cause. In implementation and operation, no safety gap is found."]
+              - ["Outcomes: health", "All", "The project improves public health or helps with health issues it did not cause."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-4.1, page: 36, title: "Affected communities: assessment", summary: "Preparation: issues for affected communities are assessed with local knowledge. Implementation: impacts are monitored, and so is the effect of the measures. Operation: checks show if past promises were kept, and new issues are found.", evidence: ["Social impact assessment", "Record of local knowledge used", "Promise tracker"], esdd_question: "Who lives from the river or the reservoir land, even if their house stays?", status: source-checked }
+          - { id: HSS-4.2, page: 36, title: "Project benefits: assessment", summary: "Preparation: the developer studies how the project can do more for local development, with extra benefits or benefit sharing. A baseline makes it possible to measure this later. Implementation and operation: delivery of the promises is monitored.", evidence: ["Benefit sharing study", "Baseline of living standards", "Delivery reports"], esdd_question: "What do local people gain that goes beyond compensation?", status: source-checked }
+          - { id: HSS-4.3, page: 36, title: "Dam and infrastructure safety: assessment", summary: "Preparation: experts assess the safety risks of the dam and other structures for all stages. Implementation: the risks are identified and safety is monitored during the works. Operation: routine monitoring finds risks and shows if measures work.", evidence: ["Dam safety assessment", "Dam break study", "Instrument readings"], esdd_question: "Who reads the dam instruments, and who acts on an alarm?", status: source-checked }
+          - { id: HSS-4.4, page: 36, title: "Public health: assessment", summary: "Preparation: the health assessment covers the capacity of local health services, access to them, and the needs and risks of different groups. Implementation and operation: issues are identified and, where needed, monitored.", evidence: ["Health impact assessment", "Health service data"], esdd_question: "Can local clinics cope with the construction workforce and with new water-borne disease?", status: source-checked }
+          - { id: HSS-4.5, page: 37, title: "Affected communities: management", summary: "Preparation: plans with monitoring steps are ready, made with local experts if available. Implementation and operation: measures are in place and promises are being met. Any formal agreement with a community is public at all stages.", evidence: ["Community plan", "Published agreements"], esdd_question: "Are the agreements with communities public?", status: source-checked }
+          - { id: HSS-4.6, page: 37, title: "Project benefits: management", summary: "Preparation: benefit plans cover construction and operation and include the promises on extra benefits or benefit sharing. Implementation and operation: measures deliver them. The promises are public at all stages.", evidence: ["Benefit plan", "Published list of promises"], esdd_question: "Which benefits are promised in writing, and until when?", status: source-checked }
+          - { id: HSS-4.7, page: 37, title: "Dam safety and emergency plans", summary: "Preparation: safety plans are made with the regulator and local authorities, and tell the public what to do. Emergency plans include awareness, training and drills. Dam safety gets an independent review. Implementation: construction has a formal quality control program, and safety plans for operation are developed. Operation: safety plans, public information, training and drills are in place.", evidence: ["Dam safety plans", "Independent review report", "Drill reports"], esdd_question: "When was the last emergency drill with people downstream?", status: source-checked }
+          - { id: HSS-4.8, page: 38, title: "Public health: management", summary: "Preparation: plans cover the health issues found for construction and operation. Implementation: the processes work, and plans for operation include a handover to local authorities where this fits. Operation: measures manage the issues.", evidence: ["Community health plan", "Handover agreement"], esdd_question: "Who runs the health measures after construction ends?", status: source-checked }
+          - { id: HSS-4.9, page: 39, title: "Compliance", summary: "Implementation and operation: plans on communities, benefits, safety and health are on track with no major breach, and promises are kept or on track.", evidence: ["Compliance register", "Promise tracker"], esdd_question: "Which promises to communities are late?", status: source-checked }
+          - { id: HSS-4.10, page: 39, title: "Affected communities: results", summary: "Preparation: plans improve the livelihoods and living standards that the project affects, and economic losses get fair compensation, if possible with similar goods, property or services. Implementation and operation: this has happened or is on track.", evidence: ["Livelihood survey before and after", "Compensation records"], esdd_question: "Are affected households better off than before, and how was this measured?", status: source-checked }
+          - { id: HSS-4.11, page: 39, title: "Project benefits: results", summary: "Preparation: plans bring benefits to affected communities. Implementation and operation: the communities directly affected, and others named as beneficiaries, have received benefits or will do so on schedule.", evidence: ["List of beneficiaries", "Benefits delivered"], esdd_question: "Who has received benefits so far?", status: source-checked }
+          - { id: HSS-4.12, page: 39, title: "Safety and health: results", summary: "Preparation: plans avoid, reduce and mitigate safety risks and harm to health. Implementation and operation: this is achieved in practice, for safety with no significant gaps.", evidence: ["Incident statistics", "Health monitoring"], esdd_question: "Did accidents or disease increase in the area since the works began?", status: source-checked }
+      - id: HSS-5
+        code: HS-5
+        title: "Resettlement"
+        group: "Performance requirements (12 topics)"
+        summary: "Respect the dignity and rights of people who must move, and improve their lives and those of the host communities."
+        themes: [T05]
+        studies: [SOC-LARP, SOC-LRP, SOC-SIA]
+        esia_sections: [ESIA-08, ESIA-09, ESIA-10, ESIA-13, ESIA-14]
+        requirements: [IFC-PS5-GEN-01, IFC-PS5-GEN-02, IFC-PS5-GEN-04, IFC-PS5-GEN-06, IFC-PS5-GEN-07, IFC-PS5-GEN-09, IFC-PS5-GEN-10, IFC-PS5-DISP-02, IFC-PS5-DISP-03, WB-ESS5-GEN-02, WB-ESS5-GEN-03, WB-ESS5-GEN-04, WB-ESS5-GEN-06, WB-ESS5-GEN-07, WB-ESS5-GEN-08, WB-ESS5-DISP-01, ADB-ESS5-GEN-01, ADB-ESS5-GEN-02, ADB-ESS5-GEN-05, ADB-ESS5-PLAN-01, ADB-ESS5-PLAN-04, ADB-ESS5-INV-02, SPS-SR2-GEN-03, SPS-SR2-GEN-04, SPS-SR2-GEN-06, SPS-SR2-GEN-10, SPS-SR2-GEN-11, SPS-SR2-GEN-12, SPS-SR2-ENT-04, AIIB-ESS2-GEN-04, AIIB-ESS2-ENT-01, AIIB-ESS2-ENT-04, AIIB-ESS2-ENT-06, AIIB-ESS2-ENT-07, JICA-RES-RAP-01, JICA-RES-RAP-02, JICA-RES-RAP-04, JICA-RES-RAP-05, EBRD-ESR5-SCOPE-03, EBRD-ESR5-BASE-03, EBRD-ESR5-BASE-04, EBRD-ESR5-COMP-04, EBRD-ESR5-PLAN-01, EBRD-ESR5-PLAN-02, EBRD-ESR5-PLAN-06]
+        tables:
+          - id: HSS-A5
+            title: "Advanced requirements (best practice), shortened"
+            page: 40
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "Looks at broad issues (preparation) and at risks and opportunities."]
+              - ["Management", "All", "The project can foresee and answer new risks and opportunities."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "All", "Livelihoods and living standards move toward long-term self-sufficiency."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-5.1, page: 40, title: "Resettlement assessment", summary: "Preparation: an early assessment sets the social and economic baseline for people who may move and for host communities. It includes the cost, also the later cost of better living standards. Implementation: monitoring covers the plans, the promises and new issues. Operation: checks show if promises were kept and measures work.", evidence: ["Census and survey", "Resettlement cost estimate", "Monitoring reports"], esdd_question: "Does the budget include costs after the move, not only the houses?", status: source-checked }
+          - { id: HSS-5.2, page: 41, title: "Resettlement Action Plan", summary: "Preparation: the plan is ready in good time, with a current baseline, compensation rules, a way to complain and monitoring. Implementation and operation: measures in the plan deliver the promises, and complaints can be made. Formal agreements with resettled people and hosts are public at all stages.", evidence: ["Resettlement Action Plan", "Complaint log", "Published agreements"], esdd_question: "Is the baseline in the plan still up to date?", status: source-checked }
+          - { id: HSS-5.3, page: 41, title: "Compliance", summary: "Implementation and operation: the plan is on track with no major breach, and promises are kept or on track.", evidence: ["Internal and external monitoring reports"], esdd_question: "What did the last external monitoring report say?", status: source-checked }
+          - { id: HSS-5.4, page: 41, title: "Results for resettled people and hosts", summary: "Preparation: the plans treat people fairly and soon improve how resettled people and hosts live and earn. Implementation and operation: compared with the baseline, this has happened or is on track.", evidence: ["Survey of incomes and housing after the move"], esdd_question: "Have incomes recovered, and how long did it take?", status: source-checked }
+      - id: HSS-6
+        code: HS-6
+        title: "Biodiversity and invasive species"
+        group: "Performance requirements (12 topics)"
+        summary: "Keep river and land ecosystems healthy for the long term, with fish passage and control of invasive species."
+        themes: [T06]
+        studies: [BIO-HAB, BIO-CHA, BIO-BASE, BIO-AQ, BIO-ESR, BIO-BAP]
+        esia_sections: [ESIA-07, ESIA-10, ESIA-13, ESIA-15]
+        requirements: [IFC-PS6-HAB-01, IFC-PS6-HAB-02, IFC-PS6-HAB-04, IFC-PS6-HAB-05, IFC-PS6-HAB-07, IFC-PS6-HAB-08, WB-ESS6-HAB-01, WB-ESS6-HAB-02, WB-ESS6-HAB-04, WB-ESS6-HAB-05, WB-ESS6-HAB-06, WB-ESS6-HAB-08, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, ADB-ESS6-GEN-04, ADB-ESS6-HAB-02, ADB-ESS6-HAB-03, ADB-ESS6-HAB-06, ADB-ESS6-OFF-01, SPS-SR1-BIO-01, SPS-SR1-BIO-03, SPS-SR1-BIO-04, SPS-SR1-BIO-06, AIIB-ESS1-BIO-01, AIIB-ESS1-BIO-02, AIIB-ESS1-BIO-03, EP-P10-REP-03, JICA-BIO-HAB-01, JICA-BIO-HAB-02, EBRD-ESR6-ASSESS-01, EBRD-ESR6-HAB-01, EBRD-ESR6-HAB-02, EBRD-ESR6-HAB-03, EBRD-ESR6-HAB-05, EBRD-ESR6-HAB-07]
+        tables:
+          - id: HSS-A6
+            title: "Advanced requirements (best practice), shortened"
+            page: 42
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "Looks at broad issues or links between them, with risks and opportunities."]
+              - ["Management", "All", "The project can foresee and answer new risks. In preparation, promises in the plans are public, formal and can be enforced by law."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "Preparation, Implementation", "No gap is found, and the project improves on the earlier situation or helps with issues it did not cause."]
+              - ["Outcomes", "Operation", "Ecosystems in the affected area are healthy and will stay so. The plant helps with wider biodiversity issues."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-6.1, page: 42, title: "Biodiversity assessment", summary: "Preparation: the assessment covers life on land and in water, fish passage, loss of the link to important habitat, and the risk of invasive species. Implementation: experts identify the issues and monitoring fits them. Operation: new issues are known, and monitoring shows if measures work.", evidence: ["Biodiversity baseline", "Fish migration study", "Monitoring data"], esdd_question: "Which species migrate past the dam site, and what happens to them?", status: source-checked }
+          - { id: HSS-6.2, page: 42, title: "Biodiversity plans and measures", summary: "Preparation: plans cover construction and operation. Implementation: the processes work, promises are met and plans for operation are ready. Operation: measures manage the issues found.", evidence: ["Biodiversity Management Plan", "Fish passage design or other measure"], esdd_question: "How will the project know if the fish passage works?", status: source-checked }
+          - { id: HSS-6.3, page: 42, title: "Compliance", summary: "Implementation and operation: the plans are on track with no major breach, and promises are kept or on track.", evidence: ["Compliance register", "Monitoring reports"], esdd_question: "Which biodiversity measures are late or not done?", status: source-checked }
+          - { id: HSS-6.4, page: 43, title: "Results", summary: "Preparation: plans avoid, reduce, mitigate and also compensate harm, without significant gaps. Implementation and operation: this is achieved. Compensation is already part of the minimum level here.", evidence: ["Loss and gain account", "Offset agreement if used"], esdd_question: "What harm is left after all measures, and how is it compensated?", status: source-checked }
+      - id: HSS-7
+        code: HS-7
+        title: "Indigenous Peoples"
+        group: "Performance requirements (12 topics)"
+        summary: "Respect the rights, culture, land and livelihoods of Indigenous Peoples through the whole project life."
+        themes: [T07]
+        studies: [SOC-IP, SOC-HRIA, SOC-SEP]
+        esia_sections: [ESIA-08, ESIA-09, ESIA-10, ESIA-13, ESIA-14]
+        requirements: [IFC-PS1-SE-06, IFC-PS7-GEN-01, IFC-PS7-GEN-02, IFC-PS7-GEN-03, IFC-PS7-GEN-04, IFC-PS7-FPIC-01, IFC-PS7-FPIC-02, IFC-PS7-FPIC-03, IFC-PS7-MIT-01, WB-ESS7-GEN-01, WB-ESS7-GEN-02, WB-ESS7-GEN-05, WB-ESS7-GEN-06, WB-ESS7-GEN-07, WB-ESS7-FPIC-01, WB-ESS7-FPIC-02, WB-ESS7-FPIC-04, ADB-ESS7-GEN-01, ADB-ESS7-GEN-02, ADB-ESS7-GEN-03, ADB-ESS7-GEN-04, ADB-ESS7-PLAN-01, ADB-ESS7-PLAN-02, ADB-ESS7-FPIC-01, ADB-ESS7-FPIC-02, SPS-SR3-GEN-01, SPS-SR3-GEN-02, SPS-SR3-GEN-03, SPS-SR3-GEN-04, SPS-SR3-GEN-05, SPS-SR3-GEN-08, SPS-SR3-GEN-09, SPS-SR3-BCS-01, SPS-SR3-BCS-05, AIIB-ESS3-GEN-01, AIIB-ESS3-GEN-02, AIIB-ESS3-GEN-03, AIIB-ESS3-CONS-01, AIIB-ESS3-CONS-02, AIIB-ESS3-CONS-03, AIIB-ESS3-CONS-06, EP-P5-IP-01, EP-P5-IP-02, EP-P5-IP-03, JICA-IP-IPP-01, JICA-IP-IPP-02, JICA-IP-IPP-03, EBRD-ESR7-ID-01, EBRD-ESR7-FPIC-01, EBRD-ESR7-FPIC-02, EBRD-ESR7-LAND-01, EBRD-ESR7-BEN-01, EBRD-ESR7-BEN-02]
+        tables:
+          - id: HSS-A7
+            title: "Advanced requirements (best practice), shortened"
+            page: 43
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "Preparation, Implementation", "Looks at broad issues and wider chances for Indigenous Peoples. Monitoring looks at links between issues."]
+              - ["Assessment, Management", "Operation", "Indigenous Peoples take part, freely, early and well informed, when issues are identified and measures are developed."]
+              - ["Management", "All", "The project can foresee and answer new risks and opportunities."]
+              - ["Engagement", "Preparation, Implementation", "People get full and timely feedback on what was done with the issues they raised."]
+              - ["Consent", "Preparation, Implementation", "Consent of the directly affected indigenous groups covers the whole project, not only the rights at risk."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "All", "Positive opportunities are identified and used as far as practicable."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-7.1, page: 43, title: "Assessment of rights at risk", summary: "Preparation: the assessment shows if Indigenous Peoples are among the affected people and which of their rights are at risk, using local knowledge and expertise. Implementation: impacts are monitored, and so is the effect of the measures. Operation: new issues for their rights are known.", evidence: ["Social assessment on Indigenous Peoples", "List of rights at risk"], esdd_question: "Which rights are at risk, and did the people concerned agree with that list?", status: source-checked }
+          - { id: HSS-7.2, page: 44, title: "Plans and measures", summary: "Preparation: plans address the rights at risk for construction and operation. Implementation and operation: measures are in place. Formal promises are public, and in operation the formal agreements are public too.", evidence: ["Indigenous Peoples Plan", "Published commitments"], esdd_question: "Where can the community read what the project has promised?", status: source-checked }
+          - { id: HSS-7.3, page: 44, title: "Consultation and disputes", summary: "Preparation: the project consults in good faith with the bodies that the people themselves name. The timing is right, the way fits their culture, and both sides speak. They can raise issues and get answers. Both sides have agreed how to solve a dispute. Implementation: these channels and the dispute procedure stay open.", evidence: ["Consultation records", "Agreed dispute procedure"], esdd_question: "Who speaks for the community, and did the community choose them?", status: source-checked }
+          - { id: HSS-7.4, page: 44, title: "Free, Prior and Informed Consent", summary: "Preparation and implementation: consent is achieved for the rights at risk, in proportion to the case. Compare this with the lender rule: lenders name fixed cases that need consent, such as impact on customary land, relocation and critical cultural heritage.", evidence: ["Consent agreement", "Record of the process", "Rights that it covers"], esdd_question: "Does the consent cover every case that the lender lists, or only the rights at risk?", status: source-checked }
+          - { id: HSS-7.5, page: 44, title: "Compliance", summary: "Implementation and operation: the plans on rights at risk are on track with no major breach, and promises to Indigenous Peoples are kept or on track.", evidence: ["Monitoring reports", "Promise tracker"], esdd_question: "Which promises to Indigenous Peoples are still open?", status: source-checked }
+          - { id: HSS-7.6, page: 45, title: "Results", summary: "All stages: harm to the rights of Indigenous Peoples is avoided, reduced, mitigated or compensated, and at least some of the practical chances for positive impact are used.", evidence: ["Monitoring with community members", "List of benefits"], esdd_question: "What positive change do community members themselves see?", status: source-checked }
+      - id: HSS-8
+        code: HS-8
+        title: "Cultural heritage"
+        group: "Performance requirements (12 topics)"
+        summary: "Find physical cultural resources, understand how important they are, and protect the important ones."
+        themes: [T08]
+        studies: [SOC-CH]
+        esia_sections: [ESIA-08, ESIA-10, ESIA-13]
+        requirements: [IFC-PS8-PROT-01, IFC-PS8-PROT-02, IFC-PS8-PROT-04, IFC-PS8-PROT-07, IFC-PS8-PROT-08, WB-ESS8-GEN-02, WB-ESS8-GEN-03, WB-ESS8-GEN-04, ADB-ESS8-GEN-02, ADB-ESS8-GEN-03, ADB-ESS8-GEN-07, ADB-ESS8-GEN-10, SPS-SR1-PCR-01, SPS-SR1-PCR-02, SPS-SR1-PCR-03, AIIB-ESS1-CUL-01, AIIB-ESS1-CUL-02, JICA-ASSESS-TOPIC-05, EBRD-ESR8-ASSESS-01, EBRD-ESR8-ASSESS-02, EBRD-ESR8-MGMT-01]
+        tables:
+          - id: HSS-A8
+            title: "Advanced requirements (best practice), shortened"
+            page: 45
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "Looks at broad issues or links between them, with risks and opportunities."]
+              - ["Management", "All", "The project can foresee and answer new risks. In preparation, plans are backed by public, formal promises that can be enforced by law."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "All", "The project helps with heritage issues it did not cause. In preparation and implementation, no gap is found."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-8.1, page: 45, title: "Heritage assessment", summary: "Preparation: the assessment has no significant gaps. It finds and records physical cultural resources, rates how important they are, and names the risks from the project. Implementation: experts identify the issues and monitoring fits them. Operation: new issues are known.", evidence: ["Heritage survey", "Register with importance of each site"], esdd_question: "Did the survey cover the whole reservoir area, the roads and the transmission line?", status: source-checked }
+          - { id: HSS-8.2, page: 46, title: "Heritage plans and chance finds", summary: "Preparation: plans cover construction and operation. They say what to do with chance finds, and a heritage expert will be on site and in regular contact with the project team during the works. Implementation: the processes work and plans for operation are ready. Operation: measures manage the issues.", evidence: ["Heritage plan", "Chance find procedure", "Contract of the expert"], esdd_question: "Who can stop the works when something is found?", status: source-checked }
+          - { id: HSS-8.3, page: 46, title: "Compliance", summary: "Implementation and operation: the plans are on track with no major breach, and promises are kept or on track.", evidence: ["Chance find log", "Compliance register"], esdd_question: "Which finds were reported so far, and what happened to them?", status: source-checked }
+          - { id: HSS-8.4, page: 46, title: "Results", summary: "Preparation: plans avoid, reduce, mitigate and compensate harm to heritage without significant gaps. Implementation and operation: this is achieved.", evidence: ["Report on moved or protected sites"], esdd_question: "Which sites will be lost under water, and what was agreed about them?", status: source-checked }
+      - id: HSS-9
+        code: HS-9
+        title: "Governance and procurement"
+        group: "Performance requirements (12 topics)"
+        summary: "Run the company honestly, handle political and corruption risk, and buy fairly."
+        themes: [T01]
+        studies: [SOC-HRIA]
+        esia_sections: [ESIA-03, ESIA-13, ESIA-14]
+        requirements: [IFC-PS1-ESMS-01, IFC-PS1-ESMS-04, IFC-PS1-ESMS-09, IFC-PS2-SC-01, WB-ESS1-CONTR-01, WB-ESS1-ASSESS-09, WB-ESS2-SUP-01, ADB-ESS1-ASSESS-09, ADB-ESS1-MGMT-03, ADB-ESS2-SC-01, SPS-SR1-EA-01, SPS-SR1-EA-14, AIIB-ESS1-MGMT-03, AIIB-ESS1-MGMT-06, EP-P7-REV-01, EP-P8-COV-01, JICA-ASSESS-LAW-01, EBRD-ESR1-MGMT-04, EBRD-ESR1-MGMT-05, EBRD-ESR1-ASSESS-09]
+        tables:
+          - id: HSS-A9
+            title: "Advanced requirements (best practice), shortened"
+            page: 47
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "No significant way to improve the governance assessment is left. In preparation and implementation, it looks at chances for local suppliers and local skills."]
+              - ["Management", "All", "The project can foresee and answer new risks. Contractors must follow the same or similar policies. Bidders are screened on sustainability and corruption before they are qualified."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all. For preparation, the text is the same as the minimum: no major breach."]
+              - ["Outcomes", "All", "No governance issue is left open. In preparation and implementation, chances for local suppliers and local skills are used or on track."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-9.1, page: 47, title: "Governance assessment", summary: "Preparation: political, public sector and company governance issues are assessed for the whole development cycle. Implementation and operation: new issues are found, and checks show if the measures work in the company.", evidence: ["Governance risk assessment", "Licence and permit register"], esdd_question: "Which permits depend on a decision that could change after an election?", status: source-checked }
+          - { id: HSS-9.2, page: 47, title: "Procurement assessment", summary: "Preparation: the developer assesses its main supply needs, the sources, the rules, and the risks in the supply chain, corruption included. Implementation: these are identified, and checks show if the procurement plans work.", evidence: ["Procurement risk assessment", "Supplier list"], esdd_question: "Where is the corruption risk highest in the main contracts?", status: source-checked }
+          - { id: HSS-9.3, page: 47, title: "Governance processes", summary: "Preparation and implementation: processes cover company, political and public sector risk, compliance, responsibility, complaints, ethics and openness, and people inside and outside know them. Independent review is used where the project lacks capacity, an issue is very sensitive or trust must be stronger. Operation: the same scope, with procurement included. Outside experts fill gaps in capacity.", evidence: ["Code of conduct", "Compliance program", "Terms of the independent review"], esdd_question: "Is there an independent panel, and does its advice change decisions?", status: source-checked }
+          - { id: HSS-9.4, page: 48, title: "Procurement processes", summary: "Preparation: plans cover purchases for construction and operation. Implementation: measures guide the purchase of goods, works and services, deal with the risks found, and meet the promises.", evidence: ["Procurement plan", "Tender documents"], esdd_question: "Do tender documents contain the environmental and social duties?", status: source-checked }
+          - { id: HSS-9.5, page: 48, title: "Compliance", summary: "Preparation and implementation: the project has no major breach, and procurement in construction is on track. Operation: the minimum text asks for no breach at all, the same as the advanced level.", evidence: ["Legal compliance register", "Audit reports"], esdd_question: "Is there any open breach of a permit or law, also a small one?", status: source-checked }
+          - { id: HSS-9.6, page: 48, title: "Governance results", summary: "All stages: no significant governance issue is left open, inside the company or outside it.", evidence: ["List of open issues", "Court cases"], esdd_question: "Which disputes or court cases are open?", status: source-checked }
+          - { id: HSS-9.7, page: 48, title: "Procurement results", summary: "Preparation and implementation: buying is fair, efficient, open, accountable, ethical and on time for all main parts of the project. Contracts stay within budget, or the changes have a clear reason.", evidence: ["Contract list with budget and changes"], esdd_question: "Which contracts went over budget, and why?", status: source-checked }
+      - id: HSS-10
+        code: HS-10
+        title: "Communications and consultation"
+        group: "Performance requirements (12 topics)"
+        summary: "Know the stakeholders, talk with them early and in both directions, answer complaints and publish results."
+        themes: [T09]
+        studies: [SOC-SEP]
+        esia_sections: [ESIA-09, ESIA-14]
+        requirements: [IFC-PS1-SE-01, IFC-PS1-SE-02, IFC-PS1-SE-03, IFC-PS1-SE-05, IFC-PS1-SE-08, IFC-PS1-SE-09, WB-ESS10-SEP-02, WB-ESS10-SEP-03, WB-ESS10-DISC-01, WB-ESS10-DISC-02, WB-ESS10-GM-01, ADB-ESS10-GEN-02, ADB-ESS10-GEN-03, ADB-ESS10-DISC-01, ADB-ESS10-CONS-01, ADB-ESS10-GRM-01, SPS-SR1-ENG-02, SPS-SR1-ENG-03, SPS-SR1-ENG-04, SPS-SR2-GEN-10, AIIB-ESS1-ENG-01, AIIB-ESS1-ENG-04, AIIB-ESS1-ENG-05, EP-P5-ENG-01, EP-P5-ENG-02, EP-P5-ENG-03, EP-P6-GRM-01, EP-P10-REP-01, JICA-SOCIAL-CONS-01, JICA-SOCIAL-CONS-02, JICA-SOCIAL-GRM-01, EBRD-ESR10-PLAN-02, EBRD-ESR10-PLAN-03, EBRD-ESR10-DISC-01, EBRD-ESR10-CONS-01, EBRD-ESR10-CONS-02, EBRD-ESR10-GRM-01]
+        tables:
+          - id: HSS-A10
+            title: "Advanced requirements (best practice), shortened"
+            page: 49
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "All", "The mapping takes broad issues into account."]
+              - ["Management", "All", "Plans are very sensitive to the needs of each group, and the project can foresee and answer new risks."]
+              - ["Engagement", "All", "Engagement is inclusive and people take part actively. Negotiation is in good faith, with full and timely feedback. The company reports on the areas its stakeholders care about most, and the climate resilience study is public."]
+              - ["Engagement", "Implementation, Operation", "Affected communities and resettled people share in decisions that concern them; in operation, Indigenous Peoples too. In operation, talks on downstream flow are timely and two-way."]
+              - ["Support", "Preparation, Implementation", "Formal agreements exist with nearly all directly affected communities. Resettled people and hosts consent to the resettlement plan in legally binding agreements. Groups concerned agree formally on heritage measures."]
+              - ["Conformance", "All", "No breaches at all."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-10.1, page: 49, title: "Stakeholder mapping", summary: "Preparation: the mapping shows who the stakeholders are, who is directly affected, and what each group needs to know first. Implementation: needs and methods come from this mapping, with monitoring. Operation: the mapping is updated from time to time and checks show if communication works.", evidence: ["Stakeholder map with date", "Communication needs per group"], esdd_question: "Are people downstream on the map, and not only those near the dam?", status: source-checked }
+          - { id: HSS-10.2, page: 49, title: "Engagement plan and grievance mechanism", summary: "Preparation: an early plan covers all stages. It sets out needs and methods for each group and topic, and includes a suitable way to complain. Implementation and operation: the plan and the complaints process are in use.", evidence: ["Stakeholder Engagement Plan", "Complaint log"], esdd_question: "How many complaints came in, and how long did an answer take?", status: source-checked }
+          - { id: HSS-10.3, page: 50, title: "Topics to discuss before the decision", summary: "Preparation: directly affected people are engaged on the topics that matter to them. The list names the impact assessment and plans, siting and design, benefits, affected communities, resettlement, heritage, public health (with health officials), downstream flows and climate risk plans.", evidence: ["Meeting records by topic"], esdd_question: "Was downstream flow discussed with the people who use the river?", status: source-checked }
+          - { id: HSS-10.4, page: 50, title: "Quality of engagement", summary: "All stages: engagement comes at the right time, often goes both ways, and is done in good faith. The company meets a range of affected people to learn what matters to them. People can raise issues at any time and get an answer.", evidence: ["Meeting records", "Issue and response table"], esdd_question: "Which decision changed because of what people said?", status: source-checked }
+          - { id: HSS-10.5, page: 50, title: "Resettled people and Indigenous Peoples", summary: "Preparation: talks with resettled people fit their culture, and they and the host communities help to decide on options that concern them. Operation: channels with Indigenous Peoples stay open in both directions and fit their culture, and an agreed way to solve disputes is in place.", evidence: ["Records of decisions made with resettled people", "Agreed dispute procedure"], esdd_question: "Which options did resettled people really have?", status: source-checked }
+          - { id: HSS-10.6, page: 50, title: "Public reporting", summary: "All stages: the company publishes important project reports and reports on its performance in some sustainability areas. Power density, estimated greenhouse gas emissions or the site study on emissions are public as well. In preparation, the study on need and strategic fit is also public.", evidence: ["Website or library copies", "Published emissions figures"], esdd_question: "Can anyone find the emissions estimate and the need study today?", status: source-checked }
+          - { id: HSS-10.7, page: 51, title: "Support of affected people", summary: "Preparation and implementation: affected communities generally support the plans for the issues that concern them, or at least show no major lasting opposition. The same test applies to resettled people and hosts for the resettlement plan, and to the groups concerned for heritage measures.", evidence: ["Survey or signed minutes", "Record of protests"], esdd_question: "Is there organised opposition, and what are its reasons?", status: source-checked }
+          - { id: HSS-10.8, page: 51, title: "Compliance", summary: "All stages: communication and consultation plans are on track with no major breach, and promises are kept or on track.", evidence: ["Compliance register", "Engagement reports"], esdd_question: "Which promised meetings or reports did not happen?", status: source-checked }
+      - id: HSS-11
+        code: HS-11
+        title: "Hydrological resource"
+        group: "Performance requirements (12 topics)"
+        summary: "Know how much water there is, now and later, and plan the reservoir and the flow downstream with care."
+        themes: [T03, T06, T10]
+        studies: [ENV-HYD, ENV-EFLOW, ENV-CIA, BIO-AQ]
+        esia_sections: [ESIA-05, ESIA-06, ESIA-07, ESIA-10, ESIA-11, ESIA-13, ESIA-15]
+        requirements: [IFC-PS3-RE-03, IFC-PS4-CHS-06, WB-ESS3-RE-02, WB-ESS4-CHS-05, WB-ESS1-ASSESS-09, ADB-ESS3-GEN-06, ADB-ESS1-ASSESS-07, ADB-ESS4-GEN-06, SPS-SR1-EA-06, SPS-SR1-BIO-07, AIIB-ESS1-BIO-05, AIIB-ESS1-BIO-06, EP-P2-ASSESS-02, JICA-ASSESS-EIA-03, EBRD-ESR3-RES-03, EBRD-ESR6-ASSESS-02]
+        tables:
+          - id: HSS-A11
+            title: "Advanced requirements (best practice), shortened"
+            page: 52
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment", "Preparation", "Issues that may affect the water are identified fully, with short- and long-term risk studied in depth. Reservoir planning uses dialogue with the local community. The flow assessment uses field studies."]
+              - ["Assessment", "Implementation, Operation", "Monitoring looks at links between issues, with risks and opportunities. In operation, water risks are studied often and in depth, and flow needs are based on field studies."]
+              - ["Management", "Preparation, Operation", "Generation planning is long-term, makes the best use of water and can adapt. In preparation, it also considers other uses and integrated water management."]
+              - ["Management", "All", "The project can foresee and answer new risks. In preparation, reservoir plans use dialogue with community and government, and flow promises are public, formal and can be enforced by law. In operation, promises include flow goals, range, checking points and monitoring."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "All", "The flow regime is the best fit between environmental, social and economic goals. In implementation and operation, this is judged within present practical limits."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-11.1, page: 52, title: "Water availability: assessment", summary: "Preparation: a hydrological model uses existing data, field measurements and suitable statistics. Issues that may reduce the water or make it less reliable are part of the model, with scenarios, uncertainty and risk. Operation: availability is monitored, with the same inputs.", evidence: ["Hydrology report", "Length and quality of flow record", "Model files"], esdd_question: "How many years of measured flow are behind the energy estimate?", status: source-checked }
+          - { id: HSS-11.2, page: 52, title: "Reservoir: assessment", summary: "Preparation: the developer assesses what matters before and during filling and in later operation. Implementation: these points are identified and the work is monitored. Operation: new reservoir issues are known and, where needed, monitored.", evidence: ["Reservoir study", "Filling plan", "Bank stability survey"], esdd_question: "What must be done in the reservoir area before filling, such as clearing vegetation?", status: source-checked }
+          - { id: HSS-11.3, page: 52, title: "Downstream flow: assessment", summary: "Preparation: the assessment covers every river reach that may be affected. It finds the range and variation of flow needed for environmental, social and economic goals, based on science and other information. Implementation: flow issues during construction and filling are assessed and monitored. Operation: new issues are known and, where needed, monitored.", evidence: ["Environmental flow assessment", "Map of affected reaches"], esdd_question: "Does the flow study cover the whole river down to the next large tributary or the sea?", status: source-checked }
+          - { id: HSS-11.4, page: 53, title: "Generation planning", summary: "Preparation: a plan for power generation uses water efficiently. It rests on the available water, technical points, the needs and limits of the power system, and social, environmental and economic points, with downstream flow included. Operation: measures guide generation on the same basis.", evidence: ["Operating rules", "Simulation results"], esdd_question: "Do the operating rules put a limit on fast changes in flow?", status: source-checked }
+          - { id: HSS-11.5, page: 53, title: "Reservoir: plans", summary: "Preparation: plans cover preparation, filling and operation. Implementation: measures are in place for preparation and filling, and a plan is ready for the running reservoir. Operation: measures manage the issues found.", evidence: ["Reservoir management plan", "Filling schedule"], esdd_question: "Who warns people before filling starts?", status: source-checked }
+          - { id: HSS-11.6, page: 53, title: "Downstream flow: plans", summary: "Preparation: plans state the flow goals, the size, range and variation of flow, the places where flow is checked, and the monitoring. Implementation and operation: measures deal with flow issues. Formal promises on flow are public at all stages.", evidence: ["Environmental flow plan", "Gauging stations", "Published flow promise"], esdd_question: "Where is the flow measured, and can the public see the data?", status: source-checked }
+          - { id: HSS-11.7, page: 54, title: "Compliance", summary: "Implementation and operation: plans for the reservoir and for downstream flow are on track with no major breach, and promises are kept or on track.", evidence: ["Flow records against the promise", "Compliance register"], esdd_question: "On how many days was the promised flow not released?", status: source-checked }
+          - { id: HSS-11.8, page: 54, title: "Results for downstream flow", summary: "All stages: the flow regime takes environmental, social and economic goals into account and, where relevant, goals agreed with other countries on the river.", evidence: ["Flow regime with reasons", "Agreement between river countries"], esdd_question: "Is the river shared, and what was agreed with the other countries?", status: source-checked }
+      - id: HSS-12
+        code: HS-12
+        title: "Climate change mitigation and resilience"
+        group: "Performance requirements (12 topics)"
+        summary: "Show that emissions are low, that the plant can stand a changing climate, and that it helps others to adapt."
+        themes: [T10, T04]
+        studies: [ENV-GHG, ENV-CCRA, ENV-HYD]
+        esia_sections: [ESIA-05, ESIA-12, ESIA-13]
+        requirements: [IFC-PS3-RE-01, WB-ESS3-PP-04, WB-ESS1-ASSESS-09, ADB-ESS9-GEN-01, ADB-ESS9-GEN-02, ADB-ESS9-GEN-03, ADB-ESS9-GEN-05, ADB-ESS4-GEN-07, SPS-SR1-PP-06, AIIB-ESS1-CLIM-01, AIIB-ESS1-CLIM-02, EP-P2-CLIM-01, EP-P2-CLIM-02, EP-P2-CLIM-03, EP-P10-REP-02, JICA-CLIM-GHG-01, JICA-CLIM-GHG-02, JICA-CLIM-GHG-03, EBRD-ESR3-GHG-01, EBRD-ESR3-GHG-02, EBRD-ESR4-COMM-09]
+        tables:
+          - id: HSS-T12a
+            title: "What the emissions assessment needs"
+            page: 55
+            status: source-checked
+            columns: ["Power density", "Estimated net emissions", "What is needed"]
+            rows:
+              - ["5 W/m² or more", "Not asked for", "Power density calculation only"]
+              - ["Below 5 W/m²", "Up to 100 gCO₂e/kWh", "Net emissions estimate, checked by an independent party"]
+              - ["Below 5 W/m²", "Above 100 gCO₂e/kWh", "The above, and a site-specific emissions assessment"]
+            note: "Same limits at all three stages. The table was arranged for this catalogue from the text on p. 55 and 56. Lenders use other tests, mostly tonnes per year; meeting this table does not replace them."
+          - id: HSS-A12
+            title: "Advanced requirements (best practice), shortened"
+            page: 55
+            status: source-checked
+            columns: ["Criterion", "Stage", "What is added to the minimum"]
+            rows:
+              - ["Assessment: emissions", "All", "If a site study is needed, it covers many scenarios, uncertainties and risks."]
+              - ["Assessment: resilience", "All", "Uses sensitivity analysis and a hydrological model of the project with recognised climate models. Implementation and operation also look at how the project can help others adapt."]
+              - ["Management: emissions", "All", "Measures answer risks and opportunities, offsets included. Plans exist to monitor the inputs of the estimate or the greenhouse gas stocks."]
+              - ["Management: resilience", "All", "Measures consider a broad range of linked risks. The project can provide adaptation services if needed. In preparation and operation, it can also react to climate change that nobody foresaw."]
+              - ["Conformance", "Implementation, Operation", "No breaches at all."]
+              - ["Outcomes", "All", "Net emissions are as low as possible, or the plant helps to cut emissions of the power system. The project stands a broad range of scenarios and helps adaptation at local, regional or national level."]
+            note: "Needed for Silver (30%) and Gold (60%), counted per topic. Not needed for the basic certificate."
+        items:
+          - { id: HSS-12.1, page: 55, title: "Emissions assessment", summary: "All stages: power density is calculated. The result decides how much more work is needed (see table). Preparation: the developer also checks if the project fits national or regional climate policy. Operation: estimates and site studies are updated from time to time.", evidence: ["Power density calculation", "Verified emissions estimate", "Site-specific study if needed"], esdd_question: "What is the power density, and does it trigger an emissions estimate?", status: source-checked }
+          - { id: HSS-12.2, page: 55, title: "Climate resilience assessment", summary: "All stages: the study looks at plausible climate change at the site and what it means for weather and river flow. It tests these conditions in a written risk assessment or stress test that covers dam safety, other structures, environmental and social risk, and power output. Preparation: it also covers how the project can help others adapt, and the fit with policy. Operation: the study is updated from time to time.", evidence: ["Climate risk assessment", "Stress test results"], esdd_question: "Was the spillway tested against a flood in a future climate?", status: source-checked }
+          - { id: HSS-12.3, page: 56, title: "Emissions measures", summary: "If the emissions estimate counts on design or management measures, these are planned (preparation) and in place (implementation and operation).", evidence: ["List of assumed measures", "Proof that they exist"], esdd_question: "Which measures does the estimate assume, and are they really done?", status: source-checked }
+          - { id: HSS-12.4, page: 56, title: "Resilience measures", summary: "Preparation: the design rests on plausible climate scenarios, and measures in structure and operation are planned to avoid or reduce the risks. Implementation and operation: the measures are in place.", evidence: ["Design basis with climate scenarios", "List of measures"], esdd_question: "What in the design changed because of climate scenarios?", status: source-checked }
+          - { id: HSS-12.5, page: 57, title: "Compliance", summary: "Implementation and operation: climate plans are on track with no major breach, and promises on emissions and resilience are kept or on track.", evidence: ["Compliance register", "Monitoring of assumptions"], esdd_question: "Who checks the climate promises each year?", status: source-checked }
+          - { id: HSS-12.6, page: 57, title: "Emissions results", summary: "All stages: the project shows that its emissions match low carbon power generation. Preparation: it also shows its fit with national and regional climate policy.", evidence: ["Emissions per kWh with method"], esdd_question: "How does the figure compare with the 100 g limit used in the assessment?", status: source-checked }
+          - { id: HSS-12.7, page: 57, title: "Resilience results", summary: "Preparation and implementation: the plans lead to a project that can stand a range of climate scenarios. In preparation, it also fits adaptation policy. Operation: the assessment finds that the plant is resilient.", evidence: ["Conclusion of the climate study", "Open actions"], esdd_question: "Under which scenario does the project fail, and what then?", status: source-checked }

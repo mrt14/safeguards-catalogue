@@ -44,7 +44,7 @@ Standar internasional untuk satu sektor atau jenis fasilitas (mis. GISTM). Bukan
 
 - `documents[]`: `id`, `short`, `name`, `edition`, `status`, `publisher`, `url` (PDF resmi), `project_types[]`, `applies_when`, `scope`, `use[]`, `status_note`, `sections[]`.
 - `sections[]`: `id` (`GISTM-P5`), `code`, `title`, `group`, `summary`, `themes[]`, `studies[]`, `esia_sections[]`, `requirements[]` (ID requirement lender yang terkait), `tables[]`, `items[]`.
-- `items[]`: `id` (`GISTM-5.3`, nomor resmi), `page`, `title`, `summary`, `evidence[]`, `esdd_question`, `status`.
+- `items[]`: `id` (`GISTM-5.3`, nomor resmi; `HSS-4.7`, nomor buatan katalog karena HSS hanya menomori topik), `page`, `title`, `summary`, `evidence[]`, `esdd_question`, `status`.
 - Menambah standar baru: tambah satu entri di `documents[]`. Halaman, ESDD, dan Scoping membacanya otomatis.
 
 ## Larangan pendanaan (`exclusions.yml`)
