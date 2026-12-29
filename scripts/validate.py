@@ -117,7 +117,23 @@ for k in (ed.get("document_requests") or {}):
 
 # EHS Guidelines: technical reference layer linked to requirements
 req_set, ehs_ids, ehs_linked = set(req_ids), [], set(ehs.get("general_requirements") or [])
-for d in ehs.get("documents", []):
+ehs_sec = load("data/ehs-sectors.yml")
+pt_ids = [p["id"] for p in pt.get("project_types", [])]
+notes = ehs_sec.get("project_type_notes") or {}
+for d in ehs_sec.get("documents", []):
+    for k in ("name", "edition", "url", "group", "project_types", "use", "sections"):
+        if not d.get(k): errors.append(f"{d['id']}: missing {k}")
+    for x in d.get("project_types", []):
+        if x not in pt_ids: errors.append(f"{d['id']}: unknown project type {x}")
+    for s in d.get("sections", []):
+        if not s["id"].startswith(d["id"] + "-"): errors.append(f"{s['id']}: id must start with {d['id']}-")
+dupes("EHS document", [d["id"] for d in ehs.get("documents", []) + ehs_sec.get("documents", [])])
+for x in notes:
+    if x not in pt_ids: errors.append(f"ehs-sectors: note for unknown project type {x}")
+for x in pt_ids:
+    if x not in notes and not any(x in d["project_types"] for d in ehs_sec["documents"]):
+        errors.append(f"ehs-sectors: {x} has no guideline and no note")
+for d in ehs.get("documents", []) + [{"chapters": [{"sections": d["sections"]}]} for d in ehs_sec.get("documents", [])]:
     for s in (s for c in d.get("chapters", []) for s in c.get("sections", [])):
         ehs_ids.append(s["id"]); ehs_linked |= set(s.get("requirements") or [])
         for k in ("title", "summary", "status", "page", "themes"):

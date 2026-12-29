@@ -24,14 +24,17 @@ esdd.yml ── document_requests per tema
 | `esia.yml` | Bab ESIA, sub-plan ESMP, aturan disclosure | `chapters[].themes`, `disclosure[].days {kategori: hari atau [min, max]}` dan `timeline_note` (hari sebelum Board; dipakai timeline Scoping, kosongkan bila belum terverifikasi) |
 | `esdd.yml` | Metode ESDD | `stages`, `rating_scale`, `esap_fields`, `report_outline`, `document_requests{tema: [...]}` |
 
-## EHS Guidelines (`ehs.yml`)
+## EHS Guidelines (`ehs.yml`, `ehs-sectors.yml`)
 
 Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah requirement, atau filter framework.
 
-- `documents[]` → `chapters[]` → `sections[]`. ID section: `EHS-GEN-1.7` (nomor mengikuti dokumen resmi). Panduan sektor nanti menjadi `documents[]` baru.
+- `documents[]` → `chapters[]` → `sections[]`. ID section: `EHS-GEN-1.7` (nomor mengikuti dokumen resmi).
 - `summary` dan `points[] {t, p}` diparafrase; `p` = halaman PDF resmi.
 - `tables[]`: `columns`, `rows` (semua nilai ditulis sebagai teks berkutip), `unit`, `page`, `note`. Tabel tanpa `page` wajib `status: draft`.
 - `requirements[]` = requirement lender yang memakai section itu; tampil dua arah. Requirement baru dengan lensa `X04` harus ditautkan di sini (validator memberi peringatan).
+- `ehs-sectors.yml` memuat panduan sektor. Bentuk section sama, tetapi langsung di `documents[].sections[]` (tanpa `chapters`), ditambah `project_types[]`, `group`, dan `scope`. ID: `EHS-MINE-1.1a`; huruf = pemecahan buatan katalog ini, bukan nomor resmi.
+- `project_type_notes` menjelaskan tipe proyek tanpa panduan final sendiri. Setiap `PT-*` wajib punya panduan atau catatan (dicek validator).
+- `other_guidelines` = daftar tautan ke panduan resmi yang tidak dirangkum.
 - `general_requirements` = requirement tentang EHS Guidelines secara umum (level mana yang berlaku).
 
 ## Konvensi ID

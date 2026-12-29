@@ -13,11 +13,12 @@
     esia: 'data/esia.yml',
     esdd: 'data/esdd.yml',
     ehs: 'data/ehs.yml',
+    ehsSectors: 'data/ehs-sectors.yml',
   };
 
   const D = {};          // loaded data
   const IDX = {};        // lookups
-  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '', ehsQ: '', ehsTheme: '', ehsTables: false };
+  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '', ehsQ: '', ehsTheme: '', ehsTables: false, ehsPt: '' };
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -50,8 +51,10 @@
     }
     IDX.req = Object.fromEntries(IDX.reqs.map(r => [r.id, r]));
     IDX.ehsByReq = {};
-    for (const d of D.ehs.documents) for (const c of d.chapters) for (const s of c.sections)
-      for (const id of s.requirements || []) (IDX.ehsByReq[id] ||= []).push(s);
+    // Sector guidelines share the shape of the general one: one unnamed chapter.
+    D.ehsDocs = [...D.ehs.documents, ...D.ehsSectors.documents.map(d => ({ ...d, chapters: [{ sections: d.sections }] }))];
+    for (const d of D.ehsDocs) for (const c of d.chapters) for (const s of c.sections)
+      for (const id of s.requirements || []) (IDX.ehsByReq[id] ||= []).push({ ...s, doc: d });
   }
 
   /* ---------- helpers ---------- */
@@ -174,55 +177,81 @@
   }
 
   /* ---------- WBG EHS Guidelines: technical reference layer, not a framework ---------- */
-  const ehsCode = id => id.replace(/^EHS-/, '').replace('GEN-', 'General ');
+  const ehsNo = id => id.replace(/^EHS-[A-Z]+-/, '');
+  const ehsLabel = s => s.doc.project_types ? `${s.doc.name} ${ehsNo(s.id)}` : `General ${ehsNo(s.id)}`;
+  const ehsDocsFor = ptId => D.ehsSectors.documents.filter(d => d.project_types.includes(ptId));
+  // Sector sections are listed on a requirement only when a sector or project type is selected in the catalogue.
   function ehsLinks(reqId) {
-    const secs = IDX.ehsByReq[reqId] || [], gen = (D.ehs.general_requirements || []).includes(reqId);
+    const pts = activePts().map(p => p.id);
+    const secs = (IDX.ehsByReq[reqId] || []).filter(s => !s.doc.project_types || s.doc.project_types.some(id => pts.includes(id))), gen = (D.ehs.general_requirements || []).includes(reqId);
     if (!secs.length && !gen) return '';
-    return `<dt>EHS Guidelines</dt><dd>${gen ? '<a class="tag" href="#ehs">How the levels apply</a>' : ''}${secs.map(s => `<a class="tag" href="#ehs/${esc(s.id)}" title="${esc(s.title)}">${esc(ehsCode(s.id))} ${esc(s.title)}</a>`).join('')}</dd>`;
+    return `<dt>EHS Guidelines</dt><dd>${gen ? '<a class="tag" href="#ehs">How the levels apply</a>' : ''}${secs.map(s => `<a class="tag" href="#ehs/${esc(s.id)}" title="${esc(s.title)}">${esc(ehsLabel(s))} ${esc(s.title)}</a>`).join('')}</dd>`;
   }
 
-  views.ehs = focusId => {
-    if (focusId) { UI.ehsQ = ''; UI.ehsTheme = ''; UI.ehsTables = false; }
-    const secs = D.ehs.documents.flatMap(d => d.chapters.flatMap(c => c.sections));
+  // arg: a section id (#ehs/EHS-GEN-1.7), a guideline id (#ehs/EHS-WIND) or a project type (#ehs/PT-WIND).
+  views.ehs = arg => {
+    const secs = D.ehsDocs.flatMap(d => d.chapters.flatMap(c => c.sections.map(s => ({ ...s, doc: d }))));
+    const focus = secs.find(s => s.id === arg), focusDoc = focus ? focus.doc : D.ehsDocs.find(d => d.id === arg);
+    if (focusDoc || IDX.pt[arg]) { UI.ehsQ = ''; UI.ehsTheme = ''; UI.ehsTables = false; }
+    if (IDX.pt[arg]) UI.ehsPt = arg;
+    else if (focusDoc?.project_types && UI.ehsPt && !focusDoc.project_types.includes(UI.ehsPt)) UI.ehsPt = '';
     const themes = D.themes.themes.filter(t => secs.some(s => s.themes.includes(t.id)));
-    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF and ADB refer to it for limits on air, water, noise, waste and safety. Each section links to the lender requirements that use it.</p>
+    const pts = D.projectTypes.project_types, sectors = [...new Set(pts.map(p => p.sector))];
+    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF and ADB refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
       <div class="grid g2"><aside class="panel filters">
-        <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, 110%" value="${esc(UI.ehsQ)}">
+        <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
+        <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
         <label for="eTheme">Theme</label><select id="eTheme"><option value="">All themes</option>${themes.map(t => `<option value="${t.id}" ${UI.ehsTheme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
         <label class="check"><input type="checkbox" id="eTables" ${UI.ehsTables ? 'checked' : ''}> Only sections with limit tables</label>
-        <h4>Limit tables</h4><ul class="tight">${secs.flatMap(s => (s.tables || []).filter(t => t.page).map(t => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`)).join('')}</ul>
+        <div id="eLimits"></div>
       </aside><section id="ehsList"></section></div>`;
+    $('#ePt').onchange = e => { UI.ehsPt = e.target.value; renderEhs(); };
     $('#eQ').oninput = e => { UI.ehsQ = e.target.value.toLowerCase(); renderEhs(); };
     $('#eTheme').onchange = e => { UI.ehsTheme = e.target.value; renderEhs(); };
     $('#eTables').onchange = e => { UI.ehsTables = e.target.checked; renderEhs(); };
-    renderEhs(focusId);
+    renderEhs(focus?.id, focusDoc?.id);
     // After route() has reset the scroll position.
-    if (focusId) setTimeout(() => { const el = document.getElementById(focusId); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('.top').offsetHeight - 12); });
+    if (focusDoc) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('.top').offsetHeight - 12); });
   };
 
-  function renderEhs(focusId) {
+  function renderEhs(focusId, focusDoc) {
+    const docs = D.ehsDocs.filter(d => !UI.ehsPt || !d.project_types || d.project_types.includes(UI.ehsPt));
+    const filtering = UI.ehsQ || UI.ehsTheme || UI.ehsTables;
     const page = (d, p) => p ? `<a class="kv" href="${esc(d.url)}#page=${p}" target="_blank" rel="noopener">p. ${p}</a>` : '';
-    const match = s => (!UI.ehsTheme || s.themes.includes(UI.ehsTheme)) && (!UI.ehsTables || s.tables?.length)
-      && (!UI.ehsQ || JSON.stringify([s.id, s.title, s.summary, s.points, s.tables]).toLowerCase().includes(UI.ehsQ));
+    const match = (s, d) => (!UI.ehsTheme || s.themes.includes(UI.ehsTheme)) && (!UI.ehsTables || s.tables?.length)
+      && (!UI.ehsQ || JSON.stringify([d.project_types ? d.name : '', s.id, s.title, s.summary, s.points, s.tables]).toLowerCase().includes(UI.ehsQ));
     const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${page(d, t.page)}</h4>${t.unit ? `<div class="kv">Unit: ${esc(t.unit)}</div>` : ''}
       <div class="scroll"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${t.note ? `<p class="kv">${esc(t.note)}${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener">WHO page ↗</a>` : ''}</p>` : ''}</div>`;
-    const section = (d, s) => `<details class="cat" id="${esc(s.id)}" ${UI.ehsQ || UI.ehsTables || focusId === s.id ? 'open' : ''}><summary>${esc(s.id.replace('EHS-GEN-', ''))} ${esc(s.title)}<span class="count">${s.tables?.length ? `${s.tables.filter(t => t.page).length} limit table(s)` : ''}</span></summary>
+    const section = (d, s) => { const nT = (s.tables || []).filter(t => t.page).length; return `<details class="cat" id="${esc(s.id)}" ${UI.ehsQ || UI.ehsTables || focusId === s.id ? 'open' : ''}><summary>${esc(ehsNo(s.id))} ${esc(s.title)}<span class="count">${nT ? `${nT} limit table${nT > 1 ? 's' : ''}` : ''}</span></summary>
       <div class="req"><div class="t">${badge(s.status)} ${s.themes.map(themeTag).join('')} ${page(d, s.page)}</div><p>${esc(s.summary)}</p>
         ${(s.tables || []).map(t => table(d, t)).join('')}
         ${s.points.length ? `<ul class="tight">${s.points.map(p => `<li>${esc(p.t)} ${page(d, p.p)}</li>`).join('')}</ul>` : ''}
         <dl>${s.studies?.length ? `<dt>Studies</dt><dd>${s.studies.map(studyTag).join('')}</dd>` : ''}
-        ${D.frameworks.frameworks.map(f => { const rs = s.requirements.map(id => IDX.req[id]).filter(r => r?.framework === f.id); return rs.length ? `<dt>${esc(f.short)}</dt><dd>${rs.map(r => `<div>${esc(r.title)} <span class="kv">${esc(r.id)} · ${esc(r.ref)}</span></div>`).join('')}</dd>` : ''; }).join('')}</dl></div></details>`;
-    const out = D.ehs.documents.map(d => {
-      const chapters = d.chapters.map(c => { const l = c.sections.filter(match); return l.length ? `<h3>${esc(c.name)}</h3>${l.map(s => section(d, s)).join('')}` : ''; }).join('');
-      return `<div class="panel"><h3 style="margin-top:0">${esc(d.name)} (${esc(d.edition)}) ${badge(d.status)}</h3>
-        <p class="kv"><a href="${esc(d.url)}" target="_blank" rel="noopener">Official PDF ↗</a> · <a href="${esc(d.page_url)}" target="_blank" rel="noopener">EHS Guidelines page ↗</a></p>
-        <div class="warn"><b>Before you use a number</b><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>
-        <p class="kv">${esc(d.status_note)} <a href="${esc(d.status_url)}" target="_blank" rel="noopener">Update page ↗</a></p>
-        ${chapters || '<p class="empty">No section matches these filters.</p>'}<p class="kv">${esc(d.omitted)}</p></div>`;
-    });
-    out.push('<div class="panel"><h3 style="margin-top:0">Industry sector guidelines</h3><p class="kv">Not included yet. The sector guideline for the project applies together with the General EHS Guidelines, and its emission and effluent limits are not shown here.</p></div>');
-    $('#ehsList').innerHTML = out.join('');
+        ${D.frameworks.frameworks.map(f => { const rs = s.requirements.map(id => IDX.req[id]).filter(r => r?.framework === f.id); return rs.length ? `<dt>${esc(f.short)}</dt><dd>${rs.map(r => `<div>${esc(r.title)} <span class="kv">${esc(r.id)} · ${esc(r.ref)}</span></div>`).join('')}</dd>` : ''; }).join('')}</dl></div></details>`; };
+    const body = d => d.chapters.map(c => { const l = c.sections.filter(s => match(s, d)); return l.length ? `${c.name ? `<h3>${esc(c.name)}</h3>` : ''}${l.map(s => section(d, s)).join('')}` : ''; }).join('');
+    const use = d => `<div class="warn"><b>Before you use a number</b><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>`;
+    // A guideline is open when it is the target, when a filter is on, or when it belongs to the selected project type.
+    const panel = (d, open) => { const b = body(d); if (!b && filtering) return ''; const nT = d.chapters.flatMap(c => c.sections).flatMap(s => s.tables || []).filter(t => t.page).length;
+      return `<details class="panel ehs-doc" id="${esc(d.id)}" ${open || filtering || focusDoc === d.id ? 'open' : ''}><summary><b>${esc(d.name)}</b> (${esc(d.edition)}) ${badge(d.status)}<span class="count">${nT ? `${nT} limit table${nT > 1 ? 's' : ''}` : 'No limit table'}</span></summary>
+        ${d.scope ? `<p>${esc(d.scope)}</p>` : ''}
+        <p class="kv"><a href="${esc(d.url)}" target="_blank" rel="noopener">Official PDF ↗</a>${d.project_types ? ` · Used for: ${d.project_types.map(id => `<a href="#ehs/${esc(id)}">${esc(IDX.pt[id].name)}</a>`).join(', ')}` : ` · <a href="${esc(d.page_url)}" target="_blank" rel="noopener">EHS Guidelines page ↗</a>`}</p>
+        ${use(d)}${d.status_note ? `<p class="kv">${esc(d.status_note)} <a href="${esc(d.status_url)}" target="_blank" rel="noopener">Update page ↗</a></p>` : ''}
+        ${b}${d.omitted ? `<p class="kv">${esc(d.omitted)}</p>` : ''}</details>`; };
+    const general = docs.filter(d => !d.project_types), sector = docs.filter(d => d.project_types);
+    const note = D.ehsSectors.project_type_notes[UI.ehsPt];
+    const others = D.ehsSectors.other_guidelines.map(g => ({ ...g, items: g.items.filter(i => !UI.ehsQ || i.name.toLowerCase().includes(UI.ehsQ)) })).filter(g => g.items.length);
+    const secHtml = [...new Set(sector.map(d => d.group))].map(g => { const l = sector.filter(d => d.group === g).map(d => panel(d, !!UI.ehsPt)).join(''); return l ? `${UI.ehsPt ? '' : `<h4>${esc(g)}</h4>`}${l}` : ''; }).join('');
+    const genHtml = general.map(d => panel(d, false)).join('');
+    const showOthers = others.length && !UI.ehsTheme && !UI.ehsTables && (!UI.ehsPt || ['PT-MFG', 'PT-FI'].includes(UI.ehsPt) || UI.ehsQ);
+    $('#ehsList').innerHTML = `${note ? `<div class="warn">${esc(note)}</div>` : ''}
+      ${genHtml ? `<h3>General, for every project</h3>${genHtml}` : ''}
+      ${secHtml ? `<h3>Industry sector guidelines${UI.ehsPt ? `: ${esc(IDX.pt[UI.ehsPt].name)}` : ''}</h3>${secHtml}` : ''}
+      ${!genHtml && !secHtml && !showOthers ? '<div class="panel"><p class="empty">No section matches these filters.</p></div>' : ''}
+      ${showOthers ? `<div class="panel" id="ehsOthers"><h3 style="margin-top:0">Other official sector guidelines</h3><p class="kv">Linked only. Their limits are not in this catalogue.</p>
+        <div class="grid g3">${others.map(g => `<div><b>${esc(g.group)}</b><ul class="tight">${g.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)} ↗</a> <span class="kv">${esc(i.edition)}</span></li>`).join('')}</ul></div>`).join('')}</div></div>` : ''}`;
+    const lim = docs.map(d => [d, d.chapters.flatMap(c => c.sections).flatMap(s => (s.tables || []).filter(t => t.page).map(t => [s, t]))]).filter(([, l]) => l.length);
+    $('#eLimits').innerHTML = `<h4>Limit tables</h4>${lim.map(([d, l]) => `<details ${UI.ehsPt || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
   }
 
   views.crosswalk = () => {
@@ -275,6 +304,7 @@
       <div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fws.map(f => `<th>${esc(f.short)}</th>`).join('')}</tr></thead><tbody>
       ${trig.map(t => `<tr><td>${themeTag(t.id)}</td><td class="lv" style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fws.map(f => `<td>${stdCodesFor(t.id, f.id).join(', ')}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>
+      <h4>WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${ehsDocsFor(p.id).map(d => ` + ${esc(d.name)}`).join('')}</a></p>${D.ehsSectors.project_type_notes[p.id] ? `<p class="kv">${esc(D.ehsSectors.project_type_notes[p.id])}</p>` : ''}
       <p style="margin-top:10px"><a href="#scoping/${esc(p.id)}">→ Build a proposal scope for this project type</a></p></div>`;
   }
 
@@ -417,6 +447,8 @@
         <h4>ESMP sub-plans</h4><ul class="tight">${plans.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul></div>
       <div class="panel"><h4 style="margin-top:0">Red flags to test early</h4><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     </div>`);
+    const ehsD = ehsDocsFor(p.id), ehsNote = D.ehsSectors.project_type_notes[p.id];
+    out.push(`<div class="panel"><h4 style="margin-top:0">WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${ehsD.map(d => ` + ${esc(d.name)} (${esc(d.edition)})`).join('')}</a></p>${ehsNote ? `<p class="kv">${esc(ehsNote)}</p>` : ''}</div>`);
     out.push(`<div class="panel"><h4 style="margin-top:0">Document request list (C/L themes)</h4><ul class="tight">${docs.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}</li>`).join('')}</ul></div>`);
 
     // markdown
@@ -424,7 +456,7 @@
     md.push(`# Scope of Work — ${name}`, '', `> **${SCOPE_NOTE}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
     md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);
     themes.forEach(t => md.push(`| ${t.id} ${t.short} | ${p.applicability[t.id]} | ${fwIds.map(f => stdCodesFor(t.id, f).join(', ')).join(' | ')} |`));
-    md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
+    md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `**WBG EHS Guidelines:** ${['General EHS Guidelines (2007)', ...ehsD.map(d => `${d.name} (${d.edition})`)].join('; ')}`, ...(ehsNote ? ['', ehsNote] : []), '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
     coreS.forEach(s => md.push(`- ${s.name} — ${s.scope} _(${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks${s.season_constraint ? ', seasonal' : ''})_`));
     md.push('', '**Conditional (subject to screening)**'); condS.forEach(s => md.push(`- ${s.name}`));
     md.push('', '## 3. Management plans', ''); plans.forEach(m => md.push(`- ${m.name}`));
@@ -442,7 +474,7 @@
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
       <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
       <h4>Frameworks and editions</h4><div class="scroll"><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td>${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
-      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>EHS Guidelines: limits are shown as published, with the page of the official PDF. They are a technical reference used by the lender standards, not a separate framework.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
+      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>EHS Guidelines: limits are shown as published, with the page of the official PDF. They are a technical reference used by the lender standards, not a separate framework. The link between a project type and its sector guidelines was made for this catalogue.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
   };
 
   /* ---------- router ---------- */

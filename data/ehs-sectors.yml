@@ -1,0 +1,1517 @@
+# WBG industry sector EHS Guidelines, one document per guideline. Applied together with the General EHS Guidelines (data/ehs.yml).
+# Text is PARAPHRASED. Table values are as published. p = page of the official PDF.
+# Section numbers follow the official document; a letter (1.1a, 1.1b) is a split made for this catalogue.
+# project_types, themes, studies and requirements are links made for this catalogue, not a statement of the guideline.
+documents:
+  - id: EHS-WIND
+    name: "Wind Energy"
+    edition: "2015"
+    dated: "2015-08-07"
+    status: in-force
+    group: "Power"
+    url: https://www.ifc.org/content/dam/ifc/doc/2010/2015-wind-energy-ehs-guidelines-en.pdf
+    project_types: [PT-WIND]
+    scope: "Onshore and offshore wind facilities."
+    use:
+      - "No emission or effluent table: wind facilities have no large point sources. Turbine noise is compared with the General EHS Guidelines, section 1.7."
+      - "The transmission line of the project is covered by the Electric Power Transmission and Distribution guideline."
+    sections:
+      - id: EHS-WIND-1.1a
+        title: "Turbine noise"
+        page: 5
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Noise assessment starts with a simple model and becomes more detailed when receptors may be affected. All wind farms nearby count together."
+        points:
+          - { t: "Preliminary modeling covers sensitive receptors within 2,000 m of any turbine.", p: 5 }
+          - { t: "The simple model is enough if noise at all receptors stays below LA90 35 dB(A) by day and night with wind of 10 m/s at 10 m height.", p: 5 }
+          - { t: "Background noise is measured in 10-minute intervals, with at least five for each whole wind speed from cut-in up to 12 m/s.", p: 5 }
+          - { t: "Reduced noise mode is one of the operating controls.", p: 5 }
+        studies: [ENV-NV]
+        requirements: [IFC-PS3-PP-01, WB-ESS3-PP-01, ADB-ESS3-PP-01, SPS-SR1-PP-01]
+      - id: EHS-WIND-1.1b
+        title: "Birds, bats and other biodiversity"
+        page: 8
+        themes: [T06]
+        status: source-checked
+        summary: "Surveys are specific to the site, the species and the season. Site selection and layout come first, followed by operating controls."
+        points:
+          - { t: "Surveys usually last at least one year when wildlife at risk has been identified. Large gatherings of migratory birds or little existing data can require more.", p: 8 }
+          - { t: "A cumulative assessment is made when several wind farms lie near areas of high biodiversity value.", p: 10 }
+          - { t: "Near such areas, curtailment and shutdown on demand are considered early and included in the financial model.", p: 10 }
+          - { t: "A slightly higher cut-in wind speed can reduce bat deaths with little loss of generation.", p: 10 }
+          - { t: "Lines on the site are buried; other lines get flight diverters and pole designs that are safe for raptors.", p: 11 }
+        studies: [BIO-BASE, BIO-AVI, BIO-CHA, ENV-CIA]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-WIND-1.1c
+        title: "Offshore construction"
+        page: 11
+        themes: [T06]
+        status: source-checked
+        summary: "Pile driving and cable laying are planned around sensitive marine species."
+        points:
+          - { t: "Pile driving begins with a soft start, and bubble curtains are recommended.", p: 11 }
+          - { t: "Observers are appointed where marine mammals or sea turtles are expected, and construction stays at least 500 m away.", p: 12 }
+        studies: [BIO-AQ, ENV-MARINE]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-WIND-1.1d
+        title: "Shadow flicker"
+        page: 12
+        themes: [T04]
+        status: source-checked
+        summary: "Turbines are placed so that neighbors have no shadow flicker. Where this is not possible, a limit applies."
+        points:
+          - { t: "Predicted flicker at a sensitive receptor is at most 30 hours per year and 30 minutes on the worst day, using the astronomical worst case.", p: 12 }
+        studies: [ENV-LVIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+      - id: EHS-WIND-1.3
+        title: "Community safety, aviation and access"
+        page: 17
+        themes: [T04]
+        status: source-checked
+        summary: "Covers blade and ice throw, aviation, navigation, electromagnetic interference, public access and transport of large loads."
+        points:
+          - { t: "The minimum setback from populated places is 1.5 times turbine height (tower plus rotor radius).", p: 17 }
+          - { t: "Turbines have independent design certification, for example IEC 61400-1.", p: 18 }
+          - { t: "Aviation authorities are consulted before installation.", p: 18 }
+          - { t: "In icing conditions, warning signs stand at least one rotor diameter from the turbine.", p: 18 }
+        studies: [SOC-HIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01]
+  - id: EHS-GEO
+    name: "Geothermal Power Generation"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Power"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-geothermal-power-generation-ehs-guidelines-en.pdf
+    project_types: [PT-GEO]
+    scope: "Geothermal power generation, including drilling and well fields."
+    use:
+      - "No numeric emission or effluent table. Hydrogen sulfide is compared with national ambient limits, or recognized international guidelines where there are none (p. 8)."
+    sections:
+      - id: EHS-GEO-1.1a
+        title: "Drilling fluids and geothermal fluids"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Drilling waste is contained and tested. Used geothermal fluid is reinjected, or treated to suit the water body that receives it."
+        points:
+          - { t: "Oil-based fluids and cuttings are kept in tanks or lined sumps before treatment or disposal.", p: 2 }
+          - { t: "Water-based fluids go back into the hole only after a toxicity assessment.", p: 2 }
+          - { t: "Injection wells have leak-proof casing down to the reservoir formation.", p: 3 }
+          - { t: "Without reinjection, effluent meets discharge levels set for the site.", p: 8 }
+        studies: [ENV-WQ, ENV-WASTE]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-GEO-1.1b
+        title: "Hydrogen sulfide and mercury emissions"
+        page: 3
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Reinjection of gases is considered first. Abatement is added when the impact on ambient air requires it."
+        points:
+          - { t: "Venting without abatement is acceptable only if an assessment shows that health and safety standards will be met.", p: 4 }
+          - { t: "Ambient concentrations stay within national standards or, without them, recognized international guidelines.", p: 8 }
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-GEO-1.1c
+        title: "Sludge, blowouts and water use"
+        page: 4
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Covers precipitates from the process, loss of well control, and water taken for drilling and cooling."
+        points:
+          - { t: "Sulfur, silica and carbonate sludge is analyzed at first and then periodically, for example every year, to decide the disposal route.", p: 4 }
+          - { t: "Wellheads and pipelines have corrosion control, pressure monitoring and blowout prevention equipment.", p: 4 }
+          - { t: "Stream flow records are checked so that critical flow remains in dry periods.", p: 5 }
+        studies: [ENV-WASTE, ENV-HYD]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-GEO-1.2
+        title: "Worker safety: gases, heat and noise"
+        page: 5
+        themes: [T02]
+        status: source-checked
+        summary: "The main hazard for workers is hydrogen sulfide during upsets and maintenance."
+        points:
+          - { t: "Fixed gas monitors are placed after an assessment of risk areas. Alarm levels are well below the safety standard.", p: 5 }
+          - { t: "Emergency teams have personal monitors, breathing apparatus and oxygen, and a plan covers evacuation up to restart.", p: 5 }
+          - { t: "Drilling and steam venting can exceed 100 dBA for short periods; mufflers and barriers are used.", p: 6 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-GEO-1.3
+        title: "Community safety and groundwater"
+        page: 6
+        themes: [T04, T03]
+        status: source-checked
+        summary: "Communities are protected from hydrogen sulfide, hot pipelines and wells, and from effects on springs and drinking water."
+        points:
+          - { t: "Gas monitoring stations are placed using dispersion modeling and run continuously.", p: 7 }
+          - { t: "Emergency planning includes the community.", p: 7 }
+          - { t: "A hydrogeological assessment looks for links between the reservoir and drinking water or surface water.", p: 7 }
+          - { t: "Abandoned wells are sealed with cement and the wellhead is removed.", p: 7 }
+        studies: [SOC-HIA, ENV-HYD]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01]
+  - id: EHS-TD
+    name: "Electric Power Transmission and Distribution"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Power"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-electric-transmission-distribution-ehs-guidelines-en.pdf
+    project_types: [PT-TL, PT-SOLAR, PT-WIND, PT-HYDRO, PT-GEO]
+    scope: "Power lines and substations between a generating plant and the consumer."
+    use:
+      - "An update is in progress. The consultation on the draft is closed and the final text is pending (September 2026)."
+      - "The exposure limits are the 1998 ICNIRP values. ICNIRP published newer low-frequency limits in 2010, so agree with the lender which set applies."
+    sections:
+      - id: EHS-TD-1.1a
+        title: "Route, habitat and birds"
+        page: 2
+        themes: [T06]
+        status: source-checked
+        summary: "The route avoids critical habitat and uses existing corridors. Lines are designed to limit collision and electrocution."
+        points:
+          - { t: "Construction avoids breeding seasons and other sensitive periods.", p: 3 }
+          - { t: "Energized parts and grounded hardware are 1.5 m apart, or covered where this is not feasible.", p: 4 }
+          - { t: "Routes stay away from nesting grounds, bat foraging corridors and migration corridors.", p: 4 }
+        studies: [BIO-HAB, BIO-AVI, BIO-CHA]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-TD-1.1b
+        title: "Right-of-way vegetation"
+        page: 3
+        themes: [T06, T03]
+        status: source-checked
+        summary: "Vegetation is managed selectively: tall species are removed and low plants are kept."
+        points:
+          - { t: "Clearing along rivers and machinery near watercourses are avoided.", p: 3 }
+          - { t: "Maintenance is timed outside forest fire seasons, and cut material is not left to accumulate.", p: 4 }
+        studies: [BIO-HAB]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05]
+      - id: EHS-TD-1.1c
+        title: "Electric and magnetic fields"
+        page: 6
+        themes: [T04]
+        status: source-checked
+        summary: "Public exposure is compared with ICNIRP reference levels, for both average and peak values."
+        points:
+          - { t: "Lines above or next to homes, schools and offices are avoided.", p: 6 }
+          - { t: "If levels exceed the limits, options include shielding, burying the line, taller towers or another conductor layout.", p: 6 }
+        tables:
+          - id: TD-T1
+            title: "Table 1 - Public exposure to electric and magnetic fields"
+            page: 14
+            unit: "V/m and µT"
+            columns: ["Frequency", "Electric field (V/m)", "Magnetic field (µT)"]
+            rows:
+              - ["50 Hz", "5000", "100"]
+              - ["60 Hz", "4150", "83"]
+            note: "Source quoted by the guideline: ICNIRP 1998."
+        studies: [SOC-HIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+      - id: EHS-TD-1.1d
+        title: "PCB, SF6 and treated poles"
+        page: 7
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Insulating oils, gases and wood preservatives are the main hazardous materials."
+        points:
+          - { t: "Equipment with PCB is replaced. Retired units are stored under a roof on a concrete pad with curbs.", p: 7 }
+          - { t: "Use of SF6 is kept to a minimum. Low-leakage equipment is used above 350 kV.", p: 7 }
+          - { t: "Poles are treated beforehand at a suitable facility.", p: 7 }
+        studies: [ENV-WASTE, ENV-GHG]
+        requirements: [IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-TD-1.2
+        title: "Live line work, height and field exposure of workers"
+        page: 10
+        themes: [T02]
+        status: source-checked
+        summary: "Only trained and certified workers install, maintain or repair electrical equipment."
+        points:
+          - { t: "Lines are switched off and grounded before work on or near them.", p: 10 }
+          - { t: "Full fall protection usually starts above 2 m.", p: 11 }
+          - { t: "Personal field monitors warn below the reference level, for example at 50%.", p: 12 }
+        tables:
+          - id: TD-T2
+            title: "Table 2 - Minimum working distances from live lines for trained workers"
+            page: 15
+            unit: "kV and m"
+            columns: ["Voltage range, phase to phase (kV)", "Minimum distance (m)"]
+            rows:
+              - ["2.1 to 15", "0.6"]
+              - ["15.1 to 35", "0.71"]
+              - ["35.1 to 46", "0.76"]
+              - ["46.1 to 72.5", "0.91"]
+              - ["72.6 to 121", "1.01"]
+              - ["138 to 145", "1.06"]
+              - ["161 to 169", "1.11"]
+              - ["230 to 242", "1.5"]
+              - ["345 to 362", "2.13"]
+              - ["500 to 552", "3.35"]
+              - ["700 to 765", "4.5"]
+            note: "The guideline allows shorter distances for the three highest ranges under stated conditions."
+          - id: TD-T3
+            title: "Table 3 - Worker exposure to electric and magnetic fields"
+            page: 15
+            unit: "V/m and µT"
+            columns: ["Frequency", "Electric field (V/m)", "Magnetic field (µT)"]
+            rows:
+              - ["50 Hz", "10,000", "500"]
+              - ["60 Hz", "8300", "415"]
+            note: "ICNIRP values for occupational exposure."
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-TD-1.3
+        title: "Community safety, noise and aviation"
+        page: 13
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Covers electrocution, interference, visual impact, noise and aircraft safety."
+        points:
+          - { t: "Signs, locks and barriers keep people away from towers and substations. Fences and metal structures near lines are grounded.", p: 13 }
+          - { t: "The public is widely consulted while the route is planned.", p: 13 }
+          - { t: "Noise is greater from lines of 400-800 kV; routes are placed away from people where possible.", p: 14 }
+          - { t: "Aviation authorities are consulted before installation near airports or flight paths.", p: 14 }
+        studies: [SOC-HIA, ENV-LVIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS3-PP-01, WB-ESS3-PP-01, ADB-ESS3-PP-01, SPS-SR1-PP-01]
+  - id: EHS-THERM
+    name: "Thermal Power Plants"
+    edition: "2008"
+    dated: "2008-12-19"
+    status: in-force
+    group: "Power"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2008-thermal-power-ehs-guidelines-en.pdf
+    project_types: [PT-NICKEL]
+    scope: "Combustion plants above 50 MWth heat input with gas, liquid, solid fossil fuel or biomass. Relevant here for captive power plants of smelters."
+    use:
+      - "For 50 MWth or less, use the General EHS Guidelines, section 1.1."
+      - "Limits differ for degraded airsheds. Check the ambient air baseline before choosing a column."
+      - "Lender policies on coal are separate from these technical limits. A plant that meets the table may still not be eligible for finance."
+    sections:
+      - id: EHS-THERM-1.1a
+        title: "Air emissions"
+        page: 3
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Fuel, technology and controls are chosen together in the environmental assessment. The cleanest fuel that is economically available is preferred."
+        points:
+          - { t: "One project uses at most 25% of the ambient air quality standard.", p: 3 }
+          - { t: "A taller stack is not a way to allow more emissions.", p: 3 }
+          - { t: "In degraded airsheds, offsets are in place before the plant is fully in operation.", p: 6 }
+          - { t: "Mercury gets particular attention in the assessment and in plant design.", p: 6 }
+        tables:
+          - id: TH-6C-S
+            title: "Table 6 (C) - Boilers, solid fuel"
+            page: 22
+            unit: "mg/Nm³, dry gas, 6% O2"
+            columns: ["Pollutant and size", "Non-degraded airshed", "Degraded airshed"]
+            rows:
+              - ["PM, above 50 and below 600 MWth", "50", "30"]
+              - ["PM, 600 MWth or more", "50", "30"]
+              - ["SO2, above 50 and below 600 MWth", "900-1,500", "400"]
+              - ["SO2, 600 MWth or more", "200-850", "200"]
+              - ["NOx, all sizes", "510, or up to 1,100 if volatile matter of the fuel is below 10%", "200"]
+            note: "For new facilities. Within the SO2 range, the lower end is the target, considering fuel quality and plant size."
+          - id: TH-6C-LG
+            title: "Table 6 (C) - Boilers, gas and liquid fuel"
+            page: 22
+            unit: "mg/Nm³, dry gas, 3% O2"
+            columns: ["Fuel and pollutant", "Non-degraded airshed", "Degraded airshed"]
+            rows:
+              - ["Natural gas: PM", "N/A", "N/A"]
+              - ["Natural gas: SO2", "N/A", "N/A"]
+              - ["Natural gas: NOx", "240", "240"]
+              - ["Other gaseous fuels: PM", "50", "30"]
+              - ["Other gaseous fuels: SO2", "400", "400"]
+              - ["Other gaseous fuels: NOx", "240", "240"]
+              - ["Liquid fuels: PM", "50", "30"]
+              - ["Liquid fuels: SO2, above 50 and below 600 MWth", "900-1,500", "400"]
+              - ["Liquid fuels: SO2, 600 MWth or more", "200-850", "200"]
+              - ["Liquid fuels: NOx", "400", "200"]
+          - id: TH-6B
+            title: "Table 6 (B) - Combustion turbines above 50 MWth"
+            page: 21
+            unit: "mg/Nm³, dry gas, 15% O2"
+            columns: ["Fuel and pollutant", "Non-degraded airshed", "Degraded airshed"]
+            rows:
+              - ["Natural gas: PM", "N/A", "N/A"]
+              - ["Natural gas: SO2", "N/A", "N/A"]
+              - ["Natural gas: NOx", "51 (25 ppm)", "51 (25 ppm)"]
+              - ["Other fuels: PM", "50", "30"]
+              - ["Other fuels: SO2", "Fuel with 1% sulfur or less", "Fuel with 0.5% sulfur or less"]
+              - ["Other fuels: NOx", "152 (74 ppm)", "152 (74 ppm)"]
+          - id: TH-6A
+            title: "Table 6 (A) - Reciprocating engines"
+            page: 20
+            unit: "mg/Nm³, dry gas, 15% O2"
+            columns: ["Fuel and pollutant", "Non-degraded airshed", "Degraded airshed"]
+            rows:
+              - ["Natural gas: PM", "N/A", "N/A"]
+              - ["Natural gas: SO2", "N/A", "N/A"]
+              - ["Natural gas: NOx", "200 spark ignition; 400 dual fuel", "200 spark ignition; 400 dual fuel or compression ignition"]
+              - ["Liquid, above 50 and below 300 MWth: PM", "50", "30"]
+              - ["Liquid, above 50 and below 300 MWth: SO2", "1,170, or fuel with 2% sulfur or less", "Fuel with 0.5% sulfur"]
+              - ["Liquid, above 50 and below 300 MWth: NOx", "1,460 (bore below 400 mm); 1,850 (bore 400 mm or more); 2,000 dual fuel", "400"]
+              - ["Liquid, 300 MWth or more: PM", "50", "30"]
+              - ["Liquid, 300 MWth or more: SO2", "585, or fuel with 1% sulfur or less", "Fuel with 0.2% sulfur"]
+              - ["Liquid, 300 MWth or more: NOx", "740, if water is available for injection", "400"]
+            note: "Biofuels and other gaseous fuels have separate rows in the official table."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-THERM-1.1b
+        title: "Cooling water and thermal discharge"
+        page: 9
+        themes: [T03, T06]
+        status: source-checked
+        summary: "Intake and discharge are designed to protect the water source and aquatic life."
+        points:
+          - { t: "Intake velocity through the screen is reduced to 0.5 ft/s.", p: 9 }
+          - { t: "From tidal rivers and estuaries, intake is reduced to 1% of the tidal excursion volume.", p: 9 }
+          - { t: "Large once-through systems, above 1,200 MWth, are assessed with a plume model.", p: 10 }
+        tables:
+          - id: TH-5
+            title: "Table 5 - Effluent"
+            page: 18
+            unit: "mg/L, except pH and temperature"
+            columns: ["Parameter", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["TSS", "50"]
+              - ["Oil and grease", "10"]
+              - ["Total residual chlorine", "0.2"]
+              - ["Chromium, total", "0.5"]
+              - ["Copper", "0.5"]
+              - ["Iron", "1.0"]
+              - ["Zinc", "1.0"]
+              - ["Lead", "0.5"]
+              - ["Cadmium", "0.1"]
+              - ["Mercury", "0.005"]
+              - ["Arsenic", "0.5"]
+              - ["Temperature increase from cooling system", "Set for the site by the environmental assessment"]
+            note: "The environmental assessment decides which heavy metals apply. Met without dilution for at least 95% of operating time."
+        studies: [ENV-HYD, ENV-WQ, BIO-AQ]
+        requirements: [IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-THERM-1.1c
+        title: "Ash and other solid waste"
+        page: 12
+        themes: [T03]
+        status: source-checked
+        summary: "Ash is handled dry where possible and reused if it is not hazardous."
+        points:
+          - { t: "Ash that may contain heavy metals or radioactivity is tested at the start of operation to classify it.", p: 12 }
+          - { t: "Without reuse, ash goes to a permitted landfill with liner, leachate collection and groundwater monitoring.", p: 12 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-THERM-1.2
+        title: "Worker safety"
+        page: 15
+        themes: [T02]
+        status: source-checked
+        summary: "Specific hazards are heat, noise, electricity, coal dust explosions, ammonia, chlorine and dust."
+        points:
+          - { t: "Control rooms are insulated to stay below 60 dBA, and areas above 85 dBA are marked.", p: 15 }
+          - { t: "Coal stores are checked for hot spots with temperature or carbon monoxide sensors.", p: 16 }
+          - { t: "Ammonia made on site from urea, or in water solution, is considered in place of pure liquefied ammonia.", p: 16 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-THERM-2.1
+        title: "Monitoring"
+        page: 23
+        themes: [T03]
+        status: source-checked
+        summary: "The extent of monitoring follows the size of the plant and its effect on ambient air."
+        points:
+          - { t: "Noise near receptors is monitored every one to three years, depending on the project.", p: 23 }
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+  - id: EHS-ROAD
+    name: "Toll Roads"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Transport"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-toll-roads-ehs-guidelines-en.pdf
+    project_types: [PT-ROAD]
+    scope: "Large sealed road projects with bridges and overpasses: construction, operation and maintenance."
+    use:
+      - "No numeric emission or effluent table. Noise and air quality follow the General EHS Guidelines."
+      - "Quarries and borrow pits are covered by the Construction Materials Extraction guideline."
+    sections:
+      - id: EHS-ROAD-1.1a
+        title: "Habitat and right-of-way"
+        page: 2
+        themes: [T06]
+        status: source-checked
+        summary: "The alignment avoids critical habitat and uses existing corridors. Crossings keep habitat connected."
+        points:
+          - { t: "Underpasses, overpasses, larger culverts and fencing are matched to the species present.", p: 2 }
+          - { t: "Work is avoided or changed in breeding and other sensitive seasons.", p: 3 }
+          - { t: "Roadside vegetation is managed with native plants, and with as little herbicide as possible.", p: 3 }
+        studies: [BIO-HAB, BIO-CHA]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05]
+      - id: EHS-ROAD-1.1b
+        title: "Stormwater"
+        page: 4
+        themes: [T03]
+        status: source-checked
+        summary: "New paved surface increases runoff and carries oil, metals and sediment to streams."
+        points:
+          - { t: "Practices that slow peak runoff and let water infiltrate are preferred.", p: 4 }
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-ROAD-1.1c
+        title: "Noise and air"
+        page: 7
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Noise is dealt with in the alignment first, then with barriers, quieter surfaces or insulation of buildings."
+        points:
+          - { t: "Noise at nearby properties does not rise significantly because of a new road.", p: 7 }
+          - { t: "Barriers and mounds are the most effective controls, with a reduction of at least 5 dBA possible.", p: 7 }
+          - { t: "Traffic noise is usually not a nuisance beyond 150 m from busy highways.", p: 7 }
+        studies: [ENV-NV, ENV-AQ]
+        requirements: [IFC-PS3-PP-01, WB-ESS3-PP-01, ADB-ESS3-PP-01, SPS-SR1-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-02]
+      - id: EHS-ROAD-1.2
+        title: "Worker safety"
+        page: 8
+        themes: [T02]
+        status: source-checked
+        summary: "The main hazards are moving equipment, live traffic, work at height, dust and asphalt fumes."
+        points:
+          - { t: "A transportation management plan protects workers and road users during repairs.", p: 8 }
+          - { t: "Full fall protection usually starts above 2 m.", p: 9 }
+          - { t: "Tunnels and toll booths have adequate ventilation.", p: 9 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-ROAD-1.3
+        title: "Pedestrian and traffic safety, emergencies"
+        page: 10
+        themes: [T04]
+        status: source-checked
+        summary: "Pedestrians and cyclists have the highest risk, above all children."
+        points:
+          - { t: "Safe paths and crossings, preferably over or under the road, are provided in construction and operation. The community takes part in choosing locations.", p: 10 }
+          - { t: "Barriers and traffic calming are used at crossing areas.", p: 10 }
+          - { t: "Rest areas, animal crossings and real-time warnings are considered.", p: 11 }
+          - { t: "The emergency plan is prepared with the community and local responders.", p: 11 }
+        studies: [ENV-TRAFFIC]
+        requirements: [IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05, SPS-SR1-HS-02, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01]
+  - id: EHS-PORT
+    name: "Ports, Harbors, and Terminals"
+    edition: "2017"
+    dated: "2017-02-02"
+    status: in-force
+    group: "Transport"
+    url: https://www.ifc.org/content/dam/ifc/doc/2010/2017-ports-harbors-terminals-ehs-guidelines-en.pdf
+    project_types: [PT-PORT, PT-NICKEL]
+    scope: "Commercial ports, harbors and terminals for cargo and passengers. Relevant for nickel projects with their own jetty."
+    use:
+      - "No numeric limit table. Table 1 lists parameters for water and sediment monitoring only."
+      - "Fuel terminals and ships have their own guidelines; see the list of other guidelines."
+    sections:
+      - id: EHS-PORT-1.1a
+        title: "Habitat, coastal processes and climate"
+        page: 3
+        themes: [T06, T10, T04]
+        status: source-checked
+        summary: "Site selection is the most important way to avoid impact. Design takes account of waves, currents, sediment and climate risk."
+        points:
+          - { t: "Fish breeding, turtles, marine mammals and productive fishing areas are reviewed when choosing the site.", p: 3 }
+          - { t: "Surveys and modeling cover hydrology, sediment and coastal geomorphology.", p: 4 }
+          - { t: "Littoral drift, shoreline change and erosion are assessed and monitored.", p: 4 }
+        studies: [BIO-AQ, BIO-CHA, ENV-MARINE, ENV-CCRA]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+      - id: EHS-PORT-1.1b
+        title: "Dredging and disposal"
+        page: 6
+        themes: [T03, T06]
+        status: source-checked
+        summary: "A Dredging Management Plan is based on a risk assessment, sediment tests and modeling of suspended solids."
+        points:
+          - { t: "Sediment is sampled for physical, chemical and biological properties before dredging starts.", p: 7 }
+          - { t: "Timing takes account of migration and breeding.", p: 7 }
+          - { t: "Options are ranked: avoid or reduce, then beneficial reuse, then disposal.", p: 9 }
+          - { t: "Contaminated material goes to confined facilities, with capping considered.", p: 10 }
+        studies: [ENV-MARINE, BIO-AQ, ENV-SOIL]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-PORT-1.1c
+        title: "Wastewater, ship waste and hazardous cargo"
+        page: 10
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Ports provide enough reception capacity for the sewage, oily water and waste of the ships they serve."
+        points:
+          - { t: "Liquid storage tanks and truck loading areas have secondary containment.", p: 16 }
+          - { t: "A spill control and countermeasure plan follows IMO guidance.", p: 17 }
+          - { t: "Dangerous goods are screened, accepted and moved under a formal system.", p: 17 }
+        studies: [ENV-WQ, ENV-WASTE]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-PORT-1.1d
+        title: "Air emissions and noise"
+        page: 12
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Covers ships in port, cargo equipment, fuel vapor, dust from bulk cargo, and noise in air and under water."
+        points:
+          - { t: "Low-sulfur fuel is required where feasible or where international rules demand it. Shore power is used where available.", p: 13 }
+          - { t: "Dry bulk storage and handling areas are covered where practicable, with a short free fall for materials.", p: 14 }
+          - { t: "Underwater noise from pile driving and dredging is assessed for its effect on marine life.", p: 18 }
+        studies: [ENV-AQ, ENV-NV]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, WB-ESS3-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-PORT-1.2
+        title: "Worker safety"
+        page: 19
+        themes: [T02]
+        status: source-checked
+        summary: "Specific hazards are cargo handling, moving equipment, chemicals, confined spaces, dust and noise."
+        points:
+          - { t: "Entry to cargo holds follows a confined space procedure.", p: 21 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-PORT-1.3
+        title: "Marine safety, security and visual impact"
+        page: 21
+        themes: [T04]
+        status: source-checked
+        summary: "A Safety Management System covers vessel movements, the public, fishers and emergencies."
+        points:
+          - { t: "Security can be set up through a facility assessment, a security officer and a security plan.", p: 22 }
+          - { t: "Night lighting is limited through planning, vegetation or shades.", p: 22 }
+        studies: [SOC-HIA, SOC-SEC]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-SEC-01, WB-ESS4-SEC-01, ADB-ESS4-SEC-01]
+  - id: EHS-QUARRY
+    name: "Construction Materials Extraction"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Mining and metals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-construction-materials-extraction-ehs-guidelines-en.pdf
+    project_types: [PT-ROAD, PT-HYDRO, PT-PORT]
+    scope: "Quarries and borrow pits for sand, gravel, stone, limestone and similar materials, stand-alone or supporting a project."
+    use:
+      - "The only numeric target is for suspended solids in water pumped from the pit: 50 mg/l (p. 10)."
+    sections:
+      - id: EHS-QUARRY-1.1a
+        title: "Dust, noise and blasting"
+        page: 2
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Dust is controlled at the source. Blasting is replaced by mechanical methods where possible."
+        points:
+          - { t: "Haul roads, stockpiles and blasting are planned around weather and receptors.", p: 2 }
+          - { t: "Each blast has a specific plan with controlled charge and delay.", p: 4 }
+        studies: [ENV-AQ, ENV-NV]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, WB-ESS3-PP-01]
+      - id: EHS-QUARRY-1.1b
+        title: "Water and suspended solids"
+        page: 4
+        themes: [T03]
+        status: source-checked
+        summary: "Process water is recirculated and drainage is settled before discharge."
+        points:
+          - { t: "Peak storm runoff stays at or below the level before development.", p: 4 }
+          - { t: "In dry areas, significant water use needs a study of availability and impact.", p: 4 }
+          - { t: "Dewatering effluent is designed for a TSS of 50 mg/l at the discharge point.", p: 10 }
+        studies: [ENV-HYD, ENV-WQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-QUARRY-1.1c
+        title: "Land and rehabilitation"
+        page: 6
+        themes: [T06, T03]
+        status: source-checked
+        summary: "Extraction leaves contours that support the final land use. Topsoil is stored separately for reuse."
+        points:
+          - { t: "Small, short-lived pits are rehabilitated immediately; sites used beyond 3-5 years are rehabilitated as work goes on.", p: 6 }
+          - { t: "Land without a specific community use is replanted with native species.", p: 6 }
+        studies: [BIO-HAB, ENV-SOIL]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03, ADB-ESS3-GEN-07]
+      - id: EHS-QUARRY-1.2
+        title: "Worker safety"
+        page: 7
+        themes: [T02]
+        status: source-checked
+        summary: "Main hazards are silica dust, noise, rock falls, blasting and equipment."
+        points:
+          - { t: "Rock faces are scaled after blasting, and slopes are monitored.", p: 7 }
+          - { t: "Barriers or signs mark benches where work is more than 2 m above ground.", p: 7 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-QUARRY-1.3
+        title: "Community safety and closure"
+        page: 8
+        themes: [T04]
+        status: source-checked
+        summary: "Covers unstable land, loss of water, explosives and safe closure."
+        points:
+          - { t: "Buildings nearby are surveyed before blasting so that damage can be traced.", p: 9 }
+          - { t: "Neighbors are told immediately when the blasting schedule changes.", p: 9 }
+          - { t: "A closure plan is prepared early, and openings are permanently blocked.", p: 9 }
+        studies: [ENV-GEO, SOC-HIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+  - id: EHS-MINE
+    name: "Mining"
+    edition: "2007"
+    dated: "2007-12-10"
+    status: in-force
+    group: "Mining and metals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-mining-ehs-guidelines-en.pdf
+    project_types: [PT-NICKEL]
+    scope: "Underground and open-pit mining, alluvial mining, solution mining and marine dredging, with ore processing."
+    use:
+      - "The text dates from 2007. For tailings, lenders often also refer to the Global Industry Standard on Tailings Management (2020), which is not part of this document."
+      - "The Cr(VI) and nickel limits matter for laterite nickel, where runoff from exposed soil can carry both."
+    sections:
+      - id: EHS-MINE-1.1a
+        title: "Water balance, stormwater and effluent"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "The mine has a water balance that includes extreme climate events. Clean and dirty water are kept apart."
+        points:
+          - { t: "Temporary drainage is designed for a 25-year, 24-hour event and permanent drainage for a 100-year, 24-hour event.", p: 3 }
+          - { t: "Sediment control facilities are designed for a final TSS of 50 mg/l.", p: 4 }
+          - { t: "Discharges do not push surface water above ambient criteria outside a mixing zone.", p: 3 }
+        tables:
+          - id: MI-T1
+            title: "Table 1 - Effluent"
+            page: 26
+            unit: "mg/L, except pH and temperature"
+            columns: ["Parameter", "Guideline"]
+            rows:
+              - ["TSS", "50"]
+              - ["pH", "6-9"]
+              - ["COD", "150"]
+              - ["BOD5", "50"]
+              - ["Oil and grease", "10"]
+              - ["Arsenic", "0.1"]
+              - ["Cadmium", "0.05"]
+              - ["Chromium (VI)", "0.1"]
+              - ["Copper", "0.3"]
+              - ["Cyanide", "1"]
+              - ["Cyanide, free", "0.1"]
+              - ["Cyanide, WAD", "0.5"]
+              - ["Iron, total", "2.0"]
+              - ["Lead", "0.2"]
+              - ["Mercury", "0.002"]
+              - ["Nickel", "0.5"]
+              - ["Phenols", "0.5"]
+              - ["Zinc", "0.5"]
+              - ["Temperature", "Less than 3 °C difference"]
+            note: "Metals are total metals. Met without dilution for at least 95% of operating time. Also applies to site runoff to surface water."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-MINE-1.1b
+        title: "Tailings"
+        page: 6
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Tailings storage follows ICOLD, ANCOLD or another recognized standard, with independent review of design and construction."
+        points:
+          - { t: "In seismic areas the review checks the maximum design earthquake.", p: 6 }
+          - { t: "Freeboard contains the probable maximum flood over the life of the dam, including after closure.", p: 6 }
+          - { t: "Seepage is monitored with piezometers during the whole life cycle.", p: 6 }
+          - { t: "Disposal in rivers, lakes or shallow sea is not good international practice.", p: 7 }
+          - { t: "Deep sea placement is considered only when no sound option on land exists, based on an independent scientific assessment.", p: 7 }
+        studies: [ENV-TAIL]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS4-CHS-03, WB-ESS4-DAM-01, ADB-ESS4-DAM-01]
+      - id: EHS-MINE-1.1c
+        title: "Acid drainage and waste rock"
+        page: 7
+        themes: [T03]
+        status: source-checked
+        summary: "Ore and waste are tested from the feasibility stage so that acid-generating material is placed correctly."
+        points:
+          - { t: "Leaching tests cover every formation that the mine will disturb or expose.", p: 7 }
+          - { t: "Acid-generating material is kept from oxygen or water, for example under water or an impermeable cover.", p: 8 }
+          - { t: "Management continues after closure for as long as effluent needs it.", p: 4 }
+        studies: [ENV-GEO, ENV-WQ]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-MINE-1.1d
+        title: "Cyanide, dust, noise and blasting"
+        page: 9
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Hazardous materials have secondary containment. Dust and vibration are controlled at the source."
+        points:
+          - { t: "Cyanide is used according to the International Cyanide Management Code.", p: 9 }
+          - { t: "Noise at the nearest receptor meets the General EHS Guidelines.", p: 13 }
+          - { t: "Mechanical ripping replaces explosives where possible, and each blast has a specific plan.", p: 13 }
+        studies: [ENV-AQ, ENV-NV, ENV-WASTE]
+        requirements: [IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, WB-ESS3-PP-01]
+      - id: EHS-MINE-1.1e
+        title: "Land use and biodiversity"
+        page: 9
+        themes: [T06]
+        status: source-checked
+        summary: "Clearing for the mine, roads, camps and plant is one of the largest threats to biodiversity."
+        points:
+          - { t: "The assessment covers critical habitat, protected areas, offsets and in-migration caused by the project.", p: 9 }
+        studies: [BIO-HAB, BIO-CHA, BIO-BAP]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-MINE-1.2
+        title: "Worker safety"
+        page: 15
+        themes: [T02]
+        status: source-checked
+        summary: "Covers explosives, electrical hazards, ground stability, mobile equipment, heat, dust, ventilation and fire underground."
+        points:
+          - { t: "Medical records are kept for at least 20 years.", p: 15 }
+          - { t: "Refuges are within 15 minutes of travel where the workplace is more than 300 m from a portal or shaft station.", p: 20 }
+          - { t: "Equipment is switched off at 1 percent methane; at 1.5 percent people leave, except the trained response team.", p: 20 }
+        tables:
+          - id: MI-T2
+            title: "Table 2 - Minimum average lighting"
+            page: 27
+            unit: "lux"
+            columns: ["Location or activity", "Minimum"]
+            rows:
+              - ["Emergency lighting", "5"]
+              - ["Walkways and passages", "5-10"]
+              - ["Dynamic locations: production and development areas", "5-50"]
+              - ["Areas with occasional and simple manual tasks", "50-100"]
+              - ["Workstations with medium to high precision tasks", "150-400"]
+          - id: MI-T3
+            title: "Table 3 - Effective radiation dose for workers"
+            page: 27
+            unit: "mSv/year"
+            columns: ["Basis", "Limit"]
+            rows:
+              - ["Average over five consecutive years", "20"]
+              - ["Single year", "50"]
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-MINE-1.3
+        title: "Community safety"
+        page: 21
+        themes: [T04]
+        status: source-checked
+        summary: "Covers tailings dam failure, water storage, land subsidence, emergencies, communicable disease and insect-borne disease."
+        points:
+          - { t: "The emergency plan follows the UNEP APELL approach for mining.", p: 22 }
+          - { t: "Worker housing is designed to prevent overcrowding.", p: 22 }
+        studies: [SOC-HIA, SOC-INF]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-03, WB-ESS4-DAM-01, ADB-ESS4-DAM-01, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01]
+      - id: EHS-MINE-1.4
+        title: "Closure and post-closure"
+        page: 24
+        themes: [T03, T01, T05]
+        status: source-checked
+        summary: "A Mine Reclamation and Closure Plan is drafted before production starts, with funding identified. Land use after closure is agreed with stakeholders."
+        points:
+          - { t: "Short-life mines have a fully detailed plan with guaranteed funding before operation.", p: 24 }
+          - { t: "Funds come from cash accrual (escrow or sinking fund) or from a financial guarantee, with a yearly review.", p: 24 }
+          - { t: "Post-closure monitoring typically lasts at least five years.", p: 24 }
+          - { t: "The monitoring section gives a different figure for some projects: at least three years. Agree the period with the lender.", p: 26 }
+        studies: [ENV-SOIL, ENV-GEO, SOC-SIA]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03]
+  - id: EHS-SMELT
+    name: "Base Metal Smelting and Refining"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Mining and metals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-metal-smelting-refining-ehs-guidelines-en.pdf
+    project_types: [PT-NICKEL]
+    scope: "Smelting and refining of lead, zinc, copper, nickel and aluminum. Only rows for nickel or for all metals are shown here."
+    use:
+      - "The nickel limits are written around sulfide concentrates. The document names lateritic ore once and has no separate limits for ferronickel, nickel pig iron or high-pressure acid leaching, which are common in Indonesia. Agree the benchmark with the lender."
+      - "Power plants above 50 MWth of the smelter follow the Thermal Power guideline."
+    sections:
+      - id: EHS-SMELT-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Fugitive emissions can be larger than those collected at the stack, so furnaces, transfer points and vehicles are controlled first."
+        points:
+          - { t: "Gas with 5-7 percent SO2 or more can be processed into sulfuric acid; weaker gas needs low-sulfur input or scrubbing.", p: 4 }
+          - { t: "Gas with nickel carbonyl is incinerated and the metal oxide is captured.", p: 7 }
+          - { t: "Heat from hot gases is recovered to reduce energy use.", p: 7 }
+        tables:
+          - id: SM-T1
+            title: "Table 1 - Air emissions relevant to nickel"
+            page: 14
+            unit: "mg/Nm³ unless stated"
+            columns: ["Pollutant", "Source", "Guideline"]
+            rows:
+              - ["SO2", "Primary smelting of sulfide ore, off-gas with about 1-4% SO2", "Above 99.1% conversion"]
+              - ["SO2", "Primary smelting of sulfide ore, off-gas above 5% SO2", "Above 99.7% conversion"]
+              - ["NOx", "Nickel processes listed in the table", "100-300"]
+              - ["Dust", "Pre-treatment, roasting, smelting, thermal refining, melting", "1-5"]
+              - ["Acid mists and gases", "Hydrometallurgy and electro-winning", "50"]
+              - ["VOC and solvents, as carbon", "Hydrometallurgy and electro-winning", "5-15"]
+              - ["TOC, as carbon", "Processes with organic material", "5-50"]
+              - ["Dioxins", "Processes with organic material", "0.1-0.5 ng TEQ/m³"]
+              - ["Ammonia", "Leaching, chemical refining, electro-winning, solvent extraction", "5"]
+              - ["Chlorine", "Leaching, chemical refining, electro-winning, solvent extraction", "0.5"]
+              - ["CO and carbonyls", "Leaching, chemical refining, electro-winning, solvent extraction", "5"]
+              - ["Mercury", "All metals", "0.02"]
+            note: "Daily averages from continuous monitoring, dry gas at 273 K and 101.3 kPa. The table continues on p. 15. See the PDF for copper, lead, zinc and aluminum."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-SMELT-1.1b
+        title: "Wastewater"
+        page: 8
+        themes: [T03]
+        status: source-checked
+        summary: "Cooling water is reused and polluted streams are separated and treated for metals."
+        points:
+          - { t: "Contaminated streams go to the treatment system for process wastewater.", p: 9 }
+        tables:
+          - id: SM-T2
+            title: "Table 2 - Effluent relevant to nickel"
+            page: 16
+            unit: "mg/L, except pH and temperature"
+            columns: ["Parameter", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["TSS", "20"]
+              - ["COD", "50"]
+              - ["Copper", "0.1"]
+              - ["Lead", "0.1"]
+              - ["Arsenic", "0.05"]
+              - ["Nickel", "0.1"]
+              - ["Cadmium", "0.05"]
+              - ["Zinc", "0.2"]
+              - ["Mercury", "0.01"]
+              - ["Temperature increase", "Less than 3 °C"]
+              - ["Toxicity", "Set case by case"]
+            note: "The copper limit is listed for copper; lead, arsenic, cadmium and zinc for copper, lead and zinc. They are shown as a reference for nickel ore that contains them."
+        studies: [ENV-WQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-SMELT-1.1c
+        title: "Slag, sludge and other residues"
+        page: 9
+        themes: [T03]
+        status: source-checked
+        summary: "Slag, dross and sludge are recycled where possible. Residues that can leach metals are handled as hazardous waste."
+        points:
+          - { t: "Sludge from leaching and wastewater treatment is classified before disposal.", p: 9 }
+        studies: [ENV-WASTE, ENV-SOIL]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-SMELT-1.2
+        title: "Worker safety"
+        page: 10
+        themes: [T02]
+        status: source-checked
+        summary: "A formal risk study such as HAZID or HAZOP guides design. Hazards include metal dust, gas, heat, noise, radiation sources and confined spaces."
+        points:
+          - { t: "Exposure is measured with personal samplers. Eating and smoking at the workplace are not allowed.", p: 11 }
+          - { t: "Furnaces have water screens or air curtains, and operators have cooled booths.", p: 11 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-SMELT-1.3
+        title: "Community health"
+        page: 12
+        themes: [T04]
+        status: source-checked
+        summary: "Fine metal dust can build up in soil and homes and can affect crops and livestock."
+        points:
+          - { t: "Contamination from the past is investigated and remediated where needed.", p: 12 }
+          - { t: "The emergency plan is prepared with affected communities and regulators.", p: 12 }
+        studies: [SOC-HIA, ENV-SOIL]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03]
+  - id: EHS-CROP
+    name: "Perennial Crop Production"
+    edition: "2016"
+    dated: "2016-03-30"
+    status: in-force
+    group: "Agribusiness"
+    url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-perennial-crop-production-ehs-guidelines-en.pdf
+    project_types: [PT-AGRI]
+    scope: "Plantation crops such as oil palm, rubber, coffee, cocoa and fruit, from land preparation to harvest and transport."
+    use:
+      - "No numeric emission or effluent table. Mills are covered by the Vegetable Oil guideline."
+      - "The pesticide list is stricter than many national permits: WHO Class Ia and Ib and Stockholm Annex A and B products are excluded."
+    sections:
+      - id: EHS-CROP-1.1a
+        title: "Soil, nutrients and residues"
+        page: 3
+        themes: [T03]
+        status: source-checked
+        summary: "Soil structure, fertility and erosion are managed with a soil plan and a nutrient plan."
+        points:
+          - { t: "Soil and terrain are mapped, erosion risk is identified, and regular surveys follow.", p: 4 }
+          - { t: "Buffer zones without fertilizer are kept along rivers, ponds and drains.", p: 4 }
+          - { t: "A fertilizer logbook records use, and crop residues are managed under a plan.", p: 5 }
+        studies: [ENV-SOIL]
+        requirements: [IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-CROP-1.1b
+        title: "Water"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "Irrigation and drainage protect the quantity and quality of water for all users."
+        points:
+          - { t: "A logbook records rainfall, evaporation, irrigation and soil moisture.", p: 7 }
+          - { t: "Riparian buffers have a width based on risk, slope and land management.", p: 7 }
+        studies: [ENV-HYD, ENV-WQ]
+        requirements: [IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-CROP-1.1c
+        title: "Pests and pesticides"
+        page: 8
+        themes: [T03, T02]
+        status: source-checked
+        summary: "Integrated pest management comes first; pesticides are used only as far as needed under a Pesticide Management Plan."
+        points:
+          - { t: "Products in WHO Class 1a or 1b, or in Annex A or B of the Stockholm Convention, are not bought, stored, used or traded.", p: 9 }
+          - { t: "WHO Class II products are used only with appropriate controls.", p: 9 }
+          - { t: "Stores are lockable and bunded, away from water and homes, with a stock register.", p: 10 }
+          - { t: "Buffer zones apply around watercourses, homes, livestock and food stores.", p: 10 }
+          - { t: "Empty containers are triple rinsed and never reused for another purpose.", p: 11 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05]
+      - id: EHS-CROP-1.1d
+        title: "Site selection, habitat and carbon stock"
+        page: 11
+        themes: [T06, T10]
+        status: source-checked
+        summary: "Site selection is the most important measure. Planting goes to modified habitat or degraded land."
+        points:
+          - { t: "Early screening covers critical and natural habitat, high conservation value areas and protected sites.", p: 12 }
+          - { t: "Conversion of critical, natural or HCV habitat is avoided wherever possible.", p: 12 }
+          - { t: "Corridors, set-asides and riparian areas are kept and actively managed.", p: 13 }
+          - { t: "High-carbon areas such as natural forest, peat and wetlands are not converted.", p: 16 }
+          - { t: "Open burning is avoided for land preparation, field work and residues.", p: 16 }
+        studies: [BIO-HCV, BIO-HAB, BIO-CHA, ENV-GHG]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS6-LNR-01, WB-ESS6-LNR-02, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-CROP-1.2
+        title: "Worker safety"
+        page: 16
+        themes: [T02]
+        status: source-checked
+        summary: "Covers machinery, manual work, fire, dangerous animals and exposure to pesticides."
+        points:
+          - { t: "A fire plan covers the plantation and neighboring properties, with training for staff and communities.", p: 18 }
+          - { t: "First aid includes antivenom where needed, and evacuation procedures.", p: 18 }
+          - { t: "Workers follow the re-entry interval after spraying.", p: 19 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-CROP-1.3
+        title: "Community safety"
+        page: 20
+        themes: [T04]
+        status: source-checked
+        summary: "Communities may be affected by spray drift, smoke, traffic and the loss of natural buffers such as wetlands."
+        points:
+          - { t: "Harmful products and activities are recorded and managed to reduce community risk.", p: 20 }
+        studies: [SOC-HIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, WB-ESS4-CHS-08, ADB-ESS4-ERP-01]
+  - id: EHS-OIL
+    name: "Vegetable Oil Production and Processing"
+    edition: "2015"
+    dated: "2015-02-12"
+    status: in-force
+    group: "Agribusiness"
+    url: https://www.ifc.org/content/dam/ifc/doc/2010/2015-vegetable-oil-processing-ehs-guidelines-en.pdf
+    project_types: [PT-AGRI]
+    scope: "Oil extraction and refining from seeds, nuts, palm and other fruit. Includes palm oil mills."
+    use:
+      - "The guideline does not apply to the production of biofuels (p. 2)."
+      - "These effluent limits are for discharge to surface water. Land application of palm oil mill effluent needs a separate assessment and national permit."
+    sections:
+      - id: EHS-OIL-1.1a
+        title: "Solid waste and by-products"
+        page: 3
+        themes: [T03]
+        status: source-checked
+        summary: "Fruit bunches, fiber, shells and press cake are reused before disposal is considered."
+        points:
+          - { t: "Burning residues as fuel can cause high particulate emissions and needs control.", p: 3 }
+          - { t: "Nickel catalyst is recovered or disposed of safely.", p: 3 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-OIL-1.1b
+        title: "Water and wastewater"
+        page: 4
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Water use is reduced and wastewater is treated, with methane capture where feasible."
+        points:
+          - { t: "Physical refining is considered in place of chemical refining when viable, because it uses less water.", p: 4 }
+          - { t: "Open anaerobic conditions in wastewater treatment are avoided; digestion with methane capture is an option.", p: 7 }
+        tables:
+          - id: OI-T1
+            title: "Table 1 - Effluent"
+            page: 13
+            unit: "mg/L unless stated"
+            columns: ["Parameter", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "50"]
+              - ["COD", "250"]
+              - ["Total nitrogen", "10"]
+              - ["Total phosphorus", "2"]
+              - ["Oil and grease", "10"]
+              - ["TSS", "50"]
+              - ["Temperature increase", "Less than 3 °C"]
+              - ["Total coliform bacteria", "400 MPN/100 ml"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-WQ, ENV-GHG]
+        requirements: [IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05]
+      - id: EHS-OIL-1.1c
+        title: "Air emissions"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "The main emissions are dust, solvent vapor (usually hexane) and odor."
+        points:
+          - { t: "Best practice for solvent fractionation is a closed loop that reuses 99.9 percent of the solvent.", p: 6 }
+          - { t: "Dust and odor are controlled with cyclones, filters or precipitators.", p: 7 }
+        tables:
+          - id: OI-T2
+            title: "Table 2 - Air emissions"
+            page: 13
+            unit: "As stated"
+            columns: ["Pollutant", "Source", "Guideline"]
+            rows:
+              - ["Dust", "Dry dust", "10 mg/Nm³"]
+              - ["Dust", "Wet dust", "40 mg/Nm³"]
+              - ["Hexane and other VOC", "All", "100 mg/Nm³"]
+              - ["Solvent loss", "Animal fat", "1.5 kg/t"]
+              - ["Solvent loss", "Castor", "3 kg/t"]
+              - ["Solvent loss", "Rape seed", "1 kg/t"]
+              - ["Solvent loss", "Sunflower seed", "1 kg/t"]
+              - ["Solvent loss", "Soya beans, normal crush", "0.8 kg/t"]
+              - ["Solvent loss", "Soya beans, white flakes", "1.2 kg/t"]
+              - ["Solvent loss", "Other seeds, fractionation without degumming", "1.5 kg/t"]
+              - ["Solvent loss", "Other seeds, degumming", "4 kg/t"]
+            note: "Boilers up to 50 MWth follow the General EHS Guidelines, section 1.1."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-OIL-1.2
+        title: "Worker safety"
+        page: 8
+        themes: [T02]
+        status: source-checked
+        summary: "Solvents, combustible dust and silo fires are the main hazards."
+        points:
+          - { t: "Solvent vapor in air stays below 10 percent of the lower explosive limit.", p: 8 }
+          - { t: "Areas are classified by explosion hazard, and access is limited to qualified people.", p: 10 }
+          - { t: "Dust build-up is prevented; compressed air is not used for cleaning.", p: 10 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-OIL-1.3
+        title: "Food safety"
+        page: 12
+        themes: [T04]
+        status: source-checked
+        summary: "Processing follows food safety standards based on HACCP, Codex Alimentarius and ISO 22000."
+        points:
+          - { t: "Staff are trained on microbiological contamination.", p: 12 }
+        studies: [SOC-HIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+  - id: EHS-WASTE
+    name: "Waste Management Facilities"
+    edition: "2007"
+    dated: "2007-12-10"
+    status: in-force
+    group: "Urban services"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-waste-management-facilities-ehs-guidelines-en.pdf
+    project_types: [PT-WASTE]
+    scope: "Collection, transfer, treatment, incineration and landfill of municipal and industrial waste."
+    use:
+      - "The limit tables in this guideline quote EU and US rules of that time. They are not World Bank Group values of their own."
+      - "EU Directive 2000/76/EC, the source of Table 1, was replaced by Directive 2010/75/EU. Agree with the lender which values apply."
+      - "Medical waste is covered by the Health Care Facilities guideline."
+    sections:
+      - id: EHS-WASTE-1.1a
+        title: "Reception, storage and composting"
+        page: 4
+        themes: [T03]
+        status: source-checked
+        summary: "Incoming waste is checked, and storage and process areas have impermeable floors and drainage control."
+        points:
+          - { t: "Process buildings have negative air pressure and odor filters.", p: 5 }
+          - { t: "To destroy pathogens, compost stays at 55 °C for three days (closed vessel) or 15 days (windrows).", p: 7 }
+          - { t: "Windrows are kept below about 3 m high to prevent fire.", p: 8 }
+        studies: [ENV-WASTE, ENV-WQ]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-WASTE-1.1b
+        title: "Incineration of municipal waste"
+        page: 8
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Waste is sorted first. Combustion temperature, residence time and rapid cooling limit dioxins."
+        points:
+          - { t: "Waste feed stops automatically when temperature falls below the required level.", p: 8 }
+          - { t: "The EU example is 850 degrees Celsius for two seconds, or 1,100 for hazardous waste with more than 1% halogenated organics.", p: 8 }
+          - { t: "Particulate controls do not operate between 200 and 400 degrees Celsius.", p: 9 }
+          - { t: "Bottom ash is kept apart from fly ash. Organic carbon in the residue is below 3 percent by weight.", p: 9 }
+        tables:
+          - id: WA-T1
+            title: "Table 1 - Municipal waste incinerators, EU and US standards"
+            page: 29
+            unit: "mg/m³ in the EU column unless stated"
+            columns: ["Pollutant", "EU (Directive 2000/76/EC)", "US"]
+            rows:
+              - ["Particulates", "10 (24 h)", "20 mg/dscm"]
+              - ["SO2", "50 (24 h)", "30 ppmv or 80% reduction"]
+              - ["NOx", "200-400 (24 h)", "150 ppmv (24 h)"]
+              - ["Opacity", "n/a", "10%"]
+              - ["HCl", "10", "25 ppmv or 95% reduction"]
+              - ["Dioxins and furans", "0.1 ng TEQ/m³ (6-8 h)", "13 ng/dscm, total mass"]
+              - ["Cadmium", "0.05-0.1 (0.5-8 h)", "0.010 mg/dscm"]
+              - ["CO", "50-150", "50-150 ppmv"]
+              - ["Lead", "See total metals", "0.140 mg/dscm"]
+              - ["Mercury", "0.05-0.1 (0.5-8 h)", "0.050 mg/dscm or 85% reduction"]
+              - ["Total metals", "0.5-1 (0.5-8 h)", "n/a"]
+              - ["HF", "1", "n/a"]
+            note: "US values at 7% O2. The PDF also has tables for incinerators of hazardous and non-hazardous industrial waste (p. 30)."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-WASTE-1.1c
+        title: "Landfill: site, liner and leachate"
+        page: 10
+        themes: [T03, T04]
+        status: source-checked
+        summary: "The site is geologically stable, away from homes, wells and airports, and is lined and drained."
+        points:
+          - { t: "Homes are typically more than 250 m from the landfill cells.", p: 10 }
+          - { t: "Airports are more than 3 km away for jets and 1.6 km for piston aircraft, unless the aviation authority permits less.", p: 10 }
+          - { t: "Water supply wells downgradient are more than 500 m away, unless another supply is available and accepted.", p: 11 }
+          - { t: "A perennial stream is not within 300 m downgradient, unless it is diverted or protected.", p: 11 }
+          - { t: "The base is at least 1.5 m above the seasonal high groundwater level.", p: 11 }
+          - { t: "Cover is at least 15 cm daily, 30 cm intermediate and 60 cm final.", p: 11 }
+          - { t: "Two liner examples: 0.6 m of clay at 1 x 10-7 cm/s with a membrane (US), or 1 m at 1 x 10-9 m/s with a 0.5 m drainage layer (EU).", p: 12 }
+          - { t: "Runoff systems handle a 24-hour, 25-year storm.", p: 12 }
+          - { t: "Groundwater monitoring has at least one well upgradient and two downgradient.", p: 12 }
+        tables:
+          - id: WA-T4
+            title: "Table 4 - Landfill effluent, US standards"
+            page: 31
+            unit: "mg/L, except pH"
+            columns: ["Parameter", "Hazardous: daily max", "Hazardous: monthly average", "Municipal: daily max", "Municipal: monthly average"]
+            rows:
+              - ["BOD5", "220", "56", "140", "37"]
+              - ["pH", "6-9", "6-9", "6-9", "6-9"]
+              - ["TSS", "88", "27", "88", "27"]
+              - ["Ammonia (as N)", "10", "4.9", "10", "4.9"]
+              - ["Arsenic", "1.1", "0.54", "-", "-"]
+              - ["Chromium", "1.1", "0.46", "-", "-"]
+              - ["Zinc", "0.535", "0.296", "0.20", "0.11"]
+              - ["a-Terpineol", "0.042", "0.019", "0.033", "0.016"]
+              - ["Aniline", "0.024", "0.015", "-", "-"]
+              - ["Benzoic acid", "0.119", "0.073", "0.12", "0.071"]
+              - ["Naphthalene", "0.059", "0.022", "-", "-"]
+              - ["p-Cresol", "0.024", "0.015", "0.025", "0.014"]
+              - ["Phenol", "0.048", "0.029", "0.026", "0.015"]
+              - ["Pyridine", "0.072", "0.025", "-", "-"]
+            note: "Source quoted by the guideline: US EPA, 40 CFR Part 437."
+        studies: [ENV-GEO, ENV-HYD, ENV-WQ]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-WASTE-1.1d
+        title: "Landfill gas and closure"
+        page: 13
+        themes: [T03, T04, T10]
+        status: source-checked
+        summary: "Gas is collected and used or flared. Closure is planned early, with funding for care after closure."
+        points:
+          - { t: "Boreholes around the site are sampled regularly for gas migration.", p: 13 }
+          - { t: "The closure plan sets objectives, schedule and financial resources.", p: 14 }
+        studies: [ENV-GHG, ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-WASTE-1.1e
+        title: "Hazardous industrial waste"
+        page: 14
+        themes: [T03]
+        status: source-checked
+        summary: "Waste is tested before acceptance and on arrival. Treatment, incineration and landfill each have specific controls."
+        points:
+          - { t: "The facility has a laboratory to analyze incoming waste.", p: 15 }
+          - { t: "Incinerators reach a destruction efficiency of 99.99 to 99.9999 percent, depending on the waste.", p: 18 }
+          - { t: "Mercury is kept out of the feed as far as possible.", p: 18 }
+          - { t: "Landfills have a leak detection system between liners.", p: 20 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-WASTE-1.2
+        title: "Worker safety"
+        page: 23
+        themes: [T02]
+        status: source-checked
+        summary: "Covers accidents, unstable waste, chemicals, dust, pathogens and vectors."
+        points:
+          - { t: "Workers get immunization and health monitoring, for example for hepatitis B and tetanus.", p: 25 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-WASTE-1.3
+        title: "Waste pickers and community"
+        page: 26
+        themes: [T04, T02, T05]
+        status: source-checked
+        summary: "Many disposal sites support informal waste pickers. The guideline asks operators to formalize their work, not to displace them."
+        points:
+          - { t: "Pickers are not removed as a safety measure unless they have viable alternatives.", p: 26 }
+          - { t: "Only registered adults enter the site, with protective gear, washing water and health checks.", p: 26 }
+          - { t: "Picking is never allowed at industrial waste facilities.", p: 26 }
+          - { t: "Site access is controlled with fencing and lockable gates.", p: 27 }
+        studies: [SOC-HIA, SOC-LRP, SOC-SIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+  - id: EHS-WATER
+    name: "Water and Sanitation"
+    edition: "2007"
+    dated: "2007-12-10"
+    status: in-force
+    group: "Urban services"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-water-and-sanitation-ehs-guidelines-en.pdf
+    project_types: [PT-WATER]
+    scope: "Drinking water treatment and distribution, sewerage, septage, and wastewater treatment."
+    use:
+      - "No numeric effluent table: discharge limits are set for the project, considering national rules and the receiving water. The General EHS Guidelines have indicative values for sewage in section 1.3."
+      - "Drinking water meets national standards or, without them, the current WHO guidelines."
+    sections:
+      - id: EHS-WATER-1.1a
+        title: "Water source and treatment residues"
+        page: 2
+        themes: [T03, T06]
+        status: source-checked
+        summary: "Withdrawal is based on an environmental flow assessment for rivers and on modeling for groundwater."
+        points:
+          - { t: "Groundwater modeling covers level changes, land subsidence, contaminants and saltwater intrusion.", p: 2 }
+          - { t: "Intakes stay out of sensitive ecosystems, and screens limit the capture of fish.", p: 2 }
+          - { t: "Sludge from treatment is tested if the source water has high levels of toxic metals.", p: 3 }
+        studies: [ENV-HYD, ENV-EFLOW, BIO-AQ]
+        requirements: [IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02, IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-WATER-1.1b
+        title: "Chlorine and other chemicals"
+        page: 4
+        themes: [T03, T04]
+        status: source-checked
+        summary: "Storage of chlorine and ammonia has alarms, automatic shutoff and a release prevention program."
+        points:
+          - { t: "Chlorine stock is minimized while enough is kept for supply.", p: 4 }
+          - { t: "Leaks are found with a detection and repair program for the network.", p: 5 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-WATER-1.1c
+        title: "Sewerage, treatment and sludge"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "Sewers are designed for peak flow, and industrial discharges are controlled at the source."
+        points:
+          - { t: "Sewer overflows are prevented by capacity, maintenance and a response plan.", p: 8 }
+          - { t: "Reuse of treated wastewater is considered where water is scarce, after a risk assessment.", p: 9 }
+          - { t: "Effluent quality follows national rules or international standards, and the use of the receiving water.", p: 9 }
+        studies: [ENV-WQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-WATER-1.2
+        title: "Worker safety"
+        page: 10
+        themes: [T02]
+        status: source-checked
+        summary: "Hazards include open basins, confined spaces, oxygen-poor air, chemicals, pathogens and radionuclides."
+        points:
+          - { t: "Workers inside basin railings use a life line and flotation device.", p: 11 }
+          - { t: "Portable gas detectors are used in wastewater plants.", p: 12 }
+          - { t: "Immunization and regular health checks are provided.", p: 13 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-WATER-1.3
+        title: "Community health"
+        page: 14
+        themes: [T04]
+        status: source-checked
+        summary: "Source protection, treatment and a sealed network keep drinking water safe."
+        points:
+          - { t: "The network keeps a positive residual pressure of at least 20 psi.", p: 16 }
+          - { t: "Sewage plants are not sited near dense neighborhoods, hospitals or schools.", p: 17 }
+          - { t: "Irrigation with treated wastewater stops two weeks before harvest and is limited to crops that are cooked.", p: 17 }
+        studies: [SOC-HIA, ENV-WQ]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+  - id: EHS-HEALTH
+    name: "Health Care Facilities"
+    edition: "2026"
+    dated: "2026-09"
+    status: in-force
+    group: "Social infrastructure"
+    url: https://www.ifc.org/content/dam/ifc/doc/2026/2026-health-care-facilities-ehs-guidelines-en.pdf
+    project_types: [PT-HEALTH]
+    scope: "Hospitals, clinics, laboratories, blood banks, mortuaries and temporary facilities. Replaces the 2007 edition."
+    use:
+      - "This is the September 2026 edition. Loan documents or reports written earlier may cite the 2007 values; check which edition the agreement names."
+    sections:
+      - id: EHS-HEALTH-3
+        title: "Siting and design"
+        page: 5
+        themes: [T04, T10]
+        status: source-checked
+        summary: "Facilities keep essential services running during extreme events and limit community exposure to pollution."
+        points:
+          - { t: "Design uses local climate projections for flood, heat, storm and drought.", p: 5 }
+          - { t: "An infection control risk assessment covers design, construction and renovation.", p: 5 }
+        studies: [ENV-CCRA, SOC-HIA]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, ADB-ESS4-GEN-07, WB-ESS4-CHS-02]
+      - id: EHS-HEALTH-4.1a
+        title: "Health care waste"
+        page: 8
+        themes: [T03]
+        status: source-checked
+        summary: "A waste management system covers classification, color coding, storage, transport, treatment and training."
+        points:
+          - { t: "Without cooling, waste is stored for at most 72 hours in winter and 48 in summer (temperate climate), or 48 in the cool and 24 in the hot season (warm climate).", p: 10 }
+          - { t: "Containers are replaced when three-quarters full.", p: 10 }
+          - { t: "Radioactive waste with a half-life below 90 days is stored for at least 10 half-lives.", p: 10 }
+          - { t: "Open burning is avoided. Single-chamber incinerators are for emergencies only.", p: 11 }
+          - { t: "Pharmaceuticals are at most 1 percent of incinerated waste.", p: 13 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-HEALTH-4.1b
+        title: "Air emissions and incineration"
+        page: 16
+        themes: [T03, T10]
+        status: source-checked
+        summary: "The need for incineration is compared with other treatment methods before it is chosen."
+        points:
+          - { t: "PVC, mercury, pressurized containers and sealed ampoules are kept out of the incinerator.", p: 17 }
+          - { t: "Combustion stays above 850°C, with rapid cooling of the gas.", p: 17 }
+          - { t: "Plants above 10 tons per day have continuous emission monitoring.", p: 17 }
+          - { t: "Central piping for nitrous oxide is avoided or taken out of use.", p: 18 }
+        tables:
+          - id: HE-T3
+            title: "Table 3 - New hospital waste incinerators"
+            page: 28
+            unit: "As stated"
+            columns: ["Pollutant", "Small rural (<2,000 lb/week)", "Small (<200 lb/h)", "Medium (200-500 lb/h)", "Large (>500 lb/h)", "Daily average (>10 t/day)"]
+            rows:
+              - ["PM, mg/Nm³", "87", "66", "22", "18", "10"]
+              - ["TOC, mg/Nm³", "-", "-", "-", "-", "10"]
+              - ["HCl, mg/Nm³", "-", "-", "-", "-", "10"]
+              - ["HCl, ppm(v)", "810", "15", "7.7", "5.1", "-"]
+              - ["HF, mg/Nm³", "-", "-", "-", "-", "1"]
+              - ["SO2, mg/Nm³", "-", "-", "-", "-", "50"]
+              - ["SO2, ppm(v)", "55", "1.4", "1.4", "8.1", "-"]
+              - ["CO, mg/Nm³", "-", "-", "-", "-", "50"]
+              - ["CO, ppm(v)", "20", "20", "1.8", "11", "-"]
+              - ["NOx, mg/Nm³", "-", "-", "-", "-", "200 above 6 t/h; 400 up to 6 t/h"]
+              - ["NOx, ppm(v)", "130", "67", "67", "140", "-"]
+              - ["Mercury, mg/Nm³", "0.051", "0.014", "0.0035", "0.0013", "0.05"]
+              - ["Cadmium and thallium, mg/Nm³", "0.11 (Cd only)", "0.017 (Cd only)", "0.0098 (Cd only)", "0.00013 (Cd only)", "0.05"]
+              - ["Sb, As, Pb, Cr, Co, Cu, Mn, Ni and V, mg/Nm³", "0.50 (Pb only)", "0.31 (Pb only)", "0.018 (Pb only)", "0.00069 (Pb only)", "0.5"]
+              - ["PCDD/F, ng TEQ/Nm³", "5.1", "0.013", "0.014", "0.035", "0.1"]
+            note: "First four columns: average of three runs, dry gas at 20 °C and 7% O2. Last column: dry gas at 273 K and 11% O2. The table runs from p. 28 to p. 30."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-HEALTH-4.1c
+        title: "Wastewater"
+        page: 18
+        themes: [T03]
+        status: source-checked
+        summary: "Hazardous liquids are kept out of the sewer. Discharge without pretreatment depends on the quality of the municipal plant."
+        points:
+          - { t: "Discharge without pretreatment is acceptable only if the municipal plant has three treatment stages and removes at least 95 percent of bacteria.", p: 19 }
+          - { t: "Residues of antibiotics and similar drugs are treated to limit antimicrobial resistance.", p: 18 }
+        tables:
+          - id: HE-T4
+            title: "Table 4 - Effluent"
+            page: 30
+            unit: "mg/L unless stated"
+            columns: ["Parameter", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "50"]
+              - ["COD", "250"]
+              - ["Oil and grease", "10"]
+              - ["TSS", "50"]
+              - ["Cadmium", "0.05"]
+              - ["Chromium", "0.5"]
+              - ["Lead", "0.1"]
+              - ["Mercury", "0.01"]
+              - ["Total residual chlorine", "0.2"]
+              - ["Phenols", "0.5"]
+              - ["Total coliform bacteria", "400 CFU or MPN/100 mL"]
+              - ["PCDD/F", "0.1 ng TEQ/L"]
+              - ["Temperature difference", "3 °C"]
+            note: "For direct discharge to surface water. Met without dilution for at least 95 percent of operating hours. The table continues on p. 31."
+        studies: [ENV-WQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-HEALTH-4.2
+        title: "Worker safety"
+        page: 20
+        themes: [T02]
+        status: source-checked
+        summary: "Covers infection, chemicals, radiation, needle injuries, violence and psychosocial stress."
+        points:
+          - { t: "An exposure control plan covers pathogens in air and blood, with immunization based on risk.", p: 21 }
+          - { t: "A radiation safety program has an accredited protection officer.", p: 24 }
+        studies: [SOC-LAB, SOC-INF]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+      - id: EHS-HEALTH-4.3
+        title: "Life safety, community and SEA/SH"
+        page: 25
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Many patients cannot leave a building without help, so fire safety, emergency power and evacuation plans are stricter."
+        points:
+          - { t: "Emergency power supports life safety systems and critical care.", p: 26 }
+          - { t: "Incinerators and laboratories are placed away from homes.", p: 26 }
+          - { t: "Measures against sexual exploitation, abuse and harassment include vetting, chaperones and confidential reporting.", p: 27 }
+        studies: [SOC-HIA, SOC-GBV]
+        requirements: [IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03, IFC-PS4-CHS-01, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, ADB-ESS4-GEN-08, IFC-PS4-CHS-07, WB-ESS4-CHS-06, ADB-ESS4-GEN-05]
+# Official guidelines that are linked but not summarized here.
+other_guidelines:
+  - group: Agribusiness and food
+    items:
+      - { name: "Annual Crop Production", edition: "2016", url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-annual-crop-production-ehs-guidelines-en.pdf }
+      - { name: "Aquaculture", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-aquaculture-ehs-guidelines-en.pdf }
+      - { name: "Breweries", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf }
+      - { name: "Dairy Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-dairy-processing-ehs-guidelines-en.pdf }
+      - { name: "Fish Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-fish-processing-ehs-guidelines-en.pdf }
+      - { name: "Food and Beverage Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-food-and-beverage-processing-ehs-guidelines-en.pdf }
+      - { name: "Mammalian Livestock Production", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-mammalian-livestock-production-ehs-guidelines-en.pdf }
+      - { name: "Meat Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-meat-processing-ehs-guidelines-en.pdf }
+      - { name: "Poultry Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-poultry-processing-ehs-guidelines-en.pdf }
+      - { name: "Poultry Production", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-poultry-production-ehs-guidelines-en.pdf }
+      - { name: "Sugar Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-sugar-manufacturing-ehs-guidelines-en.pdf }
+  - group: General manufacturing
+    items:
+      - { name: "Cement and Lime Manufacturing", edition: "2022", url: https://www.ifc.org/content/dam/ifc/doc/2022/2022-cement-lime-manufacturing-ehs-guidelines-en.pdf }
+      - { name: "Ceramic Tile and Sanitary Ware Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-ceramic-tile-sanitary-ware-ehs-guidelines-en.pdf }
+      - { name: "Foundries", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-foundries-ehs-guidelines-en.pdf }
+      - { name: "Glass Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-glass-manufacturing-ehs-guidelines-en.pdf }
+      - { name: "Integrated Steel Mills", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-integrated-steel-mills-ehs-guidelines-en.pdf }
+      - { name: "Metal, Plastic and Rubber Products Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-metal-plastic-rubber-products-ehs-guidelines-en.pdf }
+      - { name: "Printing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-printing-ehs-guidelines-en.pdf }
+      - { name: "Semiconductors and Other Electronics Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-semiconductors-electronic-ehs-guidelines-en.pdf }
+      - { name: "Tanning and Leather Finishing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-tanning-leather-finishing-ehs-guidelines-en.pdf }
+      - { name: "Textiles Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-textiles-manufacturing-ehs-guidelines-en.pdf }
+  - group: Chemicals
+    items:
+      - { name: "Coal Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-coal-processing-ehs-guidelines-en.pdf }
+      - { name: "Large Volume Inorganic Compounds and Coal Tar Distillation", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-inorganic-compounds-coaltar-ehs-guidelines-en.pdf }
+      - { name: "Large Volume Petroleum-based Organic Chemicals", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-petro-organic-chemcials-ehs-guidelines-en.pdf }
+      - { name: "Natural Gas Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-natural-gas-processing-ehs-guidelines-en.pdf }
+      - { name: "Nitrogenous Fertilizer Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-nitrogenous-fertilizers-ehs-guidelines-en.pdf }
+      - { name: "Oleochemicals Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-oleochemicals-manufacturing-ehs-guidelines-en.pdf }
+      - { name: "Pesticides Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pesticides-ehs-guidelines-en.pdf }
+      - { name: "Petroleum Refining", edition: "2016", url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-petroleum-refining-ehs-guidelines-en.pdf }
+      - { name: "Petroleum-based Polymers Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-petroleum-polymers-ehs-guidelines-en.pdf }
+      - { name: "Pharmaceuticals and Biotechnology Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pharma-biotech-ehs-guidelines-en.pdf }
+      - { name: "Phosphate Fertilizer Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-phosphate-fertilizer-ehs-guidelines-en.pdf }
+  - group: Forestry
+    items:
+      - { name: "Board and Particle-based Products", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-board-and-particle-based-products-ehs-guidelines-en.pdf }
+      - { name: "Forest Harvesting Operations", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-forest-harvesting-operations-ehs-guidelines-en.pdf }
+      - { name: "Pulp and Paper Mills", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pulp-and-paper-mills-ehs-guidelines-en.pdf }
+      - { name: "Sawmilling and Wood-based Products", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-sawmilling-wood-products-ehs-guidelines-en.pdf }
+  - group: Infrastructure
+    items:
+      - { name: "Airlines", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-airlines-ehs-guidelines-en.pdf }
+      - { name: "Airports", edition: "2026", url: https://www.ifc.org/content/dam/ifc/doc/2026/2026-airports-ehs-guidelines-en.pdf }
+      - { name: "Crude Oil and Petroleum Product Terminals", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-crude-petroleum-products-terminals-ehs-guidelines-en.pdf }
+      - { name: "Gas Distribution Systems", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-gas-distribution-systems-ehs-guidelines-en.pdf }
+      - { name: "Railways", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-railways-ehs-guidelines-en.pdf }
+      - { name: "Retail Petroleum Networks", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-retail-petroleum-networks-ehs-guidelines-en.pdf }
+      - { name: "Shipping", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-shipping-ehs-guidelines-en.pdf }
+      - { name: "Telecommunications", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-telecommunications-ehs-guidelines-en.pdf }
+      - { name: "Tourism and Hospitality Development", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-tourism-hospitality-development-ehs-guidelines-en.pdf }
+  - group: Oil and gas
+    items:
+      - { name: "Liquefied Natural Gas Facilities", edition: "2017", url: https://www.ifc.org/content/dam/ifc/doc/2010/2017-lng-ehs-guidelines-en.pdf }
+      - { name: "Offshore Oil and Gas Development", edition: "2015", url: https://www.ifc.org/content/dam/ifc/doc/2010/2015-offshore-oil-gas-development-ehs-guidelines-en.pdf }
+      - { name: "Onshore Oil and Gas Development", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-onshore-oil-gas-development-ehs-guidelines-en.pdf }
+# Project types without a complete guideline of their own. Every PT must have a document above or a note here.
+project_type_notes:
+  PT-SOLAR: "There is no final guideline for solar power. The consultation on a draft Solar Power guideline is closed and the final text is pending (September 2026). Use the General EHS Guidelines and, for the grid connection, the transmission guideline."
+  PT-HYDRO: "There is no dedicated guideline for hydropower. Use the General EHS Guidelines, the transmission guideline and, for quarries, the Construction Materials Extraction guideline. Dam safety and environmental flow come from the lender standards."
+  PT-NICKEL: "Four guidelines apply together: mining, smelting, thermal power for captive plants above 50 MWth, and ports. None of them has separate limits for laterite nickel processes."
+  PT-MFG: "The guideline depends on the product. Choose it from the list of other guidelines below; each opens the official PDF. The General EHS Guidelines always apply."
+  PT-FI: "The guideline depends on the sector of each subproject in the portfolio. Choose the project type of the subproject here, or a guideline from the list below."
