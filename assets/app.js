@@ -241,6 +241,56 @@
     renderScope();
   };
 
+  const REVIEW_WARNING = 'DRAFT for internal use. Do not send to a client without senior review. Requirements marked "draft" have not been checked against the source standards and must not be quoted.';
+  const ANALYSIS_WEEKS = [6, 10]; // impact assessment, ESMP and reporting after the last core study; excludes disclosure
+
+  // Longest chain of core studies, honouring depends_on. i = 0 for min durations, 1 for max.
+  function longestChain(coreS, i) {
+    const core = new Map(coreS.map(s => [s.id, s])), memo = {};
+    const walk = (s, seen) => {
+      if (memo[s.id]) return memo[s.id];
+      const prev = (s.depends_on || []).filter(d => core.has(d) && !seen.has(d)).map(d => walk(core.get(d), new Set([...seen, d])));
+      const best = prev.reduce((m, c) => (c.weeks > m.weeks ? c : m), { weeks: 0, path: [] });
+      return (memo[s.id] = { weeks: best.weeks + s.duration_weeks[i], path: [...best.path, s] });
+    };
+    return coreS.map(s => walk(s, new Set([s.id]))).reduce((m, c) => (c.weeks > m.weeks ? c : m), { weeks: 0, path: [] });
+  }
+
+  // Disclosure weeks [min, max] per lender, from the days per category in esia.yml.
+  function disclosureFor(fid, p) {
+    const days = D.esia.disclosure.find(d => d.framework === fid)?.days;
+    if (!days) return { fid, weeks: null };
+    const proxy = !p.typical_category[fid];
+    const cats = String(p.typical_category[fid] || p.typical_category['ifc-ps-2012'] || '').match(/\b[ABC]\b/g);
+    if (!cats) return { fid, weeks: null };
+    if (!cats.some(c => days[c])) return { fid, weeks: null }; // e.g. only category B, no rule recorded
+    const w = cats.map(c => Math.ceil((days[c] || 0) / 7));
+    return { fid, weeks: [Math.min(...w), Math.max(...w)], proxy };
+  }
+
+  const range = ([a, b]) => (a === b ? `${a}` : `${a}–${b}`);
+
+  function buildTimeline(as, p, fwIds, coreS) {
+    if (as.studyMode === 'review') return { min: 5, max: 9, steps: [], notes: ['Desk review + 1 site visit + reporting; excludes client document delays and lender comment rounds beyond one.'] };
+    const red = as.studyMode === 'conduct-gap' ? 0.7 : 1; // reuse of national EIA baseline where adequate
+    const lo = longestChain(coreS, 0), hi = longestChain(coreS, 1);
+    const studies = [Math.round(lo.weeks * red), Math.round(hi.weeks * red)];
+    const disc = fwIds.map(f => disclosureFor(f, p)), known = disc.filter(d => d.weeks), unknown = disc.filter(d => !d.weeks);
+    const dw = [0, 1].map(i => Math.max(0, ...known.map(d => d.weeks[i]))); // lenders disclose in parallel
+    const steps = [
+      `Studies: ${range(studies)} weeks${hi.path.length ? ` (longest chain: ${hi.path.map(s => s.name).join(' → ')})` : ''}`,
+      `Impact assessment, ESMP and reporting: ${range(ANALYSIS_WEEKS)} weeks`,
+      ...(known.length ? [`Disclosure before lender Board: ${range(dw)} weeks (${known.map(d => `${fwShort(d.fid)} ${range(d.weeks)}`).join('; ')})`] : []),
+    ];
+    const notes = [];
+    if (unknown.length) notes.push(`Disclosure period NOT included for ${unknown.map(d => fwShort(d.fid)).join(', ')}: no fixed number of days in the catalogue. Confirm with the lender.`);
+    if (known.some(d => d.proxy)) notes.push(`No typical category recorded for ${known.filter(d => d.proxy).map(d => fwShort(d.fid)).join(', ')}; the IFC category is used as a proxy.`);
+    if (known.length) notes.push('Disclosure periods are draft and must be checked against the lender\'s current policy.');
+    if (as.studyMode === 'conduct-gap') notes.push('Assumes the national EIA baseline is reused where adequate; seasonal gaps still need new surveys.');
+    notes.push('The minimum assumes survey seasons are open at mobilization. Conditional studies are not included and can extend the total.');
+    return { min: studies[0] + ANALYSIS_WEEKS[0] + dw[0], max: studies[1] + ANALYSIS_WEEKS[1] + dw[1], steps, notes, crit: coreS.filter(s => s.season_constraint).map(s => s.name) };
+  }
+
   function renderScope() {
     const fwIds = [...document.querySelectorAll('#sFw .chip.on')].map(c => c.dataset.fw);
     const p = D.projectTypes.project_types.find(x => x.id === $('#sPt').value);
@@ -253,21 +303,11 @@
     const plans = D.esia.management_plans.filter(m => m.themes.some(t => ['C', 'L'].includes(p.applicability[t])));
     const docs = themes.filter(t => p.applicability[t.id] !== 'S').flatMap(t => (D.esdd.document_requests[t.id] || []).map(d => ({ t: t.id, d })));
 
-    // timeline
-    let timeline;
-    if (as.studyMode === 'review') {
-      timeline = { min: 5, max: 9, note: 'Desk review + 1 site visit + reporting; excludes client document delays and lender comment rounds beyond one.' };
-    } else {
-      const seasonal = coreS.filter(s => s.season_constraint);
-      const crit = coreS.reduce((m, s) => Math.max(m, s.duration_weeks[0]), 0);
-      const critMax = coreS.reduce((m, s) => Math.max(m, s.duration_weeks[1]), 0);
-      const red = as.studyMode === 'conduct-gap' ? 0.7 : 1; // reuse of national EIA baseline where adequate
-      timeline = { min: Math.round(crit * red) + 6, max: Math.round(critMax * red) + 10, crit: seasonal.map(s => s.name),
-        note: as.studyMode === 'conduct-gap' ? 'Assumes the national EIA baseline is reused where adequate; seasonal gaps still need new surveys.' : 'Critical path = longest core study + ~6-10 weeks impact assessment, ESMP and disclosure.' };
-    }
+    const timeline = buildTimeline(as, p, fwIds, coreS);
 
     const verb = as.studyMode === 'review' ? 'Review / confirm adequacy' : 'Conduct';
     const out = [];
+    out.push(`<div class="warn"><b>${esc(REVIEW_WARNING)}</b></div>`);
     out.push(`<div class="panel"><h3 style="margin-top:0">${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
       ${['supp', 'gap'].includes(as.id) ? `<div class="warn">National requirements are not in this catalogue. Pair this scope with the national regulation gap table.${natLink(' ')}</div>` : ''}
       ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}</div>`);
@@ -275,7 +315,7 @@
     out.push(`<div class="grid g3">
       <div class="panel"><h4 style="margin-top:0">Studies — ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
         <b>Conditional (if screening triggers)</b><ul class="tight">${condS.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul></div>
-      <div class="panel"><h4 style="margin-top:0">Indicative timeline</h4><p><b>${timeline.min}–${timeline.max} weeks</b></p>${timeline.crit?.length ? `<p class="kv">Seasonal drivers: ${timeline.crit.map(esc).join('; ')}</p>` : ''}<p class="kv">${esc(timeline.note)}</p>
+      <div class="panel"><h4 style="margin-top:0">Indicative timeline</h4><p><b>${timeline.min}–${timeline.max} weeks</b></p>${timeline.steps.length ? `<ul class="tight">${timeline.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${timeline.crit?.length ? `<p class="kv">Seasonal drivers: ${timeline.crit.map(esc).join('; ')}</p>` : ''}${timeline.notes.map(x => `<p class="kv">${esc(x)}</p>`).join('')}
         <h4>ESMP sub-plans</h4><ul class="tight">${plans.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul></div>
       <div class="panel"><h4 style="margin-top:0">Red flags to test early</h4><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     </div>`);
@@ -283,15 +323,15 @@
 
     // markdown
     const md = [];
-    md.push(`# Scope of Work — ${name}`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
+    md.push(`# Scope of Work — ${name}`, '', `> **${REVIEW_WARNING}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
     md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);
     themes.forEach(t => md.push(`| ${t.id} ${t.short} | ${p.applicability[t.id]} | ${fwIds.map(f => stdCodesFor(t.id, f).join(', ')).join(' | ')} |`));
     md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
     coreS.forEach(s => md.push(`- ${s.name} — ${s.scope} _(${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks${s.season_constraint ? ', seasonal' : ''})_`));
     md.push('', '**Conditional (subject to screening)**'); condS.forEach(s => md.push(`- ${s.name}`));
     md.push('', '## 3. Management plans', ''); plans.forEach(m => md.push(`- ${m.name}`));
-    md.push('', '## 4. Indicative timeline', '', `${timeline.min}–${timeline.max} weeks. ${timeline.note}`);
-    if (timeline.crit?.length) md.push(`Seasonal drivers: ${timeline.crit.join('; ')}.`);
+    md.push('', '## 4. Indicative timeline', '', `**${timeline.min}–${timeline.max} weeks**`, '', ...timeline.steps.map(x => `- ${x}`), ...timeline.notes.map(x => `- _${x}_`));
+    if (timeline.crit?.length) md.push(`- Seasonal drivers: ${timeline.crit.join('; ')}.`);
     md.push('', '## 5. Key risks and red flags', ''); p.key_risks.forEach(k => md.push(`- ${k}`)); p.red_flags.forEach(k => md.push(`- **Red flag:** ${k}`));
     md.push('', '## 6. Document request list', ''); docs.forEach(x => md.push(`- [${x.t}] ${x.d}`));
     md.push('', '## 7. Assumptions', '', '- Applicability levels are defaults for this project type and will be confirmed at screening.', ...(['supp', 'gap'].includes(as.id) ? ['- National regulatory requirements are scoped separately from the national regulation catalogue.'] : []), '- Durations are indicative and exclude client document delays and permit timelines.');

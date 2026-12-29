@@ -90,6 +90,18 @@ for s in st.get("studies", []):
     dw = s.get("duration_weeks", [])
     if len(dw) != 2 or dw[0] > dw[1]: errors.append(f"{s['id']}: duration_weeks must be [min, max]")
 
+deps = {s["id"]: s.get("depends_on") or [] for s in st.get("studies", [])}
+def cyclic(i, path=()):
+    return i in path or any(cyclic(d, path + (i,)) for d in deps.get(i, []))
+for i in deps:
+    if cyclic(i): errors.append(f"{i}: circular depends_on")
+
+for d in es.get("disclosure", []):
+    if d.get("framework") not in fw_ids: errors.append(f"disclosure: unknown framework {d.get('framework')}")
+    for k, v in (d.get("days") or {}).items():
+        if k not in ("A", "B", "C") or not isinstance(v, int) or v < 0:
+            errors.append(f"disclosure {d.get('framework')}: days must map A/B/C to a whole number")
+
 for c in es.get("chapters", []):
     for t in c.get("themes", []):
         if t not in theme_ids: errors.append(f"{c['id']}: unknown theme {t}")

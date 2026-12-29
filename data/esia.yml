@@ -41,8 +41,10 @@ management_plans:
   - { id: MP-CLOSE, name: Decommissioning / Closure Plan, themes: [T03, T06] }
 
 # Disclosure timing - VERIFY against current access-to-information policies before use.
+# days: calendar days before Board per category; feeds the Scoping timeline. Omit when
+# the lender sets no fixed number or it is not verified (Scoping then says it is excluded).
 disclosure:
-  - { framework: ifc-ps-2012, rule: "Category A: ESIA disclosed at least 60 days before Board consideration; Category B: 30 days (IFC Access to Information Policy).", status: draft }
+  - { framework: ifc-ps-2012, rule: "Category A: ESIA disclosed at least 60 days before Board consideration; Category B: 30 days (IFC Access to Information Policy).", days: { A: 60, B: 30 }, status: draft }
   - { framework: wb-esf-2018, rule: "Draft instruments disclosed as early as possible and before project appraisal (ESS1/ESS10).", status: draft }
   - { framework: adb-esf-2024, rule: "TBV against ADB ESF and Access to Information Policy.", status: tbv }
-  - { framework: adb-sps-2009, rule: "Category A: draft EIA disclosed at least 120 days before Board consideration.", status: draft }
+  - { framework: adb-sps-2009, rule: "Category A: draft EIA disclosed at least 120 days before Board consideration.", days: { A: 120 }, status: draft }
