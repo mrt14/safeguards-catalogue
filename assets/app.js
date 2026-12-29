@@ -71,8 +71,7 @@
   const foldOpen = () => `<details class="fold" ${WIDE.matches || UI.fold ? 'open' : ''}><summary>Filters</summary>`;
   const chip = (attr, val, on, label) => `<button type="button" class="chip ${on ? 'on' : ''}" aria-pressed="${on}" data-${attr}="${esc(val)}">${esc(label)}</button>`;
   const setChip = (el, on) => { el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); };
-  const lvColor = l => D.projectTypes.levels[l]?.color || '#fff';
-  const lvStyle = l => `background:${lvColor(l)};color:${['C','L'].includes(l) ? '#fff' : '#222'}`;
+  const lvStyle = l => `background:var(--lv-${l});color:var(--lv-on-${l})`;
   const natLink = (pre = '') => { const l = D.frameworks.links?.national_catalogue; return l?.url ? `${pre}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : ''; };
   // The first cell names its row.
   const rowCells = r => r.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('');
@@ -452,7 +451,7 @@
       <div class="chips" id="domChips" style="margin-bottom:12px">${chip('d', '', !UI.studyDom, 'All')}${doms.map(d => chip('d', d.id, UI.studyDom === d.id, d.name)).join('')}</div>
       <div class="grid g3">${list.map(s => {
         const usedBy = D.projectTypes.project_types.filter(p => p.studies.core.includes(s.id) || p.studies.conditional.includes(s.id)).map(p => p.name);
-        return `<div class="panel card" id="st-${s.id}" style="${focusId === s.id ? 'outline:3px solid #000;outline-offset:8px' : ''}"><div class="dom">${esc(s.domain)} · ${esc(s.id)}</div><h3>${esc(s.name)}</h3>
+        return `<div class="panel card" id="st-${s.id}" style="${focusId === s.id ? 'outline:3px solid var(--ink);outline-offset:8px' : ''}"><div class="dom">${esc(s.domain)} · ${esc(s.id)}</div><h3>${esc(s.name)}</h3>
         <div>${s.themes.map(themeTag).join('')}</div>
         <p><b>When:</b> ${esc(s.when)}</p><p><b>Scope:</b> ${esc(s.scope)}</p>
         <p class="kv">Duration: ${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks ${s.season_constraint ? `· <span class="season">seasonal</span>` : ''}${s.season_note ? ` — ${esc(s.season_note)}` : ''}</p>
@@ -637,6 +636,14 @@
   new ResizeObserver(measure).observe($('.top')); measure();
   WIDE.addEventListener('change', () => document.querySelectorAll('.fold').forEach(d => { d.open = WIDE.matches || UI.fold; }));
   document.addEventListener('toggle', e => { if (e.target.classList?.contains('fold') && !WIDE.matches) UI.fold = e.target.open; }, true);
+
+  // Theme: follow the system, or a fixed choice kept on this device.
+  const THEMES = ['auto', 'light', 'dark'], LABEL = { auto: 'Tema: otomatis', light: 'Tema: terang', dark: 'Tema: gelap' };
+  const themeBtn = $('#theme');
+  const applyTheme = t => { if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; themeBtn.textContent = LABEL[t]; };
+  let themeNow = localStorage.getItem('theme') || 'auto';
+  applyTheme(THEMES.includes(themeNow) ? themeNow : 'auto');
+  themeBtn.onclick = () => { themeNow = THEMES[(THEMES.indexOf(themeNow) + 1) % 3]; localStorage.setItem('theme', themeNow); applyTheme(themeNow); };
 
   // The hash is the router's, so the skip link moves the focus itself.
   $('.skip').onclick = e => { e.preventDefault(); $('#view').focus(); };
