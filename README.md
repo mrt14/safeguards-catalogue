@@ -1,0 +1,59 @@
+# International Safeguards Catalogue
+
+Katalog safeguards internasional (IFC PS 2012, World Bank ESF 2018, ADB ESF 2024, ADB SPS 2009) dengan applicability untuk proyek ESDD tipikal, struktur ESIA, dan studi teknis (lingkungan, biodiversitas, sosial). Dipakai juga untuk menyusun lingkup proposal.
+
+Situs statis, tanpa build step: HTML + JS membaca YAML dari `data/` langsung di browser.
+
+## Tab
+
+| Tab | Isi |
+|---|---|
+| Catalogue | Framework → standar → kategori → requirement. Filter per framework, tema, status, kata kunci. |
+| Crosswalk | Tema harmonisasi × framework, sistem kategorisasi, lensa lintas-isu, backlog lembaga. |
+| ESDD | Matriks applicability project type × tema (C/L/S/N), risiko kunci, red flag, metode ESDD, format ESAP. |
+| ESIA | Struktur bab ESIA ↔ tema ↔ studi, sub-plan ESMP, aturan disclosure. |
+| Technical studies | Library studi ENV/BIO/SOC dengan trigger, lingkup, durasi, kendala musim. |
+| Scoping / Proposal | Pilih lender + project type + jenis penugasan → standar, studi, sub-plan, daftar permintaan dokumen, timeline indikatif, ekspor markdown. |
+
+## Menjalankan lokal
+
+```bash
+python3 -m http.server 8000
+# buka http://localhost:8000
+```
+Membuka `index.html` langsung (file://) tidak jalan karena browser memblokir fetch.
+
+## Deploy ke GitHub Pages
+
+1. Push repo ini ke GitHub (branch `main`).
+2. Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
+3. File `.nojekyll` sudah ada supaya Jekyll tidak memproses repo.
+
+## Mengedit konten
+
+Lihat [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md). Ringkasnya: edit YAML di `data/`, jalankan `python3 scripts/validate.py`, buka PR. GitHub Action yang sama berjalan otomatis di setiap PR.
+
+## Pengguna dan batas pemakaian
+
+- Pengguna: pribadi dan tim internal satu perusahaan. Tujuan belajar, non-komersial.
+- Output tab Scoping/Proposal **tidak boleh dikirim ke klien tanpa review senior**.
+- Item berstatus `draft` **tidak boleh dikutip** dalam proposal atau deliverable klien.
+
+## Governance
+
+| Apa | Cara cek | Pemicu |
+|---|---|---|
+| Status edisi standar (berlaku / legacy / direvisi) | Halaman resmi tiap lender (tautan di `frameworks.yml`) | Berkala, dan setiap ada pengumuman lender |
+| Akurasi isi requirement | Bandingkan parafrase dengan PDF standar → ubah ke `reviewed` + `reviewed_by` | Sebelum item dipakai di proposal |
+
+## Hubungan dengan katalog regulasi nasional
+
+Katalog ini hanya memuat standar lender dan bersifat netral negara. Regulasi nasional Indonesia dikelola di repo terpisah. **Kontraknya: kedua repo memakai kode yang sama**, yaitu tema `T01`–`T11`, lensa `X01`–`X07`, dan bab ESIA `ESIA-00`–`ESIA-15`. Jangan ganti nama atau nomor kode tanpa mengubah kedua repo. Tautan ke katalog nasional diisi di `data/frameworks.yml` → `links.national_catalogue.url`.
+
+## Aturan konten
+
+- **Parafrase, jangan salin teks standar.** Tautkan ke sumber resmi. Repo publik.
+- Semua item mulai sebagai `draft`. Ubah ke `reviewed` + `reviewed_by` setelah dicek ke dokumen sumber.
+- Level applicability adalah **default untuk scoping**, bukan penentuan. Konteks lokasi menentukan.
+- ADB: SPS 2009 tetap berlaku untuk proyek dengan concept note disetujui sebelum 1 Jan 2026; ESF untuk sesudahnya.
+- IFC PS 2012 sedang direview; edisi baru ditambahkan sebagai framework baru, bukan menimpa.

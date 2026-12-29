@@ -1,0 +1,45 @@
+# ESDD (Environmental and Social Due Diligence) method.
+# Applicability per project type lives in project-types.yml; this file holds the
+# method: stages, rating scale, document request list per theme, report outline, ESAP format.
+
+stages:
+  - { id: S1, name: Scoping and kick-off, weeks: 1, outputs: [Applicable standards list, Document request list, Site visit plan] }
+  - { id: S2, name: Document review, weeks: 1-2, outputs: [Preliminary gap list, Interview questions] }
+  - { id: S3, name: Site visit and interviews, weeks: 1, outputs: [Site observations, Interview notes, Photos] }
+  - { id: S4, name: Gap analysis and risk rating, weeks: 1-2, outputs: [Gap table per standard, Risk rating] }
+  - { id: S5, name: ESDD report and ESAP, weeks: 1-2, outputs: [Draft ESDD report, Draft ESAP] }
+  - { id: S6, name: Client and lender comments, weeks: 1-2, outputs: [Final ESDD report, Agreed ESAP] }
+
+rating_scale:
+  - { code: C, label: Compliant, color: "#2e7d32" }
+  - { code: PC, label: Partially compliant, color: "#f9a825" }
+  - { code: NC, label: Non-compliant, color: "#c62828" }
+  - { code: NA, label: Not applicable, color: "#9e9e9e" }
+  - { code: ND, label: Not determined (insufficient information), color: "#5c6bc0" }
+
+esap_fields: [ID, Standard / theme, Gap finding, Corrective action, Deliverable / evidence of completion, Responsibility, Deadline (e.g. before first disbursement / COD), Priority, Status]
+
+report_outline:
+  - Executive summary (key findings, red flags, categorization recommendation)
+  - Project description and E&S context
+  - Applicable standards and scope (incl. limitations)
+  - Methodology (documents reviewed, site visit, interviews)
+  - Findings per standard / theme with compliance rating
+  - Associated facilities and supply chain
+  - Conclusions and recommended categorization
+  - Annex - ESAP
+  - Annex - Documents reviewed, people interviewed, photo log
+
+# Document request list per theme (used to build the request letter in Scoping).
+document_requests:
+  T01: [National EIA and environmental approval, "Permits register (land use, environmental, building, operating)", Corporate E&S policy and ESMS manual, E&S organogram and staff CVs, Environmental monitoring reports submitted to regulators, Previous audits and lender reports, Associated facilities list]
+  T02: [HR policy and employee handbook, Collective labor agreement / company work regulations, Workforce profile (direct, contractor, foreign workers), Worker grievance mechanism and log, OHS management system and statistics (LTIFR, fatalities), Worker accommodation standards, Contractor and supplier codes of conduct]
+  T03: [Emission and effluent monitoring data, Hazardous waste manifests and licences, Water abstraction permits and consumption data, GHG data / energy consumption, Hazardous materials inventory and SDS]
+  T04: [Emergency response plan and drill records, Community H&S risk assessment, Traffic management plan, Security arrangements and contracts (incl. MoUs with public security forces), Dam/tailings safety documentation where relevant]
+  T05: [Land acquisition records and maps, Valuation reports (licensed appraiser), Compensation payment records, Census / affected household list, Land-related grievances and disputes, Government land acquisition documents where applicable]
+  T06: [Biodiversity baseline studies, Protected area / KBA overlay maps, Forest land status and forest use permits, Biodiversity management or offset plans]
+  T07: [Social baseline / mapping of Indigenous Peoples and customary communities, Consultation records with IP communities, Agreements with customary institutions]
+  T08: [Cultural heritage survey, Chance find procedure, Records of grave or sacred site relocation]
+  T09: [Stakeholder engagement plan, Consultation and socialization records, Community grievance mechanism and log, CSR / community development program]
+  T10: [GHG inventory, Climate risk assessment, Design criteria for climate hazards]
+  T11: [FI ESMS manual, Exclusion list, Portfolio breakdown by sector and risk, E&S staff and training records]

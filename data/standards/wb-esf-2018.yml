@@ -1,0 +1,37 @@
+# World Bank ESF (2018) - Environmental and Social Standards for IPF.
+# Seeded at standard + category level. Requirements to be populated.
+framework: wb-esf-2018
+standards:
+  - id: WB-ESS1
+    code: ESS1
+    title: Assessment and Management of Environmental and Social Risks and Impacts
+    theme: T01
+    objective: Borrower assesses, manages and monitors E&S risks and impacts throughout the project life cycle, using the mitigation hierarchy, in a manner and timeframe acceptable to the Bank.
+    applies_when: All IPF projects.
+    categories:
+      - id: WB-ESS1-ESCP
+        name: Environmental and Social Commitment Plan (ESCP)
+        requirements:
+          - { id: WB-ESS1-ESCP-01, ref: "ESS1 - ESCP", title: Legally binding ESCP, summary: "Material measures and actions, with timing, are set out in an ESCP that forms part of the legal agreement; changes require Bank agreement.", evidence: [Signed ESCP, ESCP progress reports], esdd_question: "Which ESCP actions are overdue, and what is their status?", studies: [], esia_sections: [ESIA-13], status: draft }
+      - { id: WB-ESS1-ASSESS, name: E&S assessment and instruments (ESIA, ESMF, ESMP, SESA, ESA audit), requirements: [] }
+      - { id: WB-ESS1-BFW, name: Use of Borrower framework, requirements: [] }
+      - { id: WB-ESS1-MON, name: Monitoring and reporting, requirements: [] }
+  - id: WB-ESS2
+    code: ESS2
+    title: Labor and Working Conditions
+    theme: T02
+    objective: Promote safety and health at work, fair treatment, protection of vulnerable workers, and prevention of forced and child labor.
+    applies_when: Direct, contracted, community and primary supply workers.
+    categories:
+      - { id: WB-ESS2-LMP, name: Labor Management Procedures (LMP), requirements: [{ id: WB-ESS2-LMP-01, ref: "ESS2 - Labor management procedures", title: Written LMP, summary: "Borrower develops and implements written labor management procedures covering the worker categories in the project.", evidence: [LMP], esdd_question: "Is an LMP in place and applied to contractors?", studies: [SOC-LAB], esia_sections: [ESIA-13], status: draft }] }
+      - { id: WB-ESS2-OHS, name: Occupational health and safety, requirements: [] }
+      - { id: WB-ESS2-COMM, name: Community workers, requirements: [] }
+      - { id: WB-ESS2-SUP, name: Primary supply workers, requirements: [] }
+  - { id: WB-ESS3, code: ESS3, title: Resource Efficiency and Pollution Prevention and Management, theme: T03, objective: "Sustainable use of resources; avoid/minimize pollution; avoid/minimize project-related emissions of short- and long-lived climate pollutants.", applies_when: "Projects with resource use or emissions.", categories: [{ id: WB-ESS3-RE, name: Resource efficiency, requirements: [] }, { id: WB-ESS3-PP, name: Pollution prevention and management, requirements: [] }] }
+  - { id: WB-ESS4, code: ESS4, title: Community Health and Safety, theme: T04, objective: "Anticipate and avoid adverse impacts on health and safety of project-affected communities; incl. infrastructure safety, traffic and road safety, dam safety, security personnel.", applies_when: "Projects affecting communities.", categories: [{ id: WB-ESS4-CHS, name: Community health and safety, requirements: [] }, { id: WB-ESS4-SEC, name: Security personnel, requirements: [] }] }
+  - { id: WB-ESS5, code: ESS5, title: "Land Acquisition, Restrictions on Land Use and Involuntary Resettlement", theme: T05, objective: "Avoid or minimize involuntary resettlement; avoid forced eviction; compensate at replacement cost; restore livelihoods.", applies_when: "Permanent or temporary physical and economic displacement.", categories: [{ id: WB-ESS5-GEN, name: General requirements, requirements: [] }, { id: WB-ESS5-DISP, name: Displacement, requirements: [] }] }
+  - { id: WB-ESS6, code: ESS6, title: Biodiversity Conservation and Sustainable Management of Living Natural Resources, theme: T06, objective: "Protect and conserve biodiversity and habitats; apply mitigation hierarchy and precautionary approach; promote sustainable management of living natural resources.", applies_when: "Projects that may affect biodiversity or habitats.", categories: [{ id: WB-ESS6-HAB, name: Habitats (modified, natural, critical; protected areas), requirements: [] }, { id: WB-ESS6-LNR, name: Living natural resources and primary suppliers, requirements: [] }] }
+  - { id: WB-ESS7, code: ESS7, title: "Indigenous Peoples/Sub-Saharan African Historically Underserved Traditional Local Communities", theme: T07, objective: "Ensure full respect for human rights, dignity, aspirations, identity, culture and natural resource-based livelihoods; FPIC in specified circumstances.", applies_when: "IPs present or with collective attachment.", categories: [{ id: WB-ESS7-GEN, name: General requirements, requirements: [] }, { id: WB-ESS7-FPIC, name: FPIC circumstances, requirements: [] }] }
+  - { id: WB-ESS8, code: ESS8, title: Cultural Heritage, theme: T08, objective: "Protect cultural heritage throughout the project life cycle.", applies_when: "Tangible or intangible cultural heritage affected.", categories: [{ id: WB-ESS8-GEN, name: General requirements and chance finds, requirements: [] }] }
+  - { id: WB-ESS9, code: ESS9, title: Financial Intermediaries, theme: T11, objective: "FIs assess and manage E&S risks of their subprojects through an ESMS.", applies_when: "Bank financing through FIs.", categories: [{ id: WB-ESS9-ESMS, name: FI ESMS, requirements: [] }] }
+  - { id: WB-ESS10, code: ESS10, title: Stakeholder Engagement and Information Disclosure, theme: T09, objective: "Systematic stakeholder engagement, disclosure and grievance mechanism throughout the project life cycle.", applies_when: "All IPF projects.", categories: [{ id: WB-ESS10-SEP, name: Stakeholder Engagement Plan, requirements: [] }, { id: WB-ESS10-GM, name: Grievance mechanism, requirements: [] }] }

@@ -1,0 +1,48 @@
+# ESIA structure mapped to themes and studies.
+# Generic lender-grade ESIA outline (country-neutral).
+# National EIA gaps are kept in the separate national regulation catalogue,
+# keyed by the same ESIA chapter ids and theme ids.
+
+chapters:
+  - { id: ESIA-00, no: "0", title: Non-technical summary, themes: [T09], content: "Plain-language summary for disclosure; translated into local language(s)." }
+  - { id: ESIA-01, no: "1", title: Introduction, themes: [], content: "Proponent, lenders, purpose, ESIA team and qualifications." }
+  - { id: ESIA-02, no: "2", title: Project description, themes: [T01], content: "Components, associated facilities, construction and operation activities, workforce, schedule, supply chain." }
+  - { id: ESIA-03, no: "3", title: "Policy, legal and institutional framework", themes: [T01], content: "National law, permits, lender standards, EHS Guidelines, international conventions; gap table national vs lender." }
+  - { id: ESIA-04, no: "4", title: "Scope, area of influence and methodology", themes: [T01], content: "Scoping, AoI (direct, indirect, associated facilities), receptor sensitivity, significance criteria." }
+  - { id: ESIA-05, no: "5", title: Analysis of alternatives, themes: [T01, T05, T06], content: "Site, route, technology and no-project alternatives incl. E&S criteria." }
+  - { id: ESIA-06, no: "6", title: Physical environment baseline, themes: [T03, T04, T10], content: "Climate, air, noise, water, soils, geology and geohazards." }
+  - { id: ESIA-07, no: "7", title: Biological environment baseline, themes: [T06], content: "Habitat mapping, flora and fauna, protected areas and KBAs, critical habitat assessment, ecosystem services." }
+  - { id: ESIA-08, no: "8", title: "Social, economic and cultural baseline", themes: [T04, T05, T07, T08], content: "Demography, livelihoods, land tenure, vulnerable groups, IPs, cultural heritage, health, gender." }
+  - { id: ESIA-09, no: "9", title: "Stakeholder engagement and consultation", themes: [T09, T07], content: "Engagement undertaken, issues raised and responses, ICP/FPIC where relevant, disclosure." }
+  - { id: ESIA-10, no: "10", title: Impact assessment and mitigation, themes: [T02, T03, T04, T05, T06, T07, T08], content: "Per topic and phase (pre-construction, construction, operation, closure); residual significance." }
+  - { id: ESIA-11, no: "11", title: Cumulative impact assessment, themes: [T01], content: "VEC-based assessment of other existing and planned developments." }
+  - { id: ESIA-12, no: "12", title: "Climate change: GHG and climate risk", themes: [T10], content: "GHG estimate and physical climate risk to and from the project." }
+  - { id: ESIA-13, no: "13", title: "Environmental and Social Management Plan (ESMP)", themes: [T01], content: "Mitigation commitments, sub-plans, responsibilities, budget, schedule." }
+  - { id: ESIA-14, no: "14", title: Grievance mechanism, themes: [T09], content: "Community and worker grievance mechanisms." }
+  - { id: ESIA-15, no: "15", title: "Monitoring, reporting and institutional arrangements", themes: [T01], content: "KPIs, monitoring program, reporting to lenders, E&S organization." }
+
+# ESMP sub-plans: which themes require them.
+management_plans:
+  - { id: MP-LMP, name: Labor Management Plan / Procedures, themes: [T02] }
+  - { id: MP-OHS, name: Occupational Health and Safety Plan, themes: [T02] }
+  - { id: MP-PPM, name: Pollution Prevention and Management Plan (air, noise, water), themes: [T03] }
+  - { id: MP-WASTE, name: Waste and Hazardous Materials Management Plan, themes: [T03] }
+  - { id: MP-TRAFFIC, name: Traffic and Road Safety Management Plan, themes: [T04] }
+  - { id: MP-CHS, name: Community Health and Safety Plan, themes: [T04] }
+  - { id: MP-SEC, name: Security Management Plan, themes: [T04] }
+  - { id: MP-ERP, name: Emergency Preparedness and Response Plan, themes: [T01, T04] }
+  - { id: MP-INFLUX, name: Influx Management Plan, themes: [T04, T05] }
+  - { id: MP-SEAH, name: SEA/SH Action Plan, themes: [T02, T04] }
+  - { id: MP-RAP, name: Resettlement Action Plan / Livelihood Restoration Plan, themes: [T05] }
+  - { id: MP-BAP, name: Biodiversity Action Plan / Biodiversity Management Plan, themes: [T06] }
+  - { id: MP-IPP, name: Indigenous Peoples Plan, themes: [T07] }
+  - { id: MP-CHMP, name: Cultural Heritage Management Plan and Chance Find Procedure, themes: [T08] }
+  - { id: MP-SEP, name: Stakeholder Engagement Plan, themes: [T09] }
+  - { id: MP-CLOSE, name: Decommissioning / Closure Plan, themes: [T03, T06] }
+
+# Disclosure timing - VERIFY against current access-to-information policies before use.
+disclosure:
+  - { framework: ifc-ps-2012, rule: "Category A: ESIA disclosed at least 60 days before Board consideration; Category B: 30 days (IFC Access to Information Policy).", status: draft }
+  - { framework: wb-esf-2018, rule: "Draft instruments disclosed as early as possible and before project appraisal (ESS1/ESS10).", status: draft }
+  - { framework: adb-esf-2024, rule: "TBV against ADB ESF and Access to Information Policy.", status: tbv }
+  - { framework: adb-sps-2009, rule: "Category A: draft EIA disclosed at least 120 days before Board consideration.", status: draft }

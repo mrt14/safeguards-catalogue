@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Validate catalogue data: YAML parses, ids are unique, and every cross-reference resolves.
+Run: python3 scripts/validate.py   (exit code 1 on any error)
+"""
+import sys, pathlib, yaml
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+D = ROOT / "data"
+errors, warnings = [], []
+
+def load(p):
+    try:
+        return yaml.safe_load((ROOT / p).read_text(encoding="utf-8"))
+    except Exception as e:
+        errors.append(f"{p}: YAML error: {e}"); return {}
+
+fw = load("data/frameworks.yml")
+th = load("data/themes.yml")
+pt = load("data/project-types.yml")
+st = load("data/studies.yml")
+es = load("data/esia.yml")
+ed = load("data/esdd.yml")
+
+fw_ids = [f["id"] for f in fw.get("frameworks", [])]
+theme_ids = {t["id"] for t in th.get("themes", [])}
+cc_ids = {c["id"] for c in th.get("cross_cutting", [])}
+study_ids = [s["id"] for s in st.get("studies", [])]
+chap_ids = {c["id"] for c in es.get("chapters", [])}
+levels = set(pt.get("levels", {}).keys())
+
+def dupes(name, ids):
+    seen = set()
+    for i in ids:
+        if i in seen: errors.append(f"duplicate {name} id: {i}")
+        seen.add(i)
+
+dupes("framework", fw_ids); dupes("study", study_ids)
+
+std_ids, req_ids = [], []
+for f in fw.get("frameworks", []):
+    data = load(f["standards_file"])
+    if data.get("framework") != f["id"]:
+        errors.append(f"{f['standards_file']}: framework key '{data.get('framework')}' != '{f['id']}'")
+    for s in data.get("standards", []):
+        std_ids.append(s["id"])
+        if s.get("theme") not in theme_ids: errors.append(f"{s['id']}: unknown theme {s.get('theme')}")
+        for c in s.get("categories", []) or []:
+            for r in c.get("requirements", []) or []:
+                req_ids.append(r["id"])
+                for k in ("title", "summary", "status"):
+                    if not r.get(k): errors.append(f"{r['id']}: missing {k}")
+                if r.get("status") not in ("draft", "reviewed"): errors.append(f"{r['id']}: status must be draft|reviewed")
+                if r.get("status") == "reviewed" and not r.get("reviewed_by"): warnings.append(f"{r['id']}: reviewed without reviewed_by")
+                if r.get("theme_override") and r["theme_override"] not in theme_ids: errors.append(f"{r['id']}: unknown theme_override")
+                for x in r.get("studies", []) or []:
+                    if x not in study_ids: errors.append(f"{r['id']}: unknown study {x}")
+                for x in r.get("esia_sections", []) or []:
+                    if x not in chap_ids: errors.append(f"{r['id']}: unknown ESIA chapter {x}")
+                for x in r.get("cross_cutting", []) or []:
+                    if x not in cc_ids: errors.append(f"{r['id']}: unknown cross-cutting {x}")
+dupes("standard", std_ids); dupes("requirement", req_ids)
+std_set = set(std_ids)
+
+for t in th.get("themes", []):
+    for f_id, sids in (t.get("map") or {}).items():
+        if f_id not in fw_ids: errors.append(f"theme {t['id']}: unknown framework {f_id}")
+        for s in sids:
+            if s not in std_set: errors.append(f"theme {t['id']}: unknown standard {s}")
+    for f_id in fw_ids:
+        if f_id not in (t.get("map") or {}): warnings.append(f"theme {t['id']}: no mapping for {f_id}")
+
+for p in pt.get("project_types", []):
+    for k, v in p.get("applicability", {}).items():
+        if k not in theme_ids: errors.append(f"{p['id']}: unknown theme {k}")
+        if v not in levels: errors.append(f"{p['id']}: level {v} not in {sorted(levels)}")
+    for k in theme_ids - set(p.get("applicability", {})): errors.append(f"{p['id']}: missing applicability for {k}")
+    for grp in ("core", "conditional"):
+        for s in p.get("studies", {}).get(grp, []):
+            if s not in study_ids: errors.append(f"{p['id']}: unknown study {s}")
+    for f_id in p.get("typical_category", {}):
+        if f_id not in fw_ids: errors.append(f"{p['id']}: unknown framework in typical_category {f_id}")
+
+for s in st.get("studies", []):
+    for t in s.get("themes", []):
+        if t not in theme_ids: errors.append(f"{s['id']}: unknown theme {t}")
+    for c in s.get("esia_sections", []) or []:
+        if c not in chap_ids: errors.append(f"{s['id']}: unknown ESIA chapter {c}")
+    for d in s.get("depends_on", []) or []:
+        if d not in study_ids: errors.append(f"{s['id']}: unknown dependency {d}")
+    dw = s.get("duration_weeks", [])
+    if len(dw) != 2 or dw[0] > dw[1]: errors.append(f"{s['id']}: duration_weeks must be [min, max]")
+
+for c in es.get("chapters", []):
+    for t in c.get("themes", []):
+        if t not in theme_ids: errors.append(f"{c['id']}: unknown theme {t}")
+for m in es.get("management_plans", []):
+    for t in m.get("themes", []):
+        if t not in theme_ids: errors.append(f"{m['id']}: unknown theme {t}")
+for k in (ed.get("document_requests") or {}):
+    if k not in theme_ids: errors.append(f"esdd.document_requests: unknown theme {k}")
+
+n_rev = 0
+for w in warnings: print("WARN ", w)
+for e in errors: print("ERROR", e)
+print(f"\n{len(fw_ids)} frameworks, {len(std_ids)} standards, {len(req_ids)} requirements, "
+      f"{len(study_ids)} studies, {len(pt.get('project_types', []))} project types — "
+      f"{len(errors)} error(s), {len(warnings)} warning(s)")
+sys.exit(1 if errors else 0)

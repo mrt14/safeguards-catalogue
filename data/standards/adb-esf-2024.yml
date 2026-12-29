@@ -1,0 +1,24 @@
+# ADB Environmental and Social Framework (approved 22 Nov 2024; effective 1 Jan 2026).
+# Titles per ADB ESS flyers. Objectives are short paraphrases - verify against the ESS text.
+framework: adb-esf-2024
+standards:
+  - { id: ADB-ESS1, code: ESS1, title: Assessment and Management of Environmental and Social Risks and Impacts, theme: T01, objective: "Risk-based assessment and management of E&S risks and impacts across the project life cycle, incl. requirements for different financing modalities and use of borrower systems.", applies_when: "All projects.", categories: [{ id: ADB-ESS1-ASSESS, name: E&S assessment and management, requirements: [] }, { id: ADB-ESS1-FI, name: Financial intermediaries and other modalities (TBV location), requirements: [] }] }
+  - { id: ADB-ESS2, code: ESS2, title: Labor and Working Conditions, theme: T02, objective: "Equitable labor standards and working conditions; OHS; SEA/SH; child and forced labor risks incl. primary suppliers; subcontractor management.", applies_when: "Projects with workers.", categories: [{ id: ADB-ESS2-GEN, name: Labor and working conditions, requirements: [] }] }
+  - { id: ADB-ESS3, code: ESS3, title: Resource Conservation and Pollution Prevention, theme: T03, objective: "Minimize intensity of resource use (energy, water, soil, raw materials), consider circular economy, prevent pollution.", applies_when: "Projects with resource use or emissions.", categories: [{ id: ADB-ESS3-GEN, name: Resource conservation and pollution prevention, requirements: [] }] }
+  - { id: ADB-ESS4, code: ESS4, title: "Health, Safety, and Security", theme: T04, objective: "Manage risks to community health, safety and security, incl. security personnel.", applies_when: "Projects affecting communities.", categories: [{ id: ADB-ESS4-GEN, name: Community health, safety and security, requirements: [] }] }
+  - { id: ADB-ESS5, code: ESS5, title: Land Acquisition and Land Use Restriction, theme: T05, objective: "Requirements for project-related land acquisition and land use restriction, incl. due diligence on voluntary land transactions.", applies_when: "Land acquisition or land-use restriction.", categories: [{ id: ADB-ESS5-GEN, name: Land acquisition and land use restriction, requirements: [] }] }
+  - { id: ADB-ESS6, code: ESS6, title: Biodiversity Conservation and Sustainable Natural Resources Management, theme: T06, objective: "Protect biodiversity and ecosystem services; sustainable natural resources management.", applies_when: "Projects affecting habitats or natural resources.", categories: [{ id: ADB-ESS6-GEN, name: Biodiversity and natural resources, requirements: [] }] }
+  - { id: ADB-ESS7, code: ESS7, title: Indigenous Peoples, theme: T07, objective: "Respect IP rights; FPIC; specific provisions for Indigenous Peoples living in voluntary isolation.", applies_when: "IPs present or with collective attachment.", categories: [{ id: ADB-ESS7-GEN, name: Indigenous Peoples incl. FPIC and IPs in voluntary isolation, requirements: [] }] }
+  - { id: ADB-ESS8, code: ESS8, title: Cultural Heritage, theme: T08, objective: "Covers tangible and intangible cultural heritage and its links to Indigenous Peoples.", applies_when: "Cultural heritage affected.", categories: [{ id: ADB-ESS8-GEN, name: Cultural heritage, requirements: [] }] }
+  - id: ADB-ESS9
+    code: ESS9
+    title: Climate Change
+    theme: T10
+    objective: Minimize project GHG emissions and manage project-related climate risks.
+    applies_when: All projects (screening); detailed requirements scale with emissions and climate risk.
+    categories:
+      - id: ADB-ESS9-GEN
+        name: GHG and climate risk
+        requirements:
+          - { id: ADB-ESS9-GEN-01, ref: "ESS9", title: Climate risk and GHG assessment, summary: "Borrower/client assesses project-related GHG emissions and physical climate risks and integrates mitigation and adaptation measures (thresholds TBV against ESS9 text).", evidence: [GHG assessment, Climate risk and vulnerability assessment], esdd_question: "Has a climate risk and vulnerability assessment been done, and does design reflect it?", studies: [ENV-GHG, ENV-CCRA], esia_sections: [ESIA-12], status: draft }
+  - { id: ADB-ESS10, code: ESS10, title: Stakeholder Engagement and Information Disclosure, theme: T09, objective: "Meaningful consultation, enhanced disclosure, effective grievance mechanisms; zero tolerance for reprisals.", applies_when: "All projects.", categories: [{ id: ADB-ESS10-GEN, name: Stakeholder engagement, disclosure and grievance, requirements: [] }] }

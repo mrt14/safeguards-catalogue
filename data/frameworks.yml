@@ -1,0 +1,120 @@
+# Register of lender E&S frameworks covered by the catalogue.
+# One entry per framework EDITION (not per institution): standards change,
+# and projects stay bound to the edition in force when they were appraised.
+# To add a new institution: add an entry here, add data/standards/<id>.yml,
+# then add its column to data/themes.yml (crosswalk).
+
+frameworks:
+  - id: ifc-ps-2012
+    institution: IFC
+    short: IFC PS
+    name: Performance Standards on Environmental and Social Sustainability
+    edition: "2012"
+    effective: "2012-01-01"
+    status: in-force
+    status_note: >-
+      In force. IFC/MIGA launched a review of the Sustainability Framework in 2025;
+      Phase I (dialogue) runs to end-2026 and an updated framework is not expected
+      before ~2028. Keep this edition; add a new edition file when released.
+    url: https://www.ifc.org/en/insights-reports/2012/ifc-performance-standards
+    standards_file: data/standards/ifc-ps-2012.yml
+    companion_docs:
+      - WBG General EHS Guidelines (2007) + Industry Sector EHS Guidelines
+      - IFC Guidance Notes to PS1-PS8 (2012, PS6 GN updated 2019)
+      - IFC Sustainability Policy and Access to Information Policy (2012)
+    used_by: [MIGA, Equator Principles (EP4) financial institutions, many ECAs and DFIs]
+    categorization:
+      basis: Project risk and impact (client-level for FIs)
+      levels:
+        - { code: A, meaning: "Potential significant adverse E&S risks/impacts that are diverse, irreversible or unprecedented" }
+        - { code: B, meaning: "Limited adverse risks/impacts, few in number, site-specific, largely reversible, readily addressed" }
+        - { code: C, meaning: "Minimal or no adverse risks/impacts" }
+        - { code: FI-1, meaning: "FI portfolio with significant existing/expected exposure to Category A-type business" }
+        - { code: FI-2, meaning: "FI portfolio with limited exposure; few Category A-type" }
+        - { code: FI-3, meaning: "FI portfolio with minimal or no adverse risk" }
+
+  - id: wb-esf-2018
+    institution: World Bank
+    short: WB ESF
+    name: Environmental and Social Framework (IPF operations)
+    edition: "2018"
+    effective: "2018-10-01"
+    status: in-force
+    status_note: Applies to Investment Project Financing (IBRD/IDA). Borrower is usually a government agency.
+    url: https://www.worldbank.org/en/projects-operations/environmental-and-social-framework
+    standards_file: data/standards/wb-esf-2018.yml
+    companion_docs:
+      - WBG EHS Guidelines
+      - ESF Guidance Notes for Borrowers (ESS1-ESS10)
+      - Good Practice Notes (GBV/SEA-SH, Non-discrimination & disability, Road safety, Security personnel, etc.)
+    used_by: [IBRD, IDA]
+    categorization:
+      basis: Risk classification, reviewed during implementation
+      levels:
+        - { code: High, meaning: "" }
+        - { code: Substantial, meaning: "" }
+        - { code: Moderate, meaning: "" }
+        - { code: Low, meaning: "" }
+    key_instruments: [ESCP, SEP, LMP, ESMP/ESMF, RAP/RPF, IPP/IPPF, ESRS]
+
+  - id: adb-esf-2024
+    institution: ADB
+    short: ADB ESF
+    name: Environmental and Social Framework
+    edition: "2024"
+    approved: "2024-11-22"
+    effective: "2026-01-01"
+    status: in-force
+    status_note: >-
+      Approved 22 Nov 2024; effective 1 Jan 2026 for projects whose concept note is
+      approved on/after that date. Earlier projects remain under SPS 2009.
+    url: https://www.adb.org/who-we-are/safeguards/environmental-social-framework
+    standards_file: data/standards/adb-esf-2024.yml
+    companion_docs:
+      - ADB Environmental and Social Policy (staff requirements)
+      - ESS1-ESS10 and Guidance Notes
+    used_by: [ADB sovereign and nonsovereign operations]
+    categorization:
+      basis: Project risk classification
+      levels:
+        - { code: High, meaning: "" }
+        - { code: Substantial, meaning: "" }
+        - { code: Moderate, meaning: "" }
+        - { code: Low, meaning: "" }
+        - { code: FI-1, meaning: "FI subclassification" }
+        - { code: FI-2, meaning: "FI subclassification" }
+        - { code: FI-3, meaning: "FI subclassification" }
+
+  - id: adb-sps-2009
+    institution: ADB
+    short: ADB SPS
+    name: Safeguard Policy Statement
+    edition: "2009"
+    effective: "2010-01-20"
+    status: legacy
+    status_note: >-
+      Superseded by ADB ESF from 1 Jan 2026, but STILL APPLIES to projects with a
+      concept note approved before that date. Expect it in ESDD/monitoring work for years.
+    url: https://www.adb.org/documents/safeguard-policy-statement
+    standards_file: data/standards/adb-sps-2009.yml
+    companion_docs: [ADB SPS Sourcebook (2012)]
+    used_by: [ADB legacy portfolio]
+    categorization:
+      basis: Separate category for each of Environment, Involuntary Resettlement, Indigenous Peoples
+      levels:
+        - { code: A, meaning: "Significant impacts" }
+        - { code: B, meaning: "Less adverse / site-specific" }
+        - { code: C, meaning: "Minimal or none" }
+        - { code: FI, meaning: "Investment through a financial intermediary" }
+
+# Link to the separate national regulation catalogue (shared theme ids T01-T11, ESIA-nn).
+# Leave url empty until it is published; the UI hides the link when empty.
+links:
+  national_catalogue: { label: National regulation catalogue (Indonesia), url: "" }
+
+# Planned (not yet catalogued) - keep as backlog so the UI can show "coming soon"
+planned:
+  - { id: ep4-2020, institution: Equator Principles, note: "Largely inherits IFC PS + EHS Guidelines; adds EP-specific reporting, climate (TCFD), human rights" }
+  - { id: aiib-esf-2021, institution: AIIB, note: "ESF with ESS1-ESS3" }
+  - { id: jica-gl-2022, institution: JICA, note: "JICA Guidelines for Environmental and Social Considerations" }
+  - { id: ebrd-esp-2024, institution: EBRD, note: "Environmental and Social Policy, PR1-PR10" }

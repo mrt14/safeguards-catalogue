@@ -1,0 +1,140 @@
+# Harmonized themes = the backbone of the catalogue.
+# Every requirement, ESIA section, study and project-type applicability points
+# to a THEME, not to a lender-specific standard. The crosswalk below maps each
+# theme to the standard(s) of each framework. This is what lets one project-type
+# matrix serve every lender, and lets a new lender be added by filling one column.
+#
+# map values: list of standard ids from data/standards/*.yml
+# partial: true -> the framework covers the theme only partly / inside another standard
+
+themes:
+  - id: T01
+    name: E&S assessment and management system
+    short: Assessment & ESMS
+    color: "#3b5b92"
+    map:
+      ifc-ps-2012: [IFC-PS1]
+      wb-esf-2018: [WB-ESS1]
+      adb-esf-2024: [ADB-ESS1]
+      adb-sps-2009: [SPS-SR1]
+    note: SPS SR1 covers environmental assessment; social assessment spread across SR2/SR3.
+
+  - id: T02
+    name: Labor and working conditions (incl. OHS, supply chain labor)
+    short: Labor & OHS
+    color: "#8a5a2b"
+    map:
+      ifc-ps-2012: [IFC-PS2]
+      wb-esf-2018: [WB-ESS2]
+      adb-esf-2024: [ADB-ESS2]
+      adb-sps-2009: [SPS-SR1]
+    partial: { adb-sps-2009: true }
+    note: SPS had no stand-alone labor standard (OHS under SR1; core labor standards via policy). ADB ESF ESS2 is new.
+
+  - id: T03
+    name: Resource efficiency and pollution prevention
+    short: Resources & pollution
+    color: "#5b7f3a"
+    map:
+      ifc-ps-2012: [IFC-PS3]
+      wb-esf-2018: [WB-ESS3]
+      adb-esf-2024: [ADB-ESS3]
+      adb-sps-2009: [SPS-SR1]
+
+  - id: T04
+    name: Community health, safety and security
+    short: Community H&S
+    color: "#b3472f"
+    map:
+      ifc-ps-2012: [IFC-PS4]
+      wb-esf-2018: [WB-ESS4]
+      adb-esf-2024: [ADB-ESS4]
+      adb-sps-2009: [SPS-SR1]
+    partial: { adb-sps-2009: true }
+
+  - id: T05
+    name: Land acquisition, land-use restriction and involuntary resettlement
+    short: Land & resettlement
+    color: "#a07c1c"
+    map:
+      ifc-ps-2012: [IFC-PS5]
+      wb-esf-2018: [WB-ESS5]
+      adb-esf-2024: [ADB-ESS5]
+      adb-sps-2009: [SPS-SR2]
+
+  - id: T06
+    name: Biodiversity and living natural resources
+    short: Biodiversity
+    color: "#2f7d6d"
+    map:
+      ifc-ps-2012: [IFC-PS6]
+      wb-esf-2018: [WB-ESS6]
+      adb-esf-2024: [ADB-ESS6]
+      adb-sps-2009: [SPS-SR1]
+
+  - id: T07
+    name: Indigenous Peoples
+    short: Indigenous Peoples
+    color: "#7a4a8c"
+    map:
+      ifc-ps-2012: [IFC-PS7]
+      wb-esf-2018: [WB-ESS7]
+      adb-esf-2024: [ADB-ESS7]
+      adb-sps-2009: [SPS-SR3]
+
+  - id: T08
+    name: Cultural heritage
+    short: Cultural heritage
+    color: "#6b5d4f"
+    map:
+      ifc-ps-2012: [IFC-PS8]
+      wb-esf-2018: [WB-ESS8]
+      adb-esf-2024: [ADB-ESS8]
+      adb-sps-2009: [SPS-SR1]
+    note: SPS treats physical cultural resources under SR1.
+
+  - id: T09
+    name: Stakeholder engagement, disclosure and grievance
+    short: Stakeholder engagement
+    color: "#2c6e9e"
+    map:
+      ifc-ps-2012: [IFC-PS1]
+      wb-esf-2018: [WB-ESS10]
+      adb-esf-2024: [ADB-ESS10]
+      adb-sps-2009: [SPS-SR1, SPS-SR2, SPS-SR3]
+    partial: { ifc-ps-2012: true, adb-sps-2009: true }
+    note: IFC handles engagement inside PS1; SPS spreads consultation across SR1-SR3.
+
+  - id: T10
+    name: Climate change (GHG and physical climate risk)
+    short: Climate
+    color: "#4a7fb0"
+    map:
+      ifc-ps-2012: [IFC-PS3]
+      wb-esf-2018: [WB-ESS3]
+      adb-esf-2024: [ADB-ESS9]
+      adb-sps-2009: [SPS-SR1]
+    partial: { ifc-ps-2012: true, wb-esf-2018: true, adb-sps-2009: true }
+    note: Only ADB ESF has a stand-alone climate standard. IFC PS3 covers GHG; physical climate risk sits in PS1 risk identification.
+
+  - id: T11
+    name: Financial intermediaries
+    short: FI
+    color: "#555555"
+    map:
+      ifc-ps-2012: [IFC-PS1]
+      wb-esf-2018: [WB-ESS9]
+      adb-esf-2024: [ADB-ESS1]
+      adb-sps-2009: [SPS-SR4]
+    partial: { ifc-ps-2012: true, adb-esf-2024: true }
+    note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in the E&S Policy (TBV exact location).
+
+# Cross-cutting lenses: not standards, but tagged on requirements and studies.
+cross_cutting:
+  - { id: X01, name: Gender and SEA/SH, note: "WB GPN on SEA/SH; ADB ESF explicit; IFC via PS2/PS4 and good practice notes" }
+  - { id: X02, name: Human rights due diligence, note: "UNGPs; IFC PS refers in Sustainability Policy; ADB ESF stronger" }
+  - { id: X03, name: Disadvantaged / vulnerable groups, note: "All frameworks; ADB ESF explicit D/V requirements across ESS1, 4, 5, 7, 9, 10" }
+  - { id: X04, name: WBG EHS Guidelines, note: "Technical performance levels referenced by IFC PS3/PS4, WB ESS3/ESS4, ADB" }
+  - { id: X05, name: National law interface, note: "Apply the more stringent of national law vs lender standard. National requirements and gap tables live in the separate national regulation catalogue (same theme ids)." }
+  - { id: X06, name: Associated facilities and supply chain, note: "Scope boundary issue; definitions differ by lender" }
+  - { id: X07, name: Contextual risk (conflict, reprisals, security), note: "ADB ESF zero tolerance for reprisals" }

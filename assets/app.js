@@ -1,0 +1,322 @@
+/* International Safeguards Catalogue - static SPA for GitHub Pages.
+ * No build step: loads YAML from /data at runtime (js-yaml), renders by hash route.
+ * Data model: see docs/DATA_MODEL.md.
+ */
+(() => {
+  'use strict';
+
+  const FILES = {
+    frameworks: 'data/frameworks.yml',
+    themes: 'data/themes.yml',
+    projectTypes: 'data/project-types.yml',
+    studies: 'data/studies.yml',
+    esia: 'data/esia.yml',
+    esdd: 'data/esdd.yml',
+  };
+
+  const D = {};          // loaded data
+  const IDX = {};        // lookups
+  const UI = { fw: new Set(), theme: '', q: '', status: '', ptSel: null, studyDom: '' };
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const yaml = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return jsyaml.load(await r.text()); };
+
+  /* ---------- load ---------- */
+  async function load() {
+    const entries = await Promise.all(Object.entries(FILES).map(async ([k, p]) => [k, await yaml(p)]));
+    entries.forEach(([k, v]) => (D[k] = v));
+    D.standards = {};
+    await Promise.all(D.frameworks.frameworks.map(async f => { D.standards[f.id] = (await yaml(f.standards_file)).standards; }));
+    buildIndex();
+    D.frameworks.frameworks.forEach(f => UI.fw.add(f.id));
+  }
+
+  function buildIndex() {
+    IDX.fw = Object.fromEntries(D.frameworks.frameworks.map(f => [f.id, f]));
+    IDX.theme = Object.fromEntries(D.themes.themes.map(t => [t.id, t]));
+    IDX.cc = Object.fromEntries(D.themes.cross_cutting.map(t => [t.id, t]));
+    IDX.study = Object.fromEntries(D.studies.studies.map(s => [s.id, s]));
+    IDX.chapter = Object.fromEntries(D.esia.chapters.map(c => [c.id, c]));
+    IDX.std = {}; IDX.reqs = [];
+    for (const [fid, stds] of Object.entries(D.standards)) {
+      for (const s of stds) {
+        IDX.std[s.id] = { ...s, framework: fid };
+        for (const c of s.categories || []) for (const r of c.requirements || [])
+          IDX.reqs.push({ ...r, framework: fid, standard: s.id, category: c.id, theme: r.theme_override || s.theme });
+      }
+    }
+  }
+
+  /* ---------- helpers ---------- */
+  const themeTag = id => { const t = IDX.theme[id]; return t ? `<span class="tag theme" style="background:${t.color}" title="${esc(t.name)}">${t.id} ${esc(t.short)}</span>` : `<span class="tag">${esc(id)}</span>`; };
+  const studyTag = id => { const s = IDX.study[id]; return `<a class="tag" href="#studies/${esc(id)}" title="${esc(s?.name || 'unknown')}">${esc(id)}</a>`; };
+  const chapTag = id => { const c = IDX.chapter[id]; return `<span class="tag" title="${esc(c?.title || '')}">${esc(id)}</span>`; };
+  const badge = s => s ? `<span class="badge ${esc(s)}">${esc(s)}</span>` : '';
+  const lvColor = l => D.projectTypes.levels[l]?.color || '#fff';
+  const lvStyle = l => `background:${lvColor(l)};color:${['C','L'].includes(l) ? '#fff' : '#222'}`;
+  const natLink = (pre = '') => { const l = D.frameworks.links?.national_catalogue; return l?.url ? `${pre}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : ''; };
+  const fwShort = id => IDX.fw[id]?.short || id;
+  const stdCodesFor = (themeId, fid) => (IDX.theme[themeId]?.map?.[fid] || []).map(sid => IDX.std[sid]?.code || sid);
+
+  /* ---------- views ---------- */
+  const views = {};
+
+  views.catalogue = () => {
+    const fws = D.frameworks.frameworks;
+    const html = [];
+    html.push(`<h2>Catalogue</h2><p class="lead">Browse requirements by framework → standard → category. Filters apply across frameworks. Every item points to a harmonized theme, the ESDD question to ask, the evidence to request, and the studies / ESIA chapters it feeds.</p>`);
+    html.push(`<div class="grid g2"><aside class="panel filters">
+      <label>Frameworks</label><div class="chips" id="fwchips">${fws.map(f => `<span class="chip ${UI.fw.has(f.id) ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
+      <label>Theme</label><select id="fTheme"><option value="">All themes</option>${D.themes.themes.map(t => `<option value="${t.id}" ${UI.theme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
+      <label>Review status</label><select id="fStatus"><option value="">Any</option><option value="draft" ${UI.status === 'draft' ? 'selected' : ''}>draft</option><option value="reviewed" ${UI.status === 'reviewed' ? 'selected' : ''}>reviewed</option></select>
+      <label>Search</label><input type="search" id="fQ" placeholder="e.g. critical habitat, FPIC, ESCP" value="${esc(UI.q)}">
+      <div style="margin-top:14px" class="kv">${statsLine()}</div>
+    </aside><section id="catList"></section></div>`);
+    $('#view').innerHTML = html.join('');
+    $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); views.catalogue(); };
+    $('#fTheme').onchange = e => { UI.theme = e.target.value; renderCatList(); };
+    $('#fStatus').onchange = e => { UI.status = e.target.value; renderCatList(); };
+    $('#fQ').oninput = e => { UI.q = e.target.value.toLowerCase(); renderCatList(); };
+    renderCatList();
+  };
+
+  function statsLine() {
+    const n = IDX.reqs.length, rv = IDX.reqs.filter(r => r.status === 'reviewed').length;
+    const nStd = Object.keys(IDX.std).length;
+    return `<span class="stat"><b>${nStd}</b>standards</span><span class="stat"><b>${n}</b>requirements</span><span class="stat"><b>${rv}</b>reviewed</span>`;
+  }
+
+  function reqMatches(r) {
+    if (UI.theme && r.theme !== UI.theme) return false;
+    if (UI.status && r.status !== UI.status) return false;
+    if (UI.q) { const hay = [r.id, r.title, r.summary, r.esdd_question, r.ref, ...(r.evidence || [])].join(' ').toLowerCase(); if (!hay.includes(UI.q)) return false; }
+    return true;
+  }
+
+  function renderCatList() {
+    const out = [];
+    for (const f of D.frameworks.frameworks) {
+      if (!UI.fw.has(f.id)) continue;
+      const stds = (D.standards[f.id] || []).filter(s => !UI.theme || s.theme === UI.theme || (s.categories || []).some(c => (c.requirements || []).some(r => (r.theme_override || s.theme) === UI.theme)));
+      out.push(`<div class="panel"><h3 style="margin-top:0">${esc(f.institution)} — ${esc(f.name)} (${esc(f.edition)}) ${badge(f.status)}</h3><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source ↗</a></p>`);
+      for (const s of stds) {
+        const cats = (s.categories || []).map(c => {
+          const reqs = (c.requirements || []).map(r => ({ ...r, theme: r.theme_override || s.theme, status: r.status })).filter(reqMatches);
+          if ((UI.q || UI.status) && !reqs.length) return '';
+          return `<details class="cat" ${UI.q ? 'open' : ''}><summary>${esc(c.name)}<span class="count">${(c.requirements || []).length} item(s)</span></summary>
+            ${reqs.length ? reqs.map(reqHtml).join('') : '<div class="empty">No requirement items yet — to be populated.</div>'}</details>`;
+        }).join('');
+        if ((UI.q || UI.status) && !cats.trim()) continue;
+        out.push(`<div class="std" style="border-color:${IDX.theme[s.theme]?.color}"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)}</h3>
+          <p class="obj"><b>Objective:</b> ${esc(s.objective)}<br><b>Applies when:</b> ${esc(s.applies_when || '')}</p>${cats}</div>`);
+      }
+      out.push('</div>');
+    }
+    $('#catList').innerHTML = out.join('') || '<p class="empty">Select at least one framework.</p>';
+  }
+
+  function reqHtml(r) {
+    return `<div class="req"><div class="t">${esc(r.title)} ${badge(r.status)} ${r.theme ? themeTag(r.theme) : ''}</div>
+      <div class="meta">${esc(r.id)} · ${esc(r.ref || '')}</div>
+      <dl><dt>Requirement</dt><dd>${esc(r.summary)}</dd>
+      ${r.esdd_question ? `<dt>ESDD question</dt><dd>${esc(r.esdd_question)}</dd>` : ''}
+      ${r.evidence?.length ? `<dt>Evidence</dt><dd>${r.evidence.map(esc).join('; ')}</dd>` : ''}
+      ${r.studies?.length ? `<dt>Studies</dt><dd>${r.studies.map(studyTag).join('')}</dd>` : ''}
+      ${r.esia_sections?.length ? `<dt>ESIA</dt><dd>${r.esia_sections.map(chapTag).join('')}</dd>` : ''}
+      ${r.cross_cutting?.length ? `<dt>Cross-cutting</dt><dd>${r.cross_cutting.map(c => `<span class="tag" title="${esc(IDX.cc[c]?.note)}">${c} ${esc(IDX.cc[c]?.name)}</span>`).join('')}</dd>` : ''}
+      </dl></div>`;
+  }
+
+  views.crosswalk = () => {
+    const fws = D.frameworks.frameworks;
+    const rows = D.themes.themes.map(t => `<tr><td>${themeTag(t.id)}<br><span class="kv">${esc(t.name)}</span></td>${fws.map(f => {
+      const ids = t.map?.[f.id] || []; const part = t.partial?.[f.id];
+      return `<td>${ids.map(id => `<b>${esc(IDX.std[id]?.code || id)}</b> <span class="kv">${esc(IDX.std[id]?.title || '')}</span>`).join('<br>') || '<span class="kv">—</span>'}${part ? '<br><span class="badge draft">partial</span>' : ''}</td>`;
+    }).join('')}<td class="kv">${esc(t.note || '')}</td></tr>`).join('');
+    $('#view').innerHTML = `<h2>Crosswalk</h2><p class="lead">The harmonized themes are the spine of the catalogue: applicability, studies and ESIA chapters are mapped to themes, and each theme maps to the standard of each framework. To add a lender, add one column here.</p>
+      <div class="panel scroll"><table><thead><tr><th>Theme</th>${fws.map(f => `<th>${esc(f.short)} ${esc(f.edition)} ${badge(f.status)}</th>`).join('')}<th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="panel"><h3 style="margin-top:0">Categorization systems</h3><div class="scroll"><table><thead><tr><th>Framework</th><th>Basis</th><th>Levels</th></tr></thead><tbody>${fws.map(f => `<tr><td>${esc(f.short)} ${esc(f.edition)}</td><td>${esc(f.categorization.basis)}</td><td>${f.categorization.levels.map(l => `<b>${esc(l.code)}</b>${l.meaning ? ' — ' + esc(l.meaning) : ''}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="panel"><h3 style="margin-top:0">Cross-cutting lenses</h3><ul class="tight">${D.themes.cross_cutting.map(c => `<li><b>${c.id} ${esc(c.name)}</b> — <span class="kv">${esc(c.note)}</span></li>`).join('')}</ul></div>
+      <div class="panel"><h3 style="margin-top:0">Planned frameworks</h3><ul class="tight">${(D.frameworks.planned || []).map(p => `<li><b>${esc(p.institution)}</b> <span class="tag">${esc(p.id)}</span> — <span class="kv">${esc(p.note)}</span></li>`).join('')}</ul></div>`;
+  };
+
+  views.esdd = () => {
+    const th = D.themes.themes, pts = D.projectTypes.project_types, lv = D.projectTypes.levels;
+    const head = `<tr><th>Project type</th>${th.map(t => `<th title="${esc(t.name)}">${t.id}<br><span class="kv">${esc(t.short)}</span></th>`).join('')}</tr>`;
+    const body = pts.map(p => `<tr data-pt="${p.id}" class="${UI.ptSel === p.id ? 'sel' : ''}"><td><b>${esc(p.name)}</b><br><span class="kv">${esc(p.sector)}</span></td>${th.map(t => { const l = p.applicability[t.id] || 'N'; return `<td class="lv" style="${lvStyle(l)}" title="${esc(lv[l]?.label)}">${l}</td>`; }).join('')}</tr>`).join('');
+    const e = D.esdd;
+    $('#view').innerHTML = `<h2>ESDD — applicability by project type</h2>
+      <p class="lead">Default applicability of each theme for typical ESDD project types. Click a row for key risks, red flags, typical categorization and the standards that apply under each framework.</p>
+      <div class="warn">These are <b>priors for scoping</b>, not determinations. Site context (habitat, land history, presence of Indigenous Peoples, security context) overrides the default level. Record the override and the reason in the ESDD report.</div>
+      <div class="legend">${Object.entries(lv).map(([k, v]) => `<span><i style="background:${v.color}"></i>${k} — ${esc(v.label)}</span>`).join('')}</div>
+      <div class="panel scroll"><table class="matrix"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
+      <div id="ptDetail"></div>
+      <h3>ESDD method</h3>
+      <div class="grid g3">
+        <div class="panel"><h4 style="margin-top:0">Stages</h4><table><tr><th>Stage</th><th>Weeks</th><th>Outputs</th></tr>${e.stages.map(s => `<tr><td>${esc(s.id)} ${esc(s.name)}</td><td>${esc(s.weeks)}</td><td>${s.outputs.map(esc).join('; ')}</td></tr>`).join('')}</table></div>
+        <div class="panel"><h4 style="margin-top:0">Compliance rating</h4>${e.rating_scale.map(r => `<div><span class="badge" style="background:${r.color};color:#fff">${esc(r.code)}</span> ${esc(r.label)}</div>`).join('')}
+          <h4>ESAP fields</h4><ul class="tight">${e.esap_fields.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
+        <div class="panel"><h4 style="margin-top:0">Report outline</h4><ol class="tight">${e.report_outline.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      </div>`;
+    $('#ptBody').onclick = ev => { const tr = ev.target.closest('tr[data-pt]'); if (!tr) return; UI.ptSel = tr.dataset.pt; views.esdd(); $('#ptDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    if (UI.ptSel) renderPtDetail(UI.ptSel);
+  };
+
+  function renderPtDetail(id) {
+    const p = D.projectTypes.project_types.find(x => x.id === id); if (!p) return;
+    const fws = D.frameworks.frameworks;
+    const trig = D.themes.themes.filter(t => ['C', 'L', 'S'].includes(p.applicability[t.id]));
+    $('#ptDetail').innerHTML = `<div class="panel"><h3 style="margin-top:0">${esc(p.name)}</h3>
+      <div class="grid g3">
+        <div><b>Key risks</b><ul class="tight">${p.key_risks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><b>Red flags</b><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><b>Typical categorization</b> <span class="kv">(indicative)</span><ul class="tight">${Object.entries(p.typical_category).map(([f, c]) => `<li>${esc(fwShort(f))}: <b>${esc(c)}</b></li>`).join('')}</ul>
+        <b>Studies</b><div>Core: ${p.studies.core.map(studyTag).join('') || '—'}</div><div>Conditional: ${p.studies.conditional.map(studyTag).join('') || '—'}</div></div>
+      </div>
+      <h4>Applicable standards by framework</h4>
+      <div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fws.map(f => `<th>${esc(f.short)}</th>`).join('')}</tr></thead><tbody>
+      ${trig.map(t => `<tr><td>${themeTag(t.id)}</td><td class="lv" style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fws.map(f => `<td>${stdCodesFor(t.id, f.id).join(', ')}</td>`).join('')}</tr>`).join('')}
+      </tbody></table></div>
+      <p style="margin-top:10px"><a href="#scoping/${esc(p.id)}">→ Build a proposal scope for this project type</a></p></div>`;
+  }
+
+  views.esia = () => {
+    const E = D.esia;
+    $('#view').innerHTML = `<h2>ESIA — structure mapped to standards and studies</h2>
+      <p class="lead">Lender-grade ESIA outline. Each chapter shows the themes it must satisfy and the studies that feed it. National EIA requirements and gaps are maintained in a separate catalogue.${natLink(' See: ')}</p>
+      <div class="panel scroll"><table><thead><tr><th>#</th><th>Chapter</th><th>Content</th><th>Themes</th><th>Fed by studies</th></tr></thead><tbody>
+      ${E.chapters.map(c => { const st = D.studies.studies.filter(s => (s.esia_sections || []).includes(c.id)); return `<tr><td>${esc(c.no)}</td><td><b>${esc(c.title)}</b><br><span class="kv">${esc(c.id)}</span></td><td>${esc(c.content)}</td><td>${c.themes.map(themeTag).join('')}</td><td>${st.map(s => studyTag(s.id)).join('')}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      <div class="grid g3">
+        <div class="panel"><h4 style="margin-top:0">ESMP sub-plans</h4><table>${E.management_plans.map(m => `<tr><td>${esc(m.name)}</td><td>${m.themes.map(themeTag).join('')}</td></tr>`).join('')}</table></div>
+        <div class="panel"><h4 style="margin-top:0">Disclosure timing</h4><table>${E.disclosure.map(d => `<tr><td><b>${esc(fwShort(d.framework))}</b> ${badge(d.status)}</td><td>${esc(d.rule)}</td></tr>`).join('')}</table></div>
+      </div>`;
+  };
+
+  views.studies = (focusId) => {
+    const doms = D.studies.domains;
+    const list = D.studies.studies.filter(s => !UI.studyDom || s.domain === UI.studyDom);
+    $('#view').innerHTML = `<h2>Technical studies</h2>
+      <p class="lead">Environment, biodiversity and social studies with triggers, scope, indicative duration and seasonality. Studies flagged <span class="season">seasonal</span> usually set the ESIA critical path and cannot be compressed by adding staff.</p>
+      <div class="chips" id="domChips" style="margin-bottom:12px"><span class="chip ${!UI.studyDom ? 'on' : ''}" data-d="">All</span>${doms.map(d => `<span class="chip ${UI.studyDom === d.id ? 'on' : ''}" data-d="${d.id}">${esc(d.name)}</span>`).join('')}</div>
+      <div class="grid g3">${list.map(s => {
+        const usedBy = D.projectTypes.project_types.filter(p => p.studies.core.includes(s.id) || p.studies.conditional.includes(s.id)).map(p => p.name);
+        return `<div class="panel card" id="st-${s.id}" style="${focusId === s.id ? 'outline:2px solid var(--accent)' : ''}"><div class="dom">${esc(s.domain)} · ${esc(s.id)}</div><h4>${esc(s.name)}</h4>
+        <div>${s.themes.map(themeTag).join('')}</div>
+        <p><b>When:</b> ${esc(s.when)}</p><p><b>Scope:</b> ${esc(s.scope)}</p>
+        <p class="kv">Duration: ${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks ${s.season_constraint ? `· <span class="season">seasonal</span>` : ''}${s.season_note ? ` — ${esc(s.season_note)}` : ''}</p>
+        <p class="kv">Team: ${s.team.map(esc).join(', ')}</p>
+        ${s.depends_on ? `<p class="kv">Depends on: ${s.depends_on.map(studyTag).join('')}</p>` : ''}
+        <p class="kv">ESIA: ${(s.esia_sections || []).map(chapTag).join('')}</p>
+        ${usedBy.length ? `<p class="kv">Typical for: ${usedBy.map(esc).join(', ')}</p>` : ''}</div>`;
+      }).join('')}</div>`;
+    $('#domChips').onclick = e => { if (e.target.dataset.d === undefined) return; UI.studyDom = e.target.dataset.d; views.studies(); };
+    if (focusId) $(`#st-${CSS.escape(focusId)}`)?.scrollIntoView({ block: 'center' });
+  };
+
+  /* ---------- scoping / proposal ---------- */
+  const ASSIGNMENTS = [
+    { id: 'esdd', name: 'ESDD (lender due diligence)', studyMode: 'review' },
+    { id: 'esia', name: 'Full ESIA (lender standards)', studyMode: 'conduct' },
+    { id: 'supp', name: 'Supplementary ESIA (upgrade national EIA to lender standards)', studyMode: 'conduct-gap' },
+    { id: 'gap', name: 'Gap analysis only (national EIA vs lender standards)', studyMode: 'review' },
+  ];
+
+  views.scoping = (presetPt) => {
+    const pts = D.projectTypes.project_types, fws = D.frameworks.frameworks;
+    $('#view').innerHTML = `<h2>Scoping / Proposal builder</h2>
+      <p class="lead">Select lender framework(s), project type and assignment. The builder lists applicable standards, studies, management plans, a document request list and an indicative timeline, and exports a markdown scope for the proposal.</p>
+      <div class="grid g2"><aside class="panel filters">
+        <label>Lender framework(s)</label><div class="chips" id="sFw">${fws.map(f => `<span class="chip ${f.status === 'in-force' && f.id !== 'wb-esf-2018' ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
+        <label>Project type</label><select id="sPt">${pts.map(p => `<option value="${p.id}" ${presetPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+        <label>Assignment</label><select id="sAs">${ASSIGNMENTS.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
+        <label>Include "Screen" (S) themes</label><select id="sS"><option value="flag">Yes, flagged for confirmation</option><option value="no">No</option></select>
+        <label>Project name (optional)</label><input type="text" id="sName" placeholder="e.g. 100 MWp Solar PV, NTB">
+        <div style="margin-top:14px"><button id="sCopy">Copy markdown</button></div>
+      </aside><section id="sOut"></section></div>`;
+    ['sPt', 'sAs', 'sS', 'sName'].forEach(i => $('#' + i).addEventListener('input', renderScope));
+    $('#sFw').onclick = e => { if (!e.target.dataset.fw) return; e.target.classList.toggle('on'); renderScope(); };
+    $('#sCopy').onclick = () => { navigator.clipboard?.writeText(window.__scopeMd || '').then(() => { $('#sCopy').textContent = 'Copied'; setTimeout(() => ($('#sCopy').textContent = 'Copy markdown'), 1500); }); };
+    renderScope();
+  };
+
+  function renderScope() {
+    const fwIds = [...document.querySelectorAll('#sFw .chip.on')].map(c => c.dataset.fw);
+    const p = D.projectTypes.project_types.find(x => x.id === $('#sPt').value);
+    const as = ASSIGNMENTS.find(a => a.id === $('#sAs').value);
+    const incS = $('#sS').value === 'flag';
+    const name = $('#sName').value.trim() || p.name;
+    const themes = D.themes.themes.filter(t => { const l = p.applicability[t.id]; return l === 'C' || l === 'L' || (incS && l === 'S'); });
+    const coreS = p.studies.core.map(id => IDX.study[id]).filter(Boolean);
+    const condS = p.studies.conditional.map(id => IDX.study[id]).filter(Boolean);
+    const plans = D.esia.management_plans.filter(m => m.themes.some(t => ['C', 'L'].includes(p.applicability[t])));
+    const docs = themes.filter(t => p.applicability[t.id] !== 'S').flatMap(t => (D.esdd.document_requests[t.id] || []).map(d => ({ t: t.id, d })));
+
+    // timeline
+    let timeline;
+    if (as.studyMode === 'review') {
+      timeline = { min: 5, max: 9, note: 'Desk review + 1 site visit + reporting; excludes client document delays and lender comment rounds beyond one.' };
+    } else {
+      const seasonal = coreS.filter(s => s.season_constraint);
+      const crit = coreS.reduce((m, s) => Math.max(m, s.duration_weeks[0]), 0);
+      const critMax = coreS.reduce((m, s) => Math.max(m, s.duration_weeks[1]), 0);
+      const red = as.studyMode === 'conduct-gap' ? 0.7 : 1; // reuse of national EIA baseline where adequate
+      timeline = { min: Math.round(crit * red) + 6, max: Math.round(critMax * red) + 10, crit: seasonal.map(s => s.name),
+        note: as.studyMode === 'conduct-gap' ? 'Assumes the national EIA baseline is reused where adequate; seasonal gaps still need new surveys.' : 'Critical path = longest core study + ~6-10 weeks impact assessment, ESMP and disclosure.' };
+    }
+
+    const verb = as.studyMode === 'review' ? 'Review / confirm adequacy' : 'Conduct';
+    const out = [];
+    out.push(`<div class="panel"><h3 style="margin-top:0">${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
+      ${['supp', 'gap'].includes(as.id) ? `<div class="warn">National requirements are not in this catalogue. Pair this scope with the national regulation gap table.${natLink(' ')}</div>` : ''}
+      ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}</div>`);
+    out.push(`<div class="panel"><h4 style="margin-top:0">Applicable standards</h4><div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><td>${themeTag(t.id)}</td><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
+    out.push(`<div class="grid g3">
+      <div class="panel"><h4 style="margin-top:0">Studies — ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
+        <b>Conditional (if screening triggers)</b><ul class="tight">${condS.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul></div>
+      <div class="panel"><h4 style="margin-top:0">Indicative timeline</h4><p><b>${timeline.min}–${timeline.max} weeks</b></p>${timeline.crit?.length ? `<p class="kv">Seasonal drivers: ${timeline.crit.map(esc).join('; ')}</p>` : ''}<p class="kv">${esc(timeline.note)}</p>
+        <h4>ESMP sub-plans</h4><ul class="tight">${plans.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul></div>
+      <div class="panel"><h4 style="margin-top:0">Red flags to test early</h4><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>`);
+    out.push(`<div class="panel"><h4 style="margin-top:0">Document request list (C/L themes)</h4><ul class="tight">${docs.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}</li>`).join('')}</ul></div>`);
+
+    // markdown
+    const md = [];
+    md.push(`# Scope of Work — ${name}`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
+    md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);
+    themes.forEach(t => md.push(`| ${t.id} ${t.short} | ${p.applicability[t.id]} | ${fwIds.map(f => stdCodesFor(t.id, f).join(', ')).join(' | ')} |`));
+    md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
+    coreS.forEach(s => md.push(`- ${s.name} — ${s.scope} _(${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks${s.season_constraint ? ', seasonal' : ''})_`));
+    md.push('', '**Conditional (subject to screening)**'); condS.forEach(s => md.push(`- ${s.name}`));
+    md.push('', '## 3. Management plans', ''); plans.forEach(m => md.push(`- ${m.name}`));
+    md.push('', '## 4. Indicative timeline', '', `${timeline.min}–${timeline.max} weeks. ${timeline.note}`);
+    if (timeline.crit?.length) md.push(`Seasonal drivers: ${timeline.crit.join('; ')}.`);
+    md.push('', '## 5. Key risks and red flags', ''); p.key_risks.forEach(k => md.push(`- ${k}`)); p.red_flags.forEach(k => md.push(`- **Red flag:** ${k}`));
+    md.push('', '## 6. Document request list', ''); docs.forEach(x => md.push(`- [${x.t}] ${x.d}`));
+    md.push('', '## 7. Assumptions', '', '- Applicability levels are defaults for this project type and will be confirmed at screening.', ...(['supp', 'gap'].includes(as.id) ? ['- National regulatory requirements are scoped separately from the national regulation catalogue.'] : []), '- Durations are indicative and exclude client document delays and permit timelines.');
+    window.__scopeMd = md.join('\n');
+    out.push(`<div class="panel"><h4 style="margin-top:0">Markdown export</h4><pre class="md">${esc(window.__scopeMd)}</pre></div>`);
+    $('#sOut').innerHTML = out.join('');
+  }
+
+  views.about = () => {
+    $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
+      <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
+      <h4>Frameworks and editions</h4><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td>${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table>
+      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li>Every requirement starts as <b>draft</b>; set <b>reviewed</b> with reviewer and date after checking the source document.</li><li>Applicability levels are defaults; the project's context decides.</li><li>Item <b>draft</b> must not be quoted in proposals or client deliverables.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
+  };
+
+  /* ---------- router ---------- */
+  function route() {
+    const [tab, arg] = (location.hash.slice(1) || 'catalogue').split('/');
+    document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
+    (views[tab] || views.catalogue)(arg);
+    window.scrollTo(0, 0);
+  }
+
+  load().then(() => {
+    $('#build-info').textContent = `${D.frameworks.frameworks.length} frameworks · ${Object.keys(IDX.std).length} standards · ${IDX.reqs.length} requirements · ${D.studies.studies.length} studies · ${D.projectTypes.project_types.length} project types`;
+    window.addEventListener('hashchange', route); route();
+  }).catch(err => { $('#view').innerHTML = `<div class="warn"><b>Could not load data.</b> ${esc(err.message)}<br>If you opened index.html directly from disk, serve the folder instead (e.g. <code>python3 -m http.server</code>) — browsers block fetch() from file://.</div>`; console.error(err); });
+})();

@@ -1,0 +1,62 @@
+# Data model
+
+Semua konten ada di `data/*.yml`. UI hanya membaca. Kunci desainnya: **tema harmonisasi (T01–T11) adalah tulang punggung**. Requirement, bab ESIA, studi teknis, dan applicability project type semuanya merujuk ke tema, bukan langsung ke standar lender tertentu. Crosswalk di `themes.yml` yang menerjemahkan tema ke standar tiap lender.
+
+```
+frameworks.yml ──< standards/<framework>.yml ──< categories ──< requirements
+      │                                                            │
+      └──────────────── themes.yml (crosswalk) ────────────────────┤ theme
+                              │                                    ├ studies ──> studies.yml
+project-types.yml ── applicability per tema (C/L/S/N)              ├ esia_sections ──> esia.yml
+      └ studies.core / studies.conditional ──> studies.yml         └ cross_cutting ──> themes.yml
+esdd.yml ── document_requests per tema
+```
+
+## Entitas
+
+| File | Entitas | Field kunci |
+|---|---|---|
+| `frameworks.yml` | Framework per **edisi** | `id`, `institution`, `edition`, `effective`, `status` (in-force / legacy), `categorization`, `standards_file` |
+| `standards/*.yml` | Standard → Category → Requirement | Requirement: `id`, `ref`, `title`, `summary`, `evidence[]`, `esdd_question`, `studies[]`, `esia_sections[]`, `cross_cutting[]`, `theme_override`, `status`, `reviewed_by` |
+| `themes.yml` | Tema + crosswalk + lensa lintas-isu | `map: {framework_id: [standard_id]}`, `partial` |
+| `project-types.yml` | Tipe proyek tipikal ESDD | `applicability {T01..T11: C/L/S/N}`, `typical_category`, `key_risks`, `red_flags`, `studies.core/conditional` |
+| `studies.yml` | Studi teknis | `domain`, `themes`, `when`, `scope`, `duration_weeks [min,max]`, `season_constraint`, `depends_on`, `esia_sections` |
+| `esia.yml` | Bab ESIA, sub-plan ESMP, aturan disclosure | `chapters[].themes` |
+| `esdd.yml` | Metode ESDD | `stages`, `rating_scale`, `esap_fields`, `report_outline`, `document_requests{tema: [...]}` |
+
+## Konvensi ID
+
+- Framework: `<lembaga>-<instrumen>-<tahun>` → `ifc-ps-2012`, `adb-esf-2024`
+- Standard: `<LEMBAGA>-<KODE>` → `IFC-PS6`, `WB-ESS10`, `SPS-SR2`
+- Category: `<standard>-<SINGKATAN>` → `IFC-PS6-HAB`
+- Requirement: `<category>-<nn>` → `IFC-PS6-HAB-02`
+- Studi: `ENV-*`, `BIO-*`, `SOC-*`; Bab ESIA: `ESIA-nn`; Project type: `PT-*`
+
+## Menambah lembaga baru (mis. AIIB, JICA, EBRD)
+
+1. Tambah entri di `frameworks.yml` (pindahkan dari `planned`).
+2. Buat `data/standards/<id>.yml` dengan `framework: <id>`.
+3. Isi kolom `<id>` di setiap tema pada `themes.yml` (`map`, dan `partial` bila perlu).
+4. Tambah `typical_category.<id>` di project type yang relevan.
+5. `python3 scripts/validate.py` harus lolos.
+
+Applicability, studi, ESIA, dan scoping otomatis ikut bekerja karena semuanya lewat tema.
+
+## Edisi baru standar (mis. IFC PS revisi ~2028)
+
+Jangan timpa file lama. Tambah framework `ifc-ps-20xx` baru, set yang lama ke `status: legacy` dengan `status_note` kapan masih berlaku. Proyek terikat ke edisi saat appraisal.
+
+## Status konten
+
+- `draft` = parafrase belum dicek ke dokumen sumber.
+- `reviewed` = sudah dicek; wajib isi `reviewed_by: "Inisial, YYYY-MM-DD"`.
+- `ref` diisi nama heading standar; tambahkan nomor paragraf hanya setelah dicek di PDF.
+
+## Kontrak dengan katalog regulasi nasional
+
+Kode berikut adalah **antarmuka publik** yang juga dipakai repo regulasi nasional. Kode boleh ditambah, tetapi tidak boleh diganti nama, dihapus, atau digeser maknanya tanpa perubahan bersamaan di kedua repo:
+
+- Tema `T01`–`T11` (`themes.yml`)
+- Lensa lintas-isu `X01`–`X07`
+- Bab ESIA `ESIA-00`–`ESIA-15` (`esia.yml`)
+- Project type `PT-*` (`project-types.yml`)
