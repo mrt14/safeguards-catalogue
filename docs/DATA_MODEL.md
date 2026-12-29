@@ -49,7 +49,8 @@ Jangan timpa file lama. Tambah framework `ifc-ps-20xx` baru, set yang lama ke `s
 ## Status konten
 
 - `draft` = parafrase belum dicek ke dokumen sumber.
-- `reviewed` = sudah dicek; wajib isi `reviewed_by: "Inisial, YYYY-MM-DD"`.
+- `source-checked` = `summary` dan `ref` sudah dicocokkan dengan dokumen resmi. Tidak mencakup `esdd_question`, `evidence`, dan `studies`, yang merupakan panduan katalog.
+- `reviewed` = opsional, bila ada praktisi yang mengesahkan isinya; isi `reviewed_by: "Inisial, YYYY-MM-DD"`.
 - `ref` diisi nama heading standar; tambahkan nomor paragraf hanya setelah dicek di PDF.
 
 ## Kontrak dengan katalog regulasi nasional

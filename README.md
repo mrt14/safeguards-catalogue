@@ -36,15 +36,15 @@ Lihat [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md). Ringkasnya: edit YAML di `data
 ## Pengguna dan batas pemakaian
 
 - Pengguna: pribadi dan tim internal satu perusahaan. Tujuan belajar, non-komersial.
-- Output tab Scoping/Proposal **tidak boleh dikirim ke klien tanpa review senior**.
-- Item berstatus `draft` **tidak boleh dikutip** dalam proposal atau deliverable klien.
+- Tujuan katalog: menghimpun standar internasional (lender) yang relevan untuk tiap tipe proyek per sektor.
+- Applicability, daftar studi, dan durasi di tab Scoping adalah default indikatif katalog, bukan ketentuan lender.
 
 ## Governance
 
 | Apa | Cara cek | Pemicu |
 |---|---|---|
 | Status edisi standar (berlaku / legacy / direvisi) | Halaman resmi tiap lender (tautan di `frameworks.yml`) | Berkala, dan setiap ada pengumuman lender |
-| Akurasi isi requirement | Bandingkan parafrase dengan PDF standar → ubah ke `reviewed` + `reviewed_by` | Sebelum item dipakai di proposal |
+| Akurasi isi requirement | Bandingkan parafrase dan nomor paragraf dengan PDF standar → ubah ke `source-checked` | Saat item ditambah atau diubah, dan saat edisi standar berganti |
 
 ## Hubungan dengan katalog regulasi nasional
 
@@ -53,7 +53,8 @@ Katalog ini hanya memuat standar lender dan bersifat netral negara. Regulasi nas
 ## Aturan konten
 
 - **Parafrase, jangan salin teks standar.** Tautkan ke sumber resmi. Repo publik.
-- Semua item mulai sebagai `draft`. Ubah ke `reviewed` + `reviewed_by` setelah dicek ke dokumen sumber.
+- Item mulai sebagai `draft`. Ubah ke `source-checked` setelah dicocokkan dengan dokumen sumber.
+- Pertanyaan ESDD, daftar bukti, dan tautan studi adalah panduan katalog, bukan teks lender.
 - Level applicability adalah **default untuk scoping**, bukan penentuan. Konteks lokasi menentukan.
 - ADB: SPS 2009 tetap berlaku untuk proyek dengan concept note disetujui sebelum 1 Jan 2026; ESF untuk sesudahnya.
 - IFC PS 2012 sedang direview; edisi baru ditambahkan sebagai framework baru, bukan menimpa.

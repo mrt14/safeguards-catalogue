@@ -69,7 +69,7 @@
     html.push(`<div class="grid g2"><aside class="panel filters">
       <label>Frameworks</label><div class="chips" id="fwchips">${fws.map(f => `<span class="chip ${UI.fw.has(f.id) ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
       <label>Theme</label><select id="fTheme"><option value="">All themes</option>${D.themes.themes.map(t => `<option value="${t.id}" ${UI.theme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
-      <label>Review status</label><select id="fStatus"><option value="">Any</option><option value="draft" ${UI.status === 'draft' ? 'selected' : ''}>draft</option><option value="reviewed" ${UI.status === 'reviewed' ? 'selected' : ''}>reviewed</option></select>
+      <label>Status</label><select id="fStatus"><option value="">Any</option>${['draft', 'source-checked', 'reviewed'].filter(s => IDX.reqs.some(r => r.status === s)).map(s => `<option value="${s}" ${UI.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
       <label>Search</label><input type="search" id="fQ" placeholder="e.g. critical habitat, FPIC, ESCP" value="${esc(UI.q)}">
       <div style="margin-top:14px" class="kv">${statsLine()}</div>
     </aside><section id="catList"></section></div>`);
@@ -82,9 +82,9 @@
   };
 
   function statsLine() {
-    const n = IDX.reqs.length, rv = IDX.reqs.filter(r => r.status === 'reviewed').length;
+    const n = IDX.reqs.length, chk = IDX.reqs.filter(r => r.status !== 'draft').length;
     const nStd = Object.keys(IDX.std).length;
-    return `<span class="stat"><b>${nStd}</b>standards</span><span class="stat"><b>${n}</b>requirements</span><span class="stat"><b>${rv}</b>reviewed</span>`;
+    return `<span class="stat"><b>${nStd}</b>standards</span><span class="stat"><b>${n}</b>requirements</span><span class="stat"><b>${chk}</b>source-checked</span>`;
   }
 
   function reqMatches(r) {
@@ -241,7 +241,7 @@
     renderScope();
   };
 
-  const REVIEW_WARNING = 'DRAFT for internal use. Do not send to a client without senior review. Requirements marked "draft" have not been checked against the source standards and must not be quoted.';
+  const SCOPE_NOTE = 'Compiled from the lender standards in this catalogue. Applicability levels, study lists and durations are indicative defaults of the catalogue, not lender requirements.';
   const ANALYSIS_WEEKS = [6, 10]; // impact assessment, ESMP and reporting after the last core study; excludes disclosure
 
   // Longest chain of core studies, honouring depends_on. i = 0 for min durations, 1 for max.
@@ -286,7 +286,7 @@
     if (unknown.length) notes.push(`Disclosure period NOT included for ${unknown.map(d => fwShort(d.fid)).join(', ')}: no fixed number of days recorded for this category. See the disclosure rules in the ESIA tab and confirm with the lender.`);
     if (known.some(d => d.proxy)) notes.push(`No typical category recorded for ${known.filter(d => d.proxy).map(d => fwShort(d.fid)).join(', ')}; the IFC category is used as a proxy.`);
     known.filter(d => d.note).forEach(d => notes.push(`${fwShort(d.fid)}: ${d.note}`));
-    if (known.length) notes.push('Disclosure periods are draft and must be checked against the lender\'s current policy.');
+    if (known.length) notes.push('Disclosure periods come from the lender documents cited in the ESIA tab; confirm that the policy is still current.');
     if (as.studyMode === 'conduct-gap') notes.push('Assumes the national EIA baseline is reused where adequate; seasonal gaps still need new surveys.');
     notes.push('The minimum assumes survey seasons are open at mobilization. Conditional studies are not included and can extend the total.');
     return { min: studies[0] + ANALYSIS_WEEKS[0] + dw[0], max: studies[1] + ANALYSIS_WEEKS[1] + dw[1], steps, notes, crit: coreS.filter(s => s.season_constraint).map(s => s.name) };
@@ -308,7 +308,7 @@
 
     const verb = as.studyMode === 'review' ? 'Review / confirm adequacy' : 'Conduct';
     const out = [];
-    out.push(`<div class="warn"><b>${esc(REVIEW_WARNING)}</b></div>`);
+    out.push(`<div class="warn"><b>${esc(SCOPE_NOTE)}</b></div>`);
     out.push(`<div class="panel"><h3 style="margin-top:0">${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
       ${['supp', 'gap'].includes(as.id) ? `<div class="warn">National requirements are not in this catalogue. Pair this scope with the national regulation gap table.${natLink(' ')}</div>` : ''}
       ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}</div>`);
@@ -324,7 +324,7 @@
 
     // markdown
     const md = [];
-    md.push(`# Scope of Work — ${name}`, '', `> **${REVIEW_WARNING}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
+    md.push(`# Scope of Work — ${name}`, '', `> **${SCOPE_NOTE}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
     md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);
     themes.forEach(t => md.push(`| ${t.id} ${t.short} | ${p.applicability[t.id]} | ${fwIds.map(f => stdCodesFor(t.id, f).join(', ')).join(' | ')} |`));
     md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
@@ -345,7 +345,7 @@
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
       <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
       <h4>Frameworks and editions</h4><div class="scroll"><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td>${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
-      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li>Every requirement starts as <b>draft</b>; set <b>reviewed</b> with reviewer and date after checking the source document.</li><li>Applicability levels are defaults; the project's context decides.</li><li>Item <b>draft</b> must not be quoted in proposals or client deliverables.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
+      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
   };
 
   /* ---------- router ---------- */

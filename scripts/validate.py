@@ -49,7 +49,7 @@ for f in fw.get("frameworks", []):
                 req_ids.append(r["id"])
                 for k in ("title", "summary", "status"):
                     if not r.get(k): errors.append(f"{r['id']}: missing {k}")
-                if r.get("status") not in ("draft", "reviewed"): errors.append(f"{r['id']}: status must be draft|reviewed")
+                if r.get("status") not in ("draft", "source-checked", "reviewed"): errors.append(f"{r['id']}: status must be draft|source-checked|reviewed")
                 if r.get("status") == "reviewed" and not r.get("reviewed_by"): warnings.append(f"{r['id']}: reviewed without reviewed_by")
                 if r.get("theme_override") and r["theme_override"] not in theme_ids: errors.append(f"{r['id']}: unknown theme_override")
                 for x in r.get("studies", []) or []:

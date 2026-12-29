@@ -32,6 +32,7 @@ select,input[type=search],input[type=text]{width:100%;padding:8px 10px;border:1p
 .tag.theme{color:#fff}
 .badge{font-size:11px;padding:1px 6px;border-radius:4px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
 .badge.draft{background:var(--warn-bg);color:var(--warn)}
+.badge.source-checked{background:#e3eef8;color:#1c5a8a}
 .badge.reviewed{background:#e5f4e7;color:#2e7d32}
 .badge.legacy{background:#f1e4e4;color:#8b2c2c}
 .badge.in-force{background:#e5f4e7;color:#2e7d32}
