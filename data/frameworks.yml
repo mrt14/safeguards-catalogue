@@ -200,11 +200,40 @@ frameworks:
         - { code: C, meaning: "Minimal or little adverse impact" }
         - { code: FI, meaning: "Funds go through an intermediary; sub-projects not known before JICA approval" }
 
+  - id: ebrd-esp-2024
+    institution: EBRD
+    short: EBRD ESP
+    name: Environmental and Social Policy
+    edition: "2024"
+    approved: "2024-10"
+    effective: "2025-01-01"
+    status: in-force
+    status_note: >-
+      Indonesia is not among the economies where EBRD invests (EBRD list checked 29 December 2026); the list covers
+      Europe, Central Asia, Mongolia and parts of the Middle East and Africa. Projects that EBRD management first approved before
+      1 January 2025 stay under the 2019 policy. The former Performance Requirements (PR) are now
+      Environmental and Social Requirements (ESR). The next review is planned for 2029.
+    url: https://www.ebrd.com/home/news-and-events/publications/institutional-documents/environmental-and-social-policy-2024.html
+    standards_file: data/standards/ebrd-esp-2024.yml
+    companion_docs:
+      - EBRD guidance notes on ESR 1-10 (2025)
+      - Access to Information Policy and Directive (2024)
+      - Energy Sector Strategy 2024-28 (coal, oil, gas and nuclear)
+      - EBRD Protocol for Assessment of Greenhouse Gas Emissions
+      - EU environmental standards and EU Best Available Techniques (benchmark in place of the WBG EHS Guidelines)
+    used_by: [EBRD private and public sector projects, Banks and funds financed by EBRD]
+    categorization:
+      basis: Significance of new and additional impacts, with an indicative Category A list that has thresholds (Annex B)
+      levels:
+        - { code: A, meaning: "New and additional impacts that may be significant and are hard to identify or mitigate; full ESIA" }
+        - { code: B, meaning: "Site-specific impacts that known measures can handle; EBRD sets the scope case by case" }
+        - { code: C, meaning: "Limited impacts that are easy to identify and mitigate" }
+        - { code: FI, meaning: "Funds go through a financial intermediary; ESR 2, 4 and 9 apply" }
+
 # Link to the separate national regulation catalogue (shared theme ids T01-T11, ESIA-nn).
 # Leave url empty until it is published; the UI hides the link when empty.
 links:
   national_catalogue: { label: National regulation catalogue (Indonesia), url: "" }
 
 # Planned (not yet catalogued) - keep as backlog so the UI can show "coming soon"
-planned:
-  - { id: ebrd-esp-2024, institution: EBRD, note: "Environmental and Social Policy, PR1-PR10" }
+planned: []

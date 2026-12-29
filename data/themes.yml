@@ -20,6 +20,7 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P1, EP-P2, EP-P3, EP-P4, EP-P7, EP-P8, EP-P9, IFC-PS1]
       jica-gl-2022: [JICA-PROC, JICA-ASSESS, JICA-MON]
+      ebrd-esp-2024: [EBRD-ESR1]
     note: SPS SR1 covers environmental assessment; social assessment spread across SR2/SR3. EP4 applies IFC PS1 and adds an independent review, covenants and monitoring.
 
   - id: T02
@@ -34,8 +35,9 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS2]
       jica-gl-2022: [JICA-ASSESS]
+      ebrd-esp-2024: [EBRD-ESR2, EBRD-ESR4]
     partial: { adb-sps-2009: true, aiib-esf-2024: true, jica-gl-2022: true }
-    note: SPS had no stand-alone labor standard (OHS under SR1; core labor standards via policy). ADB ESF ESS2 is new. AIIB covers labor in one part of ESS1, for project workers only; it has no rules for primary suppliers. JICA only lists working conditions as a topic to assess; other JICA rules cover the detail.
+    note: SPS had no stand-alone labor standard (OHS under SR1; core labor standards via policy). ADB ESF ESS2 is new. AIIB covers labor in one part of ESS1, for project workers only; it has no rules for primary suppliers. JICA only lists working conditions as a topic to assess; other JICA rules cover the detail. EBRD puts occupational safety in ESR4, together with community safety.
 
   - id: T03
     name: Resource efficiency and pollution prevention
@@ -49,7 +51,9 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS3]
       jica-gl-2022: [JICA-ASSESS]
+      ebrd-esp-2024: [EBRD-ESR3]
     partial: { jica-gl-2022: true }
+    note: "EBRD asks for EU standards and EU Best Available Techniques, also outside the EU; its policy does not name the WBG EHS Guidelines."
 
   - id: T04
     name: Community health, safety and security
@@ -63,6 +67,7 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS4]
       jica-gl-2022: [JICA-ASSESS]
+      ebrd-esp-2024: [EBRD-ESR4]
     partial: { adb-sps-2009: true, jica-gl-2022: true }
 
   - id: T05
@@ -77,6 +82,7 @@ themes:
       aiib-esf-2024: [AIIB-ESS2]
       ep4-2020: [IFC-PS5]
       jica-gl-2022: [JICA-RES]
+      ebrd-esp-2024: [EBRD-ESR5]
     note: JICA asks for a Resettlement Action Plan only for large-scale resettlement and gives no number.
 
   - id: T06
@@ -91,6 +97,7 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P2, EP-P10, IFC-PS6]
       jica-gl-2022: [JICA-BIO, JICA-ASSESS]
+      ebrd-esp-2024: [EBRD-ESR6]
 
   - id: T07
     name: Indigenous Peoples
@@ -104,7 +111,8 @@ themes:
       aiib-esf-2024: [AIIB-ESS3]
       ep4-2020: [EP-P5, IFC-PS7]
       jica-gl-2022: [JICA-IP]
-    note: The key word differs. AIIB ESS3 asks for consultation with broad support, and for consent only where national law requires it. SPS also works with broad community support. IFC, WB ESF and ADB ESF ask for consent in defined cases. JICA asks for efforts to obtain consent.
+      ebrd-esp-2024: [EBRD-ESR7]
+    note: The key word differs. AIIB ESS3 asks for consultation with broad support, and for consent only where national law requires it. SPS also works with broad community support. IFC, WB ESF and ADB ESF ask for consent in defined cases. JICA asks for efforts to obtain consent. EBRD requires consent in three defined cases.
 
   - id: T08
     name: Cultural heritage
@@ -118,6 +126,7 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [IFC-PS8]
       jica-gl-2022: [JICA-ASSESS]
+      ebrd-esp-2024: [EBRD-ESR8]
     partial: { aiib-esf-2024: true, jica-gl-2022: true }
     note: SPS treats physical cultural resources under SR1. AIIB has one section in ESS1. JICA has no detailed procedure for heritage.
 
@@ -133,8 +142,9 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P5, EP-P6, EP-P10, IFC-PS1]
       jica-gl-2022: [JICA-SOCIAL]
+      ebrd-esp-2024: [EBRD-ESR10]
     partial: { ifc-ps-2012: true, adb-sps-2009: true }
-    note: IFC handles engagement inside PS1; SPS spreads consultation across SR1-SR3; AIIB handles it in ESS1.
+    note: IFC handles engagement inside PS1; SPS spreads consultation across SR1-SR3; AIIB handles it in ESS1. EBRD has a separate standard, ESR10.
 
   - id: T10
     name: Climate change (GHG and physical climate risk)
@@ -148,8 +158,9 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: [EP-P2, EP-P10, IFC-PS3]
       jica-gl-2022: [JICA-CLIM]
-    partial: { ifc-ps-2012: true, wb-esf-2018: true, adb-sps-2009: true, aiib-esf-2024: true }
-    note: Only ADB ESF has a stand-alone climate standard. IFC PS3 covers GHG; physical climate risk sits in PS1 risk identification. AIIB covers both in ESS1. EP4 asks for a climate risk assessment and, above 100,000 t CO2e a year, an analysis of alternatives.
+      ebrd-esp-2024: [EBRD-ESR3, EBRD-ESR4]
+    partial: { ifc-ps-2012: true, wb-esf-2018: true, adb-sps-2009: true, aiib-esf-2024: true, ebrd-esp-2024: true }
+    note: Only ADB ESF has a stand-alone climate standard. IFC PS3 covers GHG; physical climate risk sits in PS1 risk identification. AIIB covers both in ESS1. EP4 asks for a climate risk assessment and, above 100,000 t CO2e a year, an analysis of alternatives. EBRD covers GHG in ESR3 (reporting above 20,000 t CO2e a year) and climate risk in ESR4.
 
   - id: T11
     name: Financial intermediaries
@@ -163,8 +174,9 @@ themes:
       aiib-esf-2024: [AIIB-ESS1]
       ep4-2020: []
       jica-gl-2022: [JICA-FI]
+      ebrd-esp-2024: [EBRD-ESR9, EBRD-ESR1, EBRD-ESR10]
     partial: { ifc-ps-2012: true, adb-esf-2024: true, aiib-esf-2024: true }
-    note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in ESF Part IV, section J (corporate finance in section K). AIIB FI requirements sit in the ESP and ESS1. EP4 covers project financing only, not credit lines to banks or funds.
+    note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in ESF Part IV, section J (corporate finance in section K). AIIB FI requirements sit in the ESP and ESS1. EP4 covers project financing only, not credit lines to banks or funds. EBRD has a separate standard, ESR9.
 
 # Cross-cutting lenses: not standards, but tagged on requirements and studies.
 cross_cutting:

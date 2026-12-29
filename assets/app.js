@@ -202,7 +202,7 @@
     else if (focusDoc?.project_types && UI.ehsPt && !focusDoc.project_types.includes(UI.ehsPt)) UI.ehsPt = '';
     const themes = D.themes.themes.filter(t => secs.some(s => s.themes.includes(t.id)));
     const pts = D.projectTypes.project_types, sectors = [...new Set(pts.map(p => p.sector))];
-    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB, AIIB, the Equator Principles and JICA refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
+    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB, AIIB, the Equator Principles and JICA refer to it for limits on air, water, noise, waste and safety. The EBRD policy does not name it and uses EU standards instead. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
       <div class="grid g2"><aside class="panel filters">
         <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
@@ -289,7 +289,7 @@
       <div class="panel scroll"><table><thead><tr><th>Theme</th>${fws.map(f => `<th>${esc(f.short)} ${esc(f.edition)} ${badge(f.status)}</th>`).join('')}<th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="panel"><h3 style="margin-top:0">Categorization systems</h3><div class="scroll"><table><thead><tr><th>Framework</th><th>Basis</th><th>Levels</th></tr></thead><tbody>${fws.map(f => `<tr><td>${esc(f.short)} ${esc(f.edition)}</td><td>${esc(f.categorization.basis)}</td><td>${f.categorization.levels.map(l => `<b>${esc(l.code)}</b>${l.meaning ? ' — ' + esc(l.meaning) : ''}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div></div>
       <div class="panel"><h3 style="margin-top:0">Cross-cutting lenses</h3><ul class="tight">${D.themes.cross_cutting.map(c => `<li><b>${c.id} ${esc(c.name)}</b> — <span class="kv">${esc(c.note)}</span></li>`).join('')}</ul></div>
-      <div class="panel"><h3 style="margin-top:0">Planned frameworks</h3><ul class="tight">${(D.frameworks.planned || []).map(p => `<li><b>${esc(p.institution)}</b> <span class="tag">${esc(p.id)}</span> — <span class="kv">${esc(p.note)}</span></li>`).join('')}</ul></div>`;
+      ${(D.frameworks.planned || []).length ? `<div class="panel"><h3 style="margin-top:0">Planned frameworks</h3><ul class="tight">${D.frameworks.planned.map(p => `<li><b>${esc(p.institution)}</b> <span class="tag">${esc(p.id)}</span> — <span class="kv">${esc(p.note)}</span></li>`).join('')}</ul></div>` : ''}`;
   };
 
   views.esdd = () => {

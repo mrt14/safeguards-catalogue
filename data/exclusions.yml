@@ -8,8 +8,9 @@ no_list:
   ep4-2020: "The Equator Principles have no exclusion list. Each bank uses its own list and sector policies, for example on coal, so ask every bank in the loan."
   jica-gl-2022: "The JICA Guidelines have no exclusion list. JICA refuses a project if proper environmental and social measures cannot be ensured, and protected areas are off limits except under strict conditions. Coal and other energy rules follow Japanese government policy, so ask JICA first."
 caveats:
-  - "IFC, ADB and AIIB have an exclusion list. The World Bank has no such list for investment projects, so ask the project team and read the legal agreement."
-  - "The IFC list does not name coal, oil or gas; those rules are in energy policies. ADB has them in both. AIIB lists coal, and has its oil, gas and nuclear rules in its energy strategy. Energy policies change more often than the standards. Upstream gas is still under debate at the World Bank Group."
+  - "IFC, ADB, AIIB and EBRD have an exclusion list. The World Bank has no such list for investment projects, so ask the project team and read the legal agreement."
+  - "The IFC list does not name coal, oil or gas; those rules are in energy policies. ADB has them in both. AIIB lists coal, and has its oil, gas and nuclear rules in its energy strategy. EBRD has all its energy rules in strategies. Energy policies change more often than the standards. Upstream gas is still under debate at the World Bank Group."
+  - "The EBRD list also has items without a row here: projects that affect AZE sites, UNESCO natural or mixed World Heritage sites, or free-flowing river stretches of 500 km or more; fur farming; and force-feeding of ducks and geese."
   - "\"Not listed\" does not mean that the lender will finance it."
 statuses:
   excluded: "Excluded"
@@ -65,6 +66,46 @@ sources:
     dated: "November 2022."
     applies: "AIIB energy operations. The oil, gas and nuclear rules are here, not in the exclusion list."
     url: https://www.aiib.org/en/policies-strategies/strategies/sustainable-energy-asia/.content/index/_download/AIIB-Energy-Sector-Strategy-Update_Final_Nov-2022.pdf
+    pdf: true
+  - id: EBRD-LIST-2024
+    name: "EBRD Environmental and Social Exclusion List, ESP 2024 Annex A"
+    frameworks: [ebrd-esp-2024]
+    kind: list
+    dated: "October 2024, in force from 1 January 2025."
+    applies: "All EBRD finance, direct and through banks and funds. For fossil fuels it points to the energy strategy."
+    url: https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/environment---sustainability/environmental-and-social-policy-esp/esp-2024/EBRD-Environmental-and-Social-Policy-2024-high-res.pdf
+    pdf: true
+  - id: EBRD-GN9-2025
+    name: "EBRD guidance note on ESR9, excluded activities"
+    frameworks: [ebrd-esp-2024]
+    kind: policy
+    dated: "November 2025."
+    applies: "Written for banks and funds. It says that EBRD bans arms, tobacco, hard liquor and gambling under its other rules."
+    url: https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/environment---sustainability/implement-performance-requirements/esrs-2025/ESR9%20Guidance%20Note_layout_final.pdf
+    pdf: true
+  - id: EBRD-FOCUS-2026
+    name: "EBRD investor presentation, Focus on Environment"
+    frameworks: [ebrd-esp-2024]
+    kind: policy
+    dated: "October 2026."
+    applies: "Lists exclusions for all of EBRD. A presentation for investors, not a legal text."
+    url: https://www.ebrd.com/focus-on-environment.pdf
+    pdf: true
+  - id: EBRD-ENERGY-2023
+    name: "EBRD Energy Sector Strategy 2024-28"
+    frameworks: [ebrd-esp-2024]
+    kind: policy
+    dated: "December 2023."
+    applies: "EBRD energy operations. The Exclusion List refers to it for coal, oil and gas."
+    url: https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/energy/energy-sector-strategy.pdf
+    pdf: true
+  - id: EBRD-GET-2026
+    name: "EBRD Green Economy Transition Strategy 2026-30"
+    frameworks: [ebrd-esp-2024]
+    kind: policy
+    dated: "March 2026."
+    applies: "Shows the newer EBRD position on nuclear energy."
+    url: https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/strategies-and-policies/green-economy-transition/EBRD-Green-Economy-Transition-Strategy-2026-30.pdf
     pdf: true
   - id: WB-GC-2025
     name: "World Bank General Conditions for IBRD and IDA financing"
@@ -138,6 +179,8 @@ topics:
         - { s: excluded, t: "Harmful or exploitative forced labor or child labor.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: excluded, t: "Forced labor, and harmful or exploitative child labor.", src: AIIB-ESEL-2024, p: 87 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Forced labor and child labor.", src: EBRD-LIST-2024, p: 26 }
   - id: EXC-ILLEGAL
     name: "Illegal or internationally banned products"
     group: Products
@@ -154,6 +197,9 @@ topics:
       aiib-esf-2024:
         - { s: excluded, t: "Anything illegal in the host country or under international conventions, phaseouts or bans: PCBs, certain medicines and pesticides, ozone-depleting substances, protected wildlife and cross-border trade in waste.", src: AIIB-ESEL-2024, p: 87 }
         - { s: excluded, t: "Activities that national law or conventions on biodiversity or cultural heritage prohibit.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Anything illegal in the host country or banned internationally: PCBs, certain medicines and pesticides, ozone-depleting substances, persistent organic pollutants, protected wildlife and cross-border trade in waste.", src: EBRD-LIST-2024, p: 26 }
+        - { s: excluded, t: "Mercury exports and many products with mercury, trade without the required licenses, and activities that law or conventions on biodiversity or cultural heritage prohibit.", src: EBRD-LIST-2024, p: 27 }
   - id: EXC-INDIGENOUS
     name: "Land of Indigenous Peoples without consent"
     group: People
@@ -169,6 +215,8 @@ topics:
         - { s: not-listed, t: "Not on the list. SR3 sets the consent rules.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: not-listed, t: "Not on the list. ESS3 asks for broad support, and for consent where national law requires it.", src: AIIB-ESEL-2024, p: 87 }
+      ebrd-esp-2024:
+        - { s: not-listed, t: "Not on the list, but forced evictions are. ESR7 sets the consent rules.", src: EBRD-LIST-2024, p: 26 }
   - id: EXC-WEAPONS
     name: "Weapons and munitions"
     group: Products
@@ -184,6 +232,9 @@ topics:
         - { s: excluded, t: "Production or trade, including paramilitary materials.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: excluded, t: "Production or trade, including paramilitary materials.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Production of arms or military equipment. This rule is outside the Exclusion List.", src: EBRD-GN9-2025, p: 21 }
+        - { s: excluded, t: "EBRD tells investors that it excludes all defense-related activities.", src: EBRD-FOCUS-2026, p: 20 }
   - id: EXC-ALCOHOL
     name: "Alcoholic drinks"
     group: Products
@@ -199,6 +250,8 @@ topics:
         - { s: excluded, t: "Production or trade. Beer and wine are allowed. Exception: the sponsor is only marginally involved, as a side activity.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: excluded, t: "Production or trade. Beer and wine are allowed. Exception: the client is not substantially involved, as a side activity.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Production or export of hard liquor. Beer and wine are not named. This rule is outside the Exclusion List.", src: EBRD-GN9-2025, p: 20 }
   - id: EXC-TOBACCO
     name: "Tobacco"
     group: Products
@@ -214,6 +267,8 @@ topics:
         - { s: excluded, t: "Production or trade. Exception: the sponsor is only marginally involved, as a side activity.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: excluded, t: "Production or trade. Exception: the client is not substantially involved, as a side activity.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Production or export of tobacco products. This rule is outside the Exclusion List.", src: EBRD-GN9-2025, p: 21 }
   - id: EXC-GAMBLING
     name: "Gambling and casinos"
     group: Products
@@ -229,6 +284,8 @@ topics:
         - { s: excluded, t: "Gambling, casinos and similar businesses. Exception: the sponsor is only marginally involved, as a side activity.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: excluded, t: "Gambling, casinos and similar businesses. Exception: the client is not substantially involved, as a side activity.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Casinos and other gambling facilities. This rule is outside the Exclusion List.", src: EBRD-GN9-2025, p: 21 }
   - id: EXC-LUXURY
     name: "Gold, gems, jewelry and luxury goods"
     group: Products
@@ -244,6 +301,8 @@ topics:
         - { s: not-listed, t: "Not on the list.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: not-listed, t: "Not on the list.", src: AIIB-ESEL-2024, p: 87 }
+      ebrd-esp-2024:
+        - { s: not-listed, t: "Not on the list.", src: EBRD-LIST-2024, p: 26 }
   - id: EXC-ASBESTOS
     name: "Asbestos"
     group: Products
@@ -259,6 +318,8 @@ topics:
         - { s: excluded, t: "Production, trade or use of unbonded fibers. Bonded cement sheets with less than 20% asbestos are allowed.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: excluded, t: "Production, trade or use of asbestos fibers, bonded or not. AIIB can agree on a transition period for materials with less than 20% asbestos. Disposal with a suitable plan is allowed.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Making, selling or using asbestos fibers, or products to which they were added on purpose. There is no exception for cement sheets.", src: EBRD-LIST-2024, p: 26 }
   - id: EXC-HAZCHEM
     name: "Hazardous chemicals and fuels"
     group: Products
@@ -275,6 +336,9 @@ topics:
       aiib-esf-2024:
         - { s: excluded, t: "Shipping oil or other hazardous substances in tankers that do not meet IMO rules.", src: AIIB-ESEL-2024, p: 88 }
         - { s: not-listed, t: "Other chemicals only if they fall under international phaseouts or bans; see illegal products.", src: AIIB-ESEL-2024, p: 87 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Shipping oil or other hazardous substances in vessels that do not meet IMO rules.", src: EBRD-LIST-2024, p: 27 }
+        - { s: not-listed, t: "Other chemicals only if they fall under international phaseouts or bans; see illegal products.", src: EBRD-LIST-2024, p: 26 }
   - id: EXC-FOREST
     name: "Logging and timber"
     group: Nature
@@ -291,6 +355,8 @@ topics:
       aiib-esf-2024:
         - { s: excluded, t: "Commercial logging, or buying logging equipment, for primary tropical moist forests or old-growth forests.", src: AIIB-ESEL-2024, p: 88 }
         - { s: excluded, t: "Production or trade of wood and other forest products that do not come from sustainably managed forests. This also applies to direct projects.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: not-listed, t: "Not on the list. ESR6 sets the rules, also for deforestation in the supply chain.", src: EBRD-LIST-2024, p: 26 }
   - id: EXC-FISHING
     name: "Destructive fishing"
     group: Nature
@@ -306,6 +372,8 @@ topics:
         - { s: excluded, t: "Fishing at sea or on the coast that harms protected species in large numbers, such as large drift nets and fine mesh nets.", src: ADB-LIST-2009, p: 81 }
       aiib-esf-2024:
         - { s: excluded, t: "Fishing at sea or on the coast that harms protected species in large numbers, such as large drift nets and fine mesh nets.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Drift nets longer than 2.5 km at sea.", src: EBRD-LIST-2024, p: 27 }
   - id: EXC-NUCLEAR
     name: "Nuclear power and radioactive materials"
     group: Energy
@@ -326,6 +394,9 @@ topics:
       aiib-esf-2024:
         - { s: excluded, t: "No finance for nuclear plants. Support for better safety is possible in very special cases, together with other institutions.", src: AIIB-ENERGY-2022, p: 26 }
         - { s: not-listed, t: "Radioactive materials are not on the list.", src: AIIB-ESEL-2024, p: 87 }
+      ebrd-esp-2024:
+        - { s: restricted, t: "Safety of operating plants, radioactive waste and decommissioning can be financed. For other nuclear projects, EBRD said that it would look at its approach again if opportunities arise.", src: EBRD-ENERGY-2023, p: 16 }
+        - { s: restricted, t: "The 2026-30 strategy goes further: EBRD will pursue nuclear opportunities that fit its private sector mandate. It sets no detailed conditions, so ask EBRD.", src: EBRD-GET-2026, p: 22 }
   - id: EXC-COALPOWER
     name: "Coal-fired power and heat"
     group: Energy
@@ -345,6 +416,9 @@ topics:
         - { s: excluded, t: "The Energy Policy rules out new coal power, and upgrades that extend the life of existing plants.", src: ADB-ENERGY, p: 26 }
       aiib-esf-2024:
         - { s: excluded, t: "Coal-fired power and heating plants, and projects that depend on dedicated coal power. Early retirement of coal plants is allowed.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Coal-fired electricity, including upgrades of existing plants. The strategy does not name coal-fired heat for industry, so ask EBRD.", src: EBRD-ENERGY-2023, p: 41 }
+        - { s: intermediaries, t: "Banks and funds may not use the money for new coal power.", src: EBRD-ENERGY-2023, p: 42 }
   - id: EXC-COALMINE
     name: "Coal mining, storage and transport"
     group: Energy
@@ -362,6 +436,9 @@ topics:
         - { s: excluded, t: "The Energy Policy rules out coal mining, processing, storage and transport.", src: ADB-ENERGY, p: 26 }
       aiib-esf-2024:
         - { s: excluded, t: "Thermal coal mining, and facilities dedicated to the mining and use of coal. The list names thermal coal only, so ask AIIB about coking coal.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Thermal coal mining. The strategy names thermal coal only, so ask EBRD about coking coal and about coal transport.", src: EBRD-ENERGY-2023, p: 41 }
+        - { s: intermediaries, t: "Banks and funds may not finance new investments in coal mining.", src: EBRD-ENERGY-2023, p: 42 }
   - id: EXC-OIL
     name: "Oil"
     group: Energy
@@ -382,6 +459,9 @@ topics:
       aiib-esf-2024:
         - { s: restricted, t: "Only in exceptional cases: basic energy access, such as oil backup in renewable systems for islands and remote grids, and cutting flaring and leaks.", src: AIIB-ENERGY-2022, p: 23 }
         - { s: excluded, t: "Tankers that do not meet IMO rules.", src: AIIB-ESEL-2024, p: 88 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Upstream oil, dedicated oil transport and storage, and oil-fired power.", src: EBRD-ENERGY-2023, p: 41 }
+        - { s: restricted, t: "Existing refineries only for large emission cuts, clean-up, closure or a switch to low-carbon fuels, without more crude oil intake. Fuel stations only for non-fossil transport.", src: EBRD-ENERGY-2023, p: 41 }
   - id: EXC-GAS
     name: "Natural gas"
     group: Energy
@@ -403,3 +483,6 @@ topics:
       aiib-esf-2024:
         - { s: excluded, t: "Gas exploration and drilling.", src: AIIB-ENERGY-2022, p: 24 }
         - { s: restricted, t: "LNG terminals, storage, pipelines, gas power and distribution only if they pass a set of climate and technology conditions.", src: AIIB-ENERGY-2022, p: 24 }
+      ebrd-esp-2024:
+        - { s: excluded, t: "Upstream gas.", src: EBRD-ENERGY-2023, p: 42 }
+        - { s: restricted, t: "Pipelines, LNG, storage, distribution and gas-fired power or heat only in exceptional cases, if they pass a set of climate conditions and have a plan to cut methane leaks.", src: EBRD-ENERGY-2023, p: 42 }

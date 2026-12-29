@@ -55,7 +55,7 @@ Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah require
 - Filter sektor di tab Catalogue memakai `applicability` per tema. Requirement yang hanya berlaku untuk FI atau corporate finance diberi `theme_override: T11` agar tidak muncul di sektor lain.
 - Studi: `ENV-*`, `BIO-*`, `SOC-*`; Bab ESIA: `ESIA-nn`; Project type: `PT-*`
 
-## Menambah lembaga baru (mis. JICA, EBRD)
+## Menambah lembaga baru (mis. KfW, IsDB)
 
 1. Tambah entri di `frameworks.yml` (pindahkan dari `planned`).
 2. Buat `data/standards/<id>.yml` dengan `framework: <id>`.
