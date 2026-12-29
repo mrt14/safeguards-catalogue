@@ -1280,3 +1280,337 @@ documents:
           - { id: IRMA-4.8.2, page: 176, title: "Capture and disposal", summary: "Heat processes for material with mercury use the best techniques and practices, unless the mine shows that its emissions are unlikely to be a significant risk. The text says that this rule would not be scored in the launch phase. Captured mercury waste is not kept on site or put with tailings, and never goes to small-scale miners. It is sold only for uses listed in the Minamata Convention or sent to a regulated store. Storage on site is an exception: low long-term risk must be proven, and the tailings facility must be fully lined with a synthetic liner that lets through 10-9 cm/sec or less. Critical requirements: 4.8.2.2, 4.8.2.3.", evidence: ["Emission control data", "Waste transfer notes", "Risk evaluation"], esdd_question: "Where does the captured mercury go, and is there a receipt?", status: source-checked }
           - { id: IRMA-4.8.3, page: 177, title: "Monitoring", summary: "A plan made with stakeholders covers public health, such as mercury in food and blood; the environment, such as fish and sediment; and air emissions, tested at least once a year. It also tracks mercury to water, captured mercury, by-product mercury and, where a control system exists, methyl mercury and sulfate in nearby water and wetlands.", evidence: ["Mercury monitoring plan", "Results for fish and sediment"], esdd_question: "Is mercury measured in the fish that people eat?", status: source-checked }
           - { id: IRMA-4.8.4, page: 177, title: "Reporting", summary: "A summary of the results, with the data, is published at least once a year.", evidence: ["Yearly mercury report"], esdd_question: "When was the last report published?", status: source-checked }
+  - id: ICMM
+    short: ICMM
+    name: ICMM Mining Principles
+    edition: "2024"
+    dated: "2024-12"
+    status: in-force
+    publisher: "International Council on Mining and Metals (ICMM)"
+    url: https://www.icmm.com/website/publications/pdfs/mining-principles/mining-principles.pdf
+    page_url: https://www.icmm.com/our-principles
+    project_types: [PT-NICKEL]
+    scope: "Rules for member companies of ICMM: 10 principles with 40 performance expectations, plus 66 commitments in 9 position statements. The expectations have the official numbers; the commitments are in the tables."
+    applies_when: "The company that controls the site is an ICMM member, or has promised to follow the principles. For all others, use it as a benchmark."
+    use:
+      - "This is a membership rule, not a lender policy and not a law. A validation does not prove that a lender standard is met."
+      - "The expectations are short and give few numbers. Use the lender standards, GISTM and the EHS Guidelines for limits, deadlines and compensation rules."
+      - "Ask for the table of results for the site itself. There is no overall result, and a site may have only a self-assessment (ICMM-0.3, ICMM-0.4)."
+      - "A new project gets no validation until it operates (ICMM-0.2)."
+      - "Four points where ICMM asks for less than most lenders or IRMA: no consent (ICMM-3.7), waste in rivers, lakes or shallow sea (ICMM-6.3), critical habitat (ICMM-7.2) and closed protected areas (ICMM-7.1)."
+      - "Company level or site level: each item says where it is checked, based on the validation guidance of February 2025."
+    status_note: "The edition of December 2024 is the current one on the ICMM site (checked 29 December 2026). ICMM says that it will add no new commitments, because the Consolidated Mining Standard, now called the Global Mining Standard, is meant to follow. Its final text is expected early in 2027. Check the status before you use this for a new project."
+    sections:
+      - id: ICMM-S0
+        code: Start here
+        title: "Scope and validation"
+        group: "Scope and validation"
+        summary: "Who has to follow the ICMM Mining Principles, which sites are checked, and what the result means. Read this first."
+        themes: [T01]
+        studies: []
+        esia_sections: [ESIA-01, ESIA-03]
+        requirements: [IFC-PS1-ESMS-02, IFC-PS1-ESMS-06, WB-ESS1-ASSESS-05, ADB-ESS1-SCOPE-01, SPS-SR1-EA-05, AIIB-ESS1-ASSESS-04, EP-P9-MON-01, EBRD-ESR1-SCOPE-04]
+        tables:
+          - id: ICMM-T0
+            title: "Which sites are validated (procedure, June 2023)"
+            page: 26
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/assurance-and-validation.pdf
+            status: source-checked
+            columns: ["Site", "Validated?", "What to do in an ESDD"]
+            rows:
+              - ["Operating mine, smelter or refinery under control of a member", "Yes", "Ask for the table of results for this site"]
+              - ["Exploration site", "No", "Use the principles as a checklist"]
+              - ["Project not yet in operation", "No", "Use the principles as a checklist; plan the first self-assessment"]
+              - ["Joint venture managed by another company", "No", "Ask if the venture adopted the principles by choice"]
+              - ["Joint venture with a member as majority owner", "Encouraged", "Ask for a written decision of the venture"]
+            note: "The last column is advice of this catalogue, not ICMM text."
+        items:
+          - { id: ICMM-0.1, page: 13, title: "Who must follow it", summary: "ICMM members must; it is a condition of membership. Other mining companies are invited to use it, but nobody checks them. So first ask whether the owner that controls the site is a member. A member with a minority share does not bring the site into the system.", evidence: ["ICMM member list", "Shareholder structure", "Statement on who controls the site"], esdd_question: "Is the company that controls this site an ICMM member, or only a minority shareholder?", status: source-checked }
+          - { id: ICMM-0.2, page: 13, title: "Which sites are checked", summary: "Operating sites that produce or refine minerals or metals and that the member controls. This includes smelters and refineries. The procedure of June 2023 leaves out exploration, projects that are not yet operating, and joint ventures managed by others. A project in development can therefore use the principles as a design checklist, but has no validation result to show.", evidence: ["List of sites in scope", "Operating status"], esdd_question: "Is the site operating and on the member's list of sites to be validated?", status: source-checked }
+          - { id: ICMM-0.3, page: 13, title: "Self-assessment first, outside check for some sites", summary: "Every site in scope is self-assessed every three years. The member then picks the sites for an outside check in the same three years, with its own published criteria. The checker starts from the self-assessment and visits the site only if evidence is missing or doubtful. A result can thus be a self-assessment, or an outside check without a visit.", evidence: ["Latest self-assessment", "Validation report", "Name of the validator", "Record of site visits"], esdd_question: "Was this site checked by an outsider, and did that person visit the site?", status: source-checked }
+          - { id: ICMM-0.4, page: 13, title: "No overall result", summary: "Each expectation gets its own result: meets, partially meets, does not meet, or not applicable. There is no score and no level for the site. \"ICMM validated\" says nothing without the table of results.", evidence: ["Table of results for each expectation"], esdd_question: "Which expectations are only partially met, and what is the plan for them?", status: source-checked }
+          - { id: ICMM-0.5, page: 14, title: "Position statements also count", summary: "Nine position statements add commitments on specific topics. Those that bind each member are checked together with the expectation they belong to. The tables in the sections below list them.", evidence: ["Company policy compared with each position statement"], esdd_question: "Did the self-assessment cover the position statements as well?", status: source-checked }
+      - id: ICMM-P1
+        code: "Principle 1"
+        title: "Ethical business"
+        group: "The 10 principles"
+        summary: "Obey the law, keep corruption out and make someone at the top responsible. Lender environmental and social standards cover the first and last point only."
+        themes: [T01]
+        studies: []
+        esia_sections: [ESIA-03, ESIA-09]
+        requirements: [IFC-PS1-ESMS-01, IFC-PS1-ESMS-04, WB-ESS1-ASSESS-02, ADB-ESS1-ASSESS-03, SPS-SR1-EA-01, AIIB-ESS1-ASSESS-06, EP-P3-STD-03, EP-P8-COV-01, JICA-ASSESS-LAW-01, EBRD-ESR1-SCOPE-03, EBRD-ESR1-MGMT-01, EBRD-ESR1-MGMT-04]
+        items:
+          - { id: ICMM-1.1, page: 6, title: "Systems to obey the law", summary: "The company has systems that find the laws and permits that apply, follow changes in them, and check that the site complies. The guidance asks for a check on a sample of laws, not for proof on every law. Checked at company and site level.", evidence: ["Register of laws and permits", "Compliance checks", "Record of legal changes"], esdd_question: "Which permits are missing, expired or under appeal today?", status: source-checked }
+          - { id: ICMM-1.2, page: 6, title: "No bribery or corruption", summary: "Policies and practice prevent bribery and corruption. Facilitation payments, small sums to speed up a routine service, are not banned here but must be made public. Checked at company and site level.", evidence: ["Anti-corruption policy", "Training records", "Anonymous reporting channel", "Published list of facilitation payments"], esdd_question: "Were any facilitation payments made for permits or customs, and are they published?", status: source-checked }
+          - { id: ICMM-1.3, page: 6, title: "Company rules match the ICMM rules", summary: "The policies and standards of the company are in line with the principles, expectations and position statements of ICMM. Checked at company level.", evidence: ["Gap analysis of company policy against ICMM"], esdd_question: "Which ICMM commitment is not yet in company policy?", status: source-checked }
+          - { id: ICMM-1.4, page: 6, title: "Responsibility at the top", summary: "A named person or committee on the board or the executive team answers for sustainability results. Checked at company level.", evidence: ["Board or committee mandate", "Minutes"], esdd_question: "Who on the board answers for this site?", status: source-checked }
+          - { id: ICMM-1.5, page: 6, title: "Political payments made public", summary: "The company publishes how much it gives to politics, in money or in kind, and to whom, also if someone else passes it on. Checked at company level.", evidence: ["Published list of political payments"], esdd_question: "Did the company or its local partner support a candidate in the last election?", status: source-checked }
+      - id: ICMM-P2
+        code: "Principle 2"
+        title: "Decision making"
+        group: "The 10 principles"
+        summary: "Bring sustainability into company decisions, and into the choice and control of partners, suppliers and contractors."
+        themes: [T01, T02]
+        studies: [SOC-LAB]
+        esia_sections: [ESIA-02, ESIA-05, ESIA-13]
+        requirements: [IFC-PS1-ESMS-03, IFC-PS1-ESMS-09, IFC-PS2-TP-01, IFC-PS2-TP-02, IFC-PS2-SC-01, WB-ESS1-CONTR-01, WB-ESS1-ASSESS-09, WB-ESS2-LMP-02, WB-ESS2-SUP-01, ADB-ESS1-MGMT-03, ADB-ESS2-TP-01, ADB-ESS2-SC-01, SPS-SR1-EA-13, AIIB-ESS1-MGMT-03, EP-P2-CLIM-03, EBRD-ESR1-MGMT-05, EBRD-ESR1-ASSESS-09, EBRD-ESR2-CHAIN-01, EBRD-ESR2-CHAIN-02]
+        items:
+          - { id: ICMM-2.1, page: 6, title: "Sustainability in investment decisions", summary: "Sustainability counts when the company sets its strategy, decides on investments, and designs, runs and closes its facilities. Checked at company level.", evidence: ["Investment papers with a sustainability section", "Budget for environmental and social work"], esdd_question: "Did an environmental or social reason ever change the design or stop an investment?", status: source-checked }
+          - { id: ICMM-2.2, page: 6, title: "Partners, suppliers and contractors", summary: "Starting with the highest risks, the company helps joint venture partners, suppliers and contractors to act responsibly on safety, mental health, environment, human rights and labor. Checked at company and site level.", evidence: ["Supplier code", "Contract clauses", "Contractor audits"], esdd_question: "Which contractor or ore supplier has the highest risk, and when was it last checked?", status: source-checked }
+      - id: ICMM-P3
+        code: "Principle 3"
+        title: "Human rights"
+        group: "The 10 principles"
+        summary: "The broadest principle: human rights due diligence, resettlement, security, labor rights, Indigenous Peoples, women and inclusion. The expectations are short; lender standards give the detail."
+        themes: [T01, T02, T04, T05, T07, T08, T09]
+        studies: [SOC-HRIA, SOC-LAB, SOC-GBV, SOC-SEC, SOC-LARP, SOC-LRP, SOC-IP, SOC-CH]
+        esia_sections: [ESIA-08, ESIA-09, ESIA-10, ESIA-13, ESIA-14, ESIA-15]
+        requirements: [IFC-PS1-ESMS-02, IFC-PS1-ESMS-10, IFC-PS2-WC-02, IFC-PS2-WC-03, IFC-PS2-WC-06, IFC-PS2-WC-07, IFC-PS2-WC-10, IFC-PS2-PW-01, IFC-PS2-PW-02, IFC-PS4-SEC-01, IFC-PS4-SEC-02, IFC-PS4-SEC-03, IFC-PS5-GEN-02, IFC-PS5-GEN-04, IFC-PS5-DISP-08, IFC-PS7-GEN-02, IFC-PS7-GEN-04, IFC-PS7-FPIC-01, IFC-PS7-FPIC-02, IFC-PS7-FPIC-04, IFC-PS7-FPIC-05, IFC-PS7-MIT-03, WB-ESS1-ASSESS-03, WB-ESS2-TERMS-02, WB-ESS2-TERMS-03, WB-ESS2-TERMS-04, WB-ESS2-TERMS-05, WB-ESS2-TERMS-06, WB-ESS2-TERMS-07, WB-ESS4-SEC-01, WB-ESS4-SEC-02, WB-ESS5-GEN-03, WB-ESS5-GEN-07, WB-ESS5-DISP-05, WB-ESS7-GEN-02, WB-ESS7-GEN-03, WB-ESS7-GEN-06, WB-ESS7-FPIC-01, WB-ESS7-FPIC-02, WB-ESS7-FPIC-05, WB-ESS7-FPIC-06, ADB-ESS1-ASSESS-02, ADB-ESS2-GEN-04, ADB-ESS2-GEN-05, ADB-ESS2-GEN-06, ADB-ESS2-GEN-08, ADB-ESS2-PW-01, ADB-ESS2-PW-03, ADB-ESS2-GRM-01, ADB-ESS4-SEC-01, ADB-ESS4-SEC-02, ADB-ESS4-SEC-03, ADB-ESS5-GEN-01, ADB-ESS5-PLAN-01, ADB-ESS5-INV-04, ADB-ESS7-GEN-02, ADB-ESS7-GEN-03, ADB-ESS7-PLAN-02, ADB-ESS7-FPIC-01, ADB-ESS7-FPIC-02, ADB-ESS7-FPIC-04, ADB-ESS7-FPIC-05, SPS-SR1-EA-07, SPS-SR2-GEN-04, SPS-SR2-ENT-05, SPS-SR2-ENT-09, SPS-SR3-GEN-02, SPS-SR3-GEN-03, SPS-SR3-GEN-04, SPS-SR3-BCS-01, SPS-SR3-BCS-02, SPS-SR3-BCS-04, AIIB-ESS1-SOC-02, AIIB-ESS1-SOC-03, AIIB-ESS1-SOC-04, AIIB-ESS1-HS-05, AIIB-ESS1-LAB-02, AIIB-ESS1-LAB-03, AIIB-ESS1-LAB-04, AIIB-ESS2-GEN-04, AIIB-ESS2-ENT-02, AIIB-ESS3-GEN-02, AIIB-ESS3-CONS-01, AIIB-ESS3-CONS-02, AIIB-ESS3-CONS-03, AIIB-ESS3-CONS-04, EP-P2-ASSESS-03, EP-P5-IP-01, EP-P5-IP-02, EP-P5-IP-03, EP-P5-IP-04, JICA-ASSESS-TOPIC-01, JICA-ASSESS-TOPIC-03, JICA-ASSESS-TOPIC-06, JICA-RES-RAP-01, JICA-RES-RAP-04, JICA-IP-IPP-01, JICA-IP-IPP-02, EBRD-ESR1-ASSESS-02, EBRD-ESR1-ASSESS-05, EBRD-ESR1-ASSESS-06, EBRD-ESR2-WORK-02, EBRD-ESR2-WORK-05, EBRD-ESR2-WORK-06, EBRD-ESR2-PROT-01, EBRD-ESR2-PROT-02, EBRD-ESR2-PROT-03, EBRD-ESR2-PROT-04, EBRD-ESR4-SEC-01, EBRD-ESR4-SEC-02, EBRD-ESR5-SCOPE-03, EBRD-ESR5-COMP-05, EBRD-ESR5-PLAN-02, EBRD-ESR7-FPIC-01, EBRD-ESR7-FPIC-02, EBRD-ESR7-LAND-02, EBRD-ESR7-LAND-04, EBRD-ESR7-BEN-01]
+        tables:
+          - id: ICMM-T3A
+            title: "Indigenous Peoples and Mining, position statement of August 2024"
+            page: 6
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_indigenous-peoples.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Build respect for the rights of Indigenous Peoples into policy, management and staff training; support reconciliation where it fits", "3.6", "Each member"]
+              - ["2", "Do ongoing due diligence, start early, find everyone who may be affected and involve them, guided by the principles of FPIC", "3.6", "Each member"]
+              - ["3", "Agree on how to engage as early as possible, using their own procedures; offer money or help for legal and technical advice if they need it", "3.6", "Each member"]
+              - ["4", "Obtain an agreement that shows consent, with at least: the consent itself, mitigation measures and a way to seek redress. On their land, or with large impacts, add benefit sharing. It does not apply backwards to existing projects", "3.7", "Each member"]
+              - ["5", "Try to solve disagreements; have a policy for the case that no agreement is reached", "3.7", "Each member"]
+              - ["6", "Share benefits that match their own goals and last beyond the mine", "3.6", "Each member"]
+              - ["7", "Use Indigenous knowledge in studies, agreements and closure, and only with permission", "3.6", "Each member"]
+              - ["8", "Respect heritage, tangible or not, and avoid harm to critical heritage first", "3.6", "Each member"]
+              - ["9", "Repair harm to rights and offer an effective grievance mechanism", "3.7", "Each member"]
+            note: "Commitments 5 to 9 continue on p. 7. Commitment 4 does not count for projects that existed before (p. 3), but due diligence does if impacts go on or change."
+          - id: ICMM-T3B
+            title: "Diversity, Equity and Inclusion, position statement of June 2023"
+            page: 6
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_dei.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Draw up a roadmap to end harmful behavior at work and in communities", "3.9", "Together through ICMM"]
+              - ["2", "Set goals against harassment and discrimination and for diversity", "3.9", "Each member or together through ICMM"]
+              - ["3", "Publish results against the goals, split by gender and ethnicity where possible", "3.9", "Together through ICMM"]
+              - ["4", "Work with underrepresented groups, governments and others", "3.9", "Together through ICMM"]
+            note: "The validation guidance lets each member decide whether these are part of the check."
+        items:
+          - { id: ICMM-3.1, page: 7, title: "Human rights due diligence", summary: "Following the UN Guiding Principles, the company has a human rights policy, looks for possible and real impacts on people, and repairs harm that it caused or helped to cause. It pays attention to human rights defenders and other vulnerable groups. Checked at company and site level.", evidence: ["Human rights policy", "Human rights impact assessment", "Record of remedies"], esdd_question: "Which harm to people was found, and what was done to repair it?", status: source-checked }
+          - { id: ICMM-3.2, page: 7, title: "Avoid moving people", summary: "The company avoids forced loss of homes or income. If this is not possible, it follows the mitigation hierarchy and restores or improves livelihoods and living standards. The text gives no rule on replacement cost or cut-off date; take these from the lender standard. Checked at site level.", evidence: ["Study of alternatives", "Resettlement plan", "Livelihood monitoring"], esdd_question: "Have the people who were moved reached their old income level, and who measured it?", status: source-checked }
+          - { id: ICMM-3.3, page: 7, title: "Security and human rights", summary: "Depending on risk, security follows the Voluntary Principles for security. The company looks at impacts on vulnerable groups. Checked at site level.", evidence: ["Security risk assessment", "Training of guards and public forces", "Incident investigations"], esdd_question: "Who guards the site, and what happened in the last clash with residents?", status: source-checked }
+          - { id: ICMM-3.4, page: 7, title: "Rights of workers", summary: "No child labor, forced labor or trafficking, and no dangerous work under the age of 18. Workers can join unions and bargain together, are protected from harassment and discrimination, and have a way to complain. Checked at company and site level.", evidence: ["Age checks", "Recruitment records", "Union agreement", "Worker grievance log"], esdd_question: "Do these rights cover contractor and migrant workers in practice?", status: source-checked }
+          - { id: ICMM-3.5, page: 7, title: "Fair pay and hours", summary: "Pay is at least the legal minimum or a competitive wage in the local labor market, whichever is higher. Working hours, overtime included, stay within the law. A living wage is not required. Checked at company and site level.", evidence: ["Pay scale compared with the market", "Time records"], esdd_question: "How many hours do operators and construction workers really work each week?", status: source-checked }
+          - { id: ICMM-3.6, page: 7, title: "Respect for Indigenous Peoples", summary: "From design to operation, the company respects the rights, culture, knowledge and livelihoods of Indigenous Peoples, does due diligence on possible harm, and shares benefits in a way that fits their own goals. The guidance also covers groups that the State does not recognize but that share the usual characteristics. Checked at site level.", evidence: ["Map of Indigenous lands and users", "Engagement plan agreed with them", "Benefit sharing agreement"], esdd_question: "Which customary groups use this land, recognized by the State or not?", status: source-checked }
+          - { id: ICMM-3.7, page: 7, title: "Agreement that shows consent", summary: "The company obtains an agreement with affected Indigenous Peoples that shows their consent to the expected impacts and sets the terms. If people would have to move, or critical heritage would be badly affected, other designs are studied first. But there is an exit: without an agreement, the member must explain the steps it took under its policy, and the text does not say that the project must stop. Lender rules on FPIC are stricter. Checked at site level.", evidence: ["Signed agreement", "Study of other designs", "Policy for cases without agreement"], esdd_question: "Is there a signed agreement, and if not, on what basis did the project go on?", status: source-checked }
+          - { id: ICMM-3.8, page: 7, title: "Women at work", summary: "Work practices and job design take account of women, and policies protect them from discrimination, harassment and behavior that holds them back. Checked at company and site level.", evidence: ["Pay gap analysis", "Safe facilities and fitting protective equipment", "Harassment cases"], esdd_question: "Do women have safe toilets, transport and protective equipment that fits on every shift?", status: source-checked }
+          - { id: ICMM-3.9, page: 7, title: "Inclusion of all workers", summary: "Policies respect the rights of all workers and make the workforce more diverse and inclusive. Checked at company and site level.", evidence: ["Inclusion policy", "Workforce data", "Records of adapted jobs"], esdd_question: "Which groups from the local population are missing in the workforce?", status: source-checked }
+      - id: ICMM-P4
+        code: "Principle 4"
+        title: "Risk management"
+        group: "The 10 principles"
+        summary: "Assess new projects and big changes, check conflict risks, control the risks and be ready for emergencies."
+        themes: [T01, T04, T08, T09]
+        studies: [ENV-CIA, SOC-HRIA, SOC-HIA, SOC-CH]
+        esia_sections: [ESIA-04, ESIA-06, ESIA-07, ESIA-08, ESIA-09, ESIA-10, ESIA-11, ESIA-13]
+        requirements: [IFC-PS1-ESMS-02, IFC-PS1-ESMS-03, IFC-PS1-ESMS-05, IFC-PS1-ESMS-07, IFC-PS1-ESMS-08, IFC-PS1-SE-05, IFC-PS4-CHS-01, IFC-PS4-CHS-09, IFC-PS8-PROT-03, WB-ESS1-ASSESS-01, WB-ESS1-ASSESS-02, WB-ESS1-ASSESS-10, WB-ESS4-CHS-01, WB-ESS4-CHS-08, WB-ESS8-GEN-02, WB-ESS10-DISC-01, ADB-ESS1-ASSESS-01, ADB-ESS1-ASSESS-04, ADB-ESS1-MGMT-07, ADB-ESS4-ERP-01, ADB-ESS4-ERP-02, ADB-ESS8-GEN-02, SPS-SR1-EA-03, SPS-SR1-EA-08, SPS-SR1-EA-11, SPS-SR1-HS-03, SPS-SR1-ENG-01, AIIB-ESS1-ASSESS-02, AIIB-ESS1-MGMT-01, AIIB-ESS1-ENG-01, AIIB-ESS1-HS-01, EP-P2-ASSESS-01, EP-P2-ASSESS-02, EP-P4-MGMT-01, EP-P10-REP-01, JICA-ASSESS-EIA-01, JICA-ASSESS-EIA-04, JICA-ASSESS-ALT-02, EBRD-ESR1-ASSESS-01, EBRD-ESR1-ASSESS-02, EBRD-ESR1-MGMT-03, EBRD-ESR4-EMER-01, EBRD-ESR10-DISC-01]
+        items:
+          - { id: ICMM-4.1, page: 8, title: "Impact assessment", summary: "New projects, and large changes at existing sites, are assessed for environmental and social risks and opportunities. Interested and affected people are consulted, in a way that is fair to women and vulnerable groups, and the results are made public. No minimum disclosure period is given. Checked at company and site level.", evidence: ["ESIA report", "Consultation record", "Web page with the report"], esdd_question: "Is the full ESIA public, or only the summary required by national law?", status: source-checked }
+          - { id: ICMM-4.2, page: 8, title: "Conflict-affected and high-risk areas", summary: "If the company works in such an area, or buys from one, it does due diligence in line with the OECD guidance on these areas. Checked at company and site level.", evidence: ["Screening of site and suppliers", "Due diligence report"], esdd_question: "Does ore from other mines enter the plant, and where does it come from?", status: source-checked }
+          - { id: ICMM-4.3, page: 8, title: "Controls for workers, people, heritage and nature", summary: "Risks are avoided first, then reduced, then repaired, under a recognized international standard or management system. It covers safety, mental health, communities, cultural heritage and the environment. Checked at site level.", evidence: ["Management system certificate", "Risk register", "Control checks"], esdd_question: "Which critical control failed in the last year?", status: source-checked }
+          - { id: ICMM-4.4, page: 8, title: "Emergency plans", summary: "Emergency plans are written, kept up to date and tested. If outsiders could be badly affected, they help to make the plan. Checked at site level.", evidence: ["Emergency Response Plan", "Drill reports", "List of outside participants"], esdd_question: "Did people downstream or next to the plant take part in the last drill?", status: source-checked }
+      - id: ICMM-P5
+        code: "Principle 5"
+        title: "Health and safety"
+        group: "The 10 principles"
+        summary: "Aim for zero harm to body and mind. Diesel exhaust underground has its own rule."
+        themes: [T02]
+        studies: [SOC-LAB, SOC-HIA]
+        esia_sections: [ESIA-10, ESIA-13, ESIA-15]
+        requirements: [IFC-PS2-OHS-01, IFC-PS2-OHS-02, WB-ESS2-OHS-01, WB-ESS2-OHS-02, ADB-ESS4-GEN-01, ADB-ESS4-OHS-01, ADB-ESS4-OHS-02, ADB-ESS2-GEN-06, SPS-SR1-HS-01, AIIB-ESS1-LAB-01, AIIB-ESS1-SOC-04, JICA-ASSESS-TOPIC-01, EBRD-ESR4-OHS-01, EBRD-ESR4-OHS-04, EBRD-ESR4-OHS-06, EBRD-ESR4-GBV-01]
+        items:
+          - { id: ICMM-5.1, page: 8, title: "Continual improvement", summary: "Practices based on a recognized international standard keep improving safety, physical and mental. Results are followed, with the aim to end deaths, serious injuries, occupational disease and causes of mental harm such as bullying and violence. Checked at company and site level.", evidence: ["Safety management system", "Fatality and injury data, contractors included"], esdd_question: "How many workers died in the last five years, contractors included, and what changed after each case?", status: source-checked }
+          - { id: ICMM-5.2, page: 8, title: "Training and health checks", summary: "Workers get training that fits their tasks. Health checks and exposure measurements follow the risks of each job. Checked at company and site level.", evidence: ["Training matrix", "Exposure measurements", "Health surveillance program"], esdd_question: "Which jobs are above the exposure limit for nickel, dust, heat or acid mist?", status: source-checked }
+          - { id: ICMM-5.3, page: 8, title: "Diesel exhaust underground", summary: "Every underground mine has a full program to control diesel particulate matter. A surface mine marks this as not applicable, although diesel exhaust can still be a hazard there. Checked at company and site level.", evidence: ["Diesel particulate plan", "Equipment register", "Exposure data"], esdd_question: "Is there any underground work, such as a tunnel, where diesel engines run?", status: source-checked }
+      - id: ICMM-P6
+        code: "Principle 6"
+        title: "Environmental performance"
+        group: "The 10 principles"
+        summary: "Closure, water, tailings, pollution and climate. Four position statements add detail. No emission limits are given: use the EHS Guidelines and national limits."
+        themes: [T03, T04, T10]
+        studies: [ENV-WQ, ENV-HYD, ENV-TAIL, ENV-WASTE, ENV-AQ, ENV-GHG, ENV-CCRA, ENV-MARINE]
+        esia_sections: [ESIA-05, ESIA-06, ESIA-10, ESIA-12, ESIA-13, ESIA-15]
+        requirements: [IFC-PS1-ESMS-02, IFC-PS3-RE-01, IFC-PS3-RE-02, IFC-PS3-RE-03, IFC-PS3-PP-01, IFC-PS3-PP-03, IFC-PS3-PP-04, IFC-PS3-PP-06, IFC-PS3-GEN-01, IFC-PS3-GEN-02, IFC-PS4-CHS-02, IFC-PS4-CHS-03, WB-ESS3-RE-01, WB-ESS3-RE-02, WB-ESS3-PP-01, WB-ESS3-PP-03, WB-ESS3-PP-04, WB-ESS3-PP-05, WB-ESS3-PP-06, WB-ESS4-CHS-03, WB-ESS4-DAM-01, ADB-ESS3-GEN-01, ADB-ESS3-GEN-05, ADB-ESS3-GEN-06, ADB-ESS3-PP-01, ADB-ESS3-WASTE-01, ADB-ESS3-HAZ-01, ADB-ESS4-DESIGN-04, ADB-ESS4-DAM-01, ADB-ESS9-GEN-01, ADB-ESS9-GEN-02, SPS-SR1-PP-01, SPS-SR1-PP-02, SPS-SR1-PP-03, SPS-SR1-PP-06, SPS-SR1-HS-04, AIIB-ESS1-PP-01, AIIB-ESS1-PP-02, AIIB-ESS1-PP-03, AIIB-ESS1-CLIM-01, AIIB-ESS1-CLIM-02, AIIB-ESS1-DAM-01, EP-P2-CLIM-01, EP-P2-CLIM-03, EP-P8-COV-02, EP-P10-REP-02, JICA-ASSESS-TOPIC-02, JICA-CLIM-GHG-01, JICA-CLIM-GHG-02, EBRD-ESR3-RES-01, EBRD-ESR3-RES-02, EBRD-ESR3-RES-03, EBRD-ESR3-RES-04, EBRD-ESR3-POLL-01, EBRD-ESR3-CHEM-01, EBRD-ESR3-GHG-01, EBRD-ESR3-GHG-02, EBRD-ESR4-COMM-02]
+        tables:
+          - id: ICMM-T6A
+            title: "Water Stewardship, position statement of January 2017"
+            page: 4
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_water-stewardship.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Publish the approach to water, give clear tasks from board to site, put water in business plans, and report results and risks", "6.2", "Each member"]
+              - ["2", "Keep a water balance, set targets where water is at risk, manage amount and quality, and give all staff clean drinking water, toilets and hygiene", "6.2", "Each member"]
+              - ["3a", "Find catchment risks and work with everyone affected by water use and discharge", "6.2", "Each member"]
+              - ["3b", "Take part in water policy and support joint water projects", "6.2", "Each member or together through ICMM"]
+            note: "Rows 3a and 3b split commitment 3. The guidance gives two different answers on row 3b: its Annex A lists it for each member (p. 27), its Annex B as a choice (p. 52)."
+          - id: ICMM-T6B
+            title: "Tailings Governance, position statement of December 2016"
+            page: 5
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_tailings-governance.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Clear accountability with the owner, defined roles, training and skills", "6.3", "Each member"]
+              - ["2", "Enough money and people for the whole life of the facility", "6.3", "Each member"]
+              - ["3", "Risk controls based on how the facility could fail, made with experts and checked", "6.3", "Each member"]
+              - ["4", "Control of changes, with up-to-date records", "6.3", "Each member"]
+              - ["5", "Warning levels with set actions, and tested emergency plans", "6.3", "Each member"]
+              - ["6", "Regular inspections, internal and external reviews, and reports to top management", "6.3", "Each member"]
+            note: "GISTM (2020) is newer and more detailed: use it for the actual check."
+          - id: ICMM-T6C
+            title: "Climate Change, position statement of October 2021"
+            page: 5
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_climate-change.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Net zero for Scope 1 and 2 by 2050 or earlier, with targets for the short or medium term", "6.5", "Each member"]
+              - ["2", "Targets for Scope 3, by the end of 2023 or as soon as possible after it", "6.5", "Each member"]
+              - ["3", "Targets include every material source", "6.5", "Each member"]
+              - ["4", "If a target is per tonne of product, also publish the change in total emissions", "6.5", "Each member"]
+              - ["5", "Methods in line with the Paris Agreement, with open assumptions", "6.5", "Each member"]
+              - ["6", "Climate risk is part of business decisions", "6.5", "Each member"]
+              - ["7", "Adaptation and emission cuts at each site", "6.5", "Each member"]
+              - ["8", "Help host communities to adapt to the physical effects of climate change", "6.5", "Each member"]
+              - ["9", "Yearly report on Scope 1, 2 and 3, checked by outsiders, in line with TCFD", "6.5", "Each member"]
+              - ["10", "Work with governments and others on climate policy", "6.5", "Each member or together through ICMM"]
+              - ["11", "Support new technology, energy savings and renewable energy", "6.5", "Each member or together through ICMM"]
+              - ["12", "Support carbon pricing", "6.5", "Each member or together through ICMM"]
+            note: "The numbers come from the validation guidance; the statement itself uses bullets. Commitments 7 and 8 are checked at the site, the other binding ones at the company."
+          - id: ICMM-T6D
+            title: "Mercury Risk Management, position statement of February 2009"
+            page: 55
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/guidance-validation.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Open no mine whose main product is mercury", "6.4", "Each member"]
+              - ["2", "Handle recovered mercury, and mercury in products, responsibly", "6.4", "Each member"]
+              - ["3", "Measure mercury emissions from stacks and cut them with affordable best technology, based on risk", "6.4", "Each member"]
+              - ["4", "Report significant mercury emissions", "6.4", "Each member"]
+              - ["5", "Join government-led projects that bring mercury-free methods to small-scale miners near the site", "9.4", "Each member"]
+              - ["6", "Support research on mercury in the environment", "None", "Together through ICMM"]
+              - ["7", "Work on a plan to end the supply of mercury to the world market", "None", "Together through ICMM"]
+            note: "The page link opens the validation guidance, which lists all seven with the way they are checked."
+        items:
+          - { id: ICMM-6.1, page: 9, title: "Closure", summary: "Closure is planned and designed with authorities and stakeholders. Environmental and social effects are dealt with, and money is set aside for the work during and after closure. The text does not ask for a surety held by others, so check what happens if the company goes bankrupt. Checked at company and site level.", evidence: ["Closure plan with cost estimate", "Proof of financial provision"], esdd_question: "Who holds the closure money, and does it cover the latest cost estimate?", status: source-checked }
+          - { id: ICMM-6.2, page: 9, title: "Water stewardship", summary: "Water is governed openly, used well on site, and managed with other users in the catchment. Checked at company and site level.", evidence: ["Water balance", "Water targets", "Notes of meetings with other users"], esdd_question: "Who else depends on this river or aquifer in the dry season?", status: source-checked }
+          - { id: ICMM-6.3, page: 9, title: "Tailings", summary: "Tailings facilities are designed, built, run, monitored and closed under strict risk management, so that they do not fail. Members committed to meet GISTM by August 2023 for the two highest consequence classes, and by August 2025 for all others that are not safely closed. Tailings in rivers, lakes or shallow sea are possible only as the best option after a thorough and objective assessment. The note does not mention deep-sea disposal, so ask about it. Checked at company and site level.", evidence: ["GISTM conformance report", "Study of tailings alternatives"], esdd_question: "Does the site put tailings into a river, a lake or the sea, at any depth, or plan to?", status: source-checked }
+          - { id: ICMM-6.4, page: 9, title: "Pollution and waste", summary: "The mitigation hierarchy is used to prevent pollution and to manage releases and waste, and effects on health and nature are dealt with. Checked at site level.", evidence: ["Pollution source inventory", "Emission and discharge data", "Waste records"], esdd_question: "Which emission or discharge limit was exceeded last year?", status: source-checked }
+          - { id: ICMM-6.5, page: 9, title: "Energy and climate", summary: "The company uses energy better, helps to move to a low-carbon future and reports emissions with a recognized international method. The climate statement adds net zero by 2050 for Scope 1 and 2. Checked at company and site level.", evidence: ["Emissions inventory", "Climate targets", "Energy plan"], esdd_question: "What is the plan for the coal power used by the smelter?", status: source-checked }
+      - id: ICMM-P7
+        code: "Principle 7"
+        title: "Conservation of biodiversity"
+        group: "The 10 principles"
+        summary: "World Heritage sites are closed to new mines, and other protected areas are respected. No net loss of biodiversity is the minimum by the end of closure."
+        themes: [T06, T08]
+        studies: [BIO-HAB, BIO-CHA, BIO-BASE, BIO-ESR, BIO-BAP]
+        esia_sections: [ESIA-05, ESIA-07, ESIA-10, ESIA-13, ESIA-15]
+        requirements: [IFC-PS6-HAB-01, IFC-PS6-HAB-02, IFC-PS6-HAB-03, IFC-PS6-HAB-05, IFC-PS6-HAB-06, IFC-PS6-HAB-08, IFC-PS6-ES-01, IFC-PS8-PROT-09, WB-ESS6-HAB-01, WB-ESS6-HAB-02, WB-ESS6-HAB-04, WB-ESS6-HAB-05, WB-ESS6-HAB-06, WB-ESS6-HAB-07, WB-ESS8-GEN-06, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02, ADB-ESS6-GEN-03, ADB-ESS6-HAB-02, ADB-ESS6-HAB-03, ADB-ESS6-HAB-04, ADB-ESS6-HAB-05, ADB-ESS6-OFF-01, ADB-ESS8-GEN-11, SPS-SR1-BIO-01, SPS-SR1-BIO-03, SPS-SR1-BIO-04, SPS-SR1-BIO-05, AIIB-ESS1-BIO-01, AIIB-ESS1-BIO-02, AIIB-ESS1-BIO-03, AIIB-ESS1-BIO-04, AIIB-ESS1-BIO-05, EP-P2-SITE-01, EP-P10-REP-03, JICA-ASSESS-LAW-03, JICA-BIO-HAB-01, JICA-BIO-HAB-02, EBRD-ESR6-ASSESS-01, EBRD-ESR6-ASSESS-02, EBRD-ESR6-HAB-01, EBRD-ESR6-HAB-03, EBRD-ESR6-HAB-05, EBRD-ESR6-HAB-06, EBRD-ESR8-TYPE-03]
+        tables:
+          - id: ICMM-T7
+            title: "Nature, position statement of January 2024"
+            page: 5
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_nature.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1.1", "Respect legally protected areas", "7.1", "Each member"]
+              - ["1.2", "No exploration or mining in World Heritage sites; work next to them must not harm their value", "7.1", "Each member"]
+              - ["1.3", "By closure, no net loss or a net gain; publish method, goals and site results in 2030, 2040 and 2050. Existing sites count from 2020 or earlier", "7.2", "Each member"]
+              - ["2.1", "Find suppliers and transport routes with high risk for nature", "None", "Each member or together through ICMM"]
+              - ["2.2", "Join projects to stop loss of nature in the supply chain", "None", "Each member or together through ICMM"]
+              - ["2.3", "Ask the direct suppliers with the highest risk to assess and publish their effects on nature", "None", "Each member"]
+              - ["3.1", "Landscape option: help to protect or restore land and sea", "None", "Each member: at least one of 3.1 to 3.3 by 2030"]
+              - ["3.2", "Landscape option: joint projects on cumulative effects", "None", "Each member: at least one of 3.1 to 3.3 by 2030"]
+              - ["3.3", "Landscape option: reuse old mines and mine waste", "None", "Each member: at least one of 3.1 to 3.3 by 2030"]
+              - ["4.1", "System option: research", "None", "At least one of 4.1 to 4.3 by 2030, alone or together"]
+              - ["4.2", "System option: share biodiversity data", "None", "At least one of 4.1 to 4.3 by 2030, alone or together"]
+              - ["4.3", "System option: finance for nature", "None", "At least one of 4.1 to 4.3 by 2030, alone or together"]
+              - ["5.1", "Put nature into business decisions by 2026", "None", "Each member"]
+              - ["5.2", "Publish effects and risks for priority sites by 2026, and for the value chain by 2030", "None", "Each member"]
+              - ["5.3", "Develop shared measures of progress from 2026", "None", "Together through ICMM"]
+            note: "Commitments 2 to 5 are on p. 6 and 7. Only 1.1 to 1.3 are linked to an expectation, so a site validation says little about the rest."
+        items:
+          - { id: ICMM-7.1, page: 9, title: "World Heritage and protected areas", summary: "No exploration and no new mine in a UNESCO World Heritage site. Legally protected areas are respected: new activities, or changes, must fit the values the area protects. Unlike IRMA, this does not name IUCN categories or biosphere reserves as closed. Checked at company and site level.", evidence: ["Map overlay with protected areas", "Company policy on World Heritage"], esdd_question: "How far are the nearest protected areas, and does run-off or dust reach them?", status: source-checked }
+          - { id: ICMM-7.2, page: 9, title: "No net loss", summary: "Important risks to biodiversity and ecosystem services are assessed and handled with the mitigation hierarchy. The result by the end of closure is no net loss or a net gain. The principles apply this to new projects and major expansions; the newer guidance also names existing projects. Critical habitat has no stricter goal here, while most lenders ask for a net gain. Checked at company and site level.", evidence: ["Biodiversity baseline", "Biodiversity management plan", "Calculation of losses and gains"], esdd_question: "What is the baseline year, and who checked the calculation of no net loss?", status: source-checked }
+      - id: ICMM-P8
+        code: "Principle 8"
+        title: "Responsible production"
+        group: "The 10 principles"
+        summary: "Use energy and materials well, and tell buyers about the hazards of the product."
+        themes: [T03]
+        studies: [ENV-WASTE]
+        esia_sections: [ESIA-02, ESIA-10, ESIA-13]
+        requirements: [IFC-PS3-RE-02, IFC-PS3-PP-04, IFC-PS3-PP-06, WB-ESS3-RE-01, WB-ESS3-PP-05, WB-ESS3-PP-06, ADB-ESS3-GEN-03, ADB-ESS3-WASTE-01, ADB-ESS3-HAZ-01, ADB-ESS4-DESIGN-02, SPS-SR1-PP-02, SPS-SR1-PP-03, AIIB-ESS1-PP-02, AIIB-ESS1-PP-03, EBRD-ESR3-RES-01, EBRD-ESR3-RES-04, EBRD-ESR3-CHEM-01, EBRD-ESR4-COMM-06]
+        items:
+          - { id: ICMM-8.1, page: 10, title: "Recovery, reuse and recycling", summary: "From design to closure, the site recovers, reuses or recycles energy, water and materials if the cost is reasonable. Checked at company and site level.", evidence: ["Study of recovery options", "Reuse figures for slag, heat and water"], esdd_question: "How much slag or residue is reused, and what happens to the rest?", status: source-checked }
+          - { id: ICMM-8.2, page: 10, title: "Hazards of the product", summary: "The hazards of mine products are classified under the UN system known as GHS, or an equal legal system. Buyers and carriers get safety data sheets and labels. Checked at company and site level.", evidence: ["Safety data sheets for each product", "Labels"], esdd_question: "Is the nickel product classified as a carcinogen, and do carriers and port workers know it?", status: source-checked }
+      - id: ICMM-P9
+        code: "Principle 9"
+        title: "Social performance"
+        group: "The 10 principles"
+        summary: "Local development, local business, engagement with a grievance mechanism, and small-scale mining."
+        themes: [T09, T01]
+        studies: [SOC-SEP, SOC-SIA]
+        esia_sections: [ESIA-08, ESIA-09, ESIA-10, ESIA-13, ESIA-14]
+        requirements: [IFC-PS1-SE-01, IFC-PS1-SE-02, IFC-PS1-SE-03, IFC-PS1-SE-04, IFC-PS1-ESMS-09, WB-ESS10-SEP-01, WB-ESS10-SEP-02, WB-ESS10-SEP-03, WB-ESS10-GM-01, WB-ESS10-DISC-02, ADB-ESS10-GEN-01, ADB-ESS10-GEN-02, ADB-ESS10-GEN-03, ADB-ESS10-CONS-01, ADB-ESS10-GRM-01, ADB-ESS10-GRM-02, SPS-SR1-ENG-03, SPS-SR1-ENG-04, SPS-SR1-EA-13, AIIB-ESS1-SOC-01, AIIB-ESS1-ENG-04, AIIB-ESS1-ENG-05, AIIB-ESS1-ENG-07, EP-P5-ENG-01, EP-P5-ENG-02, EP-P6-GRM-01, JICA-SOCIAL-CONS-02, JICA-SOCIAL-CONS-03, JICA-SOCIAL-GRM-01, EBRD-ESR10-PLAN-02, EBRD-ESR10-PLAN-03, EBRD-ESR10-PLAN-07, EBRD-ESR10-CONS-01, EBRD-ESR10-GRM-01]
+        tables:
+          - id: ICMM-T9
+            title: "Mining Partnerships for Development, position statement of 2010"
+            page: 5
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_partnerships.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Say in public that the company wants to work in partnerships", "9.1", "Each member or together through ICMM"]
+              - ["2", "For major investments with uncertain or large social effects: study the contribution and what could weaken it, and help to build partnerships", "9.1", "Each member"]
+              - ["3", "Review the partnerships from time to time and adapt them", "9.1", "Each member"]
+              - ["4", "Describe the partnerships in the yearly report", "10.3", "Each member"]
+            note: "The statement is dated February 2010; the validation guidance says January 2010."
+        items:
+          - { id: ICMM-9.1, page: 10, title: "Community development", summary: "The company works out with communities, in an inclusive way, what they need most, and supports activities with lasting benefits. Government, civil society and development agencies are partners where this fits. Checked at company and site level.", evidence: ["Community development plan made with residents", "Results of the programs"], esdd_question: "Who chose the community projects, and will they last after the mine closes?", status: source-checked }
+          - { id: ICMM-9.2, page: 10, title: "Local business", summary: "Local companies can compete for contracts through the whole life of the project, also with the large contractors. The site supports other ways for residents to earn a living. Checked at company and site level.", evidence: ["Local procurement plan", "Share of spending with local firms"], esdd_question: "What share of spending goes to firms from the district?", status: source-checked }
+          - { id: ICMM-9.3, page: 10, title: "Engagement and grievances", summary: "Engagement starts from a study of the local context and includes human rights defenders and other vulnerable groups. Local people have an effective way to complain about the company and get an answer. Checked at site level.", evidence: ["Stakeholder map", "Engagement plan", "Grievance log"], esdd_question: "Which complaint has been open longest, and why?", status: source-checked }
+          - { id: ICMM-9.4, page: 10, title: "Small-scale mining", summary: "Where it fits, the company works with the government to improve the environmental and social practices of small-scale miners nearby. If the miners do not want contact, the expectation is not applicable and the reason is written down. Checked at site level.", evidence: ["Survey of small-scale miners", "Joint program with the government"], esdd_question: "Are there small-scale or illegal miners nearby, and does the company talk with them?", status: source-checked }
+      - id: ICMM-P10
+        code: "Principle 10"
+        title: "Stakeholder engagement and reporting"
+        group: "The 10 principles"
+        summary: "Open contact at company level, payments to governments made public, and a yearly report checked by outsiders. Most of this is about the company, not the site."
+        themes: [T09, T01]
+        studies: [SOC-SEP]
+        esia_sections: [ESIA-09, ESIA-15]
+        requirements: [IFC-PS1-SE-08, IFC-PS1-SE-09, IFC-PS1-ESMS-06, WB-ESS1-MON-01, WB-ESS10-SEP-05, ADB-ESS1-MGMT-04, ADB-ESS10-CONS-02, SPS-SR1-EA-16, AIIB-ESS1-MGMT-04, EP-P9-MON-01, EP-P10-REP-02, JICA-MON-MON-01, EBRD-ESR1-MON-01, EBRD-ESR10-PLAN-06, EBRD-ESR10-CONS-02]
+        tables:
+          - id: ICMM-T10
+            title: "Transparency of Mineral Revenues, position statement of December 2021"
+            page: 5
+            url: https://www.icmm.com/website/publications/pdfs/mining-principles/position-statements_mineral-revenues.pdf
+            status: source-checked
+            columns: ["No.", "Commitment", "Linked to", "Who must do it"]
+            rows:
+              - ["1", "Support EITI in public and file its self-assessment form", "10.2", "Each member"]
+              - ["2", "Take part in EITI in countries that apply it", "10.2", "Each member"]
+              - ["3", "Collect audited data on material payments by country and project", "10.2", "Each member"]
+              - ["4", "Support publication of these payments", "10.2", "Each member"]
+              - ["5", "Take part in talks on better use of mineral revenues", "10.2", "Each member or together through ICMM"]
+              - ["6", "Publish mining contracts with governments from 1 January 2021 on, unless the law forbids it", "10.2", "Each member"]
+            note: "Majority-owned joint ventures are encouraged, not required, to publish contracts."
+        items:
+          - { id: ICMM-10.1, page: 11, title: "Engagement at company level", summary: "The company finds its main outside stakeholders, such as investors and civil society, and talks with them openly about sustainability. Checked at company level.", evidence: ["List of corporate stakeholders", "Record of dialogue"], esdd_question: "Which outside group criticizes this site most, and did the company answer?", status: source-checked }
+          - { id: ICMM-10.2, page: 11, title: "Payments to governments", summary: "The company supports the EITI in public and collects data on all material payments, by country, project and level of government. Checked at company and site level.", evidence: ["EITI statement", "Payment report by project"], esdd_question: "Do the payments published for this project match the EITI report of the country?", status: source-checked }
+          - { id: ICMM-10.3, page: 11, title: "Yearly report", summary: "The company reports each year on its economic, social and environmental results, using the GRI standards. The newer validation guidance also accepts the European standards (ESRS). Checked at company level.", evidence: ["Sustainability report with GRI index"], esdd_question: "Does the report show figures for this site, or only for the group?", status: source-checked }
+          - { id: ICMM-10.4, page: 11, title: "Outside assurance", summary: "Each year an independent party gives assurance on the sustainability results, under the ICMM procedure. Checked at company level.", evidence: ["Assurance statement"], esdd_question: "What did the assurance cover, and did it include this site?", status: source-checked }
