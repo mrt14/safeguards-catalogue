@@ -288,7 +288,7 @@
   function renderSector(focusId) {
     const has = o => JSON.stringify(o).toLowerCase().includes(UI.ssQ), pg = (d, p) => `<a class="kv" href="${esc(d.url)}#page=${p}" target="_blank" rel="noopener">p. ${p}</a>`;
     const item = (d, r) => `<div class="req" id="${esc(r.id)}"><div class="t"><b>${esc(r.id)}</b> ${esc(r.title)} ${badge(r.status)} ${pg(d, r.page)}</div><p>${esc(r.summary)}</p><dl><dt>Evidence</dt><dd>${r.evidence.map(esc).join('; ')}</dd><dt>ESDD question</dt><dd>${esc(r.esdd_question)}</dd></dl></div>`;
-    const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${pg(d, t.page)}</h4><div class="scroll"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="kv">${esc(t.note)}</p>` : ''}</div>`;
+    const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${pg(t.url ? t : d, t.page)}</h4><div class="scroll"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="kv">${esc(t.note)}</p>` : ''}</div>`;
     const section = (d, s) => {
       const whole = !UI.ssQ || has([s.title, s.summary, s.tables]), rs = s.items.filter(r => whole || has(r));
       if ((UI.ssTheme && !s.themes.includes(UI.ssTheme)) || (!whole && !rs.length)) return '';

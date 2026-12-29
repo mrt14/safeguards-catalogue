@@ -43,8 +43,8 @@ Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah require
 Standar internasional untuk satu sektor atau jenis fasilitas (mis. GISTM). Bukan framework lender, jadi tidak masuk `frameworks.yml`, Crosswalk, Exclusions, atau hitungan requirement.
 
 - `documents[]`: `id`, `short`, `name`, `edition`, `status`, `publisher`, `url` (PDF resmi), `project_types[]`, `applies_when`, `scope`, `use[]`, `status_note`, `sections[]`.
-- `sections[]`: `id` (`GISTM-P5`), `code`, `title`, `group`, `summary`, `themes[]`, `studies[]`, `esia_sections[]`, `requirements[]` (ID requirement lender yang terkait), `tables[]`, `items[]`.
-- `items[]`: `id` (`GISTM-5.3`, nomor resmi; `HSS-4.7`, nomor buatan katalog karena HSS hanya menomori topik), `page`, `title`, `summary`, `evidence[]`, `esdd_question`, `status`.
+- `sections[]`: `id` (`GISTM-P5`), `code`, `title`, `group`, `summary`, `themes[]`, `studies[]`, `esia_sections[]`, `requirements[]` (ID requirement lender yang terkait), `tables[]` (`url` opsional bila sumbernya dokumen lain), `items[]`.
+- `items[]`: `id` (`GISTM-5.3`, nomor resmi; `HSS-4.7`, nomor buatan katalog karena HSS hanya menomori topik; `IRMA-2.6.2`, nomor resmi kriteria yang merangkum requirement 2.6.2.1 dan seterusnya; bab memakai `IRMA-C2.6`), `page`, `title`, `summary`, `evidence[]`, `esdd_question`, `status`.
 - Menambah standar baru: tambah satu entri di `documents[]`. Halaman, ESDD, dan Scoping membacanya otomatis.
 
 ## Larangan pendanaan (`exclusions.yml`)
