@@ -20,7 +20,7 @@
 
   const D = {};          // loaded data
   const IDX = {};        // lookups
-  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '', ehsQ: '', ehsTheme: '', ehsTables: false, ehsPt: '', ssPt: '', ssTheme: '', ssQ: '' };
+  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '', ehsQ: '', ehsTheme: '', ehsTables: false, ehsPt: '', ssPt: '', ssTheme: '', ssQ: '', open: new Set(), fold: false };
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,6 +34,7 @@
     await Promise.all(D.frameworks.frameworks.map(async f => { D.standards[f.id] = (await yaml(f.standards_file)).standards; }));
     buildIndex();
     D.frameworks.frameworks.forEach(f => UI.fw.add(f.id));
+    UI.open.add(D.frameworks.frameworks[0].id);
   }
 
   function buildIndex() {
@@ -61,10 +62,15 @@
   }
 
   /* ---------- helpers ---------- */
-  const themeTag = id => { const t = IDX.theme[id]; return t ? `<span class="tag theme" style="background:${t.color}" title="${esc(t.name)}">${t.id} ${esc(t.short)}</span>` : `<span class="tag">${esc(id)}</span>`; };
+  const themeTag = id => { const t = IDX.theme[id]; return t ? `<span class="tag theme" style="--c:${t.color}" title="${esc(t.name)}">${t.id} ${esc(t.short)}</span>` : `<span class="tag">${esc(id)}</span>`; };
   const studyTag = id => { const s = IDX.study[id]; return `<a class="tag" href="#studies/${esc(id)}" title="${esc(s?.name || 'unknown')}">${esc(id)}</a>`; };
   const chapTag = id => { const c = IDX.chapter[id]; return `<span class="tag" title="${esc(c?.title || '')}">${esc(id)}</span>`; };
-  const badge = s => s ? `<span class="badge ${esc(s)}">${esc(s)}</span>` : '';
+  const badge = s => s ? `<span class="badge ${esc(s)}">${esc(s === 'in-force' ? 'In force' : s[0].toUpperCase() + s.slice(1))}</span>` : '';
+  // Filters fold away on narrow screens; from 861px they are always open (see style.css).
+  const WIDE = window.matchMedia('(min-width:861px)');
+  const foldOpen = () => `<details class="fold" ${WIDE.matches || UI.fold ? 'open' : ''}><summary>Filters</summary>`;
+  const chip = (attr, val, on, label) => `<button type="button" class="chip ${on ? 'on' : ''}" aria-pressed="${on}" data-${attr}="${esc(val)}">${esc(label)}</button>`;
+  const setChip = (el, on) => { el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); };
   const lvColor = l => D.projectTypes.levels[l]?.color || '#fff';
   const lvStyle = l => `background:${lvColor(l)};color:${['C','L'].includes(l) ? '#fff' : '#222'}`;
   const natLink = (pre = '') => { const l = D.frameworks.links?.national_catalogue; return l?.url ? `${pre}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : ''; };
@@ -91,17 +97,19 @@
     const html = [];
     html.push(`<h2>Catalogue</h2><p class="lead">Browse requirements by framework → standard → category. Choose a sector or project type to see what typically applies. Filters apply across frameworks. Every item points to a harmonized theme, the ESDD question to ask, the evidence to request, and the studies / ESIA chapters it feeds.</p>`);
     html.push(`<div class="grid g2"><aside class="panel filters">
+      <label for="fQ">Search</label><input type="search" id="fQ" placeholder="e.g. critical habitat, FPIC, ESCP" value="${esc(UI.q)}">
+      ${foldOpen()}
       <label for="fSector">Sector</label><select id="fSector"><option value="">All sectors</option>${sectors.map(s => `<option ${UI.sector === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
       <label for="fPt">Project type</label><select id="fPt"><option value="">All project types</option>${pts.map(p => `<option value="${p.id}" ${UI.pt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       ${UI.sector ? `<label for="fLvl">Applicability</label><select id="fLvl">${[['C', 'Core only'], ['CL', 'Core and likely'], ['CLS', 'Core, likely and screen']].map(([v, n]) => `<option value="${v}" ${UI.lvl === v ? 'selected' : ''}>${n}</option>`).join('')}</select>` : ''}
-      <label>Frameworks</label><div class="chips" id="fwchips">${fws.map(f => `<span class="chip ${UI.fw.has(f.id) ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
-      <label>Theme</label><select id="fTheme"><option value="">All themes</option>${D.themes.themes.map(t => `<option value="${t.id}" ${UI.theme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
-      <label>Status</label><select id="fStatus"><option value="">Any</option>${['draft', 'source-checked', 'reviewed'].filter(s => IDX.reqs.some(r => r.status === s)).map(s => `<option value="${s}" ${UI.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
-      <label>Search</label><input type="search" id="fQ" placeholder="e.g. critical habitat, FPIC, ESCP" value="${esc(UI.q)}">
-      <div style="margin-top:14px" class="kv">${statsLine()}</div>
+      <div class="flabel" id="fwL">Frameworks</div><div class="chips" id="fwchips" role="group" aria-labelledby="fwL">${fws.map(f => chip('fw', f.id, UI.fw.has(f.id), `${f.short} ${f.edition}`)).join('')}</div>
+      <label for="fTheme">Theme</label><select id="fTheme"><option value="">All themes</option>${D.themes.themes.map(t => `<option value="${t.id}" ${UI.theme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
+      <label for="fStatus">Status</label><select id="fStatus"><option value="">Any</option>${['draft', 'source-checked', 'reviewed'].filter(s => IDX.reqs.some(r => r.status === s)).map(s => `<option value="${s}" ${UI.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      </details>
+      <div class="kv stats">${statsLine()}</div>
     </aside><section id="catList"></section></div>`);
     $('#view').innerHTML = html.join('');
-    $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); views.catalogue(); };
+    $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); setChip(e.target, UI.fw.has(id)); renderCatList(); };
     $('#fSector').onchange = e => { UI.sector = e.target.value; UI.pt = ''; views.catalogue(); };
     $('#fPt').onchange = e => { UI.pt = e.target.value; if (UI.pt) UI.sector = IDX.pt[UI.pt].sector; views.catalogue(); };
     if ($('#fLvl')) $('#fLvl').onchange = e => { UI.lvl = e.target.value; renderCatList(); };
@@ -126,11 +134,17 @@
   }
 
   function renderCatList() {
-    const out = [UI.sector ? sectorPanel() : ''];
+    const out = [], fwOn = D.frameworks.frameworks.filter(f => UI.fw.has(f.id));
+    const count = f => IDX.reqs.filter(r => r.framework === f.id && reqMatches(r)).length;
+    const isOpen = f => !!UI.q || fwOn.length === 1 || UI.open.has(f.id);
+    const total = fwOn.reduce((n, f) => n + count(f), 0), hits = fwOn.filter(count).length, allOpen = fwOn.every(isOpen);
+    out.push(`<div class="resbar"><span role="status">${total} requirement${total === 1 ? '' : 's'} in ${hits} framework${hits === 1 ? '' : 's'}</span>${UI.q || fwOn.length < 2 ? '' : `<button type="button" class="ghost" id="toggleAll">${allOpen ? 'Collapse all' : 'Expand all'}</button>`}</div>`);
+    if (UI.sector) out.push(sectorPanel());
     for (const f of D.frameworks.frameworks) {
       if (!UI.fw.has(f.id)) continue;
       const stds = D.standards[f.id] || [];
-      out.push(`<div class="panel"><h3 style="margin-top:0">${esc(f.institution)} — ${esc(f.name)} (${esc(f.edition)}) ${badge(f.status)}</h3><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source ↗</a></p>`);
+      const n = count(f);
+      out.push(`<details class="panel fw" data-id="${esc(f.id)}" ${isOpen(f) ? 'open' : ''}><summary><h3>${esc(f.institution)} — ${esc(f.name)} (${esc(f.edition)})</h3>${badge(f.status)}<span class="count">${n ? `${n} item${n === 1 ? '' : 's'}` : 'No matching items'}</span></summary><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source ↗</a></p>`);
       if (f.applies_also) out.push(`<div class="warn">${esc(f.applies_also_note)}${UI.fw.has(f.applies_also) ? '' : ` <button type="button" data-also="${esc(f.applies_also)}">Show ${esc(fwShort(f.applies_also))}</button>`}</div>`);
       for (const s of stds) {
         const cats = (s.categories || []).map(c => {
@@ -145,9 +159,12 @@
         out.push(`<div class="std" style="border-color:${IDX.theme[s.theme]?.color}"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
           <p class="obj"><b>Objective:</b> ${esc(s.objective)}<br><b>Applies when:</b> ${esc(s.applies_when || '')}</p>${cats}</div>`);
       }
-      out.push('</div>');
+      out.push('</details>');
     }
-    $('#catList').onclick = e => { if (e.target.id === 'showScreen') { UI.lvl = 'CLS'; views.catalogue(); } if (e.target.dataset.also) { UI.fw.add(e.target.dataset.also); views.catalogue(); } };
+    $('#catList').onclick = e => {
+      const sum = e.target.closest('.fw > summary');
+      if (sum && !UI.q) { const { id } = sum.parentElement.dataset; sum.parentElement.open ? UI.open.delete(id) : UI.open.add(id); }
+      if (e.target.id === 'toggleAll') { fwOn.forEach(f => (allOpen ? UI.open.delete(f.id) : UI.open.add(f.id))); renderCatList(); return; } if (e.target.id === 'showScreen') { UI.lvl = 'CLS'; views.catalogue(); } if (e.target.dataset.also) { UI.fw.add(e.target.dataset.also); UI.open.add(e.target.dataset.also); views.catalogue(); } };
     $('#catList').innerHTML = UI.fw.size ? out.join('') : '<p class="empty">Select at least one framework.</p>';
   }
 
@@ -206,11 +223,12 @@
     const pts = D.projectTypes.project_types, sectors = [...new Set(pts.map(p => p.sector))];
     $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB, AIIB, the Equator Principles and JICA refer to it for limits on air, water, noise, waste and safety. The EBRD policy does not name it and uses EU standards instead. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
       <div class="grid g2"><aside class="panel filters">
-        <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
+        ${foldOpen()}
+        <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label for="eTheme">Theme</label><select id="eTheme"><option value="">All themes</option>${themes.map(t => `<option value="${t.id}" ${UI.ehsTheme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
         <label class="check"><input type="checkbox" id="eTables" ${UI.ehsTables ? 'checked' : ''}> Only sections with tables</label>
-        <div id="eLimits"></div>
+        <div id="eLimits"></div></details>
       </aside><section id="ehsList"></section></div>`;
     $('#ePt').onchange = e => { UI.ehsPt = e.target.value; renderEhs(); };
     $('#eQ').oninput = e => { UI.ehsQ = e.target.value.toLowerCase(); renderEhs(); };
@@ -218,7 +236,7 @@
     $('#eTables').onchange = e => { UI.ehsTables = e.target.checked; renderEhs(); };
     renderEhs(focus?.id, focusDoc?.id);
     // After route() has reset the scroll position.
-    if (focusDoc) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('.top').offsetHeight - 12); });
+    if (focusDoc) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#tabs').offsetHeight - 12); });
   };
 
   function renderEhs(focusId, focusDoc) {
@@ -274,15 +292,16 @@
     const themes = D.themes.themes.filter(t => docs.some(d => d.sections.some(s => s.themes.includes(t.id))));
     $('#view').innerHTML = `<h2>Sector standards</h2><p class="lead">International standards for one sector or one type of facility. They are not lender frameworks: they bind a project when a loan agreement, a company commitment or national law refers to them.</p>
       <div class="grid g2"><aside class="panel filters">
-        <label for="ssPt">Project type</label><select id="ssPt"><option value="">All</option>${pts.map(p => `<option value="${esc(p.id)}" ${UI.ssPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         <label for="ssQ">Search</label><input type="search" id="ssQ" placeholder="e.g. dam break, disclosure" value="${esc(UI.ssQ)}">
-        <label for="ssTheme">Theme</label><select id="ssTheme"><option value="">All themes</option>${themes.map(t => `<option value="${t.id}" ${UI.ssTheme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
+        ${foldOpen()}
+        <label for="ssPt">Project type</label><select id="ssPt"><option value="">All</option>${pts.map(p => `<option value="${esc(p.id)}" ${UI.ssPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+        <label for="ssTheme">Theme</label><select id="ssTheme"><option value="">All themes</option>${themes.map(t => `<option value="${t.id}" ${UI.ssTheme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select></details>
       </aside><section id="ssList"></section></div>`;
     $('#ssPt').onchange = e => { UI.ssPt = e.target.value; renderSector(); };
     $('#ssQ').oninput = e => { UI.ssQ = e.target.value.toLowerCase(); renderSector(); };
     $('#ssTheme').onchange = e => { UI.ssTheme = e.target.value; renderSector(); };
     renderSector(focus?.id);
-    if (focus) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('.top').offsetHeight - 12); });
+    if (focus) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#tabs').offsetHeight - 12); });
   };
 
   function renderSector(focusId) {
@@ -313,14 +332,14 @@
   const excBadge = r => `<span class="badge x-${esc(r.s)}">${esc(D.exclusions.statuses[r.s])}</span>`;
   const excFws = ids => ids.filter(f => !D.exclusions.no_list?.[f]);
   const excNoList = ids => ids.map(f => D.exclusions.no_list?.[f]).filter(Boolean);
-  const excTable = (topics, fwIds) => `<div class="scroll"><table class="exc"><thead><tr><th>Activity</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${[...new Set(topics.map(t => t.group))].map(g => `<tr><th colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${topics.filter(t => t.group === g).map(t => `<tr id="${esc(t.id)}"><td><b>${esc(t.name)}</b></td>${fwIds.map(f => `<td>${t.rules[f].map(r => `<div class="exc-r">${excBadge(r)} ${esc(r.t)}${excRef(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
+  const excTable = (topics, fwIds) => `<div class="scroll tall"><table class="exc pin"><thead><tr><th>Activity</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${[...new Set(topics.map(t => t.group))].map(g => `<tr><th colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${topics.filter(t => t.group === g).map(t => `<tr id="${esc(t.id)}"><td><b>${esc(t.name)}</b></td>${fwIds.map(f => `<td>${t.rules[f].map(r => `<div class="exc-r">${excBadge(r)} ${esc(r.t)}${excRef(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
 
   views.exclusions = arg => {
     const X = D.exclusions, pt = IDX.pt[arg] ? arg : '', all = D.frameworks.frameworks.map(f => f.id), fws = excFws(all), topics = excTopics(pt);
     $('#view').innerHTML = `<h2>Exclusions</h2><p class="lead">What each lender does not finance. Check this first: an excluded activity stops the project before any standard applies.</p>
-      <div class="warn"><ul class="tight">${[...X.caveats, ...excNoList(all)].map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
       <div class="panel filters"><label for="xPt" style="margin-top:0">Project type</label><select id="xPt" style="max-width:420px"><option value="">All activities</option>${D.projectTypes.project_types.map(p => `<option value="${esc(p.id)}" ${p.id === pt ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         ${pt ? `<p class="kv">${topics.length} of ${X.topics.length} activities to check first for this project type. The selection was made for this catalogue; the full list always applies.</p>` : ''}</div>
+      <div class="warn"><ul class="tight">${[...X.caveats, ...excNoList(all)].map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
       <div class="panel">${excTable(topics, fws)}</div>
       <div class="panel"><h3 style="margin-top:0">Official sources</h3><p class="kv">Last checked: ${esc(X.last_checked)}. Text is paraphrased; the official text decides.</p><div class="scroll"><table><thead><tr><th>Source</th><th>Used for</th><th>Date</th><th>Applies to</th></tr></thead><tbody>${X.sources.map(s => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><br><span class="kv">${s.kind === 'list' ? 'Exclusion list' : 'Policy or legal text'}</span></td><td>${s.frameworks.map(f => esc(fwShort(f))).join(', ')}</td><td>${esc(s.dated)}</td><td>${esc(s.applies)}</td></tr>`).join('')}</tbody></table></div></div>`;
     $('#xPt').onchange = e => { location.hash = `exclusions${e.target.value ? `/${e.target.value}` : ''}`; };
@@ -330,10 +349,10 @@
     const fws = D.frameworks.frameworks;
     const rows = D.themes.themes.map(t => `<tr><td>${themeTag(t.id)}<br><span class="kv">${esc(t.name)}</span></td>${fws.map(f => {
       const ids = t.map?.[f.id] || []; const part = t.partial?.[f.id];
-      return `<td>${ids.map(id => `<b>${esc(IDX.std[id]?.code || id)}</b> <span class="kv">${esc(IDX.std[id]?.title || '')}</span>`).join('<br>') || '<span class="kv">—</span>'}${part ? '<br><span class="badge draft">partial</span>' : ''}</td>`;
+      return `<td>${ids.map(id => `<b>${esc(IDX.std[id]?.code || id)}</b> <span class="kv">${esc(IDX.std[id]?.title || '')}</span>`).join('<br>') || '<span class="kv">—</span>'}${part ? '<br><span class="badge draft">Partial</span>' : ''}</td>`;
     }).join('')}<td class="kv">${esc(t.note || '')}</td></tr>`).join('');
     $('#view').innerHTML = `<h2>Crosswalk</h2><p class="lead">The harmonized themes are the spine of the catalogue: applicability, studies and ESIA chapters are mapped to themes, and each theme maps to the standard of each framework. To add a lender, add one column here.</p>
-      <div class="panel scroll"><table><thead><tr><th>Theme</th>${fws.map(f => `<th>${esc(f.short)} ${esc(f.edition)} ${badge(f.status)}</th>`).join('')}<th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="panel scroll tall"><table class="cross pin"><thead><tr><th>Theme</th>${fws.map(f => `<th>${esc(f.short)} ${esc(f.edition)} ${badge(f.status)}</th>`).join('')}<th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="panel"><h3 style="margin-top:0">Categorization systems</h3><div class="scroll"><table><thead><tr><th>Framework</th><th>Basis</th><th>Levels</th></tr></thead><tbody>${fws.map(f => `<tr><td>${esc(f.short)} ${esc(f.edition)}</td><td>${esc(f.categorization.basis)}</td><td>${f.categorization.levels.map(l => `<b>${esc(l.code)}</b>${l.meaning ? ' — ' + esc(l.meaning) : ''}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div></div>
       <div class="panel"><h3 style="margin-top:0">Cross-cutting lenses</h3><ul class="tight">${D.themes.cross_cutting.map(c => `<li><b>${c.id} ${esc(c.name)}</b> — <span class="kv">${esc(c.note)}</span></li>`).join('')}</ul></div>
       ${(D.frameworks.planned || []).length ? `<div class="panel"><h3 style="margin-top:0">Planned frameworks</h3><ul class="tight">${D.frameworks.planned.map(p => `<li><b>${esc(p.institution)}</b> <span class="tag">${esc(p.id)}</span> — <span class="kv">${esc(p.note)}</span></li>`).join('')}</ul></div>` : ''}`;
@@ -342,18 +361,18 @@
   views.esdd = () => {
     const th = D.themes.themes, pts = D.projectTypes.project_types, lv = D.projectTypes.levels;
     const head = `<tr><th>Project type</th>${th.map(t => `<th title="${esc(t.name)}">${t.id}<br><span class="kv">${esc(t.short)}</span></th>`).join('')}</tr>`;
-    const body = pts.map(p => `<tr data-pt="${p.id}" class="${UI.ptSel === p.id ? 'sel' : ''}"><td><b>${esc(p.name)}</b><br><span class="kv">${esc(p.sector)}</span></td>${th.map(t => { const l = p.applicability[t.id] || 'N'; return `<td class="lv" style="${lvStyle(l)}" title="${esc(lv[l]?.label)}">${l}</td>`; }).join('')}</tr>`).join('');
+    const body = pts.map(p => `<tr data-pt="${p.id}" class="${UI.ptSel === p.id ? 'sel' : ''}"><td><button type="button" class="link" aria-pressed="${UI.ptSel === p.id}">${esc(p.name)}</button><br><span class="kv">${esc(p.sector)}</span></td>${th.map(t => { const l = p.applicability[t.id] || 'N'; return `<td class="lv" style="${lvStyle(l)}" title="${esc(lv[l]?.label)}">${l}</td>`; }).join('')}</tr>`).join('');
     const e = D.esdd;
     $('#view').innerHTML = `<h2>ESDD — applicability by project type</h2>
       <p class="lead">Default applicability of each theme for typical ESDD project types. Click a row for key risks, red flags, typical categorization and the standards that apply under each framework.</p>
       <div class="warn">These are <b>priors for scoping</b>, not determinations. Site context (habitat, land history, presence of Indigenous Peoples, security context) overrides the default level. Record the override and the reason in the ESDD report.</div>
       <div class="legend">${Object.entries(lv).map(([k, v]) => `<span><i style="background:${v.color}"></i>${k} — ${esc(v.label)}</span>`).join('')}</div>
-      <div class="panel scroll"><table class="matrix"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
+      <div class="panel scroll tall"><table class="matrix pin"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
       <div id="ptDetail"></div>
       <h3>ESDD method</h3>
       <div class="grid g3">
         <div class="panel"><h4 style="margin-top:0">Stages</h4><table><tr><th>Stage</th><th>Weeks</th><th>Outputs</th></tr>${e.stages.map(s => `<tr><td>${esc(s.id)} ${esc(s.name)}</td><td>${esc(s.weeks)}</td><td>${s.outputs.map(esc).join('; ')}</td></tr>`).join('')}</table></div>
-        <div class="panel"><h4 style="margin-top:0">Compliance rating</h4>${e.rating_scale.map(r => `<div><span class="badge" style="background:${r.color};color:#fff">${esc(r.code)}</span> ${esc(r.label)}</div>`).join('')}
+        <div class="panel"><h4 style="margin-top:0">Compliance rating</h4>${e.rating_scale.map(r => `<div><span class="badge" style="background:${r.color};color:${['PC', 'NA'].includes(r.code) ? '#222' : '#fff'}">${esc(r.code)}</span> ${esc(r.label)}</div>`).join('')}
           <h4>ESAP fields</h4><ul class="tight">${e.esap_fields.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
         <div class="panel"><h4 style="margin-top:0">Report outline</h4><ol class="tight">${e.report_outline.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
       </div>`;
@@ -385,7 +404,7 @@
     const E = D.esia;
     $('#view').innerHTML = `<h2>ESIA — structure mapped to standards and studies</h2>
       <p class="lead">Lender-grade ESIA outline. Each chapter shows the themes it must satisfy and the studies that feed it. National EIA requirements and gaps are maintained in a separate catalogue.${natLink(' See: ')}</p>
-      <div class="panel scroll"><table><thead><tr><th>#</th><th>Chapter</th><th>Content</th><th>Themes</th><th>Fed by studies</th></tr></thead><tbody>
+      <div class="panel scroll"><table class="wide"><thead><tr><th>#</th><th>Chapter</th><th>Content</th><th>Themes</th><th>Fed by studies</th></tr></thead><tbody>
       ${E.chapters.map(c => { const st = D.studies.studies.filter(s => (s.esia_sections || []).includes(c.id)); return `<tr><td>${esc(c.no)}</td><td><b>${esc(c.title)}</b><br><span class="kv">${esc(c.id)}</span></td><td>${esc(c.content)}</td><td>${c.themes.map(themeTag).join('')}</td><td>${st.map(s => studyTag(s.id)).join('')}</td></tr>`; }).join('')}
       </tbody></table></div>
       <div class="grid g3">
@@ -395,11 +414,12 @@
   };
 
   views.studies = (focusId) => {
+    if (focusId) UI.studyDom = ''; // a linked study must not be hidden by an earlier filter
     const doms = D.studies.domains;
     const list = D.studies.studies.filter(s => !UI.studyDom || s.domain === UI.studyDom);
     $('#view').innerHTML = `<h2>Technical studies</h2>
       <p class="lead">Environment, biodiversity and social studies with triggers, scope, indicative duration and seasonality. Studies flagged <span class="season">seasonal</span> usually set the ESIA critical path and cannot be compressed by adding staff.</p>
-      <div class="chips" id="domChips" style="margin-bottom:12px"><span class="chip ${!UI.studyDom ? 'on' : ''}" data-d="">All</span>${doms.map(d => `<span class="chip ${UI.studyDom === d.id ? 'on' : ''}" data-d="${d.id}">${esc(d.name)}</span>`).join('')}</div>
+      <div class="chips" id="domChips" style="margin-bottom:12px">${chip('d', '', !UI.studyDom, 'All')}${doms.map(d => chip('d', d.id, UI.studyDom === d.id, d.name)).join('')}</div>
       <div class="grid g3">${list.map(s => {
         const usedBy = D.projectTypes.project_types.filter(p => p.studies.core.includes(s.id) || p.studies.conditional.includes(s.id)).map(p => p.name);
         return `<div class="panel card" id="st-${s.id}" style="${focusId === s.id ? 'outline:2px solid var(--accent)' : ''}"><div class="dom">${esc(s.domain)} · ${esc(s.id)}</div><h4>${esc(s.name)}</h4>
@@ -409,7 +429,7 @@
         <p class="kv">Team: ${s.team.map(esc).join(', ')}</p>
         ${s.depends_on ? `<p class="kv">Depends on: ${s.depends_on.map(studyTag).join('')}</p>` : ''}
         <p class="kv">ESIA: ${(s.esia_sections || []).map(chapTag).join('')}</p>
-        ${usedBy.length ? `<p class="kv">Typical for: ${usedBy.map(esc).join(', ')}</p>` : ''}</div>`;
+        ${usedBy.length ? `<details class="kv"><summary>Typical for ${usedBy.length} project type${usedBy.length === 1 ? '' : 's'}</summary>${usedBy.map(esc).join(', ')}</details>` : ''}</div>`;
       }).join('')}</div>`;
     $('#domChips').onclick = e => { if (e.target.dataset.d === undefined) return; UI.studyDom = e.target.dataset.d; views.studies(); };
     if (focusId) $(`#st-${CSS.escape(focusId)}`)?.scrollIntoView({ block: 'center' });
@@ -428,15 +448,15 @@
     $('#view').innerHTML = `<h2>Scoping / Proposal builder</h2>
       <p class="lead">Select lender framework(s), project type and assignment. The builder lists applicable standards, studies, management plans, a document request list and an indicative timeline, and exports a markdown scope for the proposal.</p>
       <div class="grid g2"><aside class="panel filters">
-        <label>Lender framework(s)</label><div class="chips" id="sFw">${fws.map(f => `<span class="chip ${['ifc-ps-2012', 'adb-esf-2024'].includes(f.id) ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
-        <label>Project type</label><select id="sPt">${pts.map(p => `<option value="${p.id}" ${presetPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
-        <label>Assignment</label><select id="sAs">${ASSIGNMENTS.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
-        <label>Include "Screen" (S) themes</label><select id="sS"><option value="flag">Yes, flagged for confirmation</option><option value="no">No</option></select>
-        <label>Project name (optional)</label><input type="text" id="sName" placeholder="e.g. 100 MWp Solar PV, NTB">
+        <div class="flabel" id="sFwL">Lender framework(s)</div><div class="chips" id="sFw" role="group" aria-labelledby="sFwL">${fws.map(f => chip('fw', f.id, ['ifc-ps-2012', 'adb-esf-2024'].includes(f.id), `${f.short} ${f.edition}`)).join('')}</div>
+        <label for="sPt">Project type</label><select id="sPt">${pts.map(p => `<option value="${p.id}" ${presetPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+        <label for="sAs">Assignment</label><select id="sAs">${ASSIGNMENTS.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
+        <label for="sS">Include "Screen" (S) themes</label><select id="sS"><option value="flag">Yes, flagged for confirmation</option><option value="no">No</option></select>
+        <label for="sName">Project name (optional)</label><input type="text" id="sName" placeholder="e.g. 100 MWp Solar PV, NTB">
         <div style="margin-top:14px"><button id="sCopy">Copy markdown</button></div>
       </aside><section id="sOut"></section></div>`;
     ['sPt', 'sAs', 'sS', 'sName'].forEach(i => $('#' + i).addEventListener('input', renderScope));
-    $('#sFw').onclick = e => { if (!e.target.dataset.fw) return; e.target.classList.toggle('on'); renderScope(); };
+    $('#sFw').onclick = e => { if (!e.target.dataset.fw) return; setChip(e.target, !e.target.classList.contains('on')); renderScope(); };
     $('#sCopy').onclick = () => { navigator.clipboard?.writeText(window.__scopeMd || '').then(() => { $('#sCopy').textContent = 'Copied'; setTimeout(() => ($('#sCopy').textContent = 'Copy markdown'), 1500); }); };
     renderScope();
   };
@@ -556,17 +576,30 @@
   views.about = () => {
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
       <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
-      <h4>Frameworks and editions</h4><div class="scroll"><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td>${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
+      <h4>Frameworks and editions</h4><div class="scroll"><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td class="nw">${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
       <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>EHS Guidelines: limits are shown as published, with the page of the official PDF. They are a technical reference used by the lender standards, not a separate framework. The link between a project type and its sector guidelines was made for this catalogue.</li><li>Sector standards, such as the tailings standard, are not lender frameworks. They are kept apart and linked to the lender requirements; the links were made for this catalogue.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
   };
 
   /* ---------- router ---------- */
   function route() {
     const [tab, arg] = (location.hash.slice(1) || 'catalogue').split('/');
-    document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('active', a.dataset.tab === tab));
+    document.querySelectorAll('#tabs a').forEach(a => {
+      const on = a.dataset.tab === (views[tab] ? tab : 'catalogue');
+      a.classList.toggle('active', on);
+      if (on) { a.setAttribute('aria-current', 'page'); const nav = $('#tabs'); nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; } else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0); // before the view renders, so that a view can scroll to its target
     (views[tab] || views.catalogue)(arg);
-    window.scrollTo(0, 0);
   }
+
+  // Only the tab row stays on screen while scrolling; the title row scrolls away.
+  const measure = () => {
+    const nav = $('#tabs').offsetHeight, st = document.documentElement.style;
+    st.setProperty('--nav-h', `${nav}px`); st.setProperty('--head-top', `${nav - $('.top').offsetHeight}px`);
+  };
+  new ResizeObserver(measure).observe($('.top')); measure();
+  WIDE.addEventListener('change', () => document.querySelectorAll('.fold').forEach(d => { d.open = WIDE.matches || UI.fold; }));
+  document.addEventListener('toggle', e => { if (e.target.classList?.contains('fold') && !WIDE.matches) UI.fold = e.target.open; }, true);
 
   load().then(() => {
     $('#build-info').textContent = `${D.frameworks.frameworks.length} frameworks · ${Object.keys(IDX.std).length} standards · ${IDX.reqs.length} requirements · ${D.studies.studies.length} studies · ${D.projectTypes.project_types.length} project types`;
