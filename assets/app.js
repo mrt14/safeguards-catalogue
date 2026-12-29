@@ -488,7 +488,7 @@
 
   views.scoping = (presetPt) => {
     const pts = D.projectTypes.project_types, fws = D.frameworks.frameworks;
-    $('#view').innerHTML = `<h2>Scoping / Proposal builder</h2>
+    $('#view').innerHTML = `<h2>Use Case</h2>
       <p class="lead">Choose lenders, project type and assignment to get standards, studies, plans, document requests and an indicative timeline. Export the scope as markdown.</p>
       <div class="grid g2"><aside class="panel filters">
         <div class="flabel" id="sFwL">Lender framework(s)</div><div class="checks" id="sFw" role="group" aria-labelledby="sFwL">${fws.map(f => check('fw', f.id, ['ifc-ps-2012', 'adb-esf-2024'].includes(f.id), `${f.short} ${f.edition}`)).join('')}</div>

@@ -16,7 +16,7 @@ Situs statis, tanpa build step: HTML + JS membaca YAML dari `data/` langsung di 
 | ESDD | Matriks applicability project type × tema (C/L/S/N), risiko kunci, red flag, metode ESDD, format ESAP. |
 | ESIA | Struktur bab ESIA ↔ tema ↔ studi, sub-plan ESMP, aturan disclosure. |
 | Technical studies | Library studi ENV/BIO/SOC dengan trigger, lingkup, durasi, kendala musim. |
-| Scoping / Proposal | Pilih lender + project type + jenis penugasan → standar, studi, sub-plan, daftar permintaan dokumen, timeline indikatif, ekspor markdown. |
+| Use Case | Pilih lender + project type + jenis penugasan → standar, studi, sub-plan, daftar permintaan dokumen, timeline indikatif, ekspor markdown. |
 
 ## Menjalankan lokal
 
@@ -40,7 +40,7 @@ Lihat [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md). Ringkasnya: edit YAML di `data
 
 - Pengguna: pribadi dan tim internal satu perusahaan. Tujuan belajar, non-komersial.
 - Tujuan katalog: menghimpun standar internasional (lender) yang relevan untuk tiap tipe proyek per sektor.
-- Applicability, daftar studi, dan durasi di tab Scoping adalah default indikatif katalog, bukan ketentuan lender.
+- Applicability, daftar studi, dan durasi di tab Use Case adalah default indikatif katalog, bukan ketentuan lender.
 
 ## Governance
 
