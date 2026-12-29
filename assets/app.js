@@ -258,14 +258,14 @@
 
   // Disclosure weeks [min, max] per lender, from the days per category in esia.yml.
   function disclosureFor(fid, p) {
-    const days = D.esia.disclosure.find(d => d.framework === fid)?.days;
+    const { days, timeline_note: note } = D.esia.disclosure.find(d => d.framework === fid) || {};
     if (!days) return { fid, weeks: null };
     const proxy = !p.typical_category[fid];
-    const cats = String(p.typical_category[fid] || p.typical_category['ifc-ps-2012'] || '').match(/\b[ABC]\b|High|Substantial|Moderate|Low/g);
+    const cats = String(p.typical_category[fid] || p.typical_category['ifc-ps-2012'] || '').match(/\b[ABC]\b|\bFI\b|High|Substantial|Moderate|Low/g);
     if (!cats) return { fid, weeks: null };
     if (!cats.some(c => days[c])) return { fid, weeks: null }; // category without a fixed period
     const w = cats.flatMap(c => days[c] || 0).map(n => Math.ceil(n / 7));
-    return { fid, weeks: [Math.min(...w), Math.max(...w)], proxy };
+    return { fid, weeks: [Math.min(...w), Math.max(...w)], proxy, note };
   }
 
   const range = ([a, b]) => (a === b ? `${a}` : `${a}–${b}`);
@@ -285,7 +285,7 @@
     const notes = [];
     if (unknown.length) notes.push(`Disclosure period NOT included for ${unknown.map(d => fwShort(d.fid)).join(', ')}: no fixed number of days recorded for this category. See the disclosure rules in the ESIA tab and confirm with the lender.`);
     if (known.some(d => d.proxy)) notes.push(`No typical category recorded for ${known.filter(d => d.proxy).map(d => fwShort(d.fid)).join(', ')}; the IFC category is used as a proxy.`);
-    if (known.some(d => d.fid === 'adb-esf-2024')) notes.push('ADB ESF High Risk: 120 days (18 weeks) for sovereign, 60 days (9 weeks) for nonsovereign operations.');
+    known.filter(d => d.note).forEach(d => notes.push(`${fwShort(d.fid)}: ${d.note}`));
     if (known.length) notes.push('Disclosure periods are draft and must be checked against the lender\'s current policy.');
     if (as.studyMode === 'conduct-gap') notes.push('Assumes the national EIA baseline is reused where adequate; seasonal gaps still need new surveys.');
     notes.push('The minimum assumes survey seasons are open at mobilization. Conditional studies are not included and can extend the total.');

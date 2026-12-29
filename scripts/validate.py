@@ -100,7 +100,7 @@ for d in es.get("disclosure", []):
     if d.get("framework") not in fw_ids: errors.append(f"disclosure: unknown framework {d.get('framework')}")
     for k, v in (d.get("days") or {}).items():
         r = v if isinstance(v, list) else [v, v]
-        if k not in ("A", "B", "C", "High", "Substantial", "Moderate", "Low") or len(r) != 2 \
+        if k not in ("A", "B", "C", "FI", "High", "Substantial", "Moderate", "Low") or len(r) != 2 \
            or not all(type(n) is int and n >= 0 for n in r) or r[0] > r[1]:
             errors.append(f"disclosure {d.get('framework')}: days must map a category to a whole number or [min, max]")
 
