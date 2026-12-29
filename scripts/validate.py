@@ -130,6 +130,8 @@ for d in ehs_sec.get("documents", []):
 dupes("EHS document", [d["id"] for d in ehs.get("documents", []) + ehs_sec.get("documents", [])])
 for x in notes:
     if x not in pt_ids: errors.append(f"ehs-sectors: note for unknown project type {x}")
+for x in ehs_sec.get("choose_by_product") or []:
+    if x not in pt_ids or x not in notes: errors.append(f"ehs-sectors: choose_by_product {x} needs a known project type and a note")
 for x in pt_ids:
     if x not in notes and not any(x in d["project_types"] for d in ehs_sec["documents"]):
         errors.append(f"ehs-sectors: {x} has no guideline and no note")

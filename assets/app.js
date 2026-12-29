@@ -180,12 +180,15 @@
   const ehsNo = id => id.replace(/^EHS-[A-Z]+-/, '');
   const ehsLabel = s => s.doc.project_types ? `${s.doc.name} ${ehsNo(s.id)}` : `General ${ehsNo(s.id)}`;
   const ehsDocsFor = ptId => D.ehsSectors.documents.filter(d => d.project_types.includes(ptId));
+  // Project types such as manufacturing pick a guideline by product; the listed guidelines do not all apply.
+  const ehsChoose = ptId => (D.ehsSectors.choose_by_product || []).includes(ptId);
+  const ehsSummary = (ptId, edition) => { const l = ehsDocsFor(ptId).map(d => edition ? `${d.name} (${d.edition})` : d.name); return !l.length ? '' : ehsChoose(ptId) ? ` + the guideline(s) for the product: ${l.join(', ')}` : l.map(n => ` + ${n}`).join(''); };
   // Sector sections are listed on a requirement only when a sector or project type is selected in the catalogue.
   function ehsLinks(reqId) {
-    const pts = activePts().map(p => p.id);
+    const act = activePts().map(p => p.id), pts = act.filter(id => !ehsChoose(id)), pick = act.find(ehsChoose);
     const secs = (IDX.ehsByReq[reqId] || []).filter(s => !s.doc.project_types || s.doc.project_types.some(id => pts.includes(id))), gen = (D.ehs.general_requirements || []).includes(reqId);
     if (!secs.length && !gen) return '';
-    return `<dt>EHS Guidelines</dt><dd>${gen ? '<a class="tag" href="#ehs">How the levels apply</a>' : ''}${secs.map(s => `<a class="tag" href="#ehs/${esc(s.id)}" title="${esc(s.title)}">${esc(ehsLabel(s))} ${esc(s.title)}</a>`).join('')}</dd>`;
+    return `<dt>EHS Guidelines</dt><dd>${gen ? '<a class="tag" href="#ehs">How the levels apply</a>' : ''}${secs.map(s => `<a class="tag" href="#ehs/${esc(s.id)}" title="${esc(s.title)}">${esc(ehsLabel(s))} ${esc(s.title)}</a>`).join('')}${pick && (IDX.ehsByReq[reqId] || []).some(s => s.doc.project_types?.includes(pick)) ? `<a class="tag" href="#ehs/${esc(pick)}">Sector guideline: choose by product</a>` : ''}</dd>`;
   }
 
   // arg: a section id (#ehs/EHS-GEN-1.7), a guideline id (#ehs/EHS-WIND) or a project type (#ehs/PT-WIND).
@@ -241,7 +244,7 @@
     const general = docs.filter(d => !d.project_types), sector = docs.filter(d => d.project_types);
     const note = D.ehsSectors.project_type_notes[UI.ehsPt];
     const others = D.ehsSectors.other_guidelines.map(g => ({ ...g, items: g.items.filter(i => !UI.ehsQ || i.name.toLowerCase().includes(UI.ehsQ)) })).filter(g => g.items.length);
-    const secHtml = [...new Set(sector.map(d => d.group))].map(g => { const l = sector.filter(d => d.group === g).map(d => panel(d, !!UI.ehsPt)).join(''); return l ? `${UI.ehsPt ? '' : `<h4>${esc(g)}</h4>`}${l}` : ''; }).join('');
+    const secHtml = [...new Set(sector.map(d => d.group))].map(g => { const l = sector.filter(d => d.group === g).map(d => panel(d, !!UI.ehsPt && !ehsChoose(UI.ehsPt))).join(''); return l ? `${UI.ehsPt ? '' : `<h4>${esc(g)}</h4>`}${l}` : ''; }).join('');
     const genHtml = general.map(d => panel(d, false)).join('');
     const showOthers = others.length && !UI.ehsTheme && !UI.ehsTables && (!UI.ehsPt || ['PT-MFG', 'PT-FI'].includes(UI.ehsPt) || UI.ehsQ);
     $('#ehsList').innerHTML = `${note ? `<div class="warn">${esc(note)}</div>` : ''}
@@ -251,7 +254,7 @@
       ${showOthers ? `<div class="panel" id="ehsOthers"><h3 style="margin-top:0">Other official sector guidelines</h3><p class="kv">Linked only. Their limits are not in this catalogue.</p>
         <div class="grid g3">${others.map(g => `<div><b>${esc(g.group)}</b><ul class="tight">${g.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)} ↗</a> <span class="kv">${esc(i.edition)}</span></li>`).join('')}</ul></div>`).join('')}</div></div>` : ''}`;
     const lim = docs.map(d => [d, d.chapters.flatMap(c => c.sections).flatMap(s => (s.tables || []).filter(t => t.page).map(t => [s, t]))]).filter(([, l]) => l.length);
-    $('#eLimits').innerHTML = `<h4>Limit tables</h4>${lim.map(([d, l]) => `<details ${UI.ehsPt || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
+    $('#eLimits').innerHTML = `<h4>Limit tables</h4>${lim.map(([d, l]) => `<details ${(UI.ehsPt && !ehsChoose(UI.ehsPt)) || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
   }
 
   views.crosswalk = () => {
@@ -304,7 +307,7 @@
       <div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fws.map(f => `<th>${esc(f.short)}</th>`).join('')}</tr></thead><tbody>
       ${trig.map(t => `<tr><td>${themeTag(t.id)}</td><td class="lv" style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fws.map(f => `<td>${stdCodesFor(t.id, f.id).join(', ')}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>
-      <h4>WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${ehsDocsFor(p.id).map(d => ` + ${esc(d.name)}`).join('')}</a></p>${D.ehsSectors.project_type_notes[p.id] ? `<p class="kv">${esc(D.ehsSectors.project_type_notes[p.id])}</p>` : ''}
+      <h4>WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${esc(ehsSummary(p.id))}</a></p>${D.ehsSectors.project_type_notes[p.id] ? `<p class="kv">${esc(D.ehsSectors.project_type_notes[p.id])}</p>` : ''}
       <p style="margin-top:10px"><a href="#scoping/${esc(p.id)}">→ Build a proposal scope for this project type</a></p></div>`;
   }
 
@@ -447,8 +450,8 @@
         <h4>ESMP sub-plans</h4><ul class="tight">${plans.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul></div>
       <div class="panel"><h4 style="margin-top:0">Red flags to test early</h4><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     </div>`);
-    const ehsD = ehsDocsFor(p.id), ehsNote = D.ehsSectors.project_type_notes[p.id];
-    out.push(`<div class="panel"><h4 style="margin-top:0">WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${ehsD.map(d => ` + ${esc(d.name)} (${esc(d.edition)})`).join('')}</a></p>${ehsNote ? `<p class="kv">${esc(ehsNote)}</p>` : ''}</div>`);
+    const ehsNote = D.ehsSectors.project_type_notes[p.id];
+    out.push(`<div class="panel"><h4 style="margin-top:0">WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${esc(ehsSummary(p.id, true))}</a></p>${ehsNote ? `<p class="kv">${esc(ehsNote)}</p>` : ''}</div>`);
     out.push(`<div class="panel"><h4 style="margin-top:0">Document request list (C/L themes)</h4><ul class="tight">${docs.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}</li>`).join('')}</ul></div>`);
 
     // markdown
@@ -456,7 +459,7 @@
     md.push(`# Scope of Work — ${name}`, '', `> **${SCOPE_NOTE}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
     md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);
     themes.forEach(t => md.push(`| ${t.id} ${t.short} | ${p.applicability[t.id]} | ${fwIds.map(f => stdCodesFor(t.id, f).join(', ')).join(' | ')} |`));
-    md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `**WBG EHS Guidelines:** ${['General EHS Guidelines (2007)', ...ehsD.map(d => `${d.name} (${d.edition})`)].join('; ')}`, ...(ehsNote ? ['', ehsNote] : []), '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
+    md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `**WBG EHS Guidelines:** General EHS Guidelines (2007)${ehsSummary(p.id, true)}`, ...(ehsNote ? ['', ehsNote] : []), '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
     coreS.forEach(s => md.push(`- ${s.name} — ${s.scope} _(${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks${s.season_constraint ? ', seasonal' : ''})_`));
     md.push('', '**Conditional (subject to screening)**'); condS.forEach(s => md.push(`- ${s.name}`));
     md.push('', '## 3. Management plans', ''); plans.forEach(m => md.push(`- ${m.name}`));
