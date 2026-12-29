@@ -127,7 +127,7 @@ themes:
       adb-esf-2024: [ADB-ESS1]
       adb-sps-2009: [SPS-SR4]
     partial: { ifc-ps-2012: true, adb-esf-2024: true }
-    note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in the E&S Policy (TBV exact location).
+    note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in ESF Part IV, section J (corporate finance in section K).
 
 # Cross-cutting lenses: not standards, but tagged on requirements and studies.
 cross_cutting:

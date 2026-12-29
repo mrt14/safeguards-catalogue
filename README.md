@@ -8,7 +8,7 @@ Situs statis, tanpa build step: HTML + JS membaca YAML dari `data/` langsung di 
 
 | Tab | Isi |
 |---|---|
-| Catalogue | Framework → standar → kategori → requirement. Filter per framework, tema, status, kata kunci. |
+| Catalogue | Framework → standar → kategori → requirement. Filter per sektor, tipe proyek, tingkat applicability, framework, tema, status, kata kunci. Tautan langsung: `#catalogue/PT-HYDRO`. |
 | Crosswalk | Tema harmonisasi × framework, sistem kategorisasi, lensa lintas-isu, backlog lembaga. |
 | ESDD | Matriks applicability project type × tema (C/L/S/N), risiko kunci, red flag, metode ESDD, format ESAP. |
 | ESIA | Struktur bab ESIA ↔ tema ↔ studi, sub-plan ESMP, aturan disclosure. |

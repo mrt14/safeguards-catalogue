@@ -30,6 +30,7 @@ esdd.yml ── document_requests per tema
 - Standard: `<LEMBAGA>-<KODE>` → `IFC-PS6`, `WB-ESS10`, `SPS-SR2`
 - Category: `<standard>-<SINGKATAN>` → `IFC-PS6-HAB`
 - Requirement: `<category>-<nn>` → `IFC-PS6-HAB-02`
+- Filter sektor di tab Catalogue memakai `applicability` per tema. Requirement yang hanya berlaku untuk FI atau corporate finance diberi `theme_override: T11` agar tidak muncul di sektor lain.
 - Studi: `ENV-*`, `BIO-*`, `SOC-*`; Bab ESIA: `ESIA-nn`; Project type: `PT-*`
 
 ## Menambah lembaga baru (mis. AIIB, JICA, EBRD)

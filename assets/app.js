@@ -16,7 +16,7 @@
 
   const D = {};          // loaded data
   const IDX = {};        // lookups
-  const UI = { fw: new Set(), theme: '', q: '', status: '', ptSel: null, studyDom: '' };
+  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '' };
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -38,6 +38,7 @@
     IDX.cc = Object.fromEntries(D.themes.cross_cutting.map(t => [t.id, t]));
     IDX.study = Object.fromEntries(D.studies.studies.map(s => [s.id, s]));
     IDX.chapter = Object.fromEntries(D.esia.chapters.map(c => [c.id, c]));
+    IDX.pt = Object.fromEntries(D.projectTypes.project_types.map(p => [p.id, p]));
     IDX.std = {}; IDX.reqs = [];
     for (const [fid, stds] of Object.entries(D.standards)) {
       for (const s of stds) {
@@ -62,11 +63,26 @@
   /* ---------- views ---------- */
   const views = {};
 
-  views.catalogue = () => {
+  // Sector / project type filter. Applicability is held per theme, so a requirement takes the level of its theme.
+  // A sector without a project type uses the highest level among its project types.
+  const LEVELS = ['C', 'L', 'S', 'N'];
+  const activePts = () => UI.pt ? [IDX.pt[UI.pt]] : UI.sector ? D.projectTypes.project_types.filter(p => p.sector === UI.sector) : [];
+  const levelOf = themeId => { const ls = activePts().map(p => p.applicability[themeId] || 'N'); return ls.length ? LEVELS.find(l => ls.includes(l)) : ''; };
+  const levelOk = themeId => { const l = levelOf(themeId); return !l || UI.lvl.includes(l); };
+  const lvTag = themeId => { const l = levelOf(themeId); return l ? `<span class="badge" style="${lvStyle(l)}" title="Default applicability for ${esc(UI.pt ? IDX.pt[UI.pt].name : UI.sector)}">${esc(D.projectTypes.levels[l].label)}</span>` : ''; };
+
+  views.catalogue = arg => {
+    if (IDX.pt[arg]) { UI.pt = arg; UI.sector = IDX.pt[arg].sector; }
+    history.replaceState(null, '', `#catalogue${UI.pt ? '/' + UI.pt : ''}`);
+    const sectors = [...new Set(D.projectTypes.project_types.map(p => p.sector))];
+    const pts = D.projectTypes.project_types.filter(p => !UI.sector || p.sector === UI.sector);
     const fws = D.frameworks.frameworks;
     const html = [];
-    html.push(`<h2>Catalogue</h2><p class="lead">Browse requirements by framework → standard → category. Filters apply across frameworks. Every item points to a harmonized theme, the ESDD question to ask, the evidence to request, and the studies / ESIA chapters it feeds.</p>`);
+    html.push(`<h2>Catalogue</h2><p class="lead">Browse requirements by framework → standard → category. Choose a sector or project type to see what typically applies. Filters apply across frameworks. Every item points to a harmonized theme, the ESDD question to ask, the evidence to request, and the studies / ESIA chapters it feeds.</p>`);
     html.push(`<div class="grid g2"><aside class="panel filters">
+      <label for="fSector">Sector</label><select id="fSector"><option value="">All sectors</option>${sectors.map(s => `<option ${UI.sector === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      <label for="fPt">Project type</label><select id="fPt"><option value="">All project types</option>${pts.map(p => `<option value="${p.id}" ${UI.pt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      ${UI.sector ? `<label for="fLvl">Applicability</label><select id="fLvl">${[['C', 'Core only'], ['CL', 'Core and likely'], ['CLS', 'Core, likely and screen']].map(([v, n]) => `<option value="${v}" ${UI.lvl === v ? 'selected' : ''}>${n}</option>`).join('')}</select>` : ''}
       <label>Frameworks</label><div class="chips" id="fwchips">${fws.map(f => `<span class="chip ${UI.fw.has(f.id) ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
       <label>Theme</label><select id="fTheme"><option value="">All themes</option>${D.themes.themes.map(t => `<option value="${t.id}" ${UI.theme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
       <label>Status</label><select id="fStatus"><option value="">Any</option>${['draft', 'source-checked', 'reviewed'].filter(s => IDX.reqs.some(r => r.status === s)).map(s => `<option value="${s}" ${UI.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
@@ -75,6 +91,9 @@
     </aside><section id="catList"></section></div>`);
     $('#view').innerHTML = html.join('');
     $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); views.catalogue(); };
+    $('#fSector').onchange = e => { UI.sector = e.target.value; UI.pt = ''; views.catalogue(); };
+    $('#fPt').onchange = e => { UI.pt = e.target.value; if (UI.pt) UI.sector = IDX.pt[UI.pt].sector; views.catalogue(); };
+    if ($('#fLvl')) $('#fLvl').onchange = e => { UI.lvl = e.target.value; renderCatList(); };
     $('#fTheme').onchange = e => { UI.theme = e.target.value; renderCatList(); };
     $('#fStatus').onchange = e => { UI.status = e.target.value; renderCatList(); };
     $('#fQ').oninput = e => { UI.q = e.target.value.toLowerCase(); renderCatList(); };
@@ -87,37 +106,57 @@
     return `<span class="stat"><b>${nStd}</b>standards</span><span class="stat"><b>${n}</b>requirements</span><span class="stat"><b>${chk}</b>source-checked</span>`;
   }
 
-  function reqMatches(r) {
+  function reqMatches(r, anyLevel = false) {
     if (UI.theme && r.theme !== UI.theme) return false;
+    if (!anyLevel && !levelOk(r.theme)) return false;
     if (UI.status && r.status !== UI.status) return false;
     if (UI.q) { const hay = [r.id, r.title, r.summary, r.esdd_question, r.ref, ...(r.evidence || [])].join(' ').toLowerCase(); if (!hay.includes(UI.q)) return false; }
     return true;
   }
 
   function renderCatList() {
-    const out = [];
+    const out = [UI.sector ? sectorPanel() : ''];
     for (const f of D.frameworks.frameworks) {
       if (!UI.fw.has(f.id)) continue;
-      const stds = (D.standards[f.id] || []).filter(s => !UI.theme || s.theme === UI.theme || (s.categories || []).some(c => (c.requirements || []).some(r => (r.theme_override || s.theme) === UI.theme)));
+      const stds = D.standards[f.id] || [];
       out.push(`<div class="panel"><h3 style="margin-top:0">${esc(f.institution)} — ${esc(f.name)} (${esc(f.edition)}) ${badge(f.status)}</h3><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source ↗</a></p>`);
       for (const s of stds) {
         const cats = (s.categories || []).map(c => {
-          const reqs = (c.requirements || []).map(r => ({ ...r, theme: r.theme_override || s.theme, status: r.status })).filter(reqMatches);
-          if ((UI.q || UI.status) && !reqs.length) return '';
-          return `<details class="cat" ${UI.q ? 'open' : ''}><summary>${esc(c.name)}<span class="count">${(c.requirements || []).length} item(s)</span></summary>
+          const reqs = (c.requirements || []).map(r => ({ ...r, theme: r.theme_override || s.theme, status: r.status })).filter(r => reqMatches(r));
+          // Hide a category when its items are filtered out. Show an empty one only if its standard passes the filters.
+          const stdOk = (!UI.theme || s.theme === UI.theme) && levelOk(s.theme);
+          if (!reqs.length && (c.requirements?.length || UI.q || UI.status || !stdOk)) return '';
+          return `<details class="cat" ${UI.q ? 'open' : ''}><summary>${esc(c.name)}<span class="count">${reqs.length} item(s)</span></summary>
             ${reqs.length ? reqs.map(reqHtml).join('') : '<div class="empty">No requirement items yet — to be populated.</div>'}</details>`;
         }).join('');
-        if ((UI.q || UI.status) && !cats.trim()) continue;
-        out.push(`<div class="std" style="border-color:${IDX.theme[s.theme]?.color}"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)}</h3>
+        if (!cats.trim()) continue;
+        out.push(`<div class="std" style="border-color:${IDX.theme[s.theme]?.color}"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
           <p class="obj"><b>Objective:</b> ${esc(s.objective)}<br><b>Applies when:</b> ${esc(s.applies_when || '')}</p>${cats}</div>`);
       }
       out.push('</div>');
     }
-    $('#catList').innerHTML = out.join('') || '<p class="empty">Select at least one framework.</p>';
+    $('#catList').onclick = e => { if (e.target.id === 'showScreen') { UI.lvl = 'CLS'; views.catalogue(); } };
+    $('#catList').innerHTML = UI.fw.size ? out.join('') : '<p class="empty">Select at least one framework.</p>';
+  }
+
+  // Summary for the chosen sector or project type: categorization, item count per framework, and what is still missing.
+  function sectorPanel() {
+    const p = IDX.pt[UI.pt], pts = activePts(), shown = ['C', 'L', 'S'];
+    const screen = UI.lvl.includes('S') ? [] : D.themes.themes.filter(t => levelOf(t.id) === 'S' && (!UI.theme || UI.theme === t.id));
+    const rows = D.frameworks.frameworks.filter(f => UI.fw.has(f.id)).map(f => {
+      const reqs = IDX.reqs.filter(r => r.framework === f.id && reqMatches(r, true));
+      const empty = D.standards[f.id].filter(s => levelOk(s.theme) && (!UI.theme || s.theme === UI.theme)).flatMap(s => s.categories || []).filter(c => !c.requirements?.length).length;
+      return `<tr><td>${esc(fwShort(f.id))} ${esc(f.edition)}</td>${p ? `<td>${esc(p.typical_category[f.id] || '—')}</td>` : ''}${shown.map(l => `<td>${reqs.filter(r => levelOf(r.theme) === l).length}</td>`).join('')}<td>${empty || '—'}</td></tr>`;
+    });
+    return `<div class="panel" id="sectorPanel"><h3 style="margin-top:0">${esc(p ? p.name : UI.sector)}</h3>
+      <p class="kv">${p ? `Sector: ${esc(p.sector)} · <a href="#scoping/${p.id}">Studies, timeline and document list</a>` : `Project types: ${pts.map(x => `<a href="#catalogue/${x.id}">${esc(x.name)}</a>`).join(' · ')}`}</p>
+      <div class="scroll"><table><thead><tr><th>Framework</th>${p ? '<th>Typical category</th>' : ''}${shown.map(l => `<th>${esc(D.projectTypes.levels[l].label)}${UI.lvl.includes(l) ? '' : ' (hidden)'}</th>`).join('')}<th>Categories not yet filled</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+      ${screen.length ? `<div class="warn"><b>Still to be screened, hidden below:</b> ${screen.map(t => esc(t.short)).join(', ')}. These can apply depending on the site. <button type="button" id="showScreen">Show them</button></div>` : ''}
+      <p class="kv">${p ? '' : 'Each level is the highest among the project types in this sector. '}Levels are catalogue defaults per theme, not lender determinations; site context can raise or lower them.</p></div>`;
   }
 
   function reqHtml(r) {
-    return `<div class="req"><div class="t">${esc(r.title)} ${badge(r.status)} ${r.theme ? themeTag(r.theme) : ''}</div>
+    return `<div class="req"><div class="t">${esc(r.title)} ${badge(r.status)} ${r.theme ? themeTag(r.theme) : ''} ${lvTag(r.theme)}</div>
       <div class="meta">${esc(r.id)} · ${esc(r.ref || '')}</div>
       <dl><dt>Requirement</dt><dd>${esc(r.summary)}</dd>
       ${r.esdd_question ? `<dt>ESDD question</dt><dd>${esc(r.esdd_question)}</dd>` : ''}
