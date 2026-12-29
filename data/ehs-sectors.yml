@@ -3328,6 +3328,1381 @@ documents:
           - { t: "Community impacts follow the General EHS Guidelines.", p: 6 }
         studies: [SOC-HIA]
         requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+  - id: EHS-REFINE
+    name: "Petroleum Refining"
+    edition: "2016"
+    dated: "2016-11-17"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-petroleum-refining-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Refining of crude oil into fuels, bitumen, lubricants, wax, sulfur, coke and feedstock for the petrochemical industry."
+    use:
+      - "Boilers and heaters that burn several fuels follow Table 1 here. Turbines, engines and larger power sources follow the Thermal Power guideline."
+      - "Tank farms have their own guideline: Crude Oil and Petroleum Product Terminals."
+      - "This is one of the few chemical guidelines with a limit at the site boundary: 9 µg/m³ benzene."
+    sections:
+      - id: EHS-REFINE-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Heaters, catalytic cracking, sulfur recovery, flares and leaks are the main sources."
+        points:
+          - { t: "Flare gas is recovered during planned startup and shutdown.", p: 3 }
+          - { t: "A program finds and repairs leaks.", p: 5 }
+          - { t: "Fuels are desulfurized, or used only in units that have SOx control.", p: 7 }
+          - { t: "Dust from catalytic cracking goes through high-efficiency controls.", p: 7 }
+        tables:
+          - id: RE-T1
+            title: "Table 1 - Air emissions"
+            page: 18
+            unit: "mg/Nm³"
+            columns: ["Pollutant", "Applies to", "Guideline"]
+            rows:
+              - ["NOx", "General", "300"]
+              - ["NOx", "Catalytic cracking (FCCU)", "100"]
+              - ["SOx", "Sulfur recovery (SRU)", "150"]
+              - ["SOx", "Catalytic cracking (FCCU)", "300"]
+              - ["SOx", "Other units", "500"]
+              - ["PM10", "All, including FCCU", "25"]
+              - ["Vanadium", "All", "5"]
+              - ["Nickel", "All", "1"]
+              - ["H2S", "All", "5"]
+            note: "Dry gas at 3% O2."
+          - id: RE-T3
+            title: "Table 3 - Benzene at the site boundary"
+            page: 20
+            unit: "µg/m³"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["Benzene, annual average", "9"]
+            note: "Corrected for background. If it is exceeded, corrective action is taken and reported."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-REFINE-1.1b
+        title: "Greenhouse gases and energy"
+        page: 8
+        themes: [T10, T03]
+        status: source-checked
+        summary: "Refineries emit CO2 and methane from combustion, hydrogen production and flaring."
+        points:
+          - { t: "Emissions of greenhouse gases are quantified each year.", p: 8 }
+        tables:
+          - id: RE-T4
+            title: "Table 4 - Energy use"
+            page: 20
+            unit: "Per tonne of crude oil"
+            columns: ["Indicator", "Unit", "Benchmark"]
+            rows:
+              - ["Total energy", "MJ/t", "2,300-3,300"]
+              - ["Electricity", "kWh/t", "22-31"]
+            note: "Industry benchmarks for comparison, not limits. Water use and waste loads are on the same and the next page of the PDF."
+        studies: [ENV-GHG]
+        requirements: [IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02, IFC-PS3-RE-02, WB-ESS3-RE-01, ADB-ESS3-GEN-03]
+      - id: EHS-REFINE-1.1c
+        title: "Wastewater"
+        page: 8
+        themes: [T03]
+        status: source-checked
+        summary: "Sour water with sulfide and ammonia is stripped before it goes to the treatment plant."
+        points:
+          - { t: "Spent caustic goes to treatment after oxidation.", p: 9 }
+          - { t: "Water for pressure tests is reused, and its discharge needs a plan.", p: 11 }
+        tables:
+          - id: RE-T2
+            title: "Table 2 - Effluent"
+            page: 19
+            unit: "mg/L, except pH and temperature"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "30"]
+              - ["COD", "125"]
+              - ["TSS", "30"]
+              - ["Oil and grease", "10"]
+              - ["Chromium, total", "0.5"]
+              - ["Chromium (VI)", "0.05"]
+              - ["Copper", "0.5"]
+              - ["Iron", "3"]
+              - ["Cyanide, total", "1"]
+              - ["Cyanide, free", "0.1"]
+              - ["Lead", "0.1"]
+              - ["Nickel", "0.5"]
+              - ["Mercury", "0.003"]
+              - ["Arsenic", "0.1"]
+              - ["Vanadium", "1"]
+              - ["Phenol", "0.2"]
+              - ["Benzene", "0.05"]
+              - ["Benzo(a)pyrene", "0.05"]
+              - ["Sulfides", "0.2"]
+              - ["Total nitrogen", "10; up to 40 with hydrogenation"]
+              - ["Total phosphorus", "2"]
+              - ["Temperature increase", "Less than 3 °C"]
+            note: "For an integrated refinery. The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-REFINE-1.1d
+        title: "Hazardous waste"
+        page: 11
+        themes: [T03]
+        status: source-checked
+        summary: "Spent catalysts, oily sludge and alkylation sludge are the main hazardous wastes."
+        points:
+          - { t: "Catalysts with a long life are used and regenerated.", p: 11 }
+          - { t: "Oily sludge goes to the coker where possible.", p: 12 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-REFINE-1.2
+        title: "Process and worker safety"
+        page: 13
+        themes: [T02]
+        status: source-checked
+        summary: "Fire, explosion and toxic gas are the main hazards. A process safety program is required."
+        points:
+          - { t: "Units with hydrofluoric acid keep a small inventory and a safety distance to other units and the site boundary.", p: 15 }
+          - { t: "H2S, carbon monoxide and hydrofluoric acid are the main toxic gases.", p: 14 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-REFINE-1.3
+        title: "Community safety"
+        page: 16
+        themes: [T04, T09]
+        status: source-checked
+        summary: "A major fire, explosion or toxic release can reach people outside the site."
+        points:
+          - { t: "The emergency plan is prepared with local authorities and communities.", p: 17 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-NGP
+    name: "Natural Gas Processing"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-natural-gas-processing-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Gas-to-liquids plants, production of methanol, and synthesis gas made from natural gas."
+    use:
+      - "The name is broader than the text: it covers gas-to-liquids and methanol. Gas fields and LNG plants have their own guidelines."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-NGP-1.1a
+        title: "Air emissions and greenhouse gases"
+        page: 2
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Leaks, flares, turbines and the production of synthesis gas are the main sources."
+        points:
+          - { t: "Leaks from pipes, valves and tanks are monitored regularly.", p: 2 }
+          - { t: "Flares stand at a safe distance from homes.", p: 3 }
+          - { t: "Unreacted gas is recycled or used for power.", p: 3 }
+        tables:
+          - id: NG-T1
+            title: "Table 1 - Air emissions"
+            page: 10
+            unit: "mg/Nm³"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["NOx, up to 300 MWth", "150"]
+              - ["NOx, above 300 MWth", "50"]
+              - ["SO2", "75"]
+              - ["PM10", "10"]
+              - ["VOC", "150"]
+              - ["CO", "100"]
+            note: "Dry gas at 15% O2. The MWth value is the total heat input of the facility."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-NGP-1.1b
+        title: "Wastewater and waste"
+        page: 4
+        themes: [T03]
+        status: source-checked
+        summary: "Process water contains dissolved hydrocarbons, alcohols, amines and salts."
+        points:
+          - { t: "Spilled amine is collected in a closed drain, filtered and reused.", p: 4 }
+          - { t: "Spent catalyst that can self-ignite is kept under water until it is recovered.", p: 6 }
+        tables:
+          - id: NG-T2
+            title: "Table 2 - Effluent"
+            page: 11
+            unit: "mg/L, except pH"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "50"]
+              - ["COD", "150"]
+              - ["TSS", "50"]
+              - ["Oil and grease", "10"]
+              - ["Cadmium", "0.1"]
+              - ["Residual chlorine, total", "0.2"]
+              - ["Chromium, total", "0.5"]
+              - ["Copper", "0.5"]
+              - ["Iron", "3"]
+              - ["Zinc", "1"]
+              - ["Cyanide, free", "0.1"]
+              - ["Cyanide, total", "1"]
+              - ["Lead", "0.1"]
+              - ["Nickel", "1.5"]
+              - ["Heavy metals, total", "5"]
+              - ["Phenol", "0.5"]
+              - ["Nitrogen", "40"]
+              - ["Phosphorus", "3"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-WQ, ENV-WASTE]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-NGP-1.2
+        title: "Process and worker safety"
+        page: 7
+        themes: [T02]
+        status: source-checked
+        summary: "Hazards include fire, explosion, oxygen-rich or oxygen-poor air, carbon monoxide and methanol."
+        points:
+          - { t: "Emergency shutdown detects oxygen or nitrogen leaks.", p: 8 }
+          - { t: "Large storage is isolated from the process.", p: 9 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-NGP-1.3
+        title: "Community safety"
+        page: 9
+        themes: [T04, T09]
+        status: source-checked
+        summary: "The main risks are a major accident at the site and releases during transport."
+        points:
+          - { t: "Fires, explosions and transport accidents are assessed as threats to the community.", p: 9 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-COAL
+    name: "Coal Processing"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-coal-processing-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Conversion of coal into gas, liquid fuels, methanol and other chemicals."
+    use:
+      - "The text has no carbon limit. Check first if the lender finances coal at all: many exclude it in their climate policies."
+      - "Coal mines and coal power plants have their own guidelines."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-COAL-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Sources are coal dust, leaks, sulfur recovery, combustion and flares."
+        points:
+          - { t: "Conveyors are enclosed, with extraction and filters at transfer points.", p: 2 }
+          - { t: "Sulfur is recovered to avoid emissions of H2S.", p: 4 }
+          - { t: "Most heavy metals can be removed with wet scrubbing; coal with much mercury may need an extra step.", p: 4 }
+        tables:
+          - id: CO-T1
+            title: "Table 1 - Air emissions"
+            page: 14
+            unit: "mg/Nm³ unless stated"
+            columns: ["Pollutant", "Applies to", "Guideline"]
+            rows:
+              - ["PM", "Thermal dryer", "70"]
+              - ["Opacity", "Thermal dryer", "20%"]
+              - ["PM", "Pneumatic coal cleaning", "40"]
+              - ["Opacity", "Pneumatic coal cleaning", "10%"]
+              - ["Opacity", "Conveying, storage and preparation", "10%"]
+              - ["SO2", "Overall", "150-200"]
+              - ["NOx", "Overall", "200-400"]
+              - ["Mercury", "Overall", "1.0"]
+              - ["PM", "Overall", "30-50"]
+              - ["VOC", "Overall", "150"]
+              - ["Heavy metals, total", "Overall", "1.5"]
+              - ["H2S", "Claus unit", "10"]
+              - ["COS and CS2", "Overall", "3"]
+              - ["Ammonia", "Overall", "30"]
+            note: "Dry gas at 15% O2. For NOx and PM the lower value is for plants above 100 MWth equivalent."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-COAL-1.1b
+        title: "Greenhouse gases and energy"
+        page: 3
+        themes: [T10, T03]
+        status: source-checked
+        summary: "Making synthesis gas from coal releases much CO2, above all in the water-gas shift step."
+        points:
+          - { t: "Integrated sites choose process and utility technology together.", p: 3 }
+        tables:
+          - id: CO-T3
+            title: "Table 3 - Electricity use"
+            page: 14
+            unit: "MWh per tonne of product"
+            columns: ["Plant", "Benchmark"]
+            rows:
+              - ["Coal-to-liquid", "0.05-0.1"]
+              - ["Methanol", "0.07"]
+            note: "Industry benchmarks for comparison, not limits."
+        studies: [ENV-GHG]
+        requirements: [IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02, IFC-PS3-RE-02, WB-ESS3-RE-01, ADB-ESS3-GEN-03]
+      - id: EHS-COAL-1.1c
+        title: "Wastewater, ash and waste"
+        page: 5
+        themes: [T03]
+        status: source-checked
+        summary: "Process water carries hydrocarbons, ammonia, amines and salts. Ash and slag are the largest wastes."
+        points:
+          - { t: "Coal stores and their leachate systems protect soil and water.", p: 6 }
+          - { t: "Ash and slag are recycled, depending on toxicity and radioactivity.", p: 8 }
+        tables:
+          - id: CO-T2
+            title: "Table 2 - Effluent"
+            page: 14
+            unit: "mg/L, except pH"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "30"]
+              - ["COD", "150; cooling water 40"]
+              - ["Ammonia (as N)", "5"]
+              - ["Total nitrogen", "10"]
+              - ["Total phosphorus", "2"]
+              - ["Sulfide", "1"]
+              - ["Oil and grease", "10"]
+              - ["TSS", "35"]
+              - ["Total metals", "3"]
+              - ["Cadmium", "0.1"]
+              - ["Chromium, total", "0.5"]
+              - ["Chromium (VI)", "0.1"]
+              - ["Copper", "0.5"]
+              - ["Cobalt", "0.5"]
+              - ["Zinc", "1"]
+              - ["Lead", "0.5"]
+              - ["Iron", "3"]
+              - ["Nickel", "1"]
+              - ["Mercury", "0.02"]
+              - ["Vanadium", "1"]
+              - ["Manganese", "2"]
+              - ["Phenol", "0.5"]
+              - ["Cyanides", "0.5"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-WQ, ENV-WASTE]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-COAL-1.2
+        title: "Process and worker safety"
+        page: 9
+        themes: [T02]
+        status: source-checked
+        summary: "Hazards include self-heating of coal, dust and gas explosions, carbon monoxide, coal tar and lack of oxygen."
+        points:
+          - { t: "Coal piles are compacted, stored for a short time and checked for hot spots.", p: 11 }
+          - { t: "Work stops when methane reaches 40 percent of the lower explosion limit.", p: 11 }
+          - { t: "Dry crushing and grinding take place under nitrogen or with other explosion protection.", p: 11 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-COAL-1.3
+        title: "Community safety"
+        page: 12
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Community issues are those of a large industrial site with a risk of fire, explosion and gas release."
+        points:
+          - { t: "Community impacts during construction follow the General EHS Guidelines.", p: 12 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-LVOC
+    name: "Large Volume Petroleum-based Organic Chemicals Manufacturing"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-petro-organic-chemcials-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Olefins such as ethylene, aromatics such as benzene, and oxygen, nitrogen and chlorine compounds made from them."
+    use:
+      - "One table covers every product. Pick the substances that the plant makes or uses."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-LVOC-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Process vents, furnaces, flares, tanks and leaks release VOC, including substances that cause cancer."
+        points:
+          - { t: "Vents are collected in a closed system for recovery or destruction.", p: 3 }
+          - { t: "Flaring at startup is avoided as far as possible.", p: 3 }
+          - { t: "Tanks for volatile products have floating roofs with good seals.", p: 5 }
+          - { t: "Vinyl chloride plants have a program against leaks.", p: 9 }
+        tables:
+          - id: LO-T1
+            title: "Table 1 - Air emissions"
+            page: 23
+            unit: "mg/Nm³ unless stated"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["PM", "20"]
+              - ["NOx", "300"]
+              - ["HCl", "10"]
+              - ["SOx", "100"]
+              - ["Benzene", "5"]
+              - ["1,2-Dichloroethane", "5"]
+              - ["Vinyl chloride", "5"]
+              - ["Acrylonitrile", "0.5 with incineration; 2 with scrubbing"]
+              - ["Ammonia", "15"]
+              - ["VOC", "20"]
+              - ["Heavy metals, total", "1.5"]
+              - ["Mercury and compounds", "0.2"]
+              - ["Formaldehyde", "0.15 mg/m³"]
+              - ["Ethylene", "150"]
+              - ["Ethylene oxide", "2 mg/m³"]
+              - ["Hydrogen cyanide", "2 mg/m³"]
+              - ["H2S", "5 mg/m³"]
+              - ["Nitrobenzene", "5 mg/m³"]
+              - ["Organic sulfide and mercaptans", "2 mg/m³"]
+              - ["Phenols, cresols and xylols", "10 mg/m³"]
+              - ["Caprolactam", "0.1 mg/m³"]
+              - ["Dioxins and furans", "0.1 ng TEQ/Nm³"]
+            note: "Dry gas at 273 K and 101.3 kPa; 6% O2 for solid fuel and 3% for liquid and gaseous fuel."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-LVOC-1.1b
+        title: "Wastewater"
+        page: 11
+        themes: [T03]
+        status: source-checked
+        summary: "Streams are treated at the source before they reach the biological plant, because many are toxic."
+        points:
+          - { t: "Volatile chlorinated compounds are removed by steam or air stripping.", p: 14 }
+          - { t: "Water with hydrocarbons is collected apart, settled and stripped.", p: 11 }
+        tables:
+          - id: LO-T2
+            title: "Table 2 - Effluent"
+            page: 23
+            unit: "mg/L, except pH and temperature"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["Temperature increase", "3 °C"]
+              - ["BOD5", "25"]
+              - ["COD", "150"]
+              - ["Total nitrogen", "10"]
+              - ["Total phosphorus", "2"]
+              - ["Sulfide", "1"]
+              - ["Oil and grease", "10"]
+              - ["TSS", "30"]
+              - ["Cadmium", "0.1"]
+              - ["Chromium, total", "0.5"]
+              - ["Chromium (VI)", "0.1"]
+              - ["Copper", "0.5"]
+              - ["Zinc", "2"]
+              - ["Lead", "0.5"]
+              - ["Nickel", "0.5"]
+              - ["Mercury", "0.01"]
+              - ["Phenol", "0.5"]
+              - ["Benzene", "0.05"]
+              - ["Vinyl chloride", "0.05"]
+              - ["1,2-Dichloroethane", "1"]
+              - ["AOX", "1"]
+              - ["Toxicity", "Set case by case"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-LVOC-1.1c
+        title: "Waste and by-products"
+        page: 15
+        themes: [T03]
+        status: source-checked
+        summary: "Main wastes are spent catalysts, heavy residues and sludge. Many by-products can be sold or reused."
+        points:
+          - { t: "Hydrogen cyanide from acrylonitrile is reused as much as possible, or burned.", p: 17 }
+          - { t: "Spent catalysts go to specialized companies that recover metals.", p: 15 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-LVOC-1.2
+        title: "Process and worker safety"
+        page: 18
+        themes: [T02]
+        status: source-checked
+        summary: "Fire, explosion and toxic release are the main hazards. Each substance has its own rules."
+        points:
+          - { t: "Ethylene oxide can explode without air and causes cancer.", p: 19 }
+          - { t: "Phosgene is handled only in closed buildings with sensors.", p: 21 }
+          - { t: "Large volumes are stored cold, because a leak then develops more slowly.", p: 21 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-LVOC-1.3
+        title: "Community safety"
+        page: 22
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Location, wind and distance decide how far an accident can reach."
+        points:
+          - { t: "Accident cases are defined and their effects on the surroundings assessed.", p: 22 }
+          - { t: "Communities take part in emergency planning.", p: 22 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-POLY
+    name: "Petroleum-based Polymers Manufacturing"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-petroleum-polymers-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Production of polymers such as polyethylene, PVC, polystyrene, PET and resins as pellets or granules."
+    use:
+      - "Rubber (elastomers) and fibers are excluded."
+      - "Forming of plastic into products has its own guideline: Metal, Plastic, and Rubber Products."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-POLY-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Leftover monomer and solvent leave with the drying air, vents and leaks."
+        points:
+          - { t: "Monomer is stripped from PVC before drying.", p: 2 }
+          - { t: "Closed nitrogen loops collect vapor from purging.", p: 2 }
+          - { t: "Dust is caught by bag filters, precipitators or wet scrubbing.", p: 4 }
+          - { t: "PVC reactors are opened as little as possible.", p: 4 }
+        tables:
+          - id: PL-T1
+            title: "Table 1 - Air emissions"
+            page: 13
+            unit: "mg/Nm³ unless stated"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["PM", "20"]
+              - ["NOx", "300"]
+              - ["HCl", "10"]
+              - ["SOx", "500"]
+              - ["Vinyl chloride, suspension PVC", "80 g/t"]
+              - ["Vinyl chloride, emulsion PVC", "500 g/t"]
+              - ["Acrylonitrile", "5; dryers 15"]
+              - ["Ammonia", "15"]
+              - ["VOC", "20"]
+              - ["Heavy metals, total", "1.5"]
+              - ["Mercury", "0.2"]
+              - ["Formaldehyde", "0.15 mg/m³"]
+              - ["Dioxins and furans", "0.1 ng TEQ/Nm³"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-POLY-1.1b
+        title: "Wastewater and waste"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "Water contains monomers, polymer solids, additives and catalyst metals."
+        points:
+          - { t: "Volatile monomers are stripped before biological treatment.", p: 6 }
+          - { t: "Polymer waste is recycled where possible.", p: 8 }
+        tables:
+          - id: PL-T2
+            title: "Table 2 - Effluent"
+            page: 14
+            unit: "mg/L, except pH and temperature"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["Temperature increase", "3 °C"]
+              - ["BOD5", "25"]
+              - ["COD", "150"]
+              - ["Total nitrogen", "10"]
+              - ["Total phosphorus", "2"]
+              - ["Sulfide", "1"]
+              - ["Oil and grease", "10"]
+              - ["TSS", "30"]
+              - ["Cadmium", "0.1"]
+              - ["Chromium, total", "0.5"]
+              - ["Chromium (VI)", "0.1"]
+              - ["Copper", "0.5"]
+              - ["Zinc", "2"]
+              - ["Lead", "0.5"]
+              - ["Nickel", "0.5"]
+              - ["Mercury", "0.01"]
+              - ["Phenol", "0.5"]
+              - ["Benzene", "0.05"]
+              - ["Vinyl chloride", "0.05"]
+              - ["AOX", "0.3"]
+              - ["Toxicity", "Set case by case"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-WQ, ENV-WASTE]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-POLY-1.2
+        title: "Process and worker safety"
+        page: 9
+        themes: [T02]
+        status: source-checked
+        summary: "A reaction out of control, monomer clouds, dust explosions and warehouse fires are the main hazards."
+        points:
+          - { t: "Vinyl chloride causes cancer and can explode in air.", p: 10 }
+          - { t: "Batch reactors have an inhibitor, emergency cooling and backup power for stirring.", p: 5 }
+          - { t: "Metal alkyls are stored under nitrogen with safety distances.", p: 11 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-POLY-1.3
+        title: "Community safety"
+        page: 12
+        themes: [T04, T09]
+        status: source-checked
+        summary: "The main concern is a release of monomer or a large fire."
+        points:
+          - { t: "Community impacts during construction follow the General EHS Guidelines.", p: 12 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-LVIC
+    name: "Large Volume Inorganic Compounds Manufacturing and Coal Tar Distillation"
+    edition: "2007"
+    dated: "2007-12-10"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-inorganic-compounds-coaltar-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Ammonia, acids (nitric, hydrochloric, sulfuric, hydrofluoric, phosphoric), chlorine and caustic soda, soda ash, carbon black and coal tar products."
+    use:
+      - "Values differ per plant type. Read the first column of each table."
+      - "For nitric acid, NOx is 300 mg/Nm³ here but 200 in the Nitrogenous Fertilizer guideline. Agree with the lender which one applies."
+      - "The text asks to stop mercury cells where possible. The Minamata Convention, which came later, bans them after a phase-out date, so check it for any older chlorine plant."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-LVIC-1.1a
+        title: "Air emissions and greenhouse gases"
+        page: 2
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Each product has its own main pollutant: N2O and NOx for nitric acid, SO2 for sulfuric acid, fluoride for phosphoric acid, chlorine and mercury for chlorine plants."
+        points:
+          - { t: "Sulfuric acid plants use double absorption, or extra SO2 control.", p: 4 }
+          - { t: "Tail gas from nitric acid plants has catalytic NOx removal.", p: 4 }
+          - { t: "Membrane cells replace mercury and diaphragm cells.", p: 5 }
+          - { t: "Carbon black is made from feedstock with 0.5 to 1.5 percent sulfur.", p: 6 }
+        tables:
+          - id: IN-T1
+            title: "Table 1 - Air emissions"
+            page: 16
+            unit: "mg/Nm³ unless stated"
+            columns: ["Plant", "Pollutant", "Guideline"]
+            rows:
+              - ["Ammonia", "Ammonia", "50"]
+              - ["Ammonia", "NOx", "300"]
+              - ["Ammonia", "PM", "50"]
+              - ["Nitric acid", "NOx", "300"]
+              - ["Nitric acid", "N2O", "800"]
+              - ["Nitric acid", "Ammonia", "10"]
+              - ["Sulfuric acid", "SO2", "450 (2 kg/t acid)"]
+              - ["Sulfuric acid", "SO3", "60 (0.075 kg/t acid)"]
+              - ["Sulfuric acid", "H2S", "5"]
+              - ["Sulfuric acid", "NOx", "200"]
+              - ["Phosphoric and hydrofluoric acid", "Fluorides, as HF", "5"]
+              - ["Phosphoric and hydrofluoric acid", "PM/CaF2", "50 (0.10 kg/t phosphate rock)"]
+              - ["Chlor-alkali and hydrochloric acid", "Chlorine", "1 partial liquefaction; 3 complete liquefaction"]
+              - ["Chlor-alkali and hydrochloric acid", "HCl", "20 ppmv"]
+              - ["Chlor-alkali and hydrochloric acid", "Mercury", "0.2 (annual average 1 g/t chlorine)"]
+              - ["Soda ash", "Ammonia", "50"]
+              - ["Soda ash", "H2S", "5"]
+              - ["Soda ash", "NOx", "200"]
+              - ["Soda ash", "PM", "50"]
+              - ["Carbon black", "SO2", "850"]
+              - ["Carbon black", "NOx", "600"]
+              - ["Carbon black", "CO", "500"]
+              - ["Carbon black", "PM", "30"]
+              - ["Carbon black", "VOC", "50"]
+              - ["Coal tar distillation", "Tar fume", "10"]
+              - ["Coal tar distillation", "VOC", "50"]
+              - ["Coal tar distillation", "PM", "50"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-LVIC-1.1b
+        title: "Wastewater"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "Water is kept in closed loops. Fluoride, ammonia, brine, chlorine and mercury need treatment at the source."
+        points:
+          - { t: "Ammonia from purge gas is recovered in a closed loop.", p: 7 }
+          - { t: "Scrubber water with fluoride is treated with lime.", p: 8 }
+          - { t: "Brine is cleaned and recycled in membrane plants.", p: 8 }
+        tables:
+          - id: IN-T2
+            title: "Table 2 - Effluent"
+            page: 16
+            unit: "mg/L unless stated"
+            columns: ["Plant", "Pollutant", "Guideline"]
+            rows:
+              - ["All", "pH", "6-9"]
+              - ["All", "Temperature increase", "Less than 3 °C"]
+              - ["Ammonia", "Ammonia", "10 (0.1 kg/t)"]
+              - ["Ammonia", "TSS", "30"]
+              - ["Nitric acid", "Ammonia", "10"]
+              - ["Nitric acid", "Nitrates", "25 g/t"]
+              - ["Nitric acid", "TSS", "30"]
+              - ["Sulfuric acid", "Phosphorus", "5"]
+              - ["Sulfuric acid", "Fluoride", "20"]
+              - ["Sulfuric acid", "TSS", "30"]
+              - ["Phosphoric acid", "Phosphorus", "5"]
+              - ["Phosphoric acid", "Fluoride", "20"]
+              - ["Phosphoric acid", "TSS", "30"]
+              - ["Hydrofluoric acid", "Fluorides", "1 kg/t HF"]
+              - ["Hydrofluoric acid", "Suspended solids", "1 kg/t HF; 30 mg/L"]
+              - ["Chlor-alkali and hydrochloric acid", "TSS", "20 (non-asbestos diaphragm)"]
+              - ["Chlor-alkali and hydrochloric acid", "COD", "150 (non-asbestos diaphragm)"]
+              - ["Chlor-alkali and hydrochloric acid", "AOX", "0.5 (non-asbestos diaphragm)"]
+              - ["Chlor-alkali and hydrochloric acid", "Sulfides", "1"]
+              - ["Chlor-alkali and hydrochloric acid", "Chlorine", "0.2 (non-asbestos diaphragm)"]
+              - ["Chlor-alkali and hydrochloric acid", "Mercury", "0.05 mg/L; 0.1 g/t chlorine"]
+              - ["Chlor-alkali and hydrochloric acid", "Toxicity to fish eggs", "2 TF"]
+              - ["Soda ash", "Suspended solids", "270 kg/t"]
+              - ["Soda ash", "Phosphorus", "0.2 kg/t"]
+              - ["Soda ash", "TSS", "30"]
+              - ["Soda ash", "Ammonia (as N)", "10"]
+              - ["Carbon black", "COD", "100"]
+              - ["Carbon black", "Suspended solids", "20"]
+              - ["Coal tar distillation", "BOD5", "35 monthly average; 90 daily maximum"]
+              - ["Coal tar distillation", "TSS", "50 monthly average; 160 daily maximum"]
+              - ["Coal tar distillation", "Anthracene, naphthalene and phenanthrene, each", "20 µg/L monthly average; 60 µg/L daily maximum"]
+            note: "The note (2) in the PDF marks values for diaphragm plants without asbestos."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-LVIC-1.1c
+        title: "Waste and phosphogypsum"
+        page: 9
+        themes: [T03]
+        status: source-checked
+        summary: "Phosphogypsum, brine sludge and spent catalysts are the main wastes."
+        points:
+          - { t: "Phosphogypsum goes to sites that prevent leaching. Disposal to sea is not accepted.", p: 10 }
+          - { t: "Closing a mercury cell plant follows a plan to limit releases.", p: 11 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-LVIC-1.2
+        title: "Process and worker safety"
+        page: 12
+        themes: [T02]
+        status: source-checked
+        summary: "A large release of ammonia or chlorine is the most serious hazard."
+        points:
+          - { t: "The amount of liquid chlorine and the length of its pipes are kept small.", p: 13 }
+          - { t: "An empty tank as large as the largest chlorine tank is kept ready.", p: 14 }
+          - { t: "Cold ammonia tanks have double walls and an outer concrete wall.", p: 13 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-LVIC-1.3
+        title: "Community safety"
+        page: 14
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Risk comes from storage near homes, transport of toxic products and waste sites."
+        points:
+          - { t: "Leak cases are defined and their effects outside the site assessed.", p: 14 }
+          - { t: "Distance, wind and groundwater guide the choice of site.", p: 14 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-NFERT
+    name: "Nitrogenous Fertilizer Production"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-nitrogenous-fertilizers-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Ammonia, urea, nitric acid, ammonium nitrate, calcium ammonium nitrate and mixed nitrogen fertilizers."
+    use:
+      - "Values differ per plant type. Read the first column of each table."
+      - "The guideline has no limit for the carbon footprint of ammonia. The energy benchmark (28.4 to 32 GJ/t) is the closest reference."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-NFERT-1.1a
+        title: "Air emissions and greenhouse gases"
+        page: 2
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Ammonia plants release CO2, nitric acid plants NOx and the strong greenhouse gas N2O, and urea plants dust and ammonia."
+        points:
+          - { t: "CO2 from ammonia production is used to make urea.", p: 2 }
+          - { t: "Granulation of urea makes less dust than prilling.", p: 3 }
+          - { t: "Catalysts in or after the reactor destroy N2O.", p: 4 }
+          - { t: "Ammonia from relief valves goes to a flare or scrubber.", p: 2 }
+        tables:
+          - id: NF-T1
+            title: "Table 1 - Air emissions"
+            page: 11
+            unit: "mg/Nm³"
+            columns: ["Plant", "Pollutant", "Guideline"]
+            rows:
+              - ["Ammonia", "Ammonia", "50"]
+              - ["Ammonia", "NOx", "300"]
+              - ["Ammonia", "PM", "50"]
+              - ["Nitric acid", "NOx", "200"]
+              - ["Nitric acid", "N2O", "800"]
+              - ["Nitric acid", "Ammonia", "10"]
+              - ["Nitric acid", "PM", "50"]
+              - ["Urea and UAN", "Urea, prilling or granulation", "50"]
+              - ["Urea and UAN", "Ammonia, prilling or granulation", "50"]
+              - ["Urea and UAN", "PM", "50"]
+              - ["AN and CAN", "PM", "50"]
+              - ["AN and CAN", "Ammonia", "50"]
+            note: "NOx: dry gas at 273 K, 101.3 kPa and 3% O2. UAN is urea ammonium nitrate, AN is ammonium nitrate, CAN is calcium ammonium nitrate."
+          - id: NF-T3
+            title: "Table 3 - Energy use"
+            page: 12
+            unit: "As stated"
+            columns: ["Indicator", "Unit", "Benchmark"]
+            rows:
+              - ["Ammonia", "GJ (LHV)/t NH3", "28.4 to 32.0"]
+              - ["Urea", "GJ/t urea", "0.4-0.45"]
+              - ["AN / CAN, electricity", "kWh/t", "25-60 / 10-50"]
+              - ["AN / CAN, steam", "kg/t", "0-50 / 150-200"]
+              - ["Nitric acid, energy generated", "GJ/t HNO3 (100%)", "2.4 best practice; 1.6 average"]
+            note: "Industry benchmarks for comparison, not limits."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-NFERT-1.1b
+        title: "Wastewater and waste"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "Condensate contains ammonia, urea, methanol and nitrate, and can be cleaned and reused."
+        points:
+          - { t: "Condensate is steam-stripped and returned to the boiler.", p: 5 }
+          - { t: "Dry collection of spilled urea avoids washing.", p: 3 }
+          - { t: "Dust and off-spec product go back into production.", p: 7 }
+        tables:
+          - id: NF-T2
+            title: "Table 2 - Effluent"
+            page: 12
+            unit: "mg/L, except pH and temperature"
+            columns: ["Plant", "Pollutant", "Guideline"]
+            rows:
+              - ["All", "pH", "6-9"]
+              - ["All", "Temperature increase", "Less than 3 °C"]
+              - ["Ammonia", "Ammonia", "5"]
+              - ["Ammonia", "Total nitrogen", "15"]
+              - ["Ammonia", "TSS", "30"]
+              - ["Nitric acid", "Ammonia", "5"]
+              - ["Nitric acid", "Total nitrogen", "15"]
+              - ["Nitric acid", "TSS", "30"]
+              - ["Urea", "Urea, prilling or granulation", "1"]
+              - ["Urea", "Ammonia, prilling or granulation", "5"]
+              - ["AN and CAN", "Ammonium nitrate", "100"]
+              - ["AN and CAN", "Ammonia", "5"]
+              - ["AN and CAN", "Total nitrogen", "15"]
+              - ["AN and CAN", "TSS", "30"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-WQ, ENV-WASTE]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-NFERT-1.2
+        title: "Process and worker safety"
+        page: 8
+        themes: [T02]
+        status: source-checked
+        summary: "Main hazards are release of ammonia, and fire or explosion of ammonium nitrate and synthesis gas."
+        points:
+          - { t: "Storage of ammonium nitrate follows international rules and has fire detection.", p: 9 }
+          - { t: "Large amounts of ammonia are stored cold, away from fire risk.", p: 9 }
+          - { t: "The ratio of ammonia to air has automatic shut-off.", p: 9 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-NFERT-1.3
+        title: "Community safety"
+        page: 10
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Storage and transport of ammonia and ammonium nitrate can affect people far from the site."
+        points:
+          - { t: "The emergency plan is made with local authorities and communities.", p: 10 }
+          - { t: "Transport routes are chosen to lower the risk.", p: 10 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-PFERT
+    name: "Phosphate Fertilizer Manufacturing"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-phosphate-fertilizer-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Phosphoric acid, superphosphates (SSP, TSP) and compound fertilizers (NPK)."
+    use:
+      - "Phosphogypsum is the deciding issue: 4 to 5 tonnes for each tonne of phosphoric acid. Ask for the storage design and the radioactivity data early."
+      - "Phosphate mines are covered by the Mining guideline."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-PFERT-1.1a
+        title: "Air emissions and energy"
+        page: 2
+        themes: [T03, T10]
+        status: source-checked
+        summary: "Fluoride gas and dust from phosphate rock are the main emissions. NPK plants add NOx and ammonia."
+        points:
+          - { t: "Rock is chosen for low fluoride and impurities.", p: 3 }
+          - { t: "Fluoride gas is removed in scrubbers.", p: 3 }
+          - { t: "Rock moves on covered belts to indoor storage.", p: 3 }
+          - { t: "Granulation gases are scrubbed with acid to catch ammonia.", p: 4 }
+        tables:
+          - id: PH-T1
+            title: "Table 1 - Air emissions"
+            page: 11
+            unit: "mg/Nm³"
+            columns: ["Plant", "Pollutant", "Guideline"]
+            rows:
+              - ["Phosphoric acid", "Fluorides, as HF", "5"]
+              - ["Phosphoric acid", "PM", "50"]
+              - ["Phosphate fertilizer", "Fluorides, as HF", "5"]
+              - ["Phosphate fertilizer", "PM", "50"]
+              - ["Phosphate fertilizer", "Ammonia", "50"]
+              - ["Phosphate fertilizer", "HCl", "30"]
+              - ["Phosphate fertilizer", "NOx", "500 nitrophosphate unit; 70 mixed acid unit"]
+            note: "Met without dilution for at least 95% of operating time."
+          - id: PH-T3
+            title: "Table 3 - Resource and energy use, main products"
+            page: 11
+            unit: "As stated"
+            columns: ["Indicator", "Unit", "Benchmark"]
+            rows:
+              - ["Phosphoric acid, rock", "t/t P2O5", "2.6-3.5"]
+              - ["Phosphoric acid, sulfuric acid", "t/t P2O5", "2.1-2.3"]
+              - ["Phosphoric acid, electricity", "kWh/t P2O5", "120-180"]
+              - ["Phosphoric acid, cooling water", "m³/t P2O5", "100-150"]
+              - ["NPK, pipe reactor, electricity", "kWh/t", "30-33"]
+              - ["NPK, mixed acids, electricity", "kWh/t", "50"]
+              - ["NPK, nitrophosphate, electricity", "kWh/t", "50-109"]
+              - ["SSP, electricity", "kWh/t", "19-34"]
+              - ["SSP, water", "m³/t", "0.1-2"]
+            note: "Industry benchmarks for comparison, not limits."
+        studies: [ENV-AQ, ENV-GHG]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-01, WB-ESS3-PP-04, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+      - id: EHS-PFERT-1.1b
+        title: "Wastewater"
+        page: 5
+        themes: [T03]
+        status: source-checked
+        summary: "Water from scrubbers, condensers and gypsum transport carries fluoride, phosphate and metals."
+        points:
+          - { t: "Water that carries phosphogypsum returns to the process after settling.", p: 5 }
+          - { t: "Fluorine is recovered as a product (fluosilicic acid).", p: 5 }
+        tables:
+          - id: PH-T2
+            title: "Table 2 - Effluent"
+            page: 11
+            unit: "mg/L unless stated"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["Total phosphorus", "5"]
+              - ["Fluorides", "20"]
+              - ["Fluorides, NPK", "0.03 kg/t NPK"]
+              - ["Fluorides, phosphoric acid", "2 kg/t P2O5"]
+              - ["TSS", "50"]
+              - ["Cadmium", "0.1"]
+              - ["Total nitrogen", "15"]
+              - ["Ammonia", "10"]
+              - ["Total metals", "10"]
+            note: "Met without dilution for at least 95% of operating time. The PDF gives the load values per tonne of NPK and of P2O5."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-PFERT-1.1c
+        title: "Phosphogypsum"
+        page: 7
+        themes: [T03, T04]
+        status: source-checked
+        summary: "This by-product contains acid, fluoride, metals and natural radioactivity, and can pollute soil and groundwater."
+        points:
+          - { t: "Reuse, for example in building, depends on hazards such as radon.", p: 7 }
+          - { t: "Material that cannot be reused is managed as hazardous or non-hazardous waste, depending on its properties.", p: 8 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04, IFC-PS3-PP-02, WB-ESS3-PP-02, ADB-ESS3-GEN-08, ADB-ESS3-PP-03]
+      - id: EHS-PFERT-1.2
+        title: "Process and worker safety"
+        page: 8
+        themes: [T02]
+        status: source-checked
+        summary: "Hazards include acid and fluoride vapor, ammonia, and self-heating decomposition of NPK."
+        points:
+          - { t: "Temperature control and formulation prevent decomposition of NPK.", p: 9 }
+          - { t: "Fertilizer is not stored near heat or in direct sunlight.", p: 9 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-PFERT-1.3
+        title: "Community safety"
+        page: 9
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Ammonia, acids and phosphogypsum are the main concerns for neighbors."
+        points:
+          - { t: "Leak scenarios are defined and their effect on surroundings, groundwater and soil assessed.", p: 10 }
+          - { t: "Local authorities and communities help prepare the emergency plan.", p: 10 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-OLEO
+    name: "Oleochemicals Manufacturing"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-oleochemicals-manufacturing-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Fatty acids, glycerin and biodiesel made from vegetable or animal oils and fats."
+    use:
+      - "The guideline does not cover the origin of palm oil. Supply chain rules on deforestation and labor come from the lender standards."
+      - "Oil mills and refineries follow the Vegetable Oil guideline."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-OLEO-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Main emissions are hexane, methanol, other VOC and odor."
+        points:
+          - { t: "Solvent is recovered by distillation and condensation.", p: 2 }
+          - { t: "In biodiesel plants, excess methanol is removed before washing.", p: 3 }
+          - { t: "Carbon filters, scrubbers or burning treat VOC and odor.", p: 3 }
+        tables:
+          - id: OL-T1
+            title: "Table 1 - Air emissions"
+            page: 9
+            unit: "mg/Nm³"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["VOC", "100"]
+            note: "At 273 K and 101.3 kPa."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-OLEO-1.1b
+        title: "Water and wastewater"
+        page: 3
+        themes: [T03]
+        status: source-checked
+        summary: "Water contains fat, glycerin, methanol, soaps and salts."
+        points:
+          - { t: "Dry vacuum pumps and indirect condensers prevent contact between water and fat.", p: 3 }
+          - { t: "Condensate is recycled into the process.", p: 4 }
+          - { t: "A flotation or settling unit recovers fat.", p: 3 }
+        tables:
+          - id: OL-T2
+            title: "Table 2 - Effluent"
+            page: 9
+            unit: "mg/L, except pH"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "40"]
+              - ["COD", "150"]
+              - ["Total nitrogen", "30"]
+              - ["Total phosphorus", "5"]
+              - ["Oil and grease", "10"]
+              - ["TSS", "50"]
+            note: "Met without dilution for at least 95% of operating time."
+          - id: OL-T3
+            title: "Table 3 - Water use"
+            page: 9
+            unit: "m³ per tonne of product"
+            columns: ["Product", "Benchmark"]
+            rows:
+              - ["Fatty acid and glycerin", "0.6-0.8"]
+              - ["Biodiesel", "1.6-2.0"]
+            note: "Industry benchmarks for comparison, not limits. Steam and electricity use are in the PDF."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-OLEO-1.1c
+        title: "Waste and by-products"
+        page: 4
+        themes: [T03]
+        status: source-checked
+        summary: "Pitch, bleaching earth, spent catalyst and soaps are the main residues, and most can be reused."
+        points:
+          - { t: "Spent nickel catalyst can self-ignite; it is dried with nitrogen before storage.", p: 5 }
+          - { t: "Fatty waste is recycled or used for energy.", p: 5 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03]
+      - id: EHS-OLEO-1.2
+        title: "Process and worker safety"
+        page: 6
+        themes: [T02]
+        status: source-checked
+        summary: "Hexane, methanol and hydrogen create a risk of fire and explosion."
+        points:
+          - { t: "Solvent vapor in air stays below 10 percent of the lower explosive limit.", p: 8 }
+          - { t: "Hydrogen storage has distance, leak detectors and automatic valves.", p: 8 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-OLEO-1.3
+        title: "Community safety"
+        page: 8
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Risks are fires, explosions and accidents in transport of raw materials and products."
+        points:
+          - { t: "Fires, explosions and transport accidents are assessed as threats to the community.", p: 8 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
+  - id: EHS-PEST
+    name: "Pesticide Manufacturing, Formulation, and Packaging"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pesticides-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Synthesis of active ingredients, and formulation and packaging of pesticides, including biopesticides."
+    use:
+      - "Check first if the product is allowed: POPs (Stockholm), prior consent (Rotterdam) and WHO hazard classes. IFC and ADB also exclude some pesticides from finance."
+      - "Check those lists today. The text dates from 2007, and substances have been added since."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-PEST-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Solvent vapor and fine pesticide dust are the main emissions."
+        points:
+          - { t: "Less toxic solvents replace halogenated and aromatic ones.", p: 3 }
+          - { t: "Each production line has its own dust filter.", p: 3 }
+          - { t: "Vapor goes to scrubbers, carbon or thermal oxidation.", p: 3 }
+        tables:
+          - id: PE-T1
+            title: "Table 1 - Air emissions"
+            page: 10
+            unit: "mg/Nm³"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["PM", "20"]
+              - ["PM, where very toxic compounds are present", "5"]
+              - ["Total organic carbon", "50"]
+              - ["VOC", "20"]
+              - ["Chloride", "5"]
+              - ["Bromine (as HBr), cyanide (as HCN), fluorine (as HF), H2S", "3"]
+              - ["Chlorine", "3"]
+              - ["Ammonia, inorganic chlorine compounds (as HCl)", "30"]
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-PEST-1.1b
+        title: "Wastewater"
+        page: 4
+        themes: [T03]
+        status: source-checked
+        summary: "Wastewater can stay toxic after normal treatment, so active ingredients are destroyed first."
+        points:
+          - { t: "Wash water is reused in the next batch.", p: 4 }
+          - { t: "Active ingredients are broken down by oxidation before biological treatment.", p: 5 }
+          - { t: "Effluent is tested for toxicity to fish, daphnia and algae.", p: 5 }
+        tables:
+          - id: PE-T2
+            title: "Table 2 - Effluent"
+            page: 11
+            unit: "mg/L unless stated"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "30"]
+              - ["COD", "150"]
+              - ["TSS, manufacturing", "10"]
+              - ["TSS, formulation, monthly average", "20; never above 50"]
+              - ["Oil and grease", "10"]
+              - ["AOX", "1"]
+              - ["Phenol", "0.5"]
+              - ["Arsenic", "0.1"]
+              - ["Chromium, total", "0.5"]
+              - ["Chromium (VI)", "0.1"]
+              - ["Copper", "0.5"]
+              - ["Chlorinated organics", "0.05"]
+              - ["Nitro-organics", "0.05"]
+              - ["Mercury", "0.01"]
+              - ["Zinc", "2"]
+              - ["Active ingredient, each", "0.05"]
+              - ["Toxicity to fish", "2 TU"]
+              - ["Toxicity to daphnia", "8 TU"]
+              - ["Toxicity to algae", "16 TU"]
+              - ["Toxicity to bacteria", "8 TU"]
+              - ["Ammonia", "10"]
+              - ["Total phosphorus", "2"]
+            note: "Met without dilution for at least 95% of operating time. Table 4 of the PDF adds loads per tonne from US rules."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-PEST-1.1c
+        title: "Waste"
+        page: 6
+        themes: [T03]
+        status: source-checked
+        summary: "Solvents, residues, filters and containers are often hazardous waste."
+        points:
+          - { t: "Production is planned in groups to reduce cleaning waste.", p: 7 }
+          - { t: "Spent solvent is distilled and reused.", p: 7 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-PEST-1.2
+        title: "Worker safety"
+        page: 7
+        themes: [T02]
+        status: source-checked
+        summary: "Workers can take in toxic substances through breath and skin. Solvents and dust can explode."
+        points:
+          - { t: "Toxic material is handled in enclosed systems with separate air zones.", p: 8 }
+          - { t: "The fire service gets a list of stored products.", p: 9 }
+          - { t: "Biopesticides use microbes that do not cause disease.", p: 9 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-PEST-1.3
+        title: "Community and product safety"
+        page: 9
+        themes: [T04, T09]
+        status: source-checked
+        summary: "Responsibility covers the whole life of the product, including empty containers and old stock."
+        points:
+          - { t: "Only licensed and registered products are made, in line with the FAO Code of Conduct.", p: 10 }
+          - { t: "Local authorities and communities help prepare the emergency plan.", p: 10 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, WB-ESS3-PP-07, WB-ESS3-PP-08, ADB-ESS3-HAZ-02, SPS-SR1-PP-05]
+  - id: EHS-PHARMA
+    name: "Pharmaceuticals and Biotechnology Manufacturing"
+    edition: "2007"
+    dated: "2007-04-30"
+    status: in-force
+    group: "Chemicals"
+    url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pharma-biotech-ehs-guidelines-en.pdf
+    project_types: [PT-MFG]
+    scope: "Active pharmaceutical ingredients, formulation, blending and packaging, and biotechnology research and production."
+    use:
+      - "The effluent table is inconsistent: ammonia 30 mg/L but total nitrogen 10 mg/L. The lower value governs in practice."
+      - "Antibiotic resistance is not covered. Buyers and lenders may ask for limits per antibiotic."
+      - "The effluent limits are for direct discharge to surface water. Site-specific levels are possible for discharge to a public sewer."
+    sections:
+      - id: EHS-PHARMA-1.1a
+        title: "Air emissions"
+        page: 2
+        themes: [T03]
+        status: source-checked
+        summary: "Chemical synthesis and extraction release most of the solvent vapor. Dust contains active ingredients."
+        points:
+          - { t: "Less harmful solvents replace benzene, chloroform and similar ones.", p: 2 }
+          - { t: "Vapor is condensed, scrubbed, adsorbed or burned.", p: 3 }
+          - { t: "HEPA filters clean the exhaust air of production rooms.", p: 3 }
+        tables:
+          - id: PM-T1
+            title: "Table 1 - Air emissions"
+            page: 12
+            unit: "mg/Nm³ unless stated"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["Active ingredient, each", "0.15"]
+              - ["PM", "20"]
+              - ["Total organic carbon", "50"]
+              - ["Hazardous air pollutants", "900-1,800 kg/year"]
+              - ["Class A compounds, total", "20"]
+              - ["Class B compounds, total", "80"]
+              - ["Benzene, vinyl chloride, dichloroethane, each", "1"]
+              - ["VOC", "20-150"]
+              - ["VOC, waste gas from oxidation plants", "50"]
+              - ["Bromides (as HBr)", "3 mg/Sm³"]
+              - ["Chlorides (as HCl)", "30 mg/Sm³"]
+              - ["Ammonia", "30 mg/Sm³"]
+              - ["Arsenic", "0.05 mg/Sm³"]
+              - ["Ethylene oxide", "0.5 mg/Sm³"]
+              - ["Mutagenic substance", "0.05 mg/Sm³"]
+            note: "Class A (such as trichloroethylene) applies above 100 g/h; class B (such as toluene and acetone) above 5 t/year or 2 kg/h, whichever is lower. VOC of 150 applies when recovered solvent is reused, for plants above 50 t/year of solvent."
+        studies: [ENV-AQ]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01]
+      - id: EHS-PHARMA-1.1b
+        title: "Wastewater"
+        page: 4
+        themes: [T03]
+        status: source-checked
+        summary: "Wastewater from synthesis and fermentation contains solvents, salts, ammonia and active ingredients."
+        points:
+          - { t: "Solvents and ammonia are recovered by condensation and separation.", p: 4 }
+        tables:
+          - id: PM-T2
+            title: "Table 2 - Effluent"
+            page: 13
+            unit: "mg/L unless stated"
+            columns: ["Pollutant", "Guideline"]
+            rows:
+              - ["pH", "6-9"]
+              - ["BOD5", "30"]
+              - ["COD", "150"]
+              - ["TSS", "10"]
+              - ["Oil and grease", "10"]
+              - ["AOX", "1"]
+              - ["Phenol", "0.5"]
+              - ["Arsenic", "0.1"]
+              - ["Cadmium", "0.1"]
+              - ["Chromium (VI)", "0.1"]
+              - ["Mercury", "0.01"]
+              - ["Active ingredient, each", "0.05"]
+              - ["Ammonia", "30"]
+              - ["Total nitrogen", "10"]
+              - ["Total phosphorus", "2"]
+              - ["Benzene", "0.02"]
+              - ["Chloroform", "0.013"]
+              - ["1,2-Dichloroethane", "0.1"]
+              - ["Methylene chloride", "0.3"]
+              - ["Toluene", "0.02"]
+              - ["Xylenes", "0.01"]
+              - ["Ketones, each", "0.2"]
+              - ["Acetates, each", "0.5"]
+              - ["Methanol and ethanol, each", "4.1"]
+              - ["Isopropanol", "1.6"]
+              - ["Acetonitrile", "10.2"]
+              - ["Chlorobenzene", "0.06"]
+              - ["o-Dichlorobenzene", "0.06"]
+              - ["Amines, each", "102"]
+              - ["Dimethyl sulfoxide", "37.5"]
+              - ["n-Heptane", "0.02"]
+              - ["n-Hexane", "0.02"]
+              - ["Isobutyraldehyde", "0.5"]
+              - ["Isopropyl ether", "2.6"]
+              - ["Methyl cellosolve", "40.6"]
+              - ["Tetrahydrofuran", "2.6"]
+              - ["Toxicity to fish", "2 TU"]
+              - ["Toxicity to daphnia", "8 TU"]
+              - ["Toxicity to algae", "16 TU"]
+              - ["Toxicity to bacteria", "8 TU"]
+            note: "Met without dilution for at least 95% of operating time."
+        studies: [ENV-WQ, ENV-HYD]
+        requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-06, SPS-SR1-PP-02]
+      - id: EHS-PHARMA-1.1c
+        title: "Hazardous waste"
+        page: 5
+        themes: [T03]
+        status: source-checked
+        summary: "Synthesis turns only a small part of the raw material into product, so waste volumes are large."
+        points:
+          - { t: "Spent solvent is recycled.", p: 5 }
+          - { t: "Waste that may carry disease is sterilized or treated with chemicals before disposal.", p: 5 }
+        studies: [ENV-WASTE]
+        requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, SPS-SR1-PP-03, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04]
+      - id: EHS-PHARMA-1.1d
+        title: "Genetic resources and biosafety"
+        page: 6
+        themes: [T06, T04]
+        status: source-checked
+        summary: "Collecting genetic material needs consent and fair sharing. Modified organisms need a risk assessment."
+        points:
+          - { t: "Prior informed consent is obtained from the state, under the Convention on Biological Diversity.", p: 6 }
+          - { t: "Biosafety risk follows the Cartagena Protocol.", p: 7 }
+        studies: [BIO-BASE]
+        requirements: [IFC-PS6-HAB-05, IFC-PS6-HAB-06, WB-ESS6-HAB-01, WB-ESS6-HAB-02, ADB-ESS6-GEN-01, ADB-ESS6-GEN-02]
+      - id: EHS-PHARMA-1.2
+        title: "Worker safety"
+        page: 7
+        themes: [T02]
+        status: source-checked
+        summary: "Hazards are toxic active ingredients, solvents, pathogens, heat, radiation and noise."
+        points:
+          - { t: "Granulators, dryers and mills are enclosed.", p: 9 }
+          - { t: "Areas with toxic material have separate zones and safety hoods.", p: 9 }
+        studies: [SOC-LAB]
+        requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, IFC-PS3-PP-06, WB-ESS3-PP-06, ADB-ESS3-HAZ-01, SPS-SR1-PP-04, IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-DESIGN-03]
+      - id: EHS-PHARMA-1.3
+        title: "Community safety"
+        page: 10
+        themes: [T04, T09]
+        status: source-checked
+        summary: "A release of solvent, toxic gas or biological material can affect neighbors."
+        points:
+          - { t: "A risk analysis covers events more likely than once in a million years.", p: 11 }
+        studies: [SOC-HIA, SOC-SEP]
+        requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, WB-ESS4-CHS-01, ADB-ESS4-GEN-04, SPS-SR1-HS-02, IFC-PS4-CHS-09, IFC-PS2-OHS-02, WB-ESS4-CHS-08, ADB-ESS4-ERP-01, IFC-PS4-CHS-04, WB-ESS4-CHS-04, ADB-ESS4-DESIGN-05]
 # Official guidelines that are linked but not summarized here.
 other_guidelines:
   - group: Farming and aquaculture
@@ -3336,19 +4711,6 @@ other_guidelines:
       - { name: "Aquaculture", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-aquaculture-ehs-guidelines-en.pdf }
       - { name: "Mammalian Livestock Production", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-mammalian-livestock-production-ehs-guidelines-en.pdf }
       - { name: "Poultry Production", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-poultry-production-ehs-guidelines-en.pdf }
-  - group: Chemicals
-    items:
-      - { name: "Coal Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-coal-processing-ehs-guidelines-en.pdf }
-      - { name: "Large Volume Inorganic Compounds and Coal Tar Distillation", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-inorganic-compounds-coaltar-ehs-guidelines-en.pdf }
-      - { name: "Large Volume Petroleum-based Organic Chemicals", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-petro-organic-chemcials-ehs-guidelines-en.pdf }
-      - { name: "Natural Gas Processing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-natural-gas-processing-ehs-guidelines-en.pdf }
-      - { name: "Nitrogenous Fertilizer Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-nitrogenous-fertilizers-ehs-guidelines-en.pdf }
-      - { name: "Oleochemicals Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-oleochemicals-manufacturing-ehs-guidelines-en.pdf }
-      - { name: "Pesticides Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pesticides-ehs-guidelines-en.pdf }
-      - { name: "Petroleum Refining", edition: "2016", url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-petroleum-refining-ehs-guidelines-en.pdf }
-      - { name: "Petroleum-based Polymers Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-petroleum-polymers-ehs-guidelines-en.pdf }
-      - { name: "Pharmaceuticals and Biotechnology Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pharma-biotech-ehs-guidelines-en.pdf }
-      - { name: "Phosphate Fertilizer Manufacturing", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-phosphate-fertilizer-ehs-guidelines-en.pdf }
   - group: Forestry
     items:
       - { name: "Board and Particle-based Products", edition: "2007", url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-board-and-particle-based-products-ehs-guidelines-en.pdf }
@@ -3378,5 +4740,5 @@ project_type_notes:
   PT-SOLAR: "There is no final guideline for solar power. The consultation on a draft Solar Power guideline is closed and the final text is pending (September 2026). Use the General EHS Guidelines and, for the grid connection, the transmission guideline."
   PT-HYDRO: "There is no dedicated guideline for hydropower. Use the General EHS Guidelines, the transmission guideline and, for quarries, the Construction Materials Extraction guideline. Dam safety and environmental flow come from the lender standards."
   PT-NICKEL: "Four guidelines apply together: mining, smelting, thermal power for captive plants above 50 MWth, and ports. None of them has separate limits for laterite nickel processes."
-  PT-MFG: "Choose the guideline(s) that match what the factory makes; they do not all apply together. The General EHS Guidelines always apply. Chemical and wood products have their own guidelines in the list below, and so do farms and fish ponds that supply a food factory. Captive power plants above 50 MWth follow the Thermal Power guideline."
+  PT-MFG: "Choose the guideline(s) that match what the factory makes; they do not all apply together. The General EHS Guidelines always apply. Wood and paper products have their own guidelines in the list below, and so do farms and fish ponds that supply a food factory. Captive power plants above 50 MWth follow the Thermal Power guideline."
   PT-FI: "The guideline depends on the sector of each subproject in the portfolio. Choose the project type of the subproject here, or a guideline from the list below."
