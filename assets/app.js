@@ -101,7 +101,7 @@
     const pts = D.projectTypes.project_types.filter(p => !UI.sector || p.sector === UI.sector);
     const fws = D.frameworks.frameworks;
     const html = [];
-    html.push(`<h2>Catalogue</h2><p class="lead">Browse framework → standard → category. Filter by sector or project type to see what typically applies. Each item gives its theme, ESDD question, evidence, studies and ESIA chapters.</p>`);
+    html.push(`<div class="doc"><h2>Catalogue</h2><p class="lead">What will the lender ask for? Pick a project type, open a standard, and read each requirement with its paragraph reference, the question to ask and the evidence to request.</p>`);
     html.push(`<div class="grid g2"><aside class="panel filters">
       <label for="fQ">Search</label><input type="search" id="fQ" placeholder="e.g. critical habitat, FPIC, ESCP" value="${esc(UI.q)}">
       ${foldOpen()}
@@ -113,7 +113,7 @@
       <label for="fStatus">Status</label><select id="fStatus"><option value="">Any</option>${['draft', 'source-checked', 'reviewed'].filter(s => IDX.reqs.some(r => r.status === s)).map(s => `<option value="${s}" ${UI.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
       </details>
       <div class="kv stats">${statsLine()}</div>
-    </aside><section id="catList"></section></div>`);
+    </aside><section id="catList"></section></div></div>`);
     $('#view').innerHTML = html.join('');
     $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); renderCatList(); };
     $('#fSector').onchange = e => { UI.sector = e.target.value; UI.pt = ''; views.catalogue(); };
@@ -150,7 +150,7 @@
       if (!UI.fw.has(f.id)) continue;
       const stds = D.standards[f.id] || [];
       const n = count(f);
-      out.push(`<details class="panel fw" data-id="${esc(f.id)}" ${isOpen(f) ? 'open' : ''}><summary><h3>${esc(f.institution)} — ${esc(f.name)} (${esc(f.edition)})</h3>${badge(f.status)}<span class="count">${n ? `${n} item${n === 1 ? '' : 's'}` : 'No matching items'}</span></summary><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source ↗</a></p>`);
+      out.push(`<details class="panel fw" data-id="${esc(f.id)}" ${isOpen(f) ? 'open' : ''}><summary><h3>${esc(f.institution)}: ${esc(f.name)}, ${esc(f.edition)}</h3>${badge(f.status)}<span class="count">${n ? `${n} item${n === 1 ? '' : 's'}` : 'No matching items'}</span></summary><p class="kv">${esc(f.status_note || '')} <a href="${esc(f.url)}" target="_blank" rel="noopener">Official source</a></p>`);
       if (f.applies_also) out.push(`<div class="note">${esc(f.applies_also_note)}${UI.fw.has(f.applies_also) ? '' : ` <button type="button" data-also="${esc(f.applies_also)}">Show ${esc(fwShort(f.applies_also))}</button>`}</div>`);
       for (const s of stds) {
         const cats = (s.categories || []).map(c => {
@@ -162,7 +162,7 @@
             ${reqs.length ? reqs.map(reqHtml).join('') : '<div class="empty">No requirement items yet — to be populated.</div>'}</details>`;
         }).join('');
         if (!cats.trim()) continue;
-        out.push(`<div class="std"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
+        out.push(`<div class="std"><h3>${esc(s.code)}. ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
           <p class="obj"><b>Objective:</b> ${esc(s.objective)}<br><b>Applies when:</b> ${esc(s.applies_when || '')}</p>${cats}</div>`);
       }
       out.push('</details>');
@@ -191,16 +191,19 @@
   }
 
   function reqHtml(r) {
-    return `<div class="req"><div class="t">${esc(r.title)} ${badge(r.status)} ${r.theme && r.theme !== r.stdTheme ? `${themeTag(r.theme)} ${lvTag(r.theme)}` : ''}</div>
-      <div class="meta">${esc(r.id)} · ${esc(r.ref || '')}</div>
-      <dl><dt>Requirement</dt><dd>${esc(r.summary)}</dd>
+    // Paragraph reference first, as in a standards document. "PS1 para. 6 - Policy" splits into reference and section.
+    const ref = String(r.ref || ''), cut = ref.lastIndexOf(' - ');
+    return `<div class="req"><div class="ref"><b>${esc(cut < 0 ? ref : ref.slice(0, cut))}</b><span>${esc(r.id)}</span></div><div class="body">
+      <div class="t">${esc(r.title)} ${badge(r.status)} ${r.theme && r.theme !== r.stdTheme ? `${themeTag(r.theme)} ${lvTag(r.theme)}` : ''}</div>
+      ${cut < 0 ? '' : `<div class="sec">${esc(ref.slice(cut + 3))}</div>`}
+      <p class="text">${esc(r.summary)}</p><dl>
       ${r.esdd_question ? `<dt>ESDD question</dt><dd>${esc(r.esdd_question)}</dd>` : ''}
       ${r.evidence?.length ? `<dt>Evidence</dt><dd>${r.evidence.map(esc).join('; ')}</dd>` : ''}
       ${r.studies?.length ? `<dt>Studies</dt><dd>${r.studies.map(studyTag).join('')}</dd>` : ''}
       ${r.esia_sections?.length ? `<dt>ESIA</dt><dd>${r.esia_sections.map(chapTag).join('')}</dd>` : ''}
       ${r.cross_cutting?.length ? `<dt>Cross-cutting</dt><dd>${r.cross_cutting.map(c => `<span class="tag" title="${esc(IDX.cc[c]?.note)}">${c} ${esc(IDX.cc[c]?.name)}</span>`).join('')}</dd>` : ''}
       ${ehsLinks(r.id)}${ssLinks(r.id)}
-      </dl></div>`;
+      </dl></div></div>`;
   }
 
   /* ---------- WBG EHS Guidelines: technical reference layer, not a framework ---------- */
