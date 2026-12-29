@@ -21,7 +21,7 @@ project_types:
     name: Solar PV (ground-mounted)
     sector: Energy
     applicability: { T01: C, T02: C, T03: L, T04: L, T05: L, T06: S, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "B (A if large land take or IPs)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    typical_category: { ifc-ps-2012: "B (A if large land take or IPs)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial, aiib-esf-2024: "B (A if large land take or IPs)" }
     key_risks: [Large land footprint and economic displacement, Forced labor in polysilicon supply chain, Habitat conversion on greenfield sites, Construction labor and OHS, Glare near airports or roads]
     red_flags: ["Panels sourced from suppliers linked to forced labor allegations", Land acquired by intermediaries before lender involvement, Site on natural habitat or designated forest land]
     studies: { core: [SOC-SIA, SOC-SEP, BIO-HAB, SOC-LAB], conditional: [SOC-LARP, SOC-LAGAP, BIO-CHA, ENV-LVIA, ENV-HYD, SOC-IP] }
@@ -30,7 +30,7 @@ project_types:
     name: Onshore wind
     sector: Energy
     applicability: { T01: C, T02: C, T03: S, T04: L, T05: L, T06: C, T07: S, T08: S, T09: C, T10: S, T11: N }
-    typical_category: { ifc-ps-2012: "A or B (flyway / CH dependent)", wb-esf-2018: Substantial, adb-esf-2024: Substantial }
+    typical_category: { ifc-ps-2012: "A or B (flyway / CH dependent)", wb-esf-2018: Substantial, adb-esf-2024: Substantial, aiib-esf-2024: "A or B (flyway / CH dependent)" }
     key_risks: [Bird and bat collision, "Noise, shadow flicker, blade throw", Access road land take, Abnormal load transport]
     red_flags: [Site on migratory flyway or near IBA without 12-month surveys, Turbines within setback of dwellings]
     studies: { core: [BIO-AVI, BIO-HAB, ENV-NV, ENV-LVIA, SOC-SIA, SOC-SEP], conditional: [BIO-CHA, BIO-BASE, SOC-LARP, ENV-TRAFFIC] }
@@ -39,7 +39,7 @@ project_types:
     name: Hydropower (reservoir or run-of-river)
     sector: Energy
     applicability: { T01: C, T02: C, T03: C, T04: C, T05: C, T06: C, T07: L, T08: L, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: A, wb-esf-2018: High, adb-esf-2024: High }
+    typical_category: { ifc-ps-2012: A, wb-esf-2018: High, adb-esf-2024: High, aiib-esf-2024: A }
     key_risks: [Physical and economic resettlement, Downstream flow change and fisheries, Aquatic critical habitat, Dam safety, Cumulative impacts in cascades, Reservoir GHG and disease vectors]
     red_flags: [No e-flow assessment, Cascade without CIA, Free-flowing river with endemic fish]
     studies: { core: [ENV-HYD, ENV-EFLOW, BIO-AQ, BIO-BASE, BIO-CHA, SOC-SIA, SOC-LARP, SOC-SEP, ENV-CIA, ENV-GEO], conditional: [SOC-IP, SOC-CH, ENV-TAIL, SOC-HIA, SOC-INF, ENV-GHG] }
@@ -48,7 +48,7 @@ project_types:
     name: Geothermal
     sector: Energy
     applicability: { T01: C, T02: C, T03: C, T04: C, T05: L, T06: L, T07: S, T08: L, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High, aiib-esf-2024: "A or B" }
     key_risks: [H2S emissions and community exposure, "Brine, drilling mud and fluids", Well blowout, Location in forest or conservation areas, Sacred mountain / cultural values, Induced seismicity]
     red_flags: [Concession overlapping national park or protected forest, H2S receptors within modelled exceedance zone]
     studies: { core: [ENV-AQ, ENV-NV, ENV-WQ, BIO-HAB, SOC-SIA, SOC-SEP, SOC-CH, ENV-GEO], conditional: [BIO-CHA, BIO-BASE, SOC-IP, SOC-LARP] }
@@ -57,7 +57,7 @@ project_types:
     name: Transmission line and substation
     sector: Energy
     applicability: { T01: C, T02: L, T03: S, T04: L, T05: C, T06: L, T07: S, T08: S, T09: C, T10: S, T11: N }
-    typical_category: { ifc-ps-2012: B, wb-esf-2018: Substantial, adb-esf-2024: Substantial }
+    typical_category: { ifc-ps-2012: B, wb-esf-2018: Substantial, adb-esf-2024: Substantial, aiib-esf-2024: B }
     key_risks: [ROW land use restrictions and tower footprints, Forest crossing and fragmentation, Bird collision and electrocution, EMF perceptions]
     red_flags: [ROW compensation only for towers not for restrictions, Route through KBA]
     studies: { core: [BIO-HAB, SOC-SIA, SOC-LARP, SOC-SEP], conditional: [BIO-AVI, BIO-CHA, SOC-IP, SOC-CH] }
@@ -66,7 +66,7 @@ project_types:
     name: Toll road / highway
     sector: Transport
     applicability: { T01: C, T02: C, T03: L, T04: C, T05: C, T06: S, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: A, wb-esf-2018: High-Substantial, adb-esf-2024: High-Substantial }
+    typical_category: { ifc-ps-2012: A, wb-esf-2018: High-Substantial, adb-esf-2024: High-Substantial, aiib-esf-2024: A }
     key_risks: [Large-scale land acquisition and resettlement, Road safety and community severance, Construction camps and influx, Noise and dust, Borrow pits and quarries as associated facilities]
     red_flags: [Government land acquisition with unresolved disputes, No road safety audit]
     studies: { core: [SOC-LARP, SOC-LAGAP, SOC-SIA, SOC-SEP, ENV-NV, ENV-AQ, ENV-TRAFFIC, ENV-HYD], conditional: [BIO-HAB, BIO-CHA, SOC-CH, SOC-GBV, SOC-INF] }
@@ -75,7 +75,7 @@ project_types:
     name: Port / marine terminal
     sector: Transport
     applicability: { T01: C, T02: C, T03: C, T04: L, T05: L, T06: L, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High, aiib-esf-2024: "A or B" }
     key_risks: [Dredging and spoil disposal, Coral and seagrass loss, Fisher economic displacement, Ship traffic and spills, Coastal erosion and sea-level rise]
     red_flags: [Dredge disposal at sea without plume modelling, Fishers not counted as economically displaced]
     studies: { core: [ENV-MARINE, BIO-HAB, SOC-SIA, SOC-SEP, ENV-WQ], conditional: [BIO-CHA, SOC-LRP, ENV-CCRA, ENV-HYD] }
@@ -84,7 +84,7 @@ project_types:
     name: Airport / airline
     sector: Transport
     applicability: { T01: C, T02: C, T03: C, T04: C, T05: L, T06: L, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High, aiib-esf-2024: "A or B" }
     key_risks: [Aircraft noise over homes and schools, Land acquisition for runways and safety zones, Bird strikes and wetland loss, Fuel spills and firefighting foam in soil, Flooding and heat on runways, Security forces]
     red_flags: [No noise contours for future traffic, New homes allowed under the flight path, "Expansion of a site with old fuel or foam contamination"]
     studies: { core: [ENV-NV, ENV-AQ, BIO-AVI, BIO-HAB, ENV-HYD, SOC-SIA, SOC-SEP], conditional: [SOC-LARP, SOC-LAGAP, SOC-LRP, ENV-SOIL, ENV-WQ, ENV-GHG, ENV-CCRA, ENV-TRAFFIC, SOC-SEC, SOC-HIA] }
@@ -93,7 +93,7 @@ project_types:
     name: Railway / metro
     sector: Transport
     applicability: { T01: C, T02: C, T03: L, T04: C, T05: C, T06: L, T07: S, T08: L, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "A (B for upgrades within the right-of-way)", wb-esf-2018: High-Substantial, adb-esf-2024: High-Substantial }
+    typical_category: { ifc-ps-2012: "A (B for upgrades within the right-of-way)", wb-esf-2018: High-Substantial, adb-esf-2024: High-Substantial, aiib-esf-2024: "A (B for upgrades within the right-of-way)" }
     key_risks: [Land acquisition and settlers on railway land, "Noise and vibration near homes", Level crossings and trespassing, Barrier to people and wildlife, Dangerous goods, "Tunnel and station construction in cities"]
     red_flags: [People living on the right-of-way not counted, Level crossings kept without a safety study, Freight case depends on coal]
     studies: { core: [SOC-LARP, SOC-SIA, SOC-SEP, ENV-NV, ENV-TRAFFIC, BIO-HAB], conditional: [SOC-LAGAP, SOC-LRP, SOC-CH, SOC-INF, SOC-GBV, SOC-IP, BIO-CHA, ENV-HYD, ENV-GEO, ENV-AQ, ENV-GHG, ENV-WASTE] }
@@ -102,7 +102,7 @@ project_types:
     name: Nickel mining and processing (RKEF / HPAL)
     sector: Mining and metals
     applicability: { T01: C, T02: C, T03: C, T04: C, T05: C, T06: C, T07: L, T08: L, T09: C, T10: C, T11: N }
-    typical_category: { ifc-ps-2012: A, wb-esf-2018: High, adb-esf-2024: High }
+    typical_category: { ifc-ps-2012: A, wb-esf-2018: High, adb-esf-2024: High, aiib-esf-2024: A }
     key_risks: [Deforestation and endemic species, Tailings management (HPAL), Captive coal power GHG, Sediment run-off to coastal waters, Serious OHS incidents, Influx and contested land, Indigenous Peoples incl. groups in voluntary isolation]
     red_flags: [Deep-sea or coastal tailings placement, Captive coal without transition plan, Fatality record, "Uncontacted / voluntarily isolated IP groups in the landscape"]
     studies: { core: [BIO-BASE, BIO-CHA, ENV-TAIL, ENV-WQ, ENV-AQ, ENV-GHG, SOC-SIA, SOC-LAGAP, SOC-LAB, SOC-SEP, ENV-CIA, SOC-INF], conditional: [SOC-IP, SOC-SEC, SOC-HRIA, ENV-MARINE, SOC-GBV] }
@@ -111,7 +111,7 @@ project_types:
     name: Oil and gas (fields, pipelines, LNG, refining)
     sector: Oil and gas
     applicability: { T01: C, T02: C, T03: C, T04: C, T05: L, T06: C, T07: S, T08: S, T09: C, T10: C, T11: N }
-    typical_category: { ifc-ps-2012: A, wb-esf-2018: High, adb-esf-2024: High }
+    typical_category: { ifc-ps-2012: A, wb-esf-2018: High, adb-esf-2024: High, aiib-esf-2024: A }
     key_risks: ["Blowout, fire and explosion", Oil spills to land or sea, "Flaring, venting and methane", Produced water and drilling waste, "Pipeline right-of-way and land access", Fishers excluded from safety zones, "Access roads opening forest", H2S exposure of workers and communities]
     red_flags: [Lender policy excludes upstream oil or gas, Routine flaring without a reduction plan, No oil spill modelling or tested response plan, "Old wells, pits or spills without a site survey", Seismic survey in marine mammal habitat without observers]
     studies: { core: [ENV-AQ, ENV-WQ, ENV-GHG, ENV-WASTE, BIO-HAB, SOC-SIA, SOC-SEP, SOC-LAB], conditional: [ENV-MARINE, ENV-NV, ENV-SOIL, ENV-GEO, BIO-BASE, BIO-CHA, BIO-AQ, SOC-LARP, SOC-LRP, SOC-IP, SOC-CH, SOC-SEC, ENV-CIA] }
@@ -120,7 +120,7 @@ project_types:
     name: Telecommunications (towers, fiber, data centers)
     sector: Telecommunications
     applicability: { T01: C, T02: C, T03: L, T04: L, T05: S, T06: S, T07: S, T08: S, T09: L, T10: S, T11: N }
-    typical_category: { ifc-ps-2012: B, wb-esf-2018: Moderate, adb-esf-2024: Moderate }
+    typical_category: { ifc-ps-2012: B, wb-esf-2018: Moderate, adb-esf-2024: Moderate, aiib-esf-2024: B }
     key_risks: ["Falls and road accidents of tower crews, mostly contractors", Many small land leases, "Community worries about antennas", Batteries and electronic waste, Bird collisions, "Power and water use of data centers"]
     red_flags: [Contractor deaths not reported, "Tower sites leased without clear owner consent", Submarine cable through coral or fishing grounds]
     studies: { core: [SOC-LAB, SOC-SEP, ENV-WASTE], conditional: [SOC-SIA, SOC-LAGAP, SOC-IP, SOC-HIA, BIO-HAB, BIO-AVI, ENV-MARINE, ENV-NV, ENV-GHG, ENV-LVIA] }
@@ -129,7 +129,7 @@ project_types:
     name: Tourism and hotels
     sector: Tourism
     applicability: { T01: C, T02: C, T03: L, T04: L, T05: L, T06: L, T07: S, T08: L, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "B (A if in or near critical habitat)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    typical_category: { ifc-ps-2012: "B (A if in or near critical habitat)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial, aiib-esf-2024: "B (A if in or near critical habitat)" }
     key_risks: [Water use in competition with communities, "Loss of coast, reef and beach access", Sewage and waste beyond local capacity, "Sexual exploitation, also of children", Seasonal and informal labor, Pressure on sacred and heritage sites]
     red_flags: [Land bought from customary owners without records, "Beach or fishing access closed", Casino in the project]
     studies: { core: [SOC-SIA, SOC-SEP, BIO-HAB, ENV-HYD, ENV-WQ], conditional: [ENV-MARINE, BIO-CHA, BIO-BASE, SOC-LARP, SOC-LAGAP, SOC-LRP, SOC-IP, SOC-CH, SOC-GBV, SOC-LAB, ENV-CCRA, ENV-WASTE] }
@@ -138,7 +138,7 @@ project_types:
     name: Palm oil / plantation agribusiness
     sector: Agribusiness
     applicability: { T01: C, T02: C, T03: L, T04: L, T05: C, T06: C, T07: L, T08: S, T09: C, T10: C, T11: N }
-    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High, aiib-esf-2024: "A or B" }
     key_risks: [Deforestation and peat, "Customary land and smallholder / outgrower scheme disputes", "Child, forced and casual labor", Pesticides (e.g. paraquat), "Fire and haze", POME and mill effluent]
     red_flags: [New planting without HCV/HCS, Planting on peat, Unresolved land conflicts, Third-party FFB without traceability]
     studies: { core: [BIO-HCV, BIO-HAB, SOC-SIA, SOC-LAGAP, SOC-LAB, SOC-SEP, ENV-GHG], conditional: [SOC-IP, BIO-CHA, ENV-WQ, SOC-SEC] }
@@ -147,7 +147,7 @@ project_types:
     name: Annual crops and irrigation (rice, corn, sugar cane, vegetables)
     sector: Agribusiness
     applicability: { T01: C, T02: C, T03: C, T04: L, T05: L, T06: L, T07: L, T08: S, T09: C, T10: C, T11: N }
-    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High, aiib-esf-2024: "A or B" }
     key_risks: [Large land areas with customary or informal users, Water taken from other users, Conversion of forest and peat or wetland, "Pesticides and fertilizer runoff", "Seasonal, migrant and child labor", Dam or canal safety, "Methane from flooded rice"]
     red_flags: [Land allocated by the state while people still use it, "No water balance for the dry season", Planting on peat, Banned pesticides in use]
     studies: { core: [SOC-SIA, SOC-LAGAP, SOC-LAB, SOC-SEP, BIO-HAB, ENV-HYD, ENV-WQ], conditional: [SOC-LARP, SOC-LRP, SOC-IP, BIO-HCV, BIO-CHA, ENV-SOIL, ENV-GHG, ENV-CCRA] }
@@ -156,7 +156,7 @@ project_types:
     name: Livestock and poultry farms
     sector: Agribusiness
     applicability: { T01: C, T02: C, T03: C, T04: C, T05: S, T06: L, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "B (A for large new sites or habitat conversion)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    typical_category: { ifc-ps-2012: "B (A for large new sites or habitat conversion)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial, aiib-esf-2024: "B (A for large new sites or habitat conversion)" }
     key_risks: ["Manure beyond the capacity of the land", Odor complaints from neighbors, "Animal disease that can infect people", Antibiotic resistance, Methane, "Forest loss for pasture and feed (soy, corn)", "Contract farmers with weak terms"]
     red_flags: [No land or buyer for the manure, Farm close to homes without odor study, Feed or cattle without origin data]
     studies: { core: [ENV-WQ, ENV-WASTE, ENV-AQ, SOC-LAB, SOC-SEP], conditional: [SOC-SIA, SOC-HIA, SOC-LAGAP, SOC-IP, BIO-HAB, BIO-HCV, ENV-GHG, ENV-SOIL, ENV-HYD] }
@@ -165,7 +165,7 @@ project_types:
     name: Aquaculture (ponds and cages)
     sector: Agribusiness
     applicability: { T01: C, T02: C, T03: C, T04: L, T05: L, T06: C, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "B (A if mangroves or critical habitat)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    typical_category: { ifc-ps-2012: "B (A if mangroves or critical habitat)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial, aiib-esf-2024: "B (A if mangroves or critical habitat)" }
     key_risks: [Mangrove and wetland loss, "Nutrients and chemicals in open water", "Escapes and disease in wild stock", Fishers lose access to water, Salt in wells and farmland, "Wild fish used as feed", "Labor abuse in the supply chain, including fishing vessels"]
     red_flags: [Ponds dug in mangroves, "Fishers not counted as economically displaced", Banned antibiotics found in exports]
     studies: { core: [BIO-HAB, BIO-AQ, ENV-WQ, SOC-SIA, SOC-SEP, SOC-LAB], conditional: [ENV-MARINE, ENV-SOIL, ENV-HYD, BIO-CHA, SOC-LRP, SOC-LAGAP, SOC-IP, ENV-CCRA] }
@@ -174,7 +174,7 @@ project_types:
     name: Forestry and timber plantations
     sector: Agribusiness
     applicability: { T01: C, T02: C, T03: L, T04: L, T05: L, T06: C, T07: C, T08: L, T09: C, T10: C, T11: N }
-    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial-High, adb-esf-2024: Substantial-High, aiib-esf-2024: "A or B" }
     key_risks: [Conversion of natural forest, "Customary forest and Indigenous Peoples", "Concessions that overlap with villages", Peat drainage and fire, "Illegal logging along new roads", Fatal accidents in logging, "Contractors and seasonal labor in remote camps"]
     red_flags: [Logging in primary or old-growth forest, New planting on peat, "No certificate and no dated plan to get one", Concession disputed by communities]
     studies: { core: [BIO-HCV, BIO-HAB, BIO-BASE, SOC-SIA, SOC-LAGAP, SOC-IP, SOC-LAB, SOC-SEP, ENV-GHG], conditional: [BIO-CHA, SOC-CH, SOC-LRP, SOC-SEC, ENV-HYD, ENV-SOIL, ENV-WQ, ENV-TRAFFIC, ENV-CIA] }
@@ -183,7 +183,7 @@ project_types:
     name: Manufacturing / industrial (brownfield)
     sector: Manufacturing
     applicability: { T01: C, T02: C, T03: C, T04: L, T05: N, T06: S, T07: N, T08: N, T09: L, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: B, wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial }
+    typical_category: { ifc-ps-2012: B, wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial, aiib-esf-2024: B }
     key_risks: [Air and effluent compliance, Hazardous materials and fire safety, Worker OHS and labor conditions, Legacy contamination]
     red_flags: [Repeated exceedances in regulatory monitoring reports, No fire life safety review]
     studies: { core: [SOC-LAB, ENV-WASTE], conditional: [ENV-SOIL, ENV-AQ, ENV-WQ, ENV-GHG, ENV-NV] }
@@ -192,7 +192,7 @@ project_types:
     name: Waste-to-energy / sanitary landfill
     sector: Urban services
     applicability: { T01: C, T02: L, T03: C, T04: C, T05: L, T06: S, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial, adb-esf-2024: Substantial }
+    typical_category: { ifc-ps-2012: "A or B", wb-esf-2018: Substantial, adb-esf-2024: Substantial, aiib-esf-2024: "A or B" }
     key_risks: [Waste pickers economic displacement, "Leachate, odor and emissions (dioxins)", Community opposition, Landfill gas and fire]
     red_flags: [Informal waste pickers not in livelihood plan, No leachate treatment]
     studies: { core: [ENV-AQ, ENV-WQ, SOC-SIA, SOC-LRP, SOC-SEP, ENV-WASTE], conditional: [ENV-SOIL, SOC-HIA, ENV-GHG] }
@@ -201,7 +201,7 @@ project_types:
     name: Water supply and sanitation
     sector: Urban services
     applicability: { T01: C, T02: L, T03: L, T04: L, T05: L, T06: S, T07: S, T08: S, T09: C, T10: L, T11: N }
-    typical_category: { ifc-ps-2012: B, wb-esf-2018: Substantial, adb-esf-2024: Substantial }
+    typical_category: { ifc-ps-2012: B, wb-esf-2018: Substantial, adb-esf-2024: Substantial, aiib-esf-2024: B }
     key_risks: [Abstraction impacts on downstream users, Pipeline land take and disruption, Sludge disposal, Affordability and service access]
     red_flags: [Abstraction without water availability analysis under climate scenarios]
     studies: { core: [ENV-HYD, SOC-SIA, SOC-SEP], conditional: [ENV-EFLOW, SOC-LARP, ENV-CCRA, ENV-WQ] }
@@ -210,7 +210,7 @@ project_types:
     name: Hospital / social infrastructure
     sector: Social infrastructure
     applicability: { T01: C, T02: L, T03: L, T04: L, T05: S, T06: N, T07: N, T08: S, T09: L, T10: S, T11: N }
-    typical_category: { ifc-ps-2012: B, wb-esf-2018: Moderate, adb-esf-2024: Moderate }
+    typical_category: { ifc-ps-2012: B, wb-esf-2018: Moderate, adb-esf-2024: Moderate, aiib-esf-2024: B }
     key_risks: [Healthcare waste, Infection prevention and control, "Life and fire safety", Equitable access]
     red_flags: [No licensed medical waste contractor, Building without fire life safety certification]
     studies: { core: [ENV-WASTE, SOC-SEP], conditional: [ENV-SOIL, SOC-LAB] }
@@ -219,7 +219,7 @@ project_types:
     name: Corporate / financial intermediary lending
     sector: Financial
     applicability: { T01: C, T02: S, T03: S, T04: S, T05: S, T06: S, T07: S, T08: S, T09: L, T10: L, T11: C }
-    typical_category: { ifc-ps-2012: "FI-1 / FI-2 / FI-3", wb-esf-2018: "Per ESS9", adb-esf-2024: "FI-1 / FI-2 / FI-3" }
+    typical_category: { ifc-ps-2012: "FI-1 / FI-2 / FI-3", wb-esf-2018: "Per ESS9", adb-esf-2024: "FI-1 / FI-2 / FI-3", aiib-esf-2024: FI }
     key_risks: [Weak FI ESMS, High-risk sector exposure in portfolio, Exclusion list breaches]
     red_flags: [No E&S officer, Exposure to coal or high-risk sectors without screening]
     studies: { core: [], conditional: [SOC-HRIA] }

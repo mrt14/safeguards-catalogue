@@ -201,7 +201,7 @@
     else if (focusDoc?.project_types && UI.ehsPt && !focusDoc.project_types.includes(UI.ehsPt)) UI.ehsPt = '';
     const themes = D.themes.themes.filter(t => secs.some(s => s.themes.includes(t.id)));
     const pts = D.projectTypes.project_types, sectors = [...new Set(pts.map(p => p.sector))];
-    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF and ADB refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
+    $('#view').innerHTML = `<h2>EHS Guidelines</h2><p class="lead">World Bank Group technical reference with performance levels and good practice. It is not a lender framework: IFC PS, WB ESF, ADB and AIIB refer to it for limits on air, water, noise, waste and safety. The general guideline applies to every project, together with the guideline(s) for its sector.</p>
       <div class="grid g2"><aside class="panel filters">
         <label for="ePt">Project type</label><select id="ePt"><option value="">All guidelines</option>${sectors.map(sec => `<optgroup label="${esc(sec)}">${pts.filter(p => p.sector === sec).map(p => `<option value="${p.id}" ${UI.ehsPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>`).join('')}</select>
         <label for="eQ">Search</label><input type="search" id="eQ" placeholder="e.g. NOx, noise, nickel, tailings" value="${esc(UI.ehsQ)}">
@@ -377,7 +377,7 @@
     $('#view').innerHTML = `<h2>Scoping / Proposal builder</h2>
       <p class="lead">Select lender framework(s), project type and assignment. The builder lists applicable standards, studies, management plans, a document request list and an indicative timeline, and exports a markdown scope for the proposal.</p>
       <div class="grid g2"><aside class="panel filters">
-        <label>Lender framework(s)</label><div class="chips" id="sFw">${fws.map(f => `<span class="chip ${f.status === 'in-force' && f.id !== 'wb-esf-2018' ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
+        <label>Lender framework(s)</label><div class="chips" id="sFw">${fws.map(f => `<span class="chip ${['ifc-ps-2012', 'adb-esf-2024'].includes(f.id) ? 'on' : ''}" data-fw="${f.id}">${esc(f.short)} ${esc(f.edition)}</span>`).join('')}</div>
         <label>Project type</label><select id="sPt">${pts.map(p => `<option value="${p.id}" ${presetPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         <label>Assignment</label><select id="sAs">${ASSIGNMENTS.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
         <label>Include "Screen" (S) themes</label><select id="sS"><option value="flag">Yes, flagged for confirmation</option><option value="no">No</option></select>
@@ -460,7 +460,8 @@
     out.push(`<div class="warn"><b>${esc(SCOPE_NOTE)}</b></div>`);
     out.push(`<div class="panel"><h3 style="margin-top:0">${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
       ${['supp', 'gap'].includes(as.id) ? `<div class="warn">National requirements are not in this catalogue. Pair this scope with the national regulation gap table.${natLink(' ')}</div>` : ''}
-      ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}</div>`);
+      ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}
+      ${fwIds.includes('aiib-esf-2024') && fwIds.length > 1 ? '<div class="warn">AIIB can apply the policy of a cofinancing development bank instead of its own ESF. Ask AIIB which policy governs the project. The AIIB disclosure rules apply in both cases.</div>' : ''}</div>`);
     const exc = excTopics(p.id);
     if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4 style="margin-top:0">Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excTable(exc, fwIds)}</div>`);
     out.push(`<div class="panel"><h4 style="margin-top:0">Applicable standards</h4><div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><td>${themeTag(t.id)}</td><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);

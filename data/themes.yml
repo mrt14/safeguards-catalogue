@@ -17,6 +17,7 @@ themes:
       wb-esf-2018: [WB-ESS1]
       adb-esf-2024: [ADB-ESS1]
       adb-sps-2009: [SPS-SR1]
+      aiib-esf-2024: [AIIB-ESS1]
     note: SPS SR1 covers environmental assessment; social assessment spread across SR2/SR3.
 
   - id: T02
@@ -28,8 +29,9 @@ themes:
       wb-esf-2018: [WB-ESS2]
       adb-esf-2024: [ADB-ESS2]
       adb-sps-2009: [SPS-SR1]
-    partial: { adb-sps-2009: true }
-    note: SPS had no stand-alone labor standard (OHS under SR1; core labor standards via policy). ADB ESF ESS2 is new.
+      aiib-esf-2024: [AIIB-ESS1]
+    partial: { adb-sps-2009: true, aiib-esf-2024: true }
+    note: SPS had no stand-alone labor standard (OHS under SR1; core labor standards via policy). ADB ESF ESS2 is new. AIIB covers labor in one part of ESS1, for project workers only; it has no rules for primary suppliers.
 
   - id: T03
     name: Resource efficiency and pollution prevention
@@ -40,6 +42,7 @@ themes:
       wb-esf-2018: [WB-ESS3]
       adb-esf-2024: [ADB-ESS3]
       adb-sps-2009: [SPS-SR1]
+      aiib-esf-2024: [AIIB-ESS1]
 
   - id: T04
     name: Community health, safety and security
@@ -50,6 +53,7 @@ themes:
       wb-esf-2018: [WB-ESS4]
       adb-esf-2024: [ADB-ESS4]
       adb-sps-2009: [SPS-SR1]
+      aiib-esf-2024: [AIIB-ESS1]
     partial: { adb-sps-2009: true }
 
   - id: T05
@@ -61,6 +65,7 @@ themes:
       wb-esf-2018: [WB-ESS5]
       adb-esf-2024: [ADB-ESS5]
       adb-sps-2009: [SPS-SR2]
+      aiib-esf-2024: [AIIB-ESS2]
 
   - id: T06
     name: Biodiversity and living natural resources
@@ -71,6 +76,7 @@ themes:
       wb-esf-2018: [WB-ESS6]
       adb-esf-2024: [ADB-ESS6]
       adb-sps-2009: [SPS-SR1]
+      aiib-esf-2024: [AIIB-ESS1]
 
   - id: T07
     name: Indigenous Peoples
@@ -81,6 +87,8 @@ themes:
       wb-esf-2018: [WB-ESS7]
       adb-esf-2024: [ADB-ESS7]
       adb-sps-2009: [SPS-SR3]
+      aiib-esf-2024: [AIIB-ESS3]
+    note: The key word differs. AIIB ESS3 asks for consultation with broad support, and for consent only where national law requires it. SPS also works with broad community support. IFC, WB ESF and ADB ESF ask for consent in defined cases.
 
   - id: T08
     name: Cultural heritage
@@ -91,7 +99,9 @@ themes:
       wb-esf-2018: [WB-ESS8]
       adb-esf-2024: [ADB-ESS8]
       adb-sps-2009: [SPS-SR1]
-    note: SPS treats physical cultural resources under SR1.
+      aiib-esf-2024: [AIIB-ESS1]
+    partial: { aiib-esf-2024: true }
+    note: SPS treats physical cultural resources under SR1. AIIB has one section in ESS1.
 
   - id: T09
     name: Stakeholder engagement, disclosure and grievance
@@ -102,8 +112,9 @@ themes:
       wb-esf-2018: [WB-ESS10]
       adb-esf-2024: [ADB-ESS10]
       adb-sps-2009: [SPS-SR1, SPS-SR2, SPS-SR3]
+      aiib-esf-2024: [AIIB-ESS1]
     partial: { ifc-ps-2012: true, adb-sps-2009: true }
-    note: IFC handles engagement inside PS1; SPS spreads consultation across SR1-SR3.
+    note: IFC handles engagement inside PS1; SPS spreads consultation across SR1-SR3; AIIB handles it in ESS1.
 
   - id: T10
     name: Climate change (GHG and physical climate risk)
@@ -114,8 +125,9 @@ themes:
       wb-esf-2018: [WB-ESS3]
       adb-esf-2024: [ADB-ESS9]
       adb-sps-2009: [SPS-SR1]
-    partial: { ifc-ps-2012: true, wb-esf-2018: true, adb-sps-2009: true }
-    note: Only ADB ESF has a stand-alone climate standard. IFC PS3 covers GHG; physical climate risk sits in PS1 risk identification.
+      aiib-esf-2024: [AIIB-ESS1]
+    partial: { ifc-ps-2012: true, wb-esf-2018: true, adb-sps-2009: true, aiib-esf-2024: true }
+    note: Only ADB ESF has a stand-alone climate standard. IFC PS3 covers GHG; physical climate risk sits in PS1 risk identification. AIIB covers both in ESS1.
 
   - id: T11
     name: Financial intermediaries
@@ -126,8 +138,9 @@ themes:
       wb-esf-2018: [WB-ESS9]
       adb-esf-2024: [ADB-ESS1]
       adb-sps-2009: [SPS-SR4]
-    partial: { ifc-ps-2012: true, adb-esf-2024: true }
-    note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in ESF Part IV, section J (corporate finance in section K).
+      aiib-esf-2024: [AIIB-ESS1]
+    partial: { ifc-ps-2012: true, adb-esf-2024: true, aiib-esf-2024: true }
+    note: IFC FI requirements sit in the Sustainability Policy + PS1 ESMS. ADB ESF FI requirements sit in ESF Part IV, section J (corporate finance in section K). AIIB FI requirements sit in the ESP and ESS1.
 
 # Cross-cutting lenses: not standards, but tagged on requirements and studies.
 cross_cutting:

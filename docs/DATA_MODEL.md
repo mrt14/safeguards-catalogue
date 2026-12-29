@@ -55,13 +55,15 @@ Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah require
 - Filter sektor di tab Catalogue memakai `applicability` per tema. Requirement yang hanya berlaku untuk FI atau corporate finance diberi `theme_override: T11` agar tidak muncul di sektor lain.
 - Studi: `ENV-*`, `BIO-*`, `SOC-*`; Bab ESIA: `ESIA-nn`; Project type: `PT-*`
 
-## Menambah lembaga baru (mis. AIIB, JICA, EBRD)
+## Menambah lembaga baru (mis. JICA, EBRD)
 
 1. Tambah entri di `frameworks.yml` (pindahkan dari `planned`).
 2. Buat `data/standards/<id>.yml` dengan `framework: <id>`.
 3. Isi kolom `<id>` di setiap tema pada `themes.yml` (`map`, dan `partial` bila perlu).
 4. Tambah `typical_category.<id>` di project type yang relevan.
-5. `python3 scripts/validate.py` harus lolos.
+5. Tambah aturan `<id>` di setiap topik `exclusions.yml` beserta sumbernya, dan aturan disclosure di `esia.yml`.
+6. Tautkan requirement berlensa `X04` di `ehs.yml`.
+7. `python3 scripts/validate.py` harus lolos.
 
 Applicability, studi, ESIA, dan scoping otomatis ikut bekerja karena semuanya lewat tema.
 

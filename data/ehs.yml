@@ -1,5 +1,5 @@
 # WBG Environmental, Health and Safety (EHS) Guidelines: technical reference layer.
-# NOT a lender framework: IFC PS, WB ESF and ADB refer to it for performance levels.
+# NOT a lender framework: IFC PS, WB ESF, ADB and AIIB refer to it for performance levels.
 # Text is PARAPHRASED. Table values are as published. p = page of the official PDF.
 # status source-checked covers summary, points and tables. requirements and studies are links made for this catalogue.
 documents:
@@ -86,7 +86,7 @@ documents:
                   - ["Boiler, solid", "50, or up to 150 if justified", "2,000", "650", "6"]
                 note: "For plants that run more than 500 hours a year with annual capacity use above 30%. N/A = no guideline. Stricter levels should apply in degraded airsheds or near ecologically sensitive areas. Solid fuel includes biomass. Nm³ at 1 atm and 0°C."
             studies: [ENV-AQ, ENV-GHG]
-            requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, IFC-PS3-GEN-02, WB-ESS3-PP-01, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, SPS-SR1-PP-02, SPS-SR1-PP-04]
+            requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, IFC-PS3-GEN-02, WB-ESS3-PP-01, WB-ESS3-PP-03, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, SPS-SR1-PP-02, SPS-SR1-PP-04, AIIB-ESS1-PP-01]
           - id: EHS-GEN-1.2
             title: Energy conservation
             page: 18
@@ -97,7 +97,7 @@ documents:
               - { t: "An energy program includes a mass and energy balance, performance targets and regular review against benchmarks.", p: 18 }
               - { t: "Look first at reducing demand, then at supply: distribution losses, conversion efficiency and cleaner sources.", p: 18 }
             studies: [ENV-GHG]
-            requirements: [IFC-PS3-RE-02, WB-ESS3-RE-01, ADB-ESS3-GEN-03, ADB-ESS3-GEN-05, SPS-SR1-PP-02]
+            requirements: [IFC-PS3-RE-02, WB-ESS3-RE-01, ADB-ESS3-GEN-03, ADB-ESS3-GEN-05, SPS-SR1-PP-02, AIIB-ESS1-PP-03]
           - id: EHS-GEN-1.3
             title: Wastewater and ambient water quality
             page: 25
@@ -127,7 +127,7 @@ documents:
                   - [Total coliform bacteria, MPN/100 ml, "400"]
                 note: "Not for centralized municipal treatment plants, which fall under the Water and Sanitation guideline. MPN = most probable number."
             studies: [ENV-WQ]
-            requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, IFC-PS3-GEN-02, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, SPS-SR1-PP-02]
+            requirements: [IFC-PS3-PP-01, IFC-PS3-PP-03, IFC-PS3-GEN-02, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS3-PP-02, SPS-SR1-PP-01, SPS-SR1-PP-02, AIIB-ESS1-PP-01]
           - id: EHS-GEN-1.4
             title: Water conservation
             page: 33
@@ -138,7 +138,7 @@ documents:
               - { t: "Water flows are metered, mainly where use is highest, and compared with targets.", p: 33 }
               - { t: "Options include rainwater use, reuse of treated wastewater, local recirculation and dry processes.", p: 33 }
             studies: [ENV-HYD]
-            requirements: [IFC-PS3-RE-02, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-03, ADB-ESS3-GEN-06]
+            requirements: [IFC-PS3-RE-02, IFC-PS3-RE-03, WB-ESS3-RE-02, ADB-ESS3-GEN-03, ADB-ESS3-GEN-06, AIIB-ESS1-PP-03]
           - id: EHS-GEN-1.5
             title: Hazardous materials management
             page: 36
@@ -152,7 +152,7 @@ documents:
               - { t: "Where spills are possible, a spill prevention and control plan forms part of the emergency plan.", p: 38 }
               - { t: "Incompatible materials are stored in separate areas.", p: 40 }
             studies: [ENV-WASTE]
-            requirements: [IFC-PS3-PP-06, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, IFC-PS4-CHS-05, WB-ESS3-PP-06, WB-ESS3-PP-07, WB-ESS4-CHS-07, ADB-ESS3-HAZ-01, ADB-ESS3-HAZ-02, ADB-ESS3-HAZ-03, ADB-ESS3-HAZ-04, ADB-ESS4-DESIGN-06, SPS-SR1-PP-04, SPS-SR1-PP-05]
+            requirements: [IFC-PS3-PP-06, IFC-PS3-PP-07, IFC-PS3-PP-08, IFC-PS3-PP-09, IFC-PS4-CHS-05, WB-ESS3-PP-06, WB-ESS3-PP-07, WB-ESS4-CHS-07, ADB-ESS3-HAZ-01, ADB-ESS3-HAZ-02, ADB-ESS3-HAZ-03, ADB-ESS3-HAZ-04, ADB-ESS4-DESIGN-06, SPS-SR1-PP-04, SPS-SR1-PP-05, AIIB-ESS1-PP-02]
           - id: EHS-GEN-1.6
             title: Waste management
             page: 46
@@ -165,7 +165,7 @@ documents:
               - { t: "Off-site shipments are labeled and travel with a manifest. Contractors hold all required permits.", p: 49 }
               - { t: "Underground tanks and pipes are avoided for hazardous waste.", p: 49 }
             studies: [ENV-WASTE]
-            requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, ADB-ESS4-DESIGN-06, SPS-SR1-PP-03]
+            requirements: [IFC-PS3-PP-04, WB-ESS3-PP-05, ADB-ESS3-WASTE-01, ADB-ESS4-DESIGN-06, SPS-SR1-PP-03, AIIB-ESS1-PP-02]
           - id: EHS-GEN-1.7
             title: Noise
             page: 52
@@ -187,7 +187,7 @@ documents:
                   - ["Industrial, commercial", "70", "70"]
                 note: "Based on the WHO Guidelines for Community Noise (1999), which also cover indoor levels."
             studies: [ENV-NV]
-            requirements: [IFC-PS3-PP-01, IFC-PS3-GEN-02, IFC-PS4-CHS-01, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS4-GEN-04, SPS-SR1-PP-01, SPS-SR1-HS-02]
+            requirements: [IFC-PS3-PP-01, IFC-PS3-GEN-02, IFC-PS4-CHS-01, WB-ESS3-PP-01, ADB-ESS3-PP-01, ADB-ESS4-GEN-04, SPS-SR1-PP-01, SPS-SR1-HS-02, AIIB-ESS1-PP-01, AIIB-ESS1-HS-01]
           - id: EHS-GEN-1.8
             title: Contaminated land
             page: 54
@@ -199,7 +199,7 @@ documents:
               - { t: "The action plan reduces the contaminant source whenever possible, not only exposure.", p: 57 }
               - { t: "Where fill is used as a cap, at least 1 m of clean soil prevents contact.", p: 58 }
             studies: [ENV-SOIL]
-            requirements: [IFC-PS3-PP-03, WB-ESS3-PP-02, ADB-ESS3-PP-02]
+            requirements: [IFC-PS3-PP-03, WB-ESS3-PP-02, ADB-ESS3-PP-02, AIIB-ESS1-PP-01]
       - name: "2. Occupational health and safety"
         sections:
           - id: EHS-GEN-2.1
@@ -214,7 +214,7 @@ documents:
               - { t: "Qualified first aid is available at all times. Remote sites have written procedures for trauma and serious illness.", p: 63 }
               - { t: "Water for drinking, food preparation and washing meets drinking water standards.", p: 62 }
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-GEN-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-GEN-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.2
             title: Communication and training
             page: 63
@@ -226,7 +226,7 @@ documents:
               - { t: "Visitors do not enter hazard areas without an escort.", p: 63 }
               - { t: "Emergency services know which hazardous materials are on site and join a site visit every year.", p: 64 }
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-02, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+            requirements: [IFC-PS2-OHS-02, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.3
             title: Physical hazards
             page: 64
@@ -275,7 +275,7 @@ documents:
                   - ["Precision: reading, sorting, checking, offices", "500"]
                   - ["High precision: difficult assembly, sewing, color inspection", "1,000 - 3,000"]
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.4
             title: Chemical hazards
             page: 69
@@ -287,7 +287,7 @@ documents:
               - { t: "New buildings and renovation avoid asbestos. Facilities with asbestos have a management plan, and only specially trained people remove it.", p: 71 }
               - { t: "Safety data sheets are in a language that workers understand and within their reach.", p: 70 }
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, IFC-PS3-PP-06, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, SPS-SR1-PP-04]
+            requirements: [IFC-PS2-OHS-01, IFC-PS3-PP-06, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, SPS-SR1-PP-04, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.5
             title: Biological hazards
             page: 71
@@ -296,7 +296,7 @@ documents:
             summary: "Harmful biological agents are avoided or replaced with safer ones where the work allows. Otherwise exposure is kept as low as possible and below recognized limits."
             points: []
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.6
             title: Radiological hazards
             page: 73
@@ -317,7 +317,7 @@ documents:
                   - ["Equivalent dose, hands, feet or skin", "500", "150"]
                 note: "Values as published in 2007. Check the current IAEA standard before use."
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.7
             title: Personal protective equipment
             page: 73
@@ -326,7 +326,7 @@ documents:
             summary: "Protective equipment is the last resort, used where other controls cannot remove or sufficiently reduce a hazard. It fits the worker, is maintained, and is part of regular training."
             points: []
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.8
             title: Special hazard environments
             page: 74
@@ -338,7 +338,7 @@ documents:
               - { t: "A safety watch stays outside. Breathing apparatus, life lines, first aid and rescue equipment are at hand.", p: 75 }
               - { t: "A lone worker has verbal contact at least once an hour and a way to call for help.", p: 75 }
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01]
+            requirements: [IFC-PS2-OHS-01, ADB-ESS4-OHS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-2.9
             title: Monitoring of occupational health and safety
             page: 75
@@ -349,7 +349,7 @@ documents:
               - { t: "Every reported accident, disease, dangerous occurrence and near miss is investigated with help from a competent person.", p: 76 }
               - { t: "Contractors hand over adequate training records before they start.", p: 76 }
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-02, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+            requirements: [IFC-PS2-OHS-02, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, AIIB-ESS1-LAB-01]
       - name: "3. Community health and safety"
         sections:
           - id: EHS-GEN-3.1
@@ -362,7 +362,7 @@ documents:
               - { t: "The project does not reduce water needed for personal hygiene. The overall target is 100 liters per person per day; lower levels may cover basic health needs.", p: 78 }
               - { t: "Effects of water abstraction are assessed with field tests and models, including seasons and future demand.", p: 77 }
             studies: [ENV-WQ, ENV-HYD]
-            requirements: [IFC-PS3-RE-03, IFC-PS4-CHS-01, WB-ESS3-RE-02, ADB-ESS3-GEN-06, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+            requirements: [IFC-PS3-RE-03, IFC-PS4-CHS-01, WB-ESS3-RE-02, ADB-ESS3-GEN-06, ADB-ESS4-GEN-04, SPS-SR1-HS-02, AIIB-ESS1-HS-01]
           - id: EHS-GEN-3.2
             title: Structural safety of project infrastructure
             page: 78
@@ -373,7 +373,7 @@ documents:
               - { t: "The responsible engineers and architects certify that the structural criteria are suitable.", p: 78 }
               - { t: "Buffer strips or other separation protect the public from major hazards, noise and odor.", p: 78 }
             studies: [ENV-GEO]
-            requirements: [IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+            requirements: [IFC-PS4-CHS-02, WB-ESS4-CHS-02, ADB-ESS4-GEN-04, SPS-SR1-HS-02, AIIB-ESS1-HS-01, AIIB-ESS1-HS-03]
           - id: EHS-GEN-3.3
             title: Life and fire safety
             page: 79
@@ -384,7 +384,7 @@ documents:
               - { t: "Existing buildings due for renovation follow the same rules as new ones, after a full review.", p: 81 }
               - { t: "A qualified professional certifies at completion that construction followed the accepted design.", p: 81 }
             studies: []
-            requirements: [IFC-PS4-CHS-02, WB-ESS4-CHS-02]
+            requirements: [IFC-PS4-CHS-02, WB-ESS4-CHS-02, AIIB-ESS1-HS-01, AIIB-ESS1-HS-03]
           - id: EHS-GEN-3.4
             title: Traffic safety
             page: 81
@@ -395,7 +395,7 @@ documents:
               - { t: "Drivers are licensed, trip duration is limited and rosters prevent fatigue. Trucks have speed control.", p: 82 }
               - { t: "If traffic rises significantly, the project works with communities and authorities on signs, visibility and safety near schools.", p: 82 }
             studies: [ENV-TRAFFIC]
-            requirements: [IFC-PS4-CHS-04, ADB-ESS4-DESIGN-05, SPS-SR1-HS-02]
+            requirements: [IFC-PS4-CHS-04, ADB-ESS4-DESIGN-05, SPS-SR1-HS-02, AIIB-ESS1-HS-04]
           - id: EHS-GEN-3.5
             title: Transport of hazardous materials
             page: 82
@@ -407,7 +407,7 @@ documents:
               - { t: "Each route or material has a compliance audit at least every three years.", p: 83 }
               - { t: "Emergency response is on call 24 hours a day.", p: 83 }
             studies: [ENV-TRAFFIC]
-            requirements: [IFC-PS4-CHS-05, WB-ESS4-CHS-07, ADB-ESS4-DESIGN-06]
+            requirements: [IFC-PS4-CHS-05, WB-ESS4-CHS-07, ADB-ESS4-DESIGN-06, AIIB-ESS1-PP-02, AIIB-ESS1-HS-01]
           - id: EHS-GEN-3.6
             title: Disease prevention
             page: 85
@@ -418,7 +418,7 @@ documents:
               - { t: "Measures include screening and treatment of workers, health awareness, immunization and confidential care, with attention to migrant workers.", p: 85 }
               - { t: "Vector control removes breeding sites near settlements and unusable standing water.", p: 85 }
             studies: [SOC-HIA, SOC-INF]
-            requirements: [IFC-PS4-CHS-01, ADB-ESS4-GEN-04]
+            requirements: [IFC-PS4-CHS-01, ADB-ESS4-GEN-04, AIIB-ESS1-HS-01]
           - id: EHS-GEN-3.7
             title: Emergency preparedness and response
             page: 86
@@ -430,7 +430,7 @@ documents:
               - { t: "Emergency training takes place at least once a year, and the plan is updated after exercises as needed.", p: 88 }
               - { t: "If a community could be at risk, the company sets up ways to warn it and explain how to stay safe.", p: 86 }
             studies: []
-            requirements: [IFC-PS2-OHS-02, IFC-PS4-CHS-05, WB-ESS4-CHS-07, ADB-ESS4-GEN-01]
+            requirements: [IFC-PS2-OHS-02, IFC-PS4-CHS-05, WB-ESS4-CHS-07, ADB-ESS4-GEN-01, AIIB-ESS1-HS-01]
       - name: "4. Construction and decommissioning"
         sections:
           - id: EHS-GEN-4.1
@@ -446,7 +446,7 @@ documents:
               - { t: "All workers have access to adequate sanitation at every site.", p: 91 }
               - { t: "Asbestos, PCBs and other hazardous building materials are identified and removed before demolition.", p: 91 }
             studies: [ENV-AQ, ENV-NV, ENV-WQ]
-            requirements: [IFC-PS3-GEN-01, WB-ESS1-ASSESS-08, ADB-ESS3-PP-01, SPS-SR1-PP-01]
+            requirements: [IFC-PS3-GEN-01, WB-ESS1-ASSESS-08, ADB-ESS3-PP-01, SPS-SR1-PP-01, AIIB-ESS1-PP-01]
           - id: EHS-GEN-4.2
             title: Occupational health and safety on work sites
             page: 92
@@ -458,7 +458,7 @@ documents:
               - { t: "Vehicles, machines and walking areas are kept apart, with speed limits and trained flag-people.", p: 93 }
               - { t: "Excavations are stabilized and have safe ways in and out.", p: 94 }
             studies: [SOC-LAB]
-            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01]
+            requirements: [IFC-PS2-OHS-01, WB-ESS2-OHS-01, ADB-ESS4-OHS-01, SPS-SR1-HS-01, AIIB-ESS1-LAB-01]
           - id: EHS-GEN-4.3
             title: Community health and safety near work sites
             page: 94
@@ -469,6 +469,6 @@ documents:
               - { t: "Access is limited with fences, signs and information for the community, first at high-risk structures.", p: 94 }
               - { t: "Openings, trenches and hazardous materials are made safe where access control is not enough.", p: 94 }
             studies: [SOC-HIA, ENV-TRAFFIC]
-            requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, ADB-ESS4-GEN-04, SPS-SR1-HS-02]
+            requirements: [IFC-PS4-CHS-01, IFC-PS4-CHS-02, ADB-ESS4-GEN-04, SPS-SR1-HS-02, AIIB-ESS1-HS-01]
 # Requirements about the EHS Guidelines as a whole (which level applies, how to justify a less strict one).
-general_requirements: [IFC-PS3-GEN-01, IFC-PS3-GEN-02, WB-ESS1-ASSESS-02, WB-ESS1-ASSESS-08, ADB-ESS1-ASSESS-03, ADB-ESS3-GEN-01, ADB-ESS3-GEN-02, SPS-SR1-PP-01]
+general_requirements: [IFC-PS3-GEN-01, IFC-PS3-GEN-02, WB-ESS1-ASSESS-02, WB-ESS1-ASSESS-08, ADB-ESS1-ASSESS-03, ADB-ESS3-GEN-01, ADB-ESS3-GEN-02, SPS-SR1-PP-01, AIIB-ESS1-PP-01]

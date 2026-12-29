@@ -22,7 +22,7 @@ h2{font-size:20px;margin:0 0 4px} h3{font-size:16px;margin:18px 0 8px}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:minmax(260px,320px) 1fr}
 .g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-@media (max-width:860px){.g2{grid-template-columns:1fr}}
+@media (max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
 .filters label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}
 select,input[type=search],input[type=text]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}

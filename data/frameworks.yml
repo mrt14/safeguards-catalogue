@@ -107,6 +107,34 @@ frameworks:
         - { code: C, meaning: "Minimal or none" }
         - { code: FI, meaning: "Investment through a financial intermediary" }
 
+  - id: aiib-esf-2024
+    institution: AIIB
+    short: AIIB ESF
+    name: Environmental and Social Framework
+    edition: "2024"
+    approved: "2016-02 (last amended 2024-06-26)"
+    effective: "2024-06-26"
+    status: in-force
+    status_note: >-
+      Version of 26 June 2024, applied with the AIIB Directive of 14 January 2026.
+      The version for a project depends on when it entered the AIIB investment pipeline: the 2022
+      version took effect on 22 November 2022, the 2021 version covers projects from 1 October 2021,
+      and the 2019 version covers earlier ones. AIIB can also apply the policy of a co-financier instead.
+    url: https://www.aiib.org/en/policies-strategies/framework-agreements/environmental-social-framework.html
+    standards_file: data/standards/aiib-esf-2024.yml
+    companion_docs:
+      - AIIB Directive on the Environmental and Social Framework (14 January 2026)
+      - AIIB Policy on the Project-affected People's Mechanism
+      - WBG EHS Guidelines (named as an example of international practice)
+    used_by: [AIIB sovereign and nonsovereign operations]
+    categorization:
+      basis: Project component with the highest environmental or social risk
+      levels:
+        - { code: A, meaning: "Significant adverse impacts that are irreversible, cumulative, diverse or unprecedented" }
+        - { code: B, meaning: "Limited number of impacts, within the project area, manageable with good practice" }
+        - { code: C, meaning: "Minimal or no adverse impacts" }
+        - { code: FI, meaning: "Funds go through a financial intermediary that decides on their use" }
+
 # Link to the separate national regulation catalogue (shared theme ids T01-T11, ESIA-nn).
 # Leave url empty until it is published; the UI hides the link when empty.
 links:
@@ -115,6 +143,5 @@ links:
 # Planned (not yet catalogued) - keep as backlog so the UI can show "coming soon"
 planned:
   - { id: ep4-2020, institution: Equator Principles, note: "Largely inherits IFC PS + EHS Guidelines; adds EP-specific reporting, climate (TCFD), human rights" }
-  - { id: aiib-esf-2021, institution: AIIB, note: "ESF with ESS1-ESS3" }
   - { id: jica-gl-2022, institution: JICA, note: "JICA Guidelines for Environmental and Social Considerations" }
   - { id: ebrd-esp-2024, institution: EBRD, note: "Environmental and Social Policy, PR1-PR10" }
