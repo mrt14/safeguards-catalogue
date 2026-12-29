@@ -183,3 +183,8 @@ a.tag{min-height:24px;line-height:22px}
   .which tbody th[scope=row],.which td{width:auto;border:0;padding:0;background:none}
   .which tr{border-top:1px solid var(--line);padding:8px 0}
 }
+.work{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.work section{border-top:1px solid var(--line);padding-top:8px}
+.work h4{margin:0;font-size:15px}
+.work p{margin:2px 0 6px}
+.work dl{margin:0} .work dt{color:var(--muted);font-size:13px;margin-top:6px} .work dd{margin:0}

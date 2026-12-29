@@ -495,9 +495,31 @@
     ['Existing assets, no major new expansion', 'esdd', 'ESDD with E&S audit and corrective action plan', 'ADB ESS1 para. 20; ADB SPS SR1 para. 10; IFC PS1 para. 7'],
     ['Limited, site-specific impacts (Category B). Category C needs screening or a short review only.', '', 'Focused assessment or IEE, scope agreed with the lender', 'IFC PS1 para. 7; ADB SPS paras. 49–52; JICA sec. 1.3'],
   ];
+  // What each piece of work involves: [name, question, commissioned by, main work, output, not enough when]. Consulting practice, not lender definitions.
+  const WORK = [
+    ['ESDD', 'Can the lender finance this, and on what conditions?', 'Lender, or an independent consultant acceptable to it', 'Document review, site visit, interviews; test against the lender standards; set the categorization view', 'ESDD report, risk rating, environmental and social action plan for the loan documents', 'The assessment the project needs does not exist yet: ESDD reviews it, it does not replace it'],
+    ['Gap analysis', 'What is missing from the existing assessment, design or system?', 'Client or lender', 'Compare the national EIA, permits, plans and consultation records with each applicable standard', 'Gap table with the action, owner and timing to close each gap; a scope for further studies', 'Gaps need new surveys or consultation: the table only names them'],
+    ['Supplementary ESIA', 'How are those gaps closed to the lender standard?', 'Client', 'Further baseline studies, impact assessment, consultation and disclosure for the missing parts; reuse what is adequate', 'Supplementary ESIA with an updated management plan and any resettlement or Indigenous Peoples plan', 'The existing assessment is too weak or the design has changed so much that little can be reused'],
+    ['Full ESIA', 'What impacts will the project have, and how are they avoided, reduced or compensated?', 'Client', 'Scoping, baseline (with seasons where needed), alternatives, impact and cumulative assessment, consultation, disclosure', 'ESIA report, management plan and thematic plans', 'The assets already operate and nothing major is added: an audit fits better'],
+    ['E&S audit', 'Is the existing operation compliant, and what damage or liability is already there?', 'Client, often at the lender\'s request', 'Site inspection, records of monitoring and incidents, permits, interviews, sampling where contamination is suspected', 'Findings and a costed, dated corrective action plan', 'New or expanded components have significant impacts: they need their own assessment'],
+  ];
+  const STEPS = [
+    ['Screen', 'check the lender exclusion lists and set a provisional category (A, B or C).'],
+    ['Check what exists', 'a national EIA, permits, works on site, or operating assets.'],
+    ['Choose the work', 'nothing yet: full or focused assessment. An assessment exists: gap analysis, then a supplementary ESIA if needed. Assets operate: E&S audit.'],
+    ['Disclose and consult', 'allow for the lender disclosure period before its Board or signing (see the ESIA tab).'],
+    ['Lender decision', 'ESDD confirms the category and turns open gaps into dated actions in the loan documents.'],
+    ['Monitor', 'the client reports against the action plan and management plans.'],
+  ];
+  const workHtml = () => `<details class="how"><summary>Typical order and what each piece of work involves</summary><h3>Typical order</h3>
+      <ol class="tight">${STEPS.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ol>
+      <h3>What each piece of work involves</h3>
+      <div class="grid g3 work">${WORK.map(([n, q, who, work, out, not]) => `<section><h4>${esc(n)}</h4><p><b>${esc(q)}</b></p><dl><dt>Commissioned by</dt><dd>${esc(who)}</dd><dt>Main work</dt><dd>${esc(work)}</dd><dt>Output</dt><dd>${esc(out)}</dd><dt>Not enough when</dt><dd>${esc(not)}</dd></dl></section>`).join('')}</div></details>`;
+
   const whichHtml = () => `<details class="panel which" ${matchMedia('(min-width:861px)').matches ? 'open' : ''}><summary><b>Which assignment does the client need?</b></summary>
       <div class="scroll"><table aria-label="Which assignment fits which situation"><thead><tr><th scope="col">Situation</th><th scope="col">Assignment</th><th scope="col">Basis</th></tr></thead><tbody>${WHICH.map(([w, id, label, basis]) => `<tr><th scope="row">${esc(w)}</th><td>${id ? `<button type="button" class="link" data-as="${id}">${esc(label)}</button>` : esc(label)}</td><td class="kv">${esc(basis)}</td></tr>`).join('')}</tbody></table></div>
-      <p class="kv">A working guide, not a lender rule: the lender sets the category and the type of assessment. "Gap analysis" and "Supplementary ESIA" are consulting names for the check and the further assessment the lenders describe. Select an assignment to load it below.</p></details>`;
+      <p class="kv">A working guide, not a lender rule: the lender sets the category and the type of assessment. "Gap analysis" and "Supplementary ESIA" are consulting names for the check and the further assessment the lenders describe. Lenders also call the check of a completed assessment an audit (ADB ESS1 para. 39). Select an assignment to load it below.</p>
+      ${workHtml()}</details>`;
 
   views.scoping = (presetPt) => {
     const pts = D.projectTypes.project_types, fws = D.frameworks.frameworks;
