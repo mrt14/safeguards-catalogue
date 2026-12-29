@@ -204,6 +204,26 @@ for t in exc.get("topics", []):
             elif r["src"] not in src or f not in src[r["src"]]["frameworks"]: errors.append(f"{t['id']} {f}: source {r['src']} unknown or not for this framework")
             elif src[r["src"]]["pdf"] != bool(r.get("p")): errors.append(f"{t['id']} {f}: PDF sources need a page, web pages have none")
 
+# A comma in an unquoted flow value silently cuts a name in two: catch the halves.
+def cut_names(o, where):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k in ("name", "d") and isinstance(v, str) and v.count("(") != v.count(")"): errors.append(f"{where}: name cut at a comma, quote it: {v!r}")
+            if v is None and " " in str(k): errors.append(f"{where}: stray key {k!r}, quote the value before it")
+            cut_names(v, where)
+    elif isinstance(o, list):
+        for v in o:
+            if isinstance(v, str) and len(v) < 90 and v.count("(") != v.count(")") and ")" not in v[:3]: errors.append(f"{where}: item cut at a comma, quote it: {v!r}")
+            cut_names(v, where)
+
+for f in sorted(ROOT.glob("data/**/*.yml")): cut_names(load(f.relative_to(ROOT).as_posix()), f.name)
+for key in ("document_requests", "design_inputs"):
+    for t, items in ed.get(key, {}).items():
+        if t not in theme_ids: errors.append(f"esdd.{key}: unknown theme {t}")
+        for x in items:
+            for pid in (x.get("types", []) if isinstance(x, dict) else []):
+                if pid not in {p["id"] for p in pt.get("project_types", [])}: errors.append(f"esdd.{key} {t}: unknown project type {pid}")
+
 n_rev = 0
 for w in warnings: print("WARN ", w)
 for e in errors: print("ERROR", e)

@@ -25,7 +25,7 @@ chapters:
 management_plans:
   - { id: MP-LMP, name: Labor Management Plan / Procedures, themes: [T02] }
   - { id: MP-OHS, name: Occupational Health and Safety Plan, themes: [T02] }
-  - { id: MP-PPM, name: Pollution Prevention and Management Plan (air, noise, water), themes: [T03] }
+  - { id: MP-PPM, name: "Pollution Prevention and Management Plan (air, noise, water)", themes: [T03] }
   - { id: MP-WASTE, name: Waste and Hazardous Materials Management Plan, themes: [T03] }
   - { id: MP-TRAFFIC, name: Traffic and Road Safety Management Plan, themes: [T04] }
   - { id: MP-CHS, name: Community Health and Safety Plan, themes: [T04] }

@@ -186,4 +186,4 @@ cross_cutting:
   - { id: X04, name: WBG EHS Guidelines, note: "Technical performance levels referenced by IFC PS3/PS4, WB ESS3/ESS4, ADB" }
   - { id: X05, name: National law interface, note: "Apply the more stringent of national law vs lender standard. National requirements and gap tables live in the separate national regulation catalogue (same theme ids)." }
   - { id: X06, name: Associated facilities and supply chain, note: "Scope boundary issue; definitions differ by lender" }
-  - { id: X07, name: Contextual risk (conflict, reprisals, security), note: "ADB ESF zero tolerance for reprisals" }
+  - { id: X07, name: "Contextual risk (conflict, reprisals, security)", note: "ADB ESF zero tolerance for reprisals" }

@@ -614,7 +614,13 @@
     const coreS = p.studies.core.map(id => IDX.study[id]).filter(Boolean);
     const condS = p.studies.conditional.map(id => IDX.study[id]).filter(Boolean);
     const plans = D.esia.management_plans.filter(m => m.themes.some(t => ['C', 'L'].includes(p.applicability[t])));
-    const docs = themes.filter(t => p.applicability[t.id] !== 'S').flatMap(t => (D.esdd.document_requests[t.id] || []).map(d => ({ t: t.id, d })));
+    // Request what fits the assignment and the project type: a planned project has no operating records yet.
+    const planned = ['esia', 'focused'].includes(as.id);
+    const wanted = themes.filter(t => p.applicability[t.id] !== 'S').flatMap(t => [...(planned || as.id === 'supp' ? D.esdd.design_inputs[t.id] || [] : []), ...(D.esdd.document_requests[t.id] || [])]
+      .map(x => ({ t: t.id, ...(typeof x === 'string' ? { d: x } : x) }))).filter(x => !x.types || x.types.includes(p.id));
+    const docs = wanted.filter(x => !x.records), records = planned ? [] : wanted.filter(x => x.records);
+    const RECORDS = 'Only if the project is already operating or under construction';
+    const docList = l => `<ul class="tight">${l.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}</li>`).join('')}</ul>`;
 
     const timeline = buildTimeline(as, p, fwIds, coreS);
 
@@ -648,7 +654,7 @@
     const ehsNote = D.ehsSectors.project_type_notes[p.id];
     out.push(`<div class="panel"><h4>WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${esc(ehsSummary(p.id, true))}</a></p>${ehsNote ? `<p class="kv">${esc(ehsNote)}</p>` : ''}</div>`);
     if (ssFor(p.id).length) out.push(`<div class="panel" id="sSector"><h4>Sector standards</h4>${ssPanel(p.id)}</div>`);
-    out.push(`<div class="panel"><h4>Document request list (C/L themes)</h4><ul class="tight">${docs.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}</li>`).join('')}</ul></div>`);
+    out.push(`<div class="panel"><h4>Document request list (C/L themes)</h4>${docList(docs)}${records.length ? `<p><b>${RECORDS}</b></p>${docList(records)}` : ''}</div>`);
 
     // markdown
     const md = [];
@@ -671,6 +677,7 @@
     if (timeline.crit?.length) md.push(`- Seasonal drivers: ${timeline.crit.join('; ')}.`);
     md.push('', '## 5. Key risks and red flags', ''); p.key_risks.forEach(k => md.push(`- ${k}`)); p.red_flags.forEach(k => md.push(`- **Red flag:** ${k}`));
     md.push('', '## 6. Document request list', ''); docs.forEach(x => md.push(`- [${x.t}] ${x.d}`));
+    if (records.length) md.push('', `**${RECORDS}**`, ...records.map(x => `- [${x.t}] ${x.d}`));
     md.push('', '## 7. Assumptions', '', '- Applicability levels are defaults for this project type and will be confirmed at screening.', ...(['supp', 'gap'].includes(as.id) ? ['- National regulatory requirements are scoped separately from the national regulation catalogue.'] : []), '- Durations are indicative and exclude client document delays and permit timelines.');
     window.__scopeMd = md.join('\n');
     out.push(`<div class="panel"><h4>Markdown export</h4><pre class="md">${esc(window.__scopeMd)}</pre></div>`);

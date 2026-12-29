@@ -32,14 +32,25 @@ report_outline:
 
 # Document request list per theme (used to build the request letter in Scoping).
 document_requests:
-  T01: [National EIA and environmental approval, "Permits register (land use, environmental, building, operating)", Corporate E&S policy and ESMS manual, E&S organogram and staff CVs, Environmental monitoring reports submitted to regulators, Previous audits and lender reports, Associated facilities list]
-  T02: [HR policy and employee handbook, Collective labor agreement / company work regulations, Workforce profile (direct, contractor, foreign workers), Worker grievance mechanism and log, OHS management system and statistics (LTIFR, fatalities), Worker accommodation standards, Contractor and supplier codes of conduct]
-  T03: [Emission and effluent monitoring data, Hazardous waste manifests and licences, Water abstraction permits and consumption data, GHG data / energy consumption, Hazardous materials inventory and SDS]
-  T04: [Emergency response plan and drill records, Community H&S risk assessment, Traffic management plan, Security arrangements and contracts (incl. MoUs with public security forces), Dam/tailings safety documentation where relevant]
+  T01: [National EIA and environmental approval, "Permits register (land use, environmental, building, operating)", Corporate E&S policy and ESMS manual, E&S organogram and staff CVs, { d: "Environmental monitoring reports submitted to regulators", records: true }, { d: "Previous audits and lender reports", records: true }, Associated facilities list]
+  T02: [HR policy and employee handbook, Collective labor agreement / company work regulations, "Workforce profile (direct, contractor, foreign workers)", { d: "Worker grievance mechanism and log", records: true }, { d: "OHS management system and statistics (LTIFR, fatalities)", records: true }, Worker accommodation standards, Contractor and supplier codes of conduct]
+  T03: [{ d: "Emission and effluent monitoring data", records: true }, { d: "Hazardous waste manifests and licences", records: true }, { d: "Water abstraction permits and consumption data", records: true }, { d: "GHG data / energy consumption", records: true }, Hazardous materials inventory and SDS]
+  T04: [{ d: "Emergency response plan and drill records", records: true }, Community H&S risk assessment, Traffic management plan, Security arrangements and contracts (incl. MoUs with public security forces), { d: Dam and tailings safety documentation, types: [PT-HYDRO, PT-NICKEL] }]
   T05: [Land acquisition records and maps, Valuation reports (licensed appraiser), Compensation payment records, Census / affected household list, Land-related grievances and disputes, Government land acquisition documents where applicable]
   T06: [Biodiversity baseline studies, Protected area / KBA overlay maps, Forest land status and forest use permits, Biodiversity management or offset plans]
   T07: [Social baseline / mapping of Indigenous Peoples and customary communities, Consultation records with IP communities, Agreements with customary institutions]
   T08: [Cultural heritage survey, Chance find procedure, Records of grave or sacred site relocation]
   T09: [Stakeholder engagement plan, Consultation and socialization records, Community grievance mechanism and log, CSR / community development program]
-  T10: [GHG inventory, Climate risk assessment, Design criteria for climate hazards]
+  T10: [{ d: "GHG inventory", records: true }, Climate risk assessment, Design criteria for climate hazards]
   T11: [FI ESMS manual, Exclusion list, Portfolio breakdown by sector and risk, E&S staff and training records]
+
+# Added to the request when the work assesses a planned project (full or supplementary ESIA, focused assessment).
+# Consulting guidance written for this catalogue, not lender text.
+design_inputs:
+  T01:
+    - Project description, layout and component coordinates
+    - Design basis and construction schedule
+    - Site selection and alternatives studies
+    - { d: Module and polysilicon supply chain traceability records, types: [PT-SOLAR] }
+  T02:
+    - Estimated construction workforce and accommodation plan
