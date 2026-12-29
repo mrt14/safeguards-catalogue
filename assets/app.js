@@ -70,8 +70,8 @@
   // Filters fold away on narrow screens; from 861px they are always open (see style.css).
   const WIDE = window.matchMedia('(min-width:861px)');
   const foldOpen = () => `<details class="fold" ${WIDE.matches || UI.fold ? 'open' : ''}><summary>Filters</summary>`;
+  const check = (attr, val, on, label) => `<label class="chk"><input type="checkbox" data-${attr}="${esc(val)}" ${on ? 'checked' : ''}> ${esc(label)}</label>`;
   const chip = (attr, val, on, label) => `<button type="button" class="chip ${on ? 'on' : ''}" aria-pressed="${on}" data-${attr}="${esc(val)}">${esc(label)}</button>`;
-  const setChip = (el, on) => { el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); };
   const lvColor = l => D.projectTypes.levels[l]?.color || '#fff';
   const lvStyle = l => `background:${lvColor(l)};color:${['C','L'].includes(l) ? '#fff' : '#222'}`;
   const natLink = (pre = '') => { const l = D.frameworks.links?.national_catalogue; return l?.url ? `${pre}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : ''; };
@@ -108,14 +108,14 @@
       <label for="fSector">Sector</label><select id="fSector"><option value="">All sectors</option>${sectors.map(s => `<option ${UI.sector === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
       <label for="fPt">Project type</label><select id="fPt"><option value="">All project types</option>${pts.map(p => `<option value="${p.id}" ${UI.pt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       ${UI.sector ? `<label for="fLvl">Applicability</label><select id="fLvl">${[['C', 'Core only'], ['CL', 'Core and likely'], ['CLS', 'Core, likely and screen']].map(([v, n]) => `<option value="${v}" ${UI.lvl === v ? 'selected' : ''}>${n}</option>`).join('')}</select>` : ''}
-      <div class="flabel" id="fwL">Frameworks</div><div class="chips" id="fwchips" role="group" aria-labelledby="fwL">${fws.map(f => chip('fw', f.id, UI.fw.has(f.id), `${f.short} ${f.edition}`)).join('')}</div>
+      <div class="flabel" id="fwL">Frameworks</div><div class="checks" id="fwchips" role="group" aria-labelledby="fwL">${fws.map(f => check('fw', f.id, UI.fw.has(f.id), `${f.short} ${f.edition}`)).join('')}</div>
       <label for="fTheme">Theme</label><select id="fTheme"><option value="">All themes</option>${D.themes.themes.map(t => `<option value="${t.id}" ${UI.theme === t.id ? 'selected' : ''}>${t.id} · ${esc(t.short)}</option>`).join('')}</select>
       <label for="fStatus">Status</label><select id="fStatus"><option value="">Any</option>${['draft', 'source-checked', 'reviewed'].filter(s => IDX.reqs.some(r => r.status === s)).map(s => `<option value="${s}" ${UI.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
       </details>
       <div class="kv stats">${statsLine()}</div>
     </aside><section id="catList"></section></div>`);
     $('#view').innerHTML = html.join('');
-    $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); setChip(e.target, UI.fw.has(id)); renderCatList(); };
+    $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); renderCatList(); };
     $('#fSector').onchange = e => { UI.sector = e.target.value; UI.pt = ''; views.catalogue(); };
     $('#fPt').onchange = e => { UI.pt = e.target.value; if (UI.pt) UI.sector = IDX.pt[UI.pt].sector; views.catalogue(); };
     if ($('#fLvl')) $('#fLvl').onchange = e => { UI.lvl = e.target.value; renderCatList(); };
@@ -373,7 +373,7 @@
     const draw = () => {
       const ids = fws.filter(f => UI.xCmp.includes(f));
       $('#xBox').innerHTML = `<div class="resbar"><span>${UI.excFull ? 'Every rule in full.' : 'Pick lenders to compare. Each status has a label and an icon, not only a colour.'}</span><button type="button" class="ghost" id="xFull">${UI.excFull ? 'Show side by side' : 'Show full text'}</button></div>
-      ${UI.excFull ? '' : `<div class="xbar"><div role="group" aria-label="Lenders to compare" class="xtog">${fws.map(f => `<button type="button" class="chip${UI.xCmp.includes(f) ? ' on' : ''}" data-f="${esc(f)}" aria-pressed="${UI.xCmp.includes(f)}">${esc(IDX.fw[f].short)} ${esc(IDX.fw[f].edition)}</button>`).join('')}</div><label class="chk"><input type="checkbox" id="xDiff"${UI.xDiff ? ' checked' : ''}> Only rows where lenders differ</label></div>${excCompare(topics, ids)}`}
+      ${UI.excFull ? '' : `<div class="xbar"><div role="group" aria-label="Lenders to compare" class="xtog">${fws.map(f => check('f', f, UI.xCmp.includes(f), `${IDX.fw[f].short} ${IDX.fw[f].edition}`)).join('')}</div><label class="chk"><input type="checkbox" id="xDiff"${UI.xDiff ? ' checked' : ''}> Only rows where lenders differ</label></div>${excCompare(topics, ids)}`}
       <div class="${UI.excFull ? '' : 'x-print'}">${excTable(topics, fws)}</div>`;
     };
     $('#xBox').onclick = e => {
@@ -491,7 +491,7 @@
     $('#view').innerHTML = `<h2>Scoping / Proposal builder</h2>
       <p class="lead">Choose lenders, project type and assignment to get standards, studies, plans, document requests and an indicative timeline. Export the scope as markdown.</p>
       <div class="grid g2"><aside class="panel filters">
-        <div class="flabel" id="sFwL">Lender framework(s)</div><div class="chips" id="sFw" role="group" aria-labelledby="sFwL">${fws.map(f => chip('fw', f.id, ['ifc-ps-2012', 'adb-esf-2024'].includes(f.id), `${f.short} ${f.edition}`)).join('')}</div>
+        <div class="flabel" id="sFwL">Lender framework(s)</div><div class="checks" id="sFw" role="group" aria-labelledby="sFwL">${fws.map(f => check('fw', f.id, ['ifc-ps-2012', 'adb-esf-2024'].includes(f.id), `${f.short} ${f.edition}`)).join('')}</div>
         <label for="sPt">Project type</label><select id="sPt">${pts.map(p => `<option value="${p.id}" ${presetPt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         <label for="sAs">Assignment</label><select id="sAs">${ASSIGNMENTS.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
         <label for="sS">Include "Screen" (S) themes</label><select id="sS"><option value="flag">Yes, flagged for confirmation</option><option value="no">No</option></select>
@@ -499,7 +499,7 @@
         <div style="margin-top:14px"><button id="sCopy">Copy markdown</button></div>
       </aside><section id="sOut"></section></div>`;
     ['sPt', 'sAs', 'sS', 'sName'].forEach(i => $('#' + i).addEventListener('input', renderScope));
-    $('#sFw').onclick = e => { if (!e.target.dataset.fw) return; setChip(e.target, !e.target.classList.contains('on')); renderScope(); };
+    $('#sFw').onclick = e => { if (e.target.dataset.fw) renderScope(); };
     $('#sCopy').onclick = () => { navigator.clipboard?.writeText(window.__scopeMd || '').then(() => { $('#sCopy').textContent = 'Copied'; setTimeout(() => ($('#sCopy').textContent = 'Copy markdown'), 1500); }); };
     renderScope();
   };
@@ -556,7 +556,7 @@
   }
 
   function renderScope() {
-    const fwIds = [...document.querySelectorAll('#sFw .chip.on')].map(c => c.dataset.fw);
+    const fwIds = [...document.querySelectorAll('#sFw input:checked')].map(c => c.dataset.fw);
     const p = D.projectTypes.project_types.find(x => x.id === $('#sPt').value);
     const as = ASSIGNMENTS.find(a => a.id === $('#sAs').value);
     const incS = $('#sS').value === 'flag';
