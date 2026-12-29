@@ -520,7 +520,7 @@
 
   const levelLegend = () => `<div class="legend">${Object.entries(D.projectTypes.levels).map(([k, v]) => `<span><i style="background:${v.color}"></i>${k} — ${esc(v.label)}</span>`).join('')}</div>`;
 
-  const whichHtml = () => `<details class="panel which" ${matchMedia('(min-width:861px)').matches ? 'open' : ''}><summary><b>Which assignment does the client need?</b></summary>
+  const whichHtml = () => `<details class="panel which"><summary><b>Which assignment does the client need?</b></summary>
       <div class="scroll"><table aria-label="Which assignment fits which situation"><thead><tr><th scope="col">Situation</th><th scope="col">Assignment</th><th scope="col">Basis</th></tr></thead><tbody>${WHICH.map(([w, id, label, basis]) => `<tr><th scope="row">${esc(w)}</th><td>${id ? `<button type="button" class="link" data-as="${id}">${esc(label)}</button>` : esc(label)}</td><td class="kv">${esc(basis)}</td></tr>`).join('')}</tbody></table></div>
       <p class="kv">A working guide, not a lender rule: the lender sets the category and the type of assessment. "Gap analysis" and "Supplementary ESIA" are consulting names for the check and the further assessment the lenders describe. Lenders also call the check of a completed assessment an audit (ADB ESS1 para. 39). Select an assignment to load it below.</p>
       ${workHtml()}</details>`;
