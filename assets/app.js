@@ -76,7 +76,7 @@
   // The first cell names its row.
   const rowCells = r => r.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('');
   // From 1100px the section menu is a column on the left, so nothing sticks to the top.
-  const SIDE = window.matchMedia('(min-width:1100px)');
+  const SIDE = { matches: false, addEventListener() {} }; // the section menu is always on top
   const navH = () => SIDE.matches ? 0 : $('#tabs').offsetHeight;
   const fwShort = id => IDX.fw[id]?.short || id;
   const stdCodesFor = (themeId, fid) => (IDX.theme[themeId]?.map?.[fid] || []).map(sid => IDX.std[sid]?.code || sid);
