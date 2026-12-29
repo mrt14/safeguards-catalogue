@@ -31,29 +31,36 @@ report_outline:
   - Annex - Documents reviewed, people interviewed, photo log
 
 # Document request list per theme (used to build the request letter in Scoping).
+# Item keys: records = exists only once the project is built or operating; types = only for these project types;
+# first = section of the FIRST guideline; esf = World Bank ESF paragraph on the topic, shown for ESIA work;
+# output = normally produced by the ESIA itself, so requested only if it exists; review_only = left out of ESIA work.
 document_requests:
-  T01: [{ d: National EIA and environmental approval, first: "1.1" }, { d: "Permits register (land use, environmental, building, operating)", first: "1.1" }, Corporate E&S policy and ESMS manual, E&S organogram and staff CVs, { d: "Environmental monitoring reports submitted to regulators", records: true, first: "1.4" }, { d: "Previous audits and lender reports", records: true }, Associated facilities list]
-  T02: [HR policy and employee handbook, Collective labor agreement / company work regulations, "Workforce profile (direct, contractor, foreign workers)", { d: "Worker grievance mechanism and log", records: true }, { d: "OHS management system and statistics (LTIFR, fatalities)", records: true }, Worker accommodation standards, Contractor and supplier codes of conduct]
+  T01: [{ d: National EIA and environmental approval, esf: "ESS1 26(a)", first: "1.1" }, { d: "Permits register (land use, environmental, building, operating)", esf: "ESS1 26(a)", first: "1.1" }, Corporate E&S policy and ESMS manual, { d: "E&S organogram and staff CVs", esf: "ESS1 Annex 1, 15(c)" }, { d: "Environmental monitoring reports submitted to regulators", records: true, first: "1.4" }, { d: "Previous audits and lender reports", records: true }, { d: "Associated facilities list", esf: "ESS1 32" }]
+  T02: [{ d: "HR policy and employee handbook", review_only: true }, Collective labor agreement / company work regulations, "Workforce profile (direct, contractor, foreign workers)", { d: "Worker grievance mechanism and log", records: true }, { d: "OHS management system and statistics (LTIFR, fatalities)", records: true }, { d: "Worker accommodation standards", esf: "ESS2 28" }, Contractor and supplier codes of conduct]
   T03: [{ d: "Emission and effluent monitoring data", records: true }, { d: "Hazardous waste manifests and licences", records: true }, { d: "Water abstraction permits and consumption data", records: true }, { d: "GHG data / energy consumption", records: true }, Hazardous materials inventory and SDS]
-  T04: [{ d: "Emergency response plan and drill records", records: true }, Community H&S risk assessment, Traffic management plan, Security arrangements and contracts (incl. MoUs with public security forces), { d: Dam and tailings safety documentation, types: [PT-HYDRO, PT-NICKEL] }]
-  T05: [{ d: Land acquisition records and maps, first: "1.1" }, Valuation reports (licensed appraiser), Compensation payment records, Census / affected household list, Land-related grievances and disputes, Government land acquisition documents where applicable]
-  T06: [Biodiversity baseline studies, Protected area / KBA overlay maps, Forest land status and forest use permits, Biodiversity management or offset plans]
+  T04: [{ d: "Emergency response plan and drill records", records: true }, { d: "Community H&S risk assessment", esf: "ESS4 5", output: true }, { d: "Traffic management plan", esf: "ESS4 10", output: true }, { d: "Security arrangements and contracts (incl. MoUs with public security forces)", esf: "ESS4 24" }, { d: Dam and tailings safety documentation, types: [PT-HYDRO, PT-NICKEL] }]
+  T05: [{ d: Land acquisition records and maps, esf: "ESS1 28(b)", first: "1.1" }, { d: "Valuation reports (licensed appraiser)", esf: "ESS5 Annex 1, 10" }, Compensation payment records, { d: "Census / affected household list", esf: "ESS5 Annex 1, 6" }, Land-related grievances and disputes, Government land acquisition documents where applicable]
+  T06: [{ d: "Biodiversity baseline studies", esf: "ESS1 Annex 1, 13(d)" }, { d: "Protected area / KBA overlay maps", esf: "ESS1 28(a)" }, Forest land status and forest use permits, { d: "Biodiversity management or offset plans", output: true }]
   T07: [Social baseline / mapping of Indigenous Peoples and customary communities, Consultation records with IP communities, Agreements with customary institutions]
-  T08: [Cultural heritage survey, Chance find procedure, Records of grave or sacred site relocation]
-  T09: [{ d: Stakeholder engagement plan, first: "1.1" }, { d: Consultation and socialization records, first: "1.1" }, Community grievance mechanism and log, CSR / community development program]
-  T10: [{ d: "GHG inventory", records: true }, Climate risk assessment, Design criteria for climate hazards]
+  T08: [{ d: "Cultural heritage survey", esf: "ESS8 8", output: true }, { d: "Chance find procedure", output: true }, Records of grave or sacred site relocation]
+  T09: [{ d: Stakeholder engagement plan, esf: "ESS10 13", output: true, first: "1.1" }, { d: Consultation and socialization records, esf: "ESS1 Annex 1, 13(j)", first: "1.1" }, Community grievance mechanism and log, { d: "CSR / community development program", review_only: true }]
+  T10: [{ d: "GHG inventory", records: true }, { d: "Climate risk assessment", esf: "ESS1 28(a)", output: true }, Design criteria for climate hazards]
   T11: [FI ESMS manual, Exclusion list, Portfolio breakdown by sector and risk, E&S staff and training records]
 
 # Added to the request when the work assesses a planned project (full or supplementary ESIA, focused assessment).
 # Consulting guidance written for this catalogue, not lender text.
 design_inputs:
   T01:
-    - Project description, layout and component coordinates
-    - Design basis and construction schedule
-    - Site selection and alternatives studies
-    - { d: Module and polysilicon supply chain traceability records, types: [PT-SOLAR] }
+    - { d: "Project description, layout and component coordinates", esf: "ESS1 Annex 1, 13(c)" }
+    - { d: "Design basis and construction schedule", esf: "ESS1 Annex 1, 13(h)" }
+    - { d: "Site selection and alternatives studies", esf: "ESS1 Annex 1, 13(g)" }
+    - { d: "Existing baseline data and earlier studies, with their sources and dates", esf: "ESS1 Annex 1, 13(d)" }
+    - { d: "Other existing and planned developments in the area", esf: "ESS1 Annex 1, 13(d)" }
+    - { d: "E&S requirements of other funders", esf: "ESS1 Annex 1, 13(b)" }
+    - { d: "List of primary suppliers", esf: "ESS1 Annex 1, 13(c)" }
+    - { d: Module and polysilicon supply chain traceability records, esf: "ESS2 39", types: [PT-SOLAR] }
   T02:
-    - Estimated construction workforce and accommodation plan
+    - { d: "Estimated construction workforce and accommodation plan", esf: "ESS2 9, 28" }
 
 # Source for items marked `first`: the value is the section of the guideline that asks for the document.
 # A practice guide for lender due diligence of Category A projects, not a lender requirement. It does not cover ESIA preparation.
@@ -70,3 +77,8 @@ review_inputs:
     - { d: Contracts that assign environmental and social responsibilities, first: "1.1" }
   T05:
     - { d: Resettlement action plan (if available), first: "1.1" }
+
+# Source for items marked `esf`. It sets what the assessment covers, not a list of documents to request.
+esia_basis:
+  name: World Bank Environmental and Social Framework
+  url: "https://thedocs.worldbank.org/en/doc/837721522762050108-0290022018/original/ESFFramework.pdf"
