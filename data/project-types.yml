@@ -89,6 +89,15 @@ project_types:
     red_flags: [Deep-sea or coastal tailings placement, Captive coal without transition plan, Fatality record, "Uncontacted / voluntarily isolated IP groups in the landscape"]
     studies: { core: [BIO-BASE, BIO-CHA, ENV-TAIL, ENV-WQ, ENV-AQ, ENV-GHG, SOC-SIA, SOC-LAGAP, SOC-LAB, SOC-SEP, ENV-CIA, SOC-INF], conditional: [SOC-IP, SOC-SEC, SOC-HRIA, ENV-MARINE, SOC-GBV] }
 
+  - id: PT-OILGAS
+    name: Oil and gas (fields, pipelines, LNG, refining)
+    sector: Oil and gas
+    applicability: { T01: C, T02: C, T03: C, T04: C, T05: L, T06: C, T07: S, T08: S, T09: C, T10: C, T11: N }
+    typical_category: { ifc-ps-2012: A, wb-esf-2018: High, adb-esf-2024: High }
+    key_risks: ["Blowout, fire and explosion", Oil spills to land or sea, "Flaring, venting and methane", Produced water and drilling waste, "Pipeline right-of-way and land access", Fishers excluded from safety zones, "Access roads opening forest", H2S exposure of workers and communities]
+    red_flags: [Lender policy excludes upstream oil or gas, Routine flaring without a reduction plan, No oil spill modelling or tested response plan, "Old wells, pits or spills without a site survey", Seismic survey in marine mammal habitat without observers]
+    studies: { core: [ENV-AQ, ENV-WQ, ENV-GHG, ENV-WASTE, BIO-HAB, SOC-SIA, SOC-SEP, SOC-LAB], conditional: [ENV-MARINE, ENV-NV, ENV-SOIL, ENV-GEO, BIO-BASE, BIO-CHA, BIO-AQ, SOC-LARP, SOC-LRP, SOC-IP, SOC-CH, SOC-SEC, ENV-CIA] }
+
   - id: PT-AGRI
     name: Palm oil / plantation agribusiness
     sector: Agribusiness

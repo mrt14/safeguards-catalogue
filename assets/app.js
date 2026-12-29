@@ -180,15 +180,15 @@
   const ehsNo = id => id.replace(/^EHS-[A-Z]+-/, '');
   const ehsLabel = s => s.doc.project_types ? `${s.doc.name} ${ehsNo(s.id)}` : `General ${ehsNo(s.id)}`;
   const ehsDocsFor = ptId => D.ehsSectors.documents.filter(d => d.project_types.includes(ptId));
-  // Project types such as manufacturing pick a guideline by product; the listed guidelines do not all apply.
+  // Project types such as manufacturing, and oil and gas, pick a guideline by product or activity; the listed guidelines do not all apply.
   const ehsChoose = ptId => (D.ehsSectors.choose_by_product || []).includes(ptId);
-  const ehsSummary = (ptId, edition) => { const l = ehsDocsFor(ptId).map(d => edition ? `${d.name} (${d.edition})` : d.name); return !l.length ? '' : ehsChoose(ptId) ? ` + the guideline(s) for the product: ${l.join(', ')}` : l.map(n => ` + ${n}`).join(''); };
+  const ehsSummary = (ptId, edition) => { const l = ehsDocsFor(ptId).map(d => edition ? `${d.name} (${d.edition})` : d.name); return !l.length ? '' : ehsChoose(ptId) ? ` + the guideline(s) that match the project: ${l.join(', ')}` : l.map(n => ` + ${n}`).join(''); };
   // Sector sections are listed on a requirement only when a sector or project type is selected in the catalogue.
   function ehsLinks(reqId) {
     const act = activePts().map(p => p.id), pts = act.filter(id => !ehsChoose(id)), pick = act.find(ehsChoose);
     const secs = (IDX.ehsByReq[reqId] || []).filter(s => !s.doc.project_types || s.doc.project_types.some(id => pts.includes(id))), gen = (D.ehs.general_requirements || []).includes(reqId);
     if (!secs.length && !gen) return '';
-    return `<dt>EHS Guidelines</dt><dd>${gen ? '<a class="tag" href="#ehs">How the levels apply</a>' : ''}${secs.map(s => `<a class="tag" href="#ehs/${esc(s.id)}" title="${esc(s.title)}">${esc(ehsLabel(s))} ${esc(s.title)}</a>`).join('')}${pick && (IDX.ehsByReq[reqId] || []).some(s => s.doc.project_types?.includes(pick)) ? `<a class="tag" href="#ehs/${esc(pick)}">Sector guideline: choose by product</a>` : ''}</dd>`;
+    return `<dt>EHS Guidelines</dt><dd>${gen ? '<a class="tag" href="#ehs">How the levels apply</a>' : ''}${secs.map(s => `<a class="tag" href="#ehs/${esc(s.id)}" title="${esc(s.title)}">${esc(ehsLabel(s))} ${esc(s.title)}</a>`).join('')}${pick && (IDX.ehsByReq[reqId] || []).some(s => s.doc.project_types?.includes(pick)) ? `<a class="tag" href="#ehs/${esc(pick)}">Sector guideline: choose the one that matches</a>` : ''}</dd>`;
   }
 
   // arg: a section id (#ehs/EHS-GEN-1.7), a guideline id (#ehs/EHS-WIND) or a project type (#ehs/PT-WIND).
@@ -246,7 +246,7 @@
     const others = D.ehsSectors.other_guidelines.map(g => ({ ...g, items: g.items.filter(i => !UI.ehsQ || i.name.toLowerCase().includes(UI.ehsQ)) })).filter(g => g.items.length);
     const secHtml = [...new Set(sector.map(d => d.group))].map(g => { const l = sector.filter(d => d.group === g).map(d => panel(d, !!UI.ehsPt && !ehsChoose(UI.ehsPt))).join(''); return l ? `${UI.ehsPt && !ehsChoose(UI.ehsPt) ? '' : `<h4>${esc(g)}</h4>`}${l}` : ''; }).join('');
     const genHtml = general.map(d => panel(d, false)).join('');
-    const showOthers = others.length && !UI.ehsTheme && !UI.ehsTables && (!UI.ehsPt || ['PT-MFG', 'PT-FI'].includes(UI.ehsPt) || UI.ehsQ);
+    const showOthers = others.length && !UI.ehsTheme && !UI.ehsTables && (!UI.ehsPt || ehsChoose(UI.ehsPt) || UI.ehsPt === 'PT-FI' || UI.ehsQ);
     $('#ehsList').innerHTML = `${note ? `<div class="warn">${esc(note)}</div>` : ''}
       ${genHtml ? `<h3>General, for every project</h3>${genHtml}` : ''}
       ${secHtml ? `<h3>Industry sector guidelines${UI.ehsPt ? `: ${esc(IDX.pt[UI.ehsPt].name)}` : ''}</h3>${secHtml}` : ''}
