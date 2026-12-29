@@ -20,7 +20,7 @@
 
   const D = {};          // loaded data
   const IDX = {};        // lookups
-  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '', ehsQ: '', ehsTheme: '', ehsTables: false, ehsPt: '', ssPt: '', ssTheme: '', ssQ: '', open: new Set(), fold: false };
+  const UI = { fw: new Set(), theme: '', q: '', status: '', sector: '', pt: '', lvl: 'CL', ptSel: null, studyDom: '', ehsQ: '', ehsTheme: '', ehsTables: false, ehsPt: '', ssPt: '', ssTheme: '', ssQ: '', exc: '', excFull: false, open: new Set(), fold: false };
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -74,6 +74,11 @@
   const lvColor = l => D.projectTypes.levels[l]?.color || '#fff';
   const lvStyle = l => `background:${lvColor(l)};color:${['C','L'].includes(l) ? '#fff' : '#222'}`;
   const natLink = (pre = '') => { const l = D.frameworks.links?.national_catalogue; return l?.url ? `${pre}<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>` : ''; };
+  // The first cell names its row.
+  const rowCells = r => r.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('');
+  // From 1100px the section menu is a column on the left, so nothing sticks to the top.
+  const SIDE = window.matchMedia('(min-width:1100px)');
+  const navH = () => SIDE.matches ? 0 : $('#tabs').offsetHeight;
   const fwShort = id => IDX.fw[id]?.short || id;
   const stdCodesFor = (themeId, fid) => (IDX.theme[themeId]?.map?.[fid] || []).map(sid => IDX.std[sid]?.code || sid);
 
@@ -156,7 +161,7 @@
             ${reqs.length ? reqs.map(reqHtml).join('') : '<div class="empty">No requirement items yet — to be populated.</div>'}</details>`;
         }).join('');
         if (!cats.trim()) continue;
-        out.push(`<div class="std" style="border-color:${IDX.theme[s.theme]?.color}"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
+        out.push(`<div class="std"><h3>${esc(s.code)} · ${esc(s.title)} ${themeTag(s.theme)} ${lvTag(s.theme)}</h3>
           <p class="obj"><b>Objective:</b> ${esc(s.objective)}<br><b>Applies when:</b> ${esc(s.applies_when || '')}</p>${cats}</div>`);
       }
       out.push('</details>');
@@ -175,11 +180,11 @@
     const rows = D.frameworks.frameworks.filter(f => UI.fw.has(f.id)).map(f => {
       const reqs = IDX.reqs.filter(r => r.framework === f.id && reqMatches(r, true));
       const empty = D.standards[f.id].filter(s => levelOk(s.theme) && (!UI.theme || s.theme === UI.theme)).flatMap(s => s.categories || []).filter(c => !c.requirements?.length).length;
-      return `<tr><td>${esc(fwShort(f.id))} ${esc(f.edition)}${f.applies_also ? ` <span class="kv">${esc(f.applies_also_label || 'plus')} ${esc(fwShort(f.applies_also))}</span>` : ''}</td>${p ? `<td>${esc(p.typical_category[f.id] || '—')}</td>` : ''}${shown.map(l => `<td>${reqs.filter(r => levelOf(r.theme) === l).length}</td>`).join('')}<td>${empty || '—'}</td></tr>`;
+      return `<tr><th scope="row">${esc(fwShort(f.id))} ${esc(f.edition)}${f.applies_also ? ` <span class="kv">${esc(f.applies_also_label || 'plus')} ${esc(fwShort(f.applies_also))}</span>` : ''}</th>${p ? `<td>${esc(p.typical_category[f.id] || '—')}</td>` : ''}${shown.map(l => `<td>${reqs.filter(r => levelOf(r.theme) === l).length}</td>`).join('')}<td>${empty || '—'}</td></tr>`;
     });
-    return `<div class="panel" id="sectorPanel"><h3 style="margin-top:0">${esc(p ? p.name : UI.sector)}</h3>
+    return `<div class="panel" id="sectorPanel"><h3>${esc(p ? p.name : UI.sector)}</h3>
       <p class="kv">${p ? `Sector: ${esc(p.sector)} · <a href="#scoping/${p.id}">Studies, timeline and document list</a>` : `Project types: ${pts.map(x => `<a href="#catalogue/${x.id}">${esc(x.name)}</a>`).join(' · ')}`}</p>
-      <div class="scroll"><table><thead><tr><th>Framework</th>${p ? '<th>Typical category</th>' : ''}${shown.map(l => `<th>${esc(D.projectTypes.levels[l].label)}${UI.lvl.includes(l) ? '' : ' (hidden)'}</th>`).join('')}<th>Categories not yet filled</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+      <div class="scroll"><table aria-label="Requirements per framework and level"><thead><tr><th scope="col">Framework</th>${p ? '<th scope="col">Typical category</th>' : ''}${shown.map(l => `<th scope="col">${esc(D.projectTypes.levels[l].label)}${UI.lvl.includes(l) ? '' : ' (hidden)'}</th>`).join('')}<th scope="col">Categories not yet filled</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
       ${screen.length ? `<div class="warn"><b>Still to be screened, hidden below:</b> ${screen.map(t => esc(t.short)).join(', ')}. These can apply depending on the site. <button type="button" id="showScreen">Show them</button></div>` : ''}
       <p class="kv">${p ? '' : 'Each level is the highest among the project types in this sector. '}Levels are catalogue defaults per theme, not lender determinations; site context can raise or lower them.</p></div>`;
   }
@@ -236,7 +241,7 @@
     $('#eTables').onchange = e => { UI.ehsTables = e.target.checked; renderEhs(); };
     renderEhs(focus?.id, focusDoc?.id);
     // After route() has reset the scroll position.
-    if (focusDoc) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#tabs').offsetHeight - 12); });
+    if (focusDoc) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - navH() - 12); });
   };
 
   function renderEhs(focusId, focusDoc) {
@@ -246,7 +251,7 @@
     const match = (s, d) => (!UI.ehsTheme || s.themes.includes(UI.ehsTheme)) && (!UI.ehsTables || s.tables?.length)
       && (!UI.ehsQ || JSON.stringify([d.project_types ? d.name : '', s.id, s.title, s.summary, s.points, s.tables]).toLowerCase().includes(UI.ehsQ));
     const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${page(d, t.page)}</h4>${t.unit ? `<div class="kv">Unit: ${esc(t.unit)}</div>` : ''}
-      <div class="scroll"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="scroll"><table aria-label="${esc(t.title)}"><thead><tr>${t.columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${rowCells(r)}</tr>`).join('')}</tbody></table></div>
       ${t.note ? `<p class="kv">${esc(t.note)}${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener">WHO page ↗</a>` : ''}</p>` : ''}</div>`;
     const section = (d, s) => { const nT = (s.tables || []).filter(t => t.page).length; return `<details class="cat" id="${esc(s.id)}" ${UI.ehsQ || UI.ehsTables || focusId === s.id ? 'open' : ''}><summary>${esc(ehsNo(s.id))} ${esc(s.title)}<span class="count">${nT ? `${nT} table${nT > 1 ? 's' : ''}` : ''}</span></summary>
       <div class="req"><div class="t">${badge(s.status)} ${s.themes.map(themeTag).join('')} ${page(d, s.page)}</div><p>${esc(s.summary)}</p>
@@ -273,10 +278,10 @@
       ${genHtml ? `<h3>General, for every project</h3>${genHtml}` : ''}
       ${secHtml ? `<h3>Industry sector guidelines${UI.ehsPt ? `: ${esc(IDX.pt[UI.ehsPt].name)}` : ''}</h3>${secHtml}` : ''}
       ${!genHtml && !secHtml && !showOthers ? '<div class="panel"><p class="empty">No section matches these filters.</p></div>' : ''}
-      ${showOthers ? `<div class="panel" id="ehsOthers"><h3 style="margin-top:0">Other official sector guidelines</h3><p class="kv">Linked only. Their limits are not in this catalogue.</p>
+      ${showOthers ? `<div class="panel" id="ehsOthers"><h3>Other official sector guidelines</h3><p class="kv">Linked only. Their limits are not in this catalogue.</p>
         <div class="grid g3">${others.map(g => `<div><b>${esc(g.group)}</b><ul class="tight">${g.items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)} ↗</a> <span class="kv">${esc(i.edition)}</span></li>`).join('')}</ul></div>`).join('')}</div></div>` : ''}`;
     const lim = docs.map(d => [d, d.chapters.flatMap(c => c.sections).flatMap(s => (s.tables || []).filter(t => t.page).map(t => [s, t]))]).filter(([, l]) => l.length);
-    $('#eLimits').innerHTML = `<h4>Tables (limits and benchmarks)</h4>${lim.map(([d, l]) => `<details ${(UI.ehsPt && !ehsChoose(UI.ehsPt)) || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
+    $('#eLimits').innerHTML = `<h3>Tables (limits and benchmarks)</h3>${lim.map(([d, l]) => `<details ${(UI.ehsPt && !ehsChoose(UI.ehsPt)) || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
   }
 
   /* ---------- sector standards ---------- */
@@ -301,13 +306,13 @@
     $('#ssQ').oninput = e => { UI.ssQ = e.target.value.toLowerCase(); renderSector(); };
     $('#ssTheme').onchange = e => { UI.ssTheme = e.target.value; renderSector(); };
     renderSector(focus?.id);
-    if (focus) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#tabs').offsetHeight - 12); });
+    if (focus) setTimeout(() => { const el = document.getElementById(arg); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - navH() - 12); });
   };
 
   function renderSector(focusId) {
     const has = o => JSON.stringify(o).toLowerCase().includes(UI.ssQ), pg = (d, p) => `<a class="kv" href="${esc(d.url)}#page=${p}" target="_blank" rel="noopener">p. ${p}</a>`;
     const item = (d, r) => `<div class="req" id="${esc(r.id)}"><div class="t"><b>${esc(r.id)}</b> ${esc(r.title)} ${badge(r.status)} ${pg(d, r.page)}</div><p>${esc(r.summary)}</p><dl><dt>Evidence</dt><dd>${r.evidence.map(esc).join('; ')}</dd><dt>ESDD question</dt><dd>${esc(r.esdd_question)}</dd></dl></div>`;
-    const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${pg(t.url ? t : d, t.page)}</h4><div class="scroll"><table><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="kv">${esc(t.note)}</p>` : ''}</div>`;
+    const table = (d, t) => `<div class="ehs-t"><h4>${esc(t.title)} ${badge(t.status)} ${pg(t.url ? t : d, t.page)}</h4><div class="scroll"><table aria-label="${esc(t.title)}"><thead><tr>${t.columns.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${rowCells(r)}</tr>`).join('')}</tbody></table></div>${t.note ? `<p class="kv">${esc(t.note)}</p>` : ''}</div>`;
     const section = (d, s) => {
       const whole = !UI.ssQ || has([s.title, s.summary, s.tables]), rs = s.items.filter(r => whole || has(r));
       if ((UI.ssTheme && !s.themes.includes(UI.ssTheme)) || (!whole && !rs.length)) return '';
@@ -319,7 +324,7 @@
     };
     $('#ssList').innerHTML = D.sectorStd.documents.filter(d => !UI.ssPt || d.project_types.includes(UI.ssPt)).map(d => {
       const groups = [...new Set(d.sections.map(s => s.group))].map(g => { const b = d.sections.filter(s => s.group === g).map(s => section(d, s)).join(''); return b ? `<h4>${esc(g)}</h4>${b}` : ''; }).join('');
-      return groups ? `<div class="panel" id="${esc(d.id)}"><h3 style="margin-top:0">${esc(d.name)} (${esc(d.edition)}) ${badge(d.status)}</h3><p>${esc(d.scope)}</p>
+      return groups ? `<div class="panel" id="${esc(d.id)}"><h3>${esc(d.name)} (${esc(d.edition)}) ${badge(d.status)}</h3><p>${esc(d.scope)}</p>
         <p class="kv">${esc(d.publisher)} · <a href="${esc(d.url)}" target="_blank" rel="noopener">Official PDF ↗</a> · Used for: ${d.project_types.map(id => `<a href="#sector/${esc(id)}">${esc(IDX.pt[id].name)}</a>`).join(', ')}</p>
         <p><b>Applies when:</b> ${esc(d.applies_when)}</p><div class="warn"><ul class="tight">${d.use.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div><p class="kv">${esc(d.status_note)}</p>${groups}</div>` : '';
     }).join('') || '<div class="panel"><p class="empty">Nothing matches these filters.</p></div>';
@@ -329,54 +334,79 @@
   const excTopics = pt => D.exclusions.topics.filter(t => !pt || t.project_types === 'all' || t.project_types.includes(pt));
   const excSource = id => D.exclusions.sources.find(s => s.id === id);
   const excRef = r => { const s = excSource(r.src); return s ? ` <a class="kv" href="${esc(s.url)}${r.p ? `#page=${r.p}` : ''}" target="_blank" rel="noopener" title="${esc(s.name)}">${r.p ? `p. ${r.p}` : 'source'} ↗</a>` : ''; };
-  const excBadge = r => `<span class="badge x-${esc(r.s)}">${esc(D.exclusions.statuses[r.s])}</span>`;
+  // Each status has its own shape, so that colour is never the only signal.
+  const EXC_ICON = {
+    excluded: '<circle cx="8" cy="8" r="6.2"/><path d="M3.7 12.3 12.3 3.7"/>',
+    restricted: '<path d="M8 1.8 15 14.2H1Z"/><path d="M8 6.2v3.6M8 11.6v.8"/>',
+    intermediaries: '<path d="M1.5 6 8 2l6.5 4ZM3.5 6v6M8 6v6M12.5 6v6M1.5 14h13"/>',
+    'policy-loans': '<path d="M3 1.5h7l3 3v10H3ZM5.5 7h5M5.5 10h5"/>',
+    'not-listed': '<circle cx="8" cy="8" r="6.2" stroke-dasharray="2.5 2"/><path d="M5.5 8h5"/>',
+  };
+  const excStatus = s => `<span class="xs x-${esc(s)}"><svg aria-hidden="true" viewBox="0 0 16 16">${EXC_ICON[s] || ''}</svg>${esc(D.exclusions.statuses[s])}</span>`;
+  const excBadge = r => excStatus(r.s);
   const excFws = ids => ids.filter(f => !D.exclusions.no_list?.[f]);
   const excNoList = ids => ids.map(f => D.exclusions.no_list?.[f]).filter(Boolean);
-  const excTable = (topics, fwIds) => `<div class="scroll tall"><table class="exc pin"><thead><tr><th>Activity</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${[...new Set(topics.map(t => t.group))].map(g => `<tr><th colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${topics.filter(t => t.group === g).map(t => `<tr id="${esc(t.id)}"><td><b>${esc(t.name)}</b></td>${fwIds.map(f => `<td>${t.rules[f].map(r => `<div class="exc-r">${excBadge(r)} ${esc(r.t)}${excRef(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
+  const excGroups = topics => [...new Set(topics.map(t => t.group))].map(g => [g, topics.filter(t => t.group === g)]);
+  // Overview: one status list per lender. A cell opens the rules of that lender in a row below it.
+  const excMatrix = (topics, fwIds) => `<div class="scroll tall" tabindex="0" role="region" aria-label="Status by activity and lender"><table class="xm pin" aria-label="Status by activity and lender"><thead><tr><th scope="col">Activity</th>${fwIds.map(f => `<th scope="col">${esc(IDX.fw[f].short)}<br><span class="kv">${esc(IDX.fw[f].edition)}</span></th>`).join('')}</tr></thead><tbody>${excGroups(topics).map(([g, l]) => `<tr><th scope="colgroup" class="xg" colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${l.map(t => `<tr><th scope="row">${esc(t.name)}</th>${fwIds.map(f => { const k = `${t.id}/${f}`, on = UI.exc === k;
+    return `<td><button type="button" class="xc" data-x="${esc(k)}" aria-expanded="${on}"${on ? ' aria-controls="excDetail"' : ''}>${Object.keys(D.exclusions.statuses).filter(s => t.rules[f].some(r => r.s === s)).map(excStatus).join('')}</button></td>`; }).join('')}</tr>${fwIds.some(f => UI.exc === `${t.id}/${f}`) ? excDetail(t, UI.exc.split('/')[1], fwIds.length + 1) : ''}`).join('')}`).join('')}</tbody></table></div>`;
+  const excDetail = (t, f, span) => `<tr class="xd" id="excDetail"><td colspan="${span}"><div class="xd-in"><h3>${esc(t.name)}, ${esc(IDX.fw[f].short)} ${esc(IDX.fw[f].edition)}</h3>${t.rules[f].map(r => { const src = excSource(r.src);
+    return `<div class="xr">${excStatus(r.s)}<div><p>${esc(r.t)}</p>${src ? `<p class="kv"><a href="${esc(src.url)}${r.p ? `#page=${r.p}` : ''}" target="_blank" rel="noopener">${esc(src.name)}${r.p ? `, p. ${r.p}` : ''} ↗</a></p>` : ''}</div></div>`; }).join('')}</div></td></tr>`;
+  const excTable = (topics, fwIds) => `<div class="scroll tall" tabindex="0" role="region" aria-label="Exclusion rules by activity and lender"><table class="exc pin" style="--cols:${fwIds.length + 1}" aria-label="Exclusion rules by activity and lender"><thead><tr><th scope="col">Activity</th>${fwIds.map(f => `<th scope="col">${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${[...new Set(topics.map(t => t.group))].map(g => `<tr><th scope="colgroup" colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${topics.filter(t => t.group === g).map(t => `<tr id="${esc(t.id)}"><th scope="row">${esc(t.name)}</th>${fwIds.map(f => `<td>${t.rules[f].map(r => `<div class="exc-r">${excBadge(r)} ${esc(r.t)}${excRef(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
 
   views.exclusions = arg => {
     const X = D.exclusions, pt = IDX.pt[arg] ? arg : '', all = D.frameworks.frameworks.map(f => f.id), fws = excFws(all), topics = excTopics(pt);
     $('#view').innerHTML = `<h2>Exclusions</h2><p class="lead">What each lender does not finance. Check this first: an excluded activity stops the project before any standard applies.</p>
-      <div class="panel filters"><label for="xPt" style="margin-top:0">Project type</label><select id="xPt" style="max-width:420px"><option value="">All activities</option>${D.projectTypes.project_types.map(p => `<option value="${esc(p.id)}" ${p.id === pt ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      <div class="panel filters"><label for="xPt">Project type</label><select id="xPt" style="max-width:420px"><option value="">All activities</option>${D.projectTypes.project_types.map(p => `<option value="${esc(p.id)}" ${p.id === pt ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         ${pt ? `<p class="kv">${topics.length} of ${X.topics.length} activities to check first for this project type. The selection was made for this catalogue; the full list always applies.</p>` : ''}</div>
       <div class="warn"><ul class="tight">${[...X.caveats, ...excNoList(all)].map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
-      <div class="panel">${excTable(topics, fws)}</div>
-      <div class="panel"><h3 style="margin-top:0">Official sources</h3><p class="kv">Last checked: ${esc(X.last_checked)}. Text is paraphrased; the official text decides.</p><div class="scroll"><table><thead><tr><th>Source</th><th>Used for</th><th>Date</th><th>Applies to</th></tr></thead><tbody>${X.sources.map(s => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><br><span class="kv">${s.kind === 'list' ? 'Exclusion list' : 'Policy or legal text'}</span></td><td>${s.frameworks.map(f => esc(fwShort(f))).join(', ')}</td><td>${esc(s.dated)}</td><td>${esc(s.applies)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      <div class="panel" id="xBox"></div>
+      <div class="panel"><h3>Official sources</h3><p class="kv">Last checked: ${esc(X.last_checked)}. Text is paraphrased; the official text decides.</p><div class="scroll"><table aria-label="Official sources"><thead><tr><th scope="col">Source</th><th scope="col">Used for</th><th scope="col">Date</th><th scope="col">Applies to</th></tr></thead><tbody>${X.sources.map(s => `<tr><th scope="row"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><br><span class="kv">${s.kind === 'list' ? 'Exclusion list' : 'Policy or legal text'}</span></th><td>${s.frameworks.map(f => esc(fwShort(f))).join(', ')}</td><td>${esc(s.dated)}</td><td>${esc(s.applies)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    // The full text is always in the page for printing; on screen the reader chooses.
+    const draw = () => { $('#xBox').innerHTML = `<div class="resbar"><span>${UI.excFull ? 'Every rule in full.' : 'Select a status to read the rule and its source.'}</span><button type="button" class="ghost" id="xFull">${UI.excFull ? 'Show overview' : 'Show full text'}</button></div>
+      ${UI.excFull ? '' : `<div class="x-over">${excMatrix(topics, fws)}</div>`}<div class="${UI.excFull ? '' : 'x-print'}">${excTable(topics, fws)}</div>`; };
+    $('#xBox').onclick = e => {
+      if (e.target.id === 'xFull') { UI.excFull = !UI.excFull; draw(); $('#xFull').focus(); return; }
+      const b = e.target.closest('.xc'); if (!b) return;
+      const { x } = b.dataset, box = $('.x-over .tall'), at = [box.scrollLeft, box.scrollTop];
+      UI.exc = UI.exc === x ? '' : x; draw(); $('.x-over .tall').scrollTo(...at); $(`.xc[data-x="${x}"]`).focus({ preventScroll: true });
+    };
+    draw();
     $('#xPt').onchange = e => { location.hash = `exclusions${e.target.value ? `/${e.target.value}` : ''}`; };
   };
 
   views.crosswalk = () => {
     const fws = D.frameworks.frameworks;
-    const rows = D.themes.themes.map(t => `<tr><td>${themeTag(t.id)}<br><span class="kv">${esc(t.name)}</span></td>${fws.map(f => {
+    const rows = D.themes.themes.map(t => `<tr><th scope="row">${themeTag(t.id)}<br><span class="kv">${esc(t.name)}</span></th>${fws.map(f => {
       const ids = t.map?.[f.id] || []; const part = t.partial?.[f.id];
       return `<td>${ids.map(id => `<b>${esc(IDX.std[id]?.code || id)}</b> <span class="kv">${esc(IDX.std[id]?.title || '')}</span>`).join('<br>') || '<span class="kv">—</span>'}${part ? '<br><span class="badge draft">Partial</span>' : ''}</td>`;
     }).join('')}<td class="kv">${esc(t.note || '')}</td></tr>`).join('');
     $('#view').innerHTML = `<h2>Crosswalk</h2><p class="lead">The harmonized themes are the spine of the catalogue: applicability, studies and ESIA chapters are mapped to themes, and each theme maps to the standard of each framework. To add a lender, add one column here.</p>
-      <div class="panel scroll tall"><table class="cross pin"><thead><tr><th>Theme</th>${fws.map(f => `<th>${esc(f.short)} ${esc(f.edition)} ${badge(f.status)}</th>`).join('')}<th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="panel"><h3 style="margin-top:0">Categorization systems</h3><div class="scroll"><table><thead><tr><th>Framework</th><th>Basis</th><th>Levels</th></tr></thead><tbody>${fws.map(f => `<tr><td>${esc(f.short)} ${esc(f.edition)}</td><td>${esc(f.categorization.basis)}</td><td>${f.categorization.levels.map(l => `<b>${esc(l.code)}</b>${l.meaning ? ' — ' + esc(l.meaning) : ''}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div></div>
-      <div class="panel"><h3 style="margin-top:0">Cross-cutting lenses</h3><ul class="tight">${D.themes.cross_cutting.map(c => `<li><b>${c.id} ${esc(c.name)}</b> — <span class="kv">${esc(c.note)}</span></li>`).join('')}</ul></div>
-      ${(D.frameworks.planned || []).length ? `<div class="panel"><h3 style="margin-top:0">Planned frameworks</h3><ul class="tight">${D.frameworks.planned.map(p => `<li><b>${esc(p.institution)}</b> <span class="tag">${esc(p.id)}</span> — <span class="kv">${esc(p.note)}</span></li>`).join('')}</ul></div>` : ''}`;
+      <div class="panel scroll tall" tabindex="0" role="region" aria-label="Scrollable table"><table class="cross pin" aria-label="Themes and the matching standard of each framework"><thead><tr><th scope="col">Theme</th>${fws.map(f => `<th scope="col">${esc(f.short)} ${esc(f.edition)} ${badge(f.status)}</th>`).join('')}<th scope="col">Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="panel"><h3>Categorization systems</h3><div class="scroll"><table aria-label="Categorization systems"><thead><tr><th scope="col">Framework</th><th scope="col">Basis</th><th scope="col">Levels</th></tr></thead><tbody>${fws.map(f => `<tr><th scope="row">${esc(f.short)} ${esc(f.edition)}</th><td>${esc(f.categorization.basis)}</td><td>${f.categorization.levels.map(l => `<b>${esc(l.code)}</b>${l.meaning ? ' — ' + esc(l.meaning) : ''}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="panel"><h3>Cross-cutting lenses</h3><ul class="tight">${D.themes.cross_cutting.map(c => `<li><b>${c.id} ${esc(c.name)}</b> — <span class="kv">${esc(c.note)}</span></li>`).join('')}</ul></div>
+      ${(D.frameworks.planned || []).length ? `<div class="panel"><h3>Planned frameworks</h3><ul class="tight">${D.frameworks.planned.map(p => `<li><b>${esc(p.institution)}</b> <span class="tag">${esc(p.id)}</span> — <span class="kv">${esc(p.note)}</span></li>`).join('')}</ul></div>` : ''}`;
   };
 
   views.esdd = () => {
     const th = D.themes.themes, pts = D.projectTypes.project_types, lv = D.projectTypes.levels;
-    const head = `<tr><th>Project type</th>${th.map(t => `<th title="${esc(t.name)}">${t.id}<br><span class="kv">${esc(t.short)}</span></th>`).join('')}</tr>`;
-    const body = pts.map(p => `<tr data-pt="${p.id}" class="${UI.ptSel === p.id ? 'sel' : ''}"><td><button type="button" class="link" aria-pressed="${UI.ptSel === p.id}">${esc(p.name)}</button><br><span class="kv">${esc(p.sector)}</span></td>${th.map(t => { const l = p.applicability[t.id] || 'N'; return `<td class="lv" style="${lvStyle(l)}" title="${esc(lv[l]?.label)}">${l}</td>`; }).join('')}</tr>`).join('');
+    const head = `<tr><th scope="col">Project type</th>${th.map(t => `<th scope="col" title="${esc(t.name)}">${t.id}<br><span class="kv">${esc(t.short)}</span></th>`).join('')}</tr>`;
+    const body = pts.map(p => `<tr data-pt="${p.id}" class="${UI.ptSel === p.id ? 'sel' : ''}"><th scope="row"><button type="button" class="link" aria-pressed="${UI.ptSel === p.id}">${esc(p.name)}</button><br><span class="kv">${esc(p.sector)}</span></th>${th.map(t => { const l = p.applicability[t.id] || 'N'; return `<td class="lv" style="${lvStyle(l)}" title="${esc(lv[l]?.label)}">${l}</td>`; }).join('')}</tr>`).join('');
     const e = D.esdd;
     $('#view').innerHTML = `<h2>ESDD — applicability by project type</h2>
       <p class="lead">Default applicability of each theme for typical ESDD project types. Click a row for key risks, red flags, typical categorization and the standards that apply under each framework.</p>
       <div class="warn">These are <b>priors for scoping</b>, not determinations. Site context (habitat, land history, presence of Indigenous Peoples, security context) overrides the default level. Record the override and the reason in the ESDD report.</div>
       <div class="legend">${Object.entries(lv).map(([k, v]) => `<span><i style="background:${v.color}"></i>${k} — ${esc(v.label)}</span>`).join('')}</div>
-      <div class="panel scroll tall"><table class="matrix pin"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
+      <div class="panel scroll tall" tabindex="0" role="region" aria-label="Scrollable table"><table class="matrix pin" aria-label="Applicability of each theme by project type"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
       <div id="ptDetail"></div>
       <h3>ESDD method</h3>
       <div class="grid g3">
-        <div class="panel"><h4 style="margin-top:0">Stages</h4><table><tr><th>Stage</th><th>Weeks</th><th>Outputs</th></tr>${e.stages.map(s => `<tr><td>${esc(s.id)} ${esc(s.name)}</td><td>${esc(s.weeks)}</td><td>${s.outputs.map(esc).join('; ')}</td></tr>`).join('')}</table></div>
-        <div class="panel"><h4 style="margin-top:0">Compliance rating</h4>${e.rating_scale.map(r => `<div><span class="badge" style="background:${r.color};color:${['PC', 'NA'].includes(r.code) ? '#222' : '#fff'}">${esc(r.code)}</span> ${esc(r.label)}</div>`).join('')}
+        <div class="panel"><h4>Stages</h4><table aria-label="ESDD stages"><tr><th scope="col">Stage</th><th scope="col">Weeks</th><th scope="col">Outputs</th></tr>${e.stages.map(s => `<tr><th scope="row">${esc(s.id)} ${esc(s.name)}</th><td>${esc(s.weeks)}</td><td>${s.outputs.map(esc).join('; ')}</td></tr>`).join('')}</table></div>
+        <div class="panel"><h4>Compliance rating</h4>${e.rating_scale.map(r => `<div><span class="badge" style="background:${r.color};color:${['PC', 'NA'].includes(r.code) ? '#222' : '#fff'}">${esc(r.code)}</span> ${esc(r.label)}</div>`).join('')}
           <h4>ESAP fields</h4><ul class="tight">${e.esap_fields.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
-        <div class="panel"><h4 style="margin-top:0">Report outline</h4><ol class="tight">${e.report_outline.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        <div class="panel"><h4>Report outline</h4><ol class="tight">${e.report_outline.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
       </div>`;
-    $('#ptBody').onclick = ev => { const tr = ev.target.closest('tr[data-pt]'); if (!tr) return; UI.ptSel = tr.dataset.pt; views.esdd(); $('#ptDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    $('#ptBody').onclick = ev => { const tr = ev.target.closest('tr[data-pt]'); if (!tr) return; UI.ptSel = tr.dataset.pt; views.esdd(); $('#ptDetail').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
     if (UI.ptSel) renderPtDetail(UI.ptSel);
   };
 
@@ -384,7 +414,7 @@
     const p = D.projectTypes.project_types.find(x => x.id === id); if (!p) return;
     const fws = D.frameworks.frameworks;
     const trig = D.themes.themes.filter(t => ['C', 'L', 'S'].includes(p.applicability[t.id]));
-    $('#ptDetail').innerHTML = `<div class="panel"><h3 style="margin-top:0">${esc(p.name)}</h3>
+    $('#ptDetail').innerHTML = `<div class="panel"><h3>${esc(p.name)}</h3>
       <div class="grid g3">
         <div><b>Key risks</b><ul class="tight">${p.key_risks.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
         <div><b>Red flags</b><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -392,8 +422,8 @@
         <b>Studies</b><div>Core: ${p.studies.core.map(studyTag).join('') || '—'}</div><div>Conditional: ${p.studies.conditional.map(studyTag).join('') || '—'}</div></div>
       </div>
       <h4>Applicable standards by framework</h4>
-      <div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fws.map(f => `<th>${esc(f.short)}</th>`).join('')}</tr></thead><tbody>
-      ${trig.map(t => `<tr><td>${themeTag(t.id)}</td><td class="lv" style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fws.map(f => `<td>${stdCodesFor(t.id, f.id).join(', ')}</td>`).join('')}</tr>`).join('')}
+      <div class="scroll"><table aria-label="Applicable standards by framework"><thead><tr><th scope="col">Theme</th><th scope="col">Level</th>${fws.map(f => `<th scope="col">${esc(f.short)}</th>`).join('')}</tr></thead><tbody>
+      ${trig.map(t => `<tr><th scope="row">${themeTag(t.id)}</th><td class="lv" style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fws.map(f => `<td>${stdCodesFor(t.id, f.id).join(', ')}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div>
       <h4>WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${esc(ehsSummary(p.id))}</a></p>${D.ehsSectors.project_type_notes[p.id] ? `<p class="kv">${esc(D.ehsSectors.project_type_notes[p.id])}</p>` : ''}
       ${ssFor(p.id).length ? `<h4>Sector standards</h4>${ssPanel(p.id)}` : ''}
@@ -404,12 +434,12 @@
     const E = D.esia;
     $('#view').innerHTML = `<h2>ESIA — structure mapped to standards and studies</h2>
       <p class="lead">Lender-grade ESIA outline. Each chapter shows the themes it must satisfy and the studies that feed it. National EIA requirements and gaps are maintained in a separate catalogue.${natLink(' See: ')}</p>
-      <div class="panel scroll"><table class="wide"><thead><tr><th>#</th><th>Chapter</th><th>Content</th><th>Themes</th><th>Fed by studies</th></tr></thead><tbody>
-      ${E.chapters.map(c => { const st = D.studies.studies.filter(s => (s.esia_sections || []).includes(c.id)); return `<tr><td>${esc(c.no)}</td><td><b>${esc(c.title)}</b><br><span class="kv">${esc(c.id)}</span></td><td>${esc(c.content)}</td><td>${c.themes.map(themeTag).join('')}</td><td>${st.map(s => studyTag(s.id)).join('')}</td></tr>`; }).join('')}
+      <div class="panel scroll"><table class="wide" aria-label="ESIA chapters"><thead><tr><th scope="col">#</th><th scope="col">Chapter</th><th scope="col">Content</th><th scope="col">Themes</th><th scope="col">Fed by studies</th></tr></thead><tbody>
+      ${E.chapters.map(c => { const st = D.studies.studies.filter(s => (s.esia_sections || []).includes(c.id)); return `<tr><td>${esc(c.no)}</td><th scope="row">${esc(c.title)}<br><span class="kv">${esc(c.id)}</span></th><td>${esc(c.content)}</td><td>${c.themes.map(themeTag).join('')}</td><td>${st.map(s => studyTag(s.id)).join('')}</td></tr>`; }).join('')}
       </tbody></table></div>
       <div class="grid g3">
-        <div class="panel"><h4 style="margin-top:0">ESMP sub-plans</h4><table>${E.management_plans.map(m => `<tr><td>${esc(m.name)}</td><td>${m.themes.map(themeTag).join('')}</td></tr>`).join('')}</table></div>
-        <div class="panel"><h4 style="margin-top:0">Disclosure timing</h4><table>${E.disclosure.map(d => `<tr><td><b>${esc(fwShort(d.framework))}</b> ${badge(d.status)}</td><td>${esc(d.rule)}</td></tr>`).join('')}</table></div>
+        <div class="panel"><h3>ESMP sub-plans</h3><table aria-label="ESMP sub-plans and themes">${E.management_plans.map(m => `<tr><th scope="row">${esc(m.name)}</th><td>${m.themes.map(themeTag).join('')}</td></tr>`).join('')}</table></div>
+        <div class="panel"><h3>Disclosure timing</h3><table aria-label="Disclosure rule of each framework">${E.disclosure.map(d => `<tr><th scope="row">${esc(fwShort(d.framework))} ${badge(d.status)}</th><td>${esc(d.rule)}</td></tr>`).join('')}</table></div>
       </div>`;
   };
 
@@ -422,7 +452,7 @@
       <div class="chips" id="domChips" style="margin-bottom:12px">${chip('d', '', !UI.studyDom, 'All')}${doms.map(d => chip('d', d.id, UI.studyDom === d.id, d.name)).join('')}</div>
       <div class="grid g3">${list.map(s => {
         const usedBy = D.projectTypes.project_types.filter(p => p.studies.core.includes(s.id) || p.studies.conditional.includes(s.id)).map(p => p.name);
-        return `<div class="panel card" id="st-${s.id}" style="${focusId === s.id ? 'outline:2px solid var(--accent)' : ''}"><div class="dom">${esc(s.domain)} · ${esc(s.id)}</div><h4>${esc(s.name)}</h4>
+        return `<div class="panel card" id="st-${s.id}" style="${focusId === s.id ? 'outline:3px solid #000;outline-offset:8px' : ''}"><div class="dom">${esc(s.domain)} · ${esc(s.id)}</div><h3>${esc(s.name)}</h3>
         <div>${s.themes.map(themeTag).join('')}</div>
         <p><b>When:</b> ${esc(s.when)}</p><p><b>Scope:</b> ${esc(s.scope)}</p>
         <p class="kv">Duration: ${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks ${s.season_constraint ? `· <span class="season">seasonal</span>` : ''}${s.season_note ? ` — ${esc(s.season_note)}` : ''}</p>
@@ -536,22 +566,22 @@
     const verb = as.studyMode === 'review' ? 'Review / confirm adequacy' : 'Conduct';
     const out = [];
     out.push(`<div class="warn"><b>${esc(SCOPE_NOTE)}</b></div>`);
-    out.push(`<div class="panel"><h3 style="margin-top:0">${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
+    out.push(`<div class="panel"><h3>${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
       ${warnings.map(w => `<div class="warn">${esc(w.text)}${w.national ? natLink(' ') : ''}</div>`).join('')}</div>`);
     const exc = excTopics(p.id);
-    if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4 style="margin-top:0">Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excNoList(fwIds).map(x => `<p>${esc(x)}</p>`).join('')}${excFws(fwIds).length ? excTable(exc, excFws(fwIds)) : ''}</div>`);
-    out.push(`<div class="panel"><h4 style="margin-top:0">Applicable standards</h4><div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><td>${themeTag(t.id)}</td><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
+    if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4>Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excNoList(fwIds).map(x => `<p>${esc(x)}</p>`).join('')}${excFws(fwIds).length ? excTable(exc, excFws(fwIds)) : ''}</div>`);
+    out.push(`<div class="panel"><h4>Applicable standards</h4><div class="scroll"><table aria-label="Applicable standards by framework"><thead><tr><th scope="col">Theme</th><th scope="col">Level</th>${fwIds.map(f => `<th scope="col">${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><th scope="row">${themeTag(t.id)}</th><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
     out.push(`<div class="grid g3">
-      <div class="panel"><h4 style="margin-top:0">Studies — ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
+      <div class="panel"><h4>Studies — ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
         <b>Conditional (if screening triggers)</b><ul class="tight">${condS.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul></div>
-      <div class="panel"><h4 style="margin-top:0">Indicative timeline</h4><p><b>${timeline.min}–${timeline.max} weeks</b></p>${timeline.steps.length ? `<ul class="tight">${timeline.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${timeline.crit?.length ? `<p class="kv">Seasonal drivers: ${timeline.crit.map(esc).join('; ')}</p>` : ''}${timeline.notes.map(x => `<p class="kv">${esc(x)}</p>`).join('')}
+      <div class="panel"><h4>Indicative timeline</h4><p><b>${timeline.min}–${timeline.max} weeks</b></p>${timeline.steps.length ? `<ul class="tight">${timeline.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${timeline.crit?.length ? `<p class="kv">Seasonal drivers: ${timeline.crit.map(esc).join('; ')}</p>` : ''}${timeline.notes.map(x => `<p class="kv">${esc(x)}</p>`).join('')}
         <h4>ESMP sub-plans</h4><ul class="tight">${plans.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul></div>
-      <div class="panel"><h4 style="margin-top:0">Red flags to test early</h4><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="panel"><h4>Red flags to test early</h4><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
     </div>`);
     const ehsNote = D.ehsSectors.project_type_notes[p.id];
-    out.push(`<div class="panel"><h4 style="margin-top:0">WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${esc(ehsSummary(p.id, true))}</a></p>${ehsNote ? `<p class="kv">${esc(ehsNote)}</p>` : ''}</div>`);
-    if (ssFor(p.id).length) out.push(`<div class="panel" id="sSector"><h4 style="margin-top:0">Sector standards</h4>${ssPanel(p.id)}</div>`);
-    out.push(`<div class="panel"><h4 style="margin-top:0">Document request list (C/L themes)</h4><ul class="tight">${docs.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}</li>`).join('')}</ul></div>`);
+    out.push(`<div class="panel"><h4>WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${esc(ehsSummary(p.id, true))}</a></p>${ehsNote ? `<p class="kv">${esc(ehsNote)}</p>` : ''}</div>`);
+    if (ssFor(p.id).length) out.push(`<div class="panel" id="sSector"><h4>Sector standards</h4>${ssPanel(p.id)}</div>`);
+    out.push(`<div class="panel"><h4>Document request list (C/L themes)</h4><ul class="tight">${docs.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}</li>`).join('')}</ul></div>`);
 
     // markdown
     const md = [];
@@ -575,15 +605,15 @@
     md.push('', '## 6. Document request list', ''); docs.forEach(x => md.push(`- [${x.t}] ${x.d}`));
     md.push('', '## 7. Assumptions', '', '- Applicability levels are defaults for this project type and will be confirmed at screening.', ...(['supp', 'gap'].includes(as.id) ? ['- National regulatory requirements are scoped separately from the national regulation catalogue.'] : []), '- Durations are indicative and exclude client document delays and permit timelines.');
     window.__scopeMd = md.join('\n');
-    out.push(`<div class="panel"><h4 style="margin-top:0">Markdown export</h4><pre class="md">${esc(window.__scopeMd)}</pre></div>`);
+    out.push(`<div class="panel"><h4>Markdown export</h4><pre class="md">${esc(window.__scopeMd)}</pre></div>`);
     $('#sOut').innerHTML = out.join('');
   }
 
   views.about = () => {
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">
       <p>Static site served from GitHub Pages. All content lives in YAML files under <code>/data</code>; the page renders them in the browser. Edit the YAML, open a pull request, and the validation workflow checks cross-references before merge.</p>
-      <h4>Frameworks and editions</h4><div class="scroll"><table><tr><th>Framework</th><th>Edition</th><th>Effective</th><th>Status</th><th>Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><td>${esc(f.institution)} — ${esc(f.name)}</td><td>${esc(f.edition)}</td><td class="nw">${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
-      <h4>Content rules</h4><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>EHS Guidelines: limits are shown as published, with the page of the official PDF. They are a technical reference used by the lender standards, not a separate framework. The link between a project type and its sector guidelines was made for this catalogue.</li><li>Sector standards, such as the tailings standard, are not lender frameworks. They are kept apart and linked to the lender requirements; the links were made for this catalogue.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
+      <h3>Frameworks and editions</h3><div class="scroll"><table aria-label="Frameworks and editions"><tr><th scope="col">Framework</th><th scope="col">Edition</th><th scope="col">Effective</th><th scope="col">Status</th><th scope="col">Note</th></tr>${D.frameworks.frameworks.map(f => `<tr><th scope="row">${esc(f.institution)} — ${esc(f.name)}</th><td>${esc(f.edition)}</td><td class="nw">${esc(f.effective)}</td><td>${badge(f.status)}</td><td class="kv">${esc(f.status_note)}</td></tr>`).join('')}</table></div>
+      <h3>Content rules</h3><ul class="tight"><li>Paraphrase; do not paste the standards' text. Link to the official source.</li><li><b>source-checked</b>: the requirement text and paragraph reference were matched to the official document. <b>draft</b>: not matched yet.</li><li>ESDD questions, evidence lists and study links are guidance written for this catalogue, not lender text.</li><li>EHS Guidelines: limits are shown as published, with the page of the official PDF. They are a technical reference used by the lender standards, not a separate framework. The link between a project type and its sector guidelines was made for this catalogue.</li><li>Sector standards, such as the tailings standard, are not lender frameworks. They are kept apart and linked to the lender requirements; the links were made for this catalogue.</li><li>Applicability levels are defaults; the project's context decides.</li><li>This catalogue is lender-only and country-neutral. National regulation is maintained separately, linked by the shared theme ids.${natLink(' ')}</li></ul></div>`;
   };
 
   /* ---------- router ---------- */
@@ -596,16 +626,20 @@
     });
     window.scrollTo(0, 0); // before the view renders, so that a view can scroll to its target
     (views[tab] || views.catalogue)(arg);
+    document.title = `${$('#tabs a.active').textContent} | International Safeguards Catalogue`;
   }
 
   // Only the tab row stays on screen while scrolling; the title row scrolls away.
   const measure = () => {
-    const nav = $('#tabs').offsetHeight, st = document.documentElement.style;
-    st.setProperty('--nav-h', `${nav}px`); st.setProperty('--head-top', `${nav - $('.top').offsetHeight}px`);
+    const nav = navH(), st = document.documentElement.style;
+    st.setProperty('--nav-h', `${nav}px`); st.setProperty('--head-top', SIDE.matches ? '0px' : `${nav - $('.top').offsetHeight}px`);
   };
   new ResizeObserver(measure).observe($('.top')); measure();
   WIDE.addEventListener('change', () => document.querySelectorAll('.fold').forEach(d => { d.open = WIDE.matches || UI.fold; }));
   document.addEventListener('toggle', e => { if (e.target.classList?.contains('fold') && !WIDE.matches) UI.fold = e.target.open; }, true);
+
+  // The hash is the router's, so the skip link moves the focus itself.
+  $('.skip').onclick = e => { e.preventDefault(); $('#view').focus(); };
 
   load().then(() => {
     $('#build-info').textContent = `${D.frameworks.frameworks.length} frameworks · ${Object.keys(IDX.std).length} standards · ${IDX.reqs.length} requirements · ${D.studies.studies.length} studies · ${D.projectTypes.project_types.length} project types`;

@@ -11,10 +11,10 @@
 # studies.core = usually needed for an ESIA; studies.conditional = if screening triggers.
 
 levels:
-  C: { label: Core, color: "#123f5a" }
-  L: { label: Likely, color: "#3f7896" }
-  S: { label: Screen, color: "#c5dce8" }
-  N: { label: Not typical, color: "#f3f4f4" }
+  C: { label: Core, color: "#000000" }
+  L: { label: Likely, color: "#595f69" }
+  S: { label: Screen, color: "#d9dce1" }
+  N: { label: Not typical, color: "#ffffff" }
 
 project_types:
   - id: PT-SOLAR
