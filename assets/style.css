@@ -75,3 +75,6 @@ ul.tight{margin:4px 0;padding-left:18px} ul.tight li{margin:2px 0}
 .filters label.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:13.5px;color:var(--ink)}
 .ehs-doc>summary{cursor:pointer} .ehs-doc>summary .count{color:var(--muted);font-size:12px;margin-left:6px} .ehs-doc{margin:8px 0}
 .ehs-t{margin:12px 0} .ehs-t h4{margin:0 0 4px}
+table.exc{min-width:900px} table.exc td:first-child{width:15%} .exc-r{margin:0 0 6px}
+.badge.x-excluded{background:#f7dede;color:#8b1a1a} .badge.x-restricted{background:var(--warn-bg);color:var(--warn)} .badge.x-policy-loans{background:#ece8f6;color:#4b3a8c} .badge.x-not-listed{background:#ecebe7;color:var(--muted)}
+.badge.x-intermediaries{background:#e3eef8;color:#1c5a8a} .exc-r a{white-space:nowrap}

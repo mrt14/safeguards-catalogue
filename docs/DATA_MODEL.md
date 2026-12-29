@@ -38,6 +38,14 @@ Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah require
 - `other_guidelines` = daftar tautan ke panduan resmi yang tidak dirangkum.
 - `general_requirements` = requirement tentang EHS Guidelines secara umum (level mana yang berlaku).
 
+## Larangan pendanaan (`exclusions.yml`)
+
+- `sources[]`: dokumen resmi. `kind: list` = daftar larangan, `policy` = kebijakan atau ketentuan hukum. `pdf: true` berarti setiap aturan wajib punya halaman `p`.
+- `topics[]`: satu kegiatan (`EXC-*`), dengan `rules{framework: [{s, t, src, p}]}`. Setiap framework wajib terisi.
+- `s`: `excluded`, `restricted` (dengan syarat), `intermediaries` (hanya bank dan dana yang dibiayai lender), `policy-loans` (hanya pinjaman kebijakan World Bank), `not-listed` (tidak ada di daftar; bukan berarti boleh).
+- `project_types`: tipe proyek yang perlu mengecek topik ini lebih dulu, atau `all`. Pilihan katalog ini, bukan aturan lender.
+- Perbarui `last_checked` setiap kali sumber dicek ulang.
+
 ## Konvensi ID
 
 - Framework: `<lembaga>-<instrumen>-<tahun>` → `ifc-ps-2012`, `adb-esf-2024`

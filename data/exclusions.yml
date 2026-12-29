@@ -1,0 +1,345 @@
+# What each lender does not finance: exclusion lists and sector policies.
+# Paraphrased from the official sources below. `p` is the page of the official PDF.
+# project_types = where the topic is worth checking first (choice of this catalogue).
+# See docs/DATA_MODEL.md.
+last_checked: "2026-12-29"
+caveats:
+  - "IFC and ADB have an exclusion list. The World Bank has no such list for investment projects, so ask the project team and read the legal agreement."
+  - "The IFC list does not name coal, oil or gas; those rules are in energy policies. ADB has them in both. Energy policies change more often than the standards. Upstream gas is still under debate at the World Bank Group."
+  - "\"Not listed\" does not mean that the lender will finance it."
+statuses:
+  excluded: "Excluded"
+  restricted: "With conditions"
+  intermediaries: "Banks and funds only"
+  policy-loans: "Policy loans only"
+  not-listed: "Not listed"
+sources:
+  - id: IFC-LIST
+    name: "IFC Exclusion List (2007)"
+    frameworks: [ifc-ps-2012]
+    kind: list
+    dated: "Amended 8 December 2025; the amended list covers transactions mandated after 31 December 2025."
+    applies: "IFC finance. Banks and funds financed by IFC apply extra exclusions, with other rules for microfinance and trade finance. IFC can apply a reasonableness test if the project has a significant development impact."
+    url: https://www.ifc.org/exclusionlist
+    pdf: false
+  - id: ADB-LIST-2025
+    name: "ADB Prohibited Investment Activities List, ESF version"
+    frameworks: [adb-esf-2024]
+    kind: list
+    dated: "Amended together with the Energy Policy approved on 24 November 2025."
+    applies: "All ADB finance under the ESF, including activities financed through banks and funds. The official document shows the amendments as tracked changes: struck-out text no longer applies."
+    url: https://www.adb.org/sites/default/files/institutional-document/1102501/amendment-part-v-prohibited-investment-activities-list-esf.pdf
+    pdf: true
+  - id: ADB-LIST-2009
+    name: "ADB Prohibited Investment Activities List, SPS Appendix 5"
+    frameworks: [adb-sps-2009]
+    kind: list
+    dated: "2009."
+    applies: "Projects that remain under the SPS, including subprojects of financial intermediaries."
+    url: https://www.adb.org/sites/default/files/institutional-document/32056/safeguard-policy-statement-june2009.pdf
+    pdf: true
+  - id: ADB-ENERGY
+    name: "ADB Energy Policy 2021, as amended in November 2025"
+    frameworks: [adb-esf-2024, adb-sps-2009]
+    kind: policy
+    dated: "Approved 24 November 2025."
+    applies: "ADB energy operations. It explains the coal, oil and gas items of the list and adds conditions for gas and nuclear power."
+    url: https://www.adb.org/sites/default/files/institutional-document/1151821/2021-energy-policy-amended-november-2025.pdf
+    pdf: true
+  - id: WB-GC-2025
+    name: "World Bank General Conditions for IBRD and IDA financing"
+    frameworks: [wb-esf-2018]
+    kind: policy
+    dated: "Last revised 1 July 2025."
+    applies: "Investment projects (Section 2.05) have no list of excluded activities. Only policy loans (Development Policy Financing) have a list of excluded expenditures."
+    url: https://documents1.worldbank.org/curated/en/099071725150548325/pdf/BOSIB-49bd99f3-2e59-4341-869c-cfd4eebbd120.pdf
+    pdf: true
+  - id: WB-ESF
+    name: "World Bank ESF, ESS9 Financial Intermediaries"
+    frameworks: [wb-esf-2018]
+    kind: policy
+    dated: "2018."
+    applies: "A bank or fund financed by the World Bank screens each subproject against the exclusions in its own legal agreement."
+    url: https://thedocs.worldbank.org/en/doc/837721522762050108-0290022018/original/ESFFramework.pdf
+    pdf: true
+  - id: WBG-ENERGY-2013
+    name: "World Bank Group Directions for the Energy Sector"
+    frameworks: [ifc-ps-2012, wb-esf-2018]
+    kind: policy
+    dated: "2013. Its nuclear power ban was lifted in June 2025."
+    applies: "IFC and World Bank energy operations."
+    url: https://documents1.worldbank.org/curated/en/745601468160524040/pdf/795970SST0SecM00box377380B00PUBLIC0.pdf
+    pdf: true
+  - id: WBG-OILGAS-2017
+    name: "World Bank Group announcement on upstream oil and gas"
+    frameworks: [ifc-ps-2012, wb-esf-2018]
+    kind: policy
+    dated: "12 December 2017."
+    applies: "IFC and World Bank. A press announcement, not a legal text."
+    url: https://www.worldbank.org/en/news/press-release/2017/12/12/world-bank-group-announcements-at-one-planet-summit
+    pdf: false
+  - id: IFC-CLIMATE-2025
+    name: "IFC Climate-Related Disclosures 2025"
+    frameworks: [ifc-ps-2012, wb-esf-2018]
+    kind: policy
+    dated: "2025."
+    applies: "Confirms current World Bank Group practice on coal, oil and gas."
+    url: https://www.ifc.org/content/dam/ifc/doc/2025/ifc-ar25-climate-related-disclosures.pdf
+    pdf: true
+  - id: IFC-GEA-2023
+    name: "IFC Green Equity Approach, 2023 update"
+    frameworks: [ifc-ps-2012]
+    kind: policy
+    dated: "Applies from 1 January 2023."
+    applies: "Banks and funds in which IFC holds equity or similar exposure."
+    url: https://www.ifc.org/content/dam/ifc/doc/2023-delta/gea-2023-update-1.pdf
+    pdf: true
+  - id: WBG-NUCLEAR-2025
+    name: "World Bank Group speech on nuclear energy, IAEA partnership"
+    frameworks: [ifc-ps-2012, wb-esf-2018]
+    kind: policy
+    dated: "26 June 2025."
+    applies: "World Bank Group. A speech; no detailed financing rule was found."
+    url: https://www.worldbank.org/en/news/speech/2025/06/26/remarks-by-world-bank-group-president-ajay-banga-at-the-signing-of-a-partnership-agreement-with-iaea
+    pdf: false
+topics:
+  - id: EXC-LABOR
+    name: "Forced labor and child labor"
+    group: People
+    project_types: all
+    rules:
+      ifc-ps-2012:
+        - { s: intermediaries, t: "Excluded for banks and funds that IFC finances. For direct projects it is not on the list, but PS2 prohibits it.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: not-listed, t: "Not on a list. ESS2 prohibits it in projects.", src: WB-GC-2025, p: 22 }
+      adb-esf-2024:
+        - { s: excluded, t: "Harmful or exploitative forced labor or child labor.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Harmful or exploitative forced labor or child labor.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-ILLEGAL
+    name: "Illegal or internationally banned products"
+    group: Products
+    project_types: all
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "Anything illegal in the host country or banned internationally: certain medicines and pesticides, ozone-depleting substances, PCBs, protected wildlife.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: policy-loans, t: "Environmentally hazardous goods that national law or a treaty prohibits.", src: WB-GC-2025, p: 99 }
+      adb-esf-2024:
+        - { s: excluded, t: "Anything illegal in the host country or banned internationally: certain medicines and pesticides, ozone-depleting substances, PCBs, protected wildlife, persistent organic pollutants and cross-border trade in waste.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Anything illegal in the host country or banned internationally: certain medicines and pesticides, ozone-depleting substances, PCBs, protected wildlife and cross-border trade in waste.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-INDIGENOUS
+    name: "Land of Indigenous Peoples without consent"
+    group: People
+    project_types: [PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: intermediaries, t: "Excluded for microfinance: activities on land owned or claimed by Indigenous Peoples without their full documented consent. Direct projects follow PS7.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: not-listed, t: "Not on a list. ESS7 sets the consent rules.", src: WB-GC-2025, p: 22 }
+      adb-esf-2024:
+        - { s: not-listed, t: "Not on the list. ESS7 sets the consent rules.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: not-listed, t: "Not on the list. SR3 sets the consent rules.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-WEAPONS
+    name: "Weapons and munitions"
+    group: Products
+    project_types: [PT-MFG, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "Production or trade. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: policy-loans, t: "Goods for military or paramilitary purposes.", src: WB-GC-2025, p: 99 }
+      adb-esf-2024:
+        - { s: excluded, t: "Production or trade, including paramilitary materials. Exception: general finance, such as working capital or equity, for an entity where this is only a side activity.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Production or trade, including paramilitary materials.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-ALCOHOL
+    name: "Alcoholic drinks"
+    group: Products
+    project_types: [PT-MFG, PT-AGRI, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "Production or trade. Beer and wine are allowed. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: policy-loans, t: "All alcoholic beverages, with no exception for beer and wine.", src: WB-GC-2025, p: 99 }
+      adb-esf-2024:
+        - { s: excluded, t: "Production or trade. Beer and wine are allowed. Exception: general finance, such as working capital or equity, for an entity where this is only a side activity.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Production or trade. Beer and wine are allowed. Exception: the sponsor is only marginally involved, as a side activity.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-TOBACCO
+    name: "Tobacco"
+    group: Products
+    project_types: [PT-MFG, PT-AGRI, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "Production or trade. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: policy-loans, t: "Tobacco, raw or manufactured, and machines to process it.", src: WB-GC-2025, p: 99 }
+      adb-esf-2024:
+        - { s: excluded, t: "Production or trade. Exception: general finance, such as working capital or equity, for an entity where this is only a side activity.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Production or trade. Exception: the sponsor is only marginally involved, as a side activity.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-GAMBLING
+    name: "Gambling and casinos"
+    group: Products
+    project_types: [PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "Gambling, casinos and similar businesses. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: not-listed, t: "No general exclusion for investment projects.", src: WB-GC-2025, p: 22 }
+      adb-esf-2024:
+        - { s: excluded, t: "Gambling, casinos and similar businesses. Exception: general finance, such as working capital or equity, for an entity where this is only a side activity.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Gambling, casinos and similar businesses. Exception: the sponsor is only marginally involved, as a side activity.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-LUXURY
+    name: "Gold, gems, jewelry and luxury goods"
+    group: Products
+    project_types: []
+    rules:
+      ifc-ps-2012:
+        - { s: not-listed, t: "Not on the list.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: policy-loans, t: "Non-monetary gold, precious stones, jewelry and goods for luxury consumption. Gold ores and concentrates are not covered.", src: WB-GC-2025, p: 99 }
+      adb-esf-2024:
+        - { s: not-listed, t: "Not on the list.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: not-listed, t: "Not on the list.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-ASBESTOS
+    name: "Asbestos"
+    group: Products
+    project_types: [PT-MFG, PT-HEALTH, PT-WATER, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "Production or trade of unbonded asbestos fibers. Bonded cement sheets with less than 20% asbestos may be bought and used.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: not-listed, t: "No general exclusion for investment projects.", src: WB-GC-2025, p: 22 }
+      adb-esf-2024:
+        - { s: excluded, t: "Production, trade or use of asbestos fibers. The former exception for cement sheets is gone; only disposal with a suitable management plan is allowed.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Production, trade or use of unbonded fibers. Bonded cement sheets with less than 20% asbestos are allowed.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-HAZCHEM
+    name: "Hazardous chemicals and fuels"
+    group: Products
+    project_types: [PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: intermediaries, t: "Excluded for microfinance: large volumes of hazardous chemicals, including gasoline and kerosene.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: not-listed, t: "No general exclusion for investment projects.", src: WB-GC-2025, p: 22 }
+      adb-esf-2024:
+        - { s: not-listed, t: "Only chemicals under international phaseouts or bans; see illegal products.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: not-listed, t: "Only chemicals under international phaseouts or bans; see illegal products.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-FOREST
+    name: "Logging and timber"
+    group: Nature
+    project_types: [PT-AGRI, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: intermediaries, t: "Excluded for banks and funds that IFC finances: commercial logging in primary tropical moist forest, and wood that does not come from sustainably managed forests. Direct projects follow PS6.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: not-listed, t: "Not on a list. ESS6 sets the rules.", src: WB-GC-2025, p: 22 }
+      adb-esf-2024:
+        - { s: excluded, t: "Commercial logging, or buying logging equipment, for primary tropical moist forests or old-growth forests.", src: ADB-LIST-2025, p: 3 }
+      adb-sps-2009:
+        - { s: excluded, t: "Commercial logging, or buying logging equipment, for primary tropical moist forests or old-growth forests.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-FISHING
+    name: "Destructive fishing"
+    group: Nature
+    project_types: [PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "Drift nets longer than 2.5 km at sea.", src: IFC-LIST }
+      wb-esf-2018:
+        - { s: not-listed, t: "Not on a list. ESS6 sets the rules.", src: WB-GC-2025, p: 22 }
+      adb-esf-2024:
+        - { s: excluded, t: "Fishing at sea, on the coast or inland that harms protected species in large numbers, such as large drift nets and fine mesh nets.", src: ADB-LIST-2025, p: 4 }
+      adb-sps-2009:
+        - { s: excluded, t: "Fishing at sea or on the coast that harms protected species in large numbers, such as large drift nets and fine mesh nets.", src: ADB-LIST-2009, p: 81 }
+  - id: EXC-NUCLEAR
+    name: "Nuclear power and radioactive materials"
+    group: Energy
+    project_types: [PT-HEALTH, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: not-listed, t: "Radioactive materials were removed from the list in December 2025.", src: IFC-LIST }
+        - { s: restricted, t: "The Group is returning to nuclear energy step by step, starting with advice on safety and regulation.", src: WBG-NUCLEAR-2025 }
+      wb-esf-2018:
+        - { s: restricted, t: "The Group is returning to nuclear energy step by step, starting with advice on safety and regulation.", src: WBG-NUCLEAR-2025 }
+        - { s: policy-loans, t: "Radioactive materials, nuclear reactors and their parts.", src: WB-GC-2025, p: 99 }
+      adb-esf-2024:
+        - { s: excluded, t: "Production or trade of radioactive materials. Medical and measuring equipment, and nuclear fuel to start or close nuclear power plants, are allowed. The ban on nuclear reactors was deleted in November 2025.", src: ADB-LIST-2025, p: 3 }
+        - { s: restricted, t: "Nuclear power can be financed under conditions on cost, safety, waste and non-proliferation.", src: ADB-ENERGY, p: 27 }
+      adb-sps-2009:
+        - { s: excluded, t: "Radioactive materials, including nuclear reactors. Medical and measuring equipment is allowed.", src: ADB-LIST-2009, p: 81 }
+        - { s: restricted, t: "The Energy Policy now accepts nuclear power under conditions. Ask ADB which text applies to an SPS project.", src: ADB-ENERGY, p: 27 }
+  - id: EXC-COALPOWER
+    name: "Coal-fired power and heat"
+    group: Energy
+    project_types: [PT-NICKEL, PT-MFG, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: restricted, t: "New coal power only in rare circumstances. Captive power and heat for industry are outside the scope of this text, so ask IFC.", src: WBG-ENERGY-2013, p: 33 }
+        - { s: restricted, t: "The Group has financed no new coal power plant since 2010.", src: IFC-CLIMATE-2025, p: 5 }
+        - { s: intermediaries, t: "Banks and funds with IFC equity may not finance new coal projects.", src: IFC-GEA-2023, p: 1 }
+      wb-esf-2018:
+        - { s: restricted, t: "New coal power only in rare circumstances, for example no feasible alternative for basic needs. Captive power and heat for industry are outside the scope of this text.", src: WBG-ENERGY-2013, p: 33 }
+      adb-esf-2024:
+        - { s: excluded, t: "New coal-fired power and heating plants. Early retirement of coal plants is allowed.", src: ADB-LIST-2025, p: 4 }
+        - { s: excluded, t: "No upgrade that extends the life of an existing coal plant.", src: ADB-ENERGY, p: 26 }
+      adb-sps-2009:
+        - { s: not-listed, t: "Not on the 2009 list.", src: ADB-LIST-2009, p: 81 }
+        - { s: excluded, t: "The Energy Policy rules out new coal power, and upgrades that extend the life of existing plants.", src: ADB-ENERGY, p: 26 }
+  - id: EXC-COALMINE
+    name: "Coal mining, storage and transport"
+    group: Energy
+    project_types: [PT-PORT, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: restricted, t: "Coal mining falls under the same rule as coal power: only in rare circumstances.", src: WBG-ENERGY-2013, p: 33 }
+        - { s: intermediaries, t: "Banks and funds with IFC equity may not finance new coal projects.", src: IFC-GEA-2023, p: 1 }
+      wb-esf-2018:
+        - { s: restricted, t: "Coal mining falls under the same rule as coal power: only in rare circumstances.", src: WBG-ENERGY-2013, p: 33 }
+      adb-esf-2024:
+        - { s: excluded, t: "Coal mining, processing, storage and transport.", src: ADB-LIST-2025, p: 4 }
+      adb-sps-2009:
+        - { s: not-listed, t: "Not on the 2009 list.", src: ADB-LIST-2009, p: 81 }
+        - { s: excluded, t: "The Energy Policy rules out coal mining, processing, storage and transport.", src: ADB-ENERGY, p: 26 }
+  - id: EXC-OIL
+    name: "Oil"
+    group: Energy
+    project_types: [PT-OILGAS, PT-PORT, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "No finance for upstream oil after 2019.", src: WBG-OILGAS-2017 }
+        - { s: not-listed, t: "No rule found for midstream and downstream oil." }
+      wb-esf-2018:
+        - { s: excluded, t: "No finance for upstream oil after 2019.", src: WBG-OILGAS-2017 }
+        - { s: not-listed, t: "No rule found for midstream and downstream oil." }
+      adb-esf-2024:
+        - { s: excluded, t: "Upstream and midstream oil. Reducing leaks and routine flaring at existing oil fields is allowed.", src: ADB-LIST-2025, p: 4 }
+        - { s: restricted, t: "Downstream oil projects only where necessary, and limited.", src: ADB-ENERGY, p: 25 }
+      adb-sps-2009:
+        - { s: not-listed, t: "Not on the 2009 list.", src: ADB-LIST-2009, p: 81 }
+        - { s: excluded, t: "The Energy Policy rules out upstream and midstream oil.", src: ADB-ENERGY, p: 25 }
+  - id: EXC-GAS
+    name: "Natural gas"
+    group: Energy
+    project_types: [PT-OILGAS, PT-PORT, PT-FI]
+    rules:
+      ifc-ps-2012:
+        - { s: excluded, t: "No finance for upstream gas after 2019. Rare exceptions in the poorest countries, for energy access.", src: WBG-OILGAS-2017 }
+        - { s: restricted, t: "Midstream and downstream gas in limited cases, for example as the least-cost option.", src: IFC-CLIMATE-2025, p: 5 }
+      wb-esf-2018:
+        - { s: excluded, t: "No finance for upstream gas after 2019. Rare exceptions in the poorest countries, for energy access.", src: WBG-OILGAS-2017 }
+        - { s: restricted, t: "Midstream and downstream gas in limited cases, for example as the least-cost option.", src: IFC-CLIMATE-2025, p: 5 }
+      adb-esf-2024:
+        - { s: excluded, t: "Gas exploration and drilling.", src: ADB-LIST-2025, p: 4 }
+        - { s: restricted, t: "Pipelines, LNG terminals, storage and gas power only if they pass a set of climate and cost conditions.", src: ADB-ENERGY, p: 26 }
+      adb-sps-2009:
+        - { s: not-listed, t: "Not on the 2009 list.", src: ADB-LIST-2009, p: 81 }
+        - { s: excluded, t: "The Energy Policy rules out gas exploration and drilling.", src: ADB-ENERGY, p: 26 }
+        - { s: restricted, t: "Pipelines, LNG terminals, storage and gas power only if they pass a set of climate and cost conditions.", src: ADB-ENERGY, p: 26 }

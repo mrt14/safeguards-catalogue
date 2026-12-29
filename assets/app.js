@@ -14,6 +14,7 @@
     esdd: 'data/esdd.yml',
     ehs: 'data/ehs.yml',
     ehsSectors: 'data/ehs-sectors.yml',
+    exclusions: 'data/exclusions.yml',
   };
 
   const D = {};          // loaded data
@@ -257,6 +258,24 @@
     $('#eLimits').innerHTML = `<h4>Tables (limits and benchmarks)</h4>${lim.map(([d, l]) => `<details ${(UI.ehsPt && !ehsChoose(UI.ehsPt)) || !d.project_types ? 'open' : ''}><summary>${esc(d.name)}</summary><ul class="tight">${l.map(([s, t]) => `<li><a href="#ehs/${esc(s.id)}">${esc(t.title)}</a></li>`).join('')}</ul></details>`).join('')}`;
   }
 
+  /* ---------- exclusions ---------- */
+  const excTopics = pt => D.exclusions.topics.filter(t => !pt || t.project_types === 'all' || t.project_types.includes(pt));
+  const excSource = id => D.exclusions.sources.find(s => s.id === id);
+  const excRef = r => { const s = excSource(r.src); return s ? ` <a class="kv" href="${esc(s.url)}${r.p ? `#page=${r.p}` : ''}" target="_blank" rel="noopener" title="${esc(s.name)}">${r.p ? `p. ${r.p}` : 'source'} ↗</a>` : ''; };
+  const excBadge = r => `<span class="badge x-${esc(r.s)}">${esc(D.exclusions.statuses[r.s])}</span>`;
+  const excTable = (topics, fwIds) => `<div class="scroll"><table class="exc"><thead><tr><th>Activity</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${[...new Set(topics.map(t => t.group))].map(g => `<tr><th colspan="${fwIds.length + 1}">${esc(g)}</th></tr>${topics.filter(t => t.group === g).map(t => `<tr id="${esc(t.id)}"><td><b>${esc(t.name)}</b></td>${fwIds.map(f => `<td>${t.rules[f].map(r => `<div class="exc-r">${excBadge(r)} ${esc(r.t)}${excRef(r)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>`;
+
+  views.exclusions = arg => {
+    const X = D.exclusions, pt = IDX.pt[arg] ? arg : '', fws = D.frameworks.frameworks.map(f => f.id), topics = excTopics(pt);
+    $('#view').innerHTML = `<h2>Exclusions</h2><p class="lead">What each lender does not finance. Check this first: an excluded activity stops the project before any standard applies.</p>
+      <div class="warn"><ul class="tight">${X.caveats.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>
+      <div class="panel filters"><label for="xPt" style="margin-top:0">Project type</label><select id="xPt" style="max-width:420px"><option value="">All activities</option>${D.projectTypes.project_types.map(p => `<option value="${esc(p.id)}" ${p.id === pt ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+        ${pt ? `<p class="kv">${topics.length} of ${X.topics.length} activities to check first for this project type. The selection was made for this catalogue; the full list always applies.</p>` : ''}</div>
+      <div class="panel">${excTable(topics, fws)}</div>
+      <div class="panel"><h3 style="margin-top:0">Official sources</h3><p class="kv">Last checked: ${esc(X.last_checked)}. Text is paraphrased; the official text decides.</p><div class="scroll"><table><thead><tr><th>Source</th><th>Used for</th><th>Date</th><th>Applies to</th></tr></thead><tbody>${X.sources.map(s => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a><br><span class="kv">${s.kind === 'list' ? 'Exclusion list' : 'Policy or legal text'}</span></td><td>${s.frameworks.map(f => esc(fwShort(f))).join(', ')}</td><td>${esc(s.dated)}</td><td>${esc(s.applies)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    $('#xPt').onchange = e => { location.hash = `exclusions${e.target.value ? `/${e.target.value}` : ''}`; };
+  };
+
   views.crosswalk = () => {
     const fws = D.frameworks.frameworks;
     const rows = D.themes.themes.map(t => `<tr><td>${themeTag(t.id)}<br><span class="kv">${esc(t.name)}</span></td>${fws.map(f => {
@@ -442,6 +461,8 @@
     out.push(`<div class="panel"><h3 style="margin-top:0">${esc(name)} — ${esc(as.name)}</h3><p class="kv">Frameworks: ${fwIds.map(fwShort).join(', ') || '<b>none selected</b>'} · Indicative categorization: ${fwIds.map(f => `${fwShort(f)} ${esc(p.typical_category[f] || '—')}`).join('; ')}</p>
       ${['supp', 'gap'].includes(as.id) ? `<div class="warn">National requirements are not in this catalogue. Pair this scope with the national regulation gap table.${natLink(' ')}</div>` : ''}
       ${fwIds.includes('adb-sps-2009') && fwIds.includes('adb-esf-2024') ? '<div class="warn">Both ADB SPS and ADB ESF selected. Only one applies: SPS if the concept note was approved before 1 Jan 2026, ESF otherwise. Confirm with ADB.</div>' : ''}</div>`);
+    const exc = excTopics(p.id);
+    if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4 style="margin-top:0">Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excTable(exc, fwIds)}</div>`);
     out.push(`<div class="panel"><h4 style="margin-top:0">Applicable standards</h4><div class="scroll"><table><thead><tr><th>Theme</th><th>Level</th>${fwIds.map(f => `<th>${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><td>${themeTag(t.id)}</td><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
     out.push(`<div class="grid g3">
       <div class="panel"><h4 style="margin-top:0">Studies — ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
@@ -457,6 +478,11 @@
     // markdown
     const md = [];
     md.push(`# Scope of Work — ${name}`, '', `> **${SCOPE_NOTE}**`, '', `**Assignment:** ${as.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
+    if (fwIds.length) {
+      md.push('## Exclusions to check first', '', `_Paraphrased from the lender sources, last checked ${D.exclusions.last_checked}. "Not listed" does not mean that the lender will finance it._`, '');
+      exc.forEach(t => { md.push(`- **${t.name}**`); fwIds.forEach(f => t.rules[f].forEach(r => md.push(`  - ${fwShort(f)}: ${D.exclusions.statuses[r.s]}. ${r.t}${r.src ? ` (${excSource(r.src).name}${r.p ? `, p. ${r.p}` : ''})` : ''}`))); });
+      md.push('');
+    }
     md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);
     themes.forEach(t => md.push(`| ${t.id} ${t.short} | ${p.applicability[t.id]} | ${fwIds.map(f => stdCodesFor(t.id, f).join(', ')).join(' | ')} |`));
     md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `**WBG EHS Guidelines:** General EHS Guidelines (2007)${ehsSummary(p.id, true)}`, ...(ehsNote ? ['', ehsNote] : []), '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');

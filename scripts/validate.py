@@ -155,10 +155,31 @@ dupes("EHS section", ehs_ids)
 for x in ehs_linked - req_set: errors.append(f"ehs: unknown requirement {x}")
 for x in sorted(x04_ids - ehs_linked): warnings.append(f"{x}: tagged X04 but not linked in data/ehs.yml")
 
+# Exclusions: every topic has a sourced rule for every framework
+exc = load("data/exclusions.yml")
+src = {s["id"]: s for s in exc.get("sources", [])}
+dupes("exclusion source", [s["id"] for s in exc.get("sources", [])])
+dupes("exclusion topic", [t["id"] for t in exc.get("topics", [])])
+for s in src.values():
+    for f in s["frameworks"]:
+        if f not in fw_ids: errors.append(f"{s['id']}: unknown framework {f}")
+for t in exc.get("topics", []):
+    if t["project_types"] != "all":
+        for x in t["project_types"]:
+            if x not in pt_ids: errors.append(f"{t['id']}: unknown project type {x}")
+    if set(t["rules"]) != set(fw_ids): errors.append(f"{t['id']}: needs a rule for every framework")
+    for f, rules in t["rules"].items():
+        for r in rules:
+            if r["s"] not in exc["statuses"]: errors.append(f"{t['id']} {f}: unknown status {r['s']}")
+            if not r.get("src"):
+                if r["s"] != "not-listed": errors.append(f"{t['id']} {f}: {r['s']} needs a source")
+            elif r["src"] not in src or f not in src[r["src"]]["frameworks"]: errors.append(f"{t['id']} {f}: source {r['src']} unknown or not for this framework")
+            elif src[r["src"]]["pdf"] != bool(r.get("p")): errors.append(f"{t['id']} {f}: PDF sources need a page, web pages have none")
+
 n_rev = 0
 for w in warnings: print("WARN ", w)
 for e in errors: print("ERROR", e)
 print(f"\n{len(fw_ids)} frameworks, {len(std_ids)} standards, {len(req_ids)} requirements, "
-      f"{len(study_ids)} studies, {len(ehs_ids)} EHS sections, {len(pt.get('project_types', []))} project types — "
+      f"{len(study_ids)} studies, {len(ehs_ids)} EHS sections, {len(exc.get('topics', []))} exclusion topics, {len(pt.get('project_types', []))} project types — "
       f"{len(errors)} error(s), {len(warnings)} warning(s)")
 sys.exit(1 if errors else 0)
