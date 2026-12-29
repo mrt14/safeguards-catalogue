@@ -51,7 +51,8 @@ details.cat>summary .count{color:var(--muted);font-weight:400;font-size:12px;mar
 table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#f0eee8;font-weight:600}
-table.matrix td.lv{text-align:center;font-weight:700;width:54px;cursor:default}
+table.matrix{min-width:1080px}
+table.matrix td.lv{text-align:center;vertical-align:middle;font-weight:700;width:7.2%;cursor:default}
 table.matrix tr.sel td{outline:2px solid var(--accent);outline-offset:-2px}
 table.matrix tbody tr{cursor:pointer}
 .scroll{overflow-x:auto}
