@@ -231,6 +231,17 @@ for key in ("document_requests", "design_inputs", "review_inputs", "monitoring_i
                 if f not in ed.get("esia_basis", {}): errors.append(f"esdd.{key} {t}: no source for {f}"); continue
                 if ref.split()[0] not in ref_codes[f]: errors.append(f"esdd.{key} {t}: {f} has no standard {ref.split()[0]}")
 
+def shape(o):
+    if isinstance(o, dict): return {k: shape(v) for k, v in o.items()}
+    if isinstance(o, list): return [shape(v) for v in o]
+    return "text"
+
+guide = load("data/guide.yml")
+if shape(guide["en"]) != shape(guide["id"]): errors.append("guide: en and id differ in sections, blocks or number of items")
+for s in guide["en"]["sections"]:
+    if any(len(r) != len(s["head"]) for r in s.get("rows", [])): errors.append(f"guide: {s['h']}: a row does not match the table head")
+    if "links" in s and len(s["links"]) != len(s["rows"]): errors.append(f"guide: {s['h']}: links and rows differ in number")
+
 n_rev = 0
 for w in warnings: print("WARN ", w)
 for e in errors: print("ERROR", e)

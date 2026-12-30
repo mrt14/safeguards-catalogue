@@ -216,3 +216,11 @@ textarea{width:100%;padding:8px 10px;border:1px solid #7b868f;border-radius:6px;
 .scopehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .scopehead h3{margin:0}
 .doc details.panel:not(.fw){border-top-width:1px;margin-bottom:6px}
+/* Guide tab: a reading page. */
+.guide{max-width:920px}
+.guide p,.guide li{max-width:80ch}
+.guide table th[scope=row]{background:#fff;font-weight:600}
+.guide .xtog button[aria-pressed=true]{background:var(--accent);color:#fff}
+.guide .xtog{margin-bottom:12px}
+/* On phones the columns share the width, so no table needs sideways scrolling. */
+@media (max-width:600px){.guide .scroll table{min-width:0!important}.guide table{table-layout:fixed;overflow-wrap:break-word;hyphens:auto}.guide th,.guide td{padding:6px;min-width:0}}

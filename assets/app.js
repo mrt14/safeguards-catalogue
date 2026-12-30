@@ -16,6 +16,7 @@
     ehsSectors: 'data/ehs-sectors.yml',
     exclusions: 'data/exclusions.yml',
     sectorStd: 'data/sector-standards.yml',
+    guide: 'data/guide.yml',
   };
 
   const D = {};          // loaded data
@@ -746,6 +747,23 @@
     out.push(`<div class="panel"><h4>Markdown export</h4><pre class="md">${esc(window.__scopeMd)}</pre></div>`);
     $('#sOut').innerHTML = out.join('');
   }
+
+  views.guide = arg => {
+    if (D.guide[arg]) UI.guide = arg;
+    const lang = UI.guide || 'en', g = D.guide[lang];
+    const list = (tag, l) => `<${tag} class="tight">${l.map(x => `<li>${esc(x)}</li>`).join('')}</${tag}>`;
+    const table = s => `<div class="scroll"><table aria-label="${esc(s.h)}"><thead><tr>${s.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.rows.map((r, i) => `<tr><th scope="row">${s.links ? `<a href="#${s.links[i]}">${esc(r[0])}</a>` : esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    $('#view').innerHTML = `<div class="guide" lang="${lang}"><h2>${esc(g.title)}</h2>
+      <div class="xtog" role="group" aria-label="Language / Bahasa">${[['en', 'English'], ['id', 'Bahasa Indonesia']].map(([v, n]) => `<button type="button" class="ghost" lang="${v}" data-lang="${v}" aria-pressed="${v === lang}">${n}</button>`).join('')}</div>
+      <p class="lead">${esc(g.lead)}</p>${g.sections.map(s => `<section class="panel"><h3>${esc(s.h)}</h3>${s.p ? `<p>${esc(s.p)}</p>` : ''}${s.ul ? list('ul', s.ul) : ''}${s.ol ? list('ol', s.ol) : ''}${s.rows ? table(s) : ''}${s.after ? `<p>${esc(s.after)}</p>` : ''}</section>`).join('')}</div>`;
+    $('.guide .xtog').onclick = e => {
+      const v = e.target.dataset.lang;
+      if (!v || v === lang) return;
+      history.replaceState(null, '', `#guide/${v}`);
+      views.guide(v);
+      $(`.guide [data-lang="${v}"]`).focus();
+    };
+  };
 
   views.about = () => {
     $('#view').innerHTML = `<h2>About this catalogue</h2><div class="panel">

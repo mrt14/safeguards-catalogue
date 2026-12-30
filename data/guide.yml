@@ -1,0 +1,162 @@
+# Text of the Guide tab. Guidance of this catalogue, not lender text.
+# Keep en and id in step: same sections, same blocks, same number of items (scripts/validate.py checks this).
+# Block keys: h = heading, p = paragraph, ul / ol = list, head + rows = table, after = paragraph under the block.
+# links = the first column of the table names these tabs, in order.
+en:
+  title: Strategic guide to using this catalogue
+  lead: Use this catalogue to build a scope of work and to avoid missing topics. Do not use it as the source of an obligation. Quote the official lender text to a client or a lender.
+  sections:
+    - h: Read this first
+      ul:
+        - 'Accuracy is not complete. "source-checked" is a label of this catalogue. A random check of 20 requirements against the official PDFs led to 4 corrections. The sample does not guarantee the rest.'
+        - "Much of the content is judgement, not lender requirement: the Core, Likely and Screen levels, study lists, document lists and durations. No specialist has reviewed them, and they have not been tested on a real case."
+        - National regulation is not included. Add national environmental assessment, permit and sector rules yourself.
+    - h: Where the catalogue fits
+      p: It is most useful at the start of an assignment, for the proposal, the kickoff and the first document request.
+      head: [Use it for, Do not use it for]
+      rows:
+        - [A draft scope of work and proposal, "Setting the project category, which the lender decides"]
+        - [A first document request list, A final list sent without editing]
+        - [Comparing standards across lenders, A compliance statement or a legal opinion]
+        - [Preparing review questions and evidence, Replacing the site visit and interviews]
+        - [A framework for ESAP monitoring, Storing client data or project status]
+    - h: Choose the assignment from the client's situation
+      p: "The wrong assignment spoils everything below it. Ask two things first: what already exists (national EIA, permits, works, operating assets), and how far the loan has gone."
+      head: [Client situation, Assignment, Main output]
+      rows:
+        - [A lender is deciding whether to finance, ESDD, "ESDD report, risk rating, ESAP"]
+        - ["New project with significant impacts (Category A), not yet assessed", Full ESIA, "ESIA, management plan, thematic plans"]
+        - ["National EIA approved, permits issued or works started before the lender joins", Gap analysis, "Gap table with action, owner and timing"]
+        - ["The gap analysis shows missing studies, consultation or disclosure", Supplementary ESIA, Supplementary ESIA and updated plans]
+        - [Operating assets without a major expansion, ESDD with E&S audit, "Findings and a costed, dated corrective action plan"]
+        - ["Limited, local impacts (Category B)", Focused assessment or IEE, A targeted assessment in the scope agreed with the lender]
+        - ["Loan signed, ESAP under way", Independent monitoring, Status of each ESAP item and non-compliances]
+      after: ESDD runs alongside the work for the client. A new expansion of an existing asset is not covered by an audit and needs its own assessment.
+    - h: Steps for each assignment
+      p: Start with the exclusion lists, because an excluded activity stops the project before any standard applies.
+      ol:
+        - "Exclusions: check the project activity against each lender list."
+        - "Use Case, lenders: tick only the lenders involved. The default is IFC PS and ADB ESF."
+        - "Project type: pick the closest one. For a factory on new land, pick greenfield, not brownfield."
+        - 'Assignment: pick it from the table above. Keep "Screen" themes on Yes.'
+        - "Site context: treat a Screen theme as required when the site data show it, for example critical habitat or customary land claims."
+        - "Catalogue: open each paragraph you will quote and match it with the official text."
+        - "Copy markdown: paste it into your document, remove items that do not apply, then add national requirements."
+      after: The project background you type stays in your browser and is cleared when you reload the page.
+    - h: What each tab is for
+      links: [catalogue, crosswalk, exclusions, ehs, sector, esdd, esia, studies, scoping, about]
+      head: [Tab, Open it when you need to]
+      rows:
+        - [Catalogue, "Read requirements, paragraph references, questions and evidence"]
+        - [Crosswalk, See which standard of each lender covers a theme]
+        - [Exclusions, Check that the project can be financed]
+        - [EHS Guidelines, Find World Bank Group limits and good practice]
+        - [Sector standards, "Check sector standards, which bind when a loan, a commitment or a law refers to them"]
+        - [ESDD, "See themes, risks and red flags by project type"]
+        - [ESIA, See the report structure and disclosure periods]
+        - [Technical studies, "Check the trigger, scope, duration and season of a study"]
+        - [Use Case, Build a scope of work for a project]
+        - [About, Check the edition and status of each framework]
+    - h: Quality check before sending
+      p: A raw copy from Use Case is not ready for a client.
+      ul:
+        - "Lender and edition match the project. ADB: SPS if the concept note was approved before 1 January 2026, ESF otherwise."
+        - For AIIB with cofinanciers, you asked which policy applies.
+        - The category is written as indicative until the lender confirms it.
+        - The exclusion lists are checked.
+        - Each Screen theme is decided, with a written reason.
+        - Each quoted paragraph is checked against the official text.
+        - The document list is cut to the site and the project phase.
+        - "The schedule allows for survey seasons, permits, late documents and lender comment rounds."
+        - National requirements are added.
+        - "For independent monitoring, conflicts of interest are checked."
+    - h: Risks and what is not covered
+      p: The largest risk is a tidy output that is trusted without checking.
+      head: [Risk, Effect, What to do]
+      rows:
+        - [Error in a summary or reference, Wrong advice to the client, Check the official text for every quote]
+        - [A lender updates its framework, An old edition is used, Check the About tab and the lender website before a proposal]
+        - ['"Screen" themes switched off', Biodiversity and Indigenous Peoples documents can drop out, "Keep Yes, and remove items by hand with a reason"]
+        - [ADB SPS has no references in the document list, No SPS paragraph is shown, Find the SPS paragraph yourself]
+        - [EP4 references appear in the document list only for monitoring, Commercial bank users do not see EP4 principles in other assignments, Check them in the Catalogue]
+        - [Document lists are not tested on real cases, Items are too many or missing, Compare with the list of an earlier assignment]
+        - [The site and its source files are public, Client data could leak, Do not put client names or data in them]
+id:
+  title: Panduan strategis penggunaan katalog ini
+  lead: Pakai katalog ini untuk menyusun lingkup kerja dan tidak melewatkan topik. Jangan pakai sebagai sumber kewajiban. Kutipan ke klien atau lender harus dari teks resmi lender.
+  sections:
+    - h: Baca ini dulu
+      ul:
+        - 'Akurasi belum penuh. "source-checked" adalah label katalog ini sendiri. Uji acak atas 20 requirement terhadap PDF resmi menghasilkan 4 koreksi. Sampel itu tidak menjamin sisanya.'
+        - "Banyak isinya penilaian, bukan ketentuan lender: level Core, Likely dan Screen, daftar studi, daftar dokumen, serta durasi. Semuanya belum ditinjau spesialis dan belum diuji pada kasus nyata."
+        - Regulasi nasional tidak ada. Tambahkan sendiri aturan AMDAL, perizinan dan sektor.
+    - h: Posisi katalog dalam pekerjaan
+      p: Nilai terbesarnya ada di awal penugasan, yaitu proposal, kickoff dan permintaan dokumen pertama.
+      head: [Pakai untuk, Jangan pakai untuk]
+      rows:
+        - [Draf lingkup kerja dan proposal, "Menetapkan kategori proyek, yang merupakan keputusan lender"]
+        - [Daftar awal permintaan dokumen, Daftar final yang dikirim tanpa disunting]
+        - [Membandingkan standar antar lender, Pernyataan kepatuhan atau opini hukum]
+        - [Menyiapkan pertanyaan dan bukti untuk review, Pengganti kunjungan lapangan dan wawancara]
+        - [Kerangka pemantauan ESAP, Menyimpan data atau status proyek klien]
+    - h: Pilih assignment dari situasi klien
+      p: "Salah memilih assignment merusak semua hasil di bawahnya. Tanyakan dulu dua hal: apa yang sudah ada (AMDAL, izin, pekerjaan fisik, aset beroperasi), dan sampai di mana proses pinjamannya."
+      head: [Situasi klien, Assignment, Keluaran utama]
+      rows:
+        - [Lender sedang memutuskan pembiayaan, ESDD, "Laporan ESDD, peringkat risiko, ESAP"]
+        - ["Proyek baru berdampak signifikan (Category A), belum dikaji", Full ESIA, "ESIA, rencana pengelolaan, rencana tematik"]
+        - ["AMDAL disetujui, izin terbit atau konstruksi mulai sebelum lender masuk", Gap analysis, "Tabel kesenjangan dengan tindakan, penanggung jawab dan waktu"]
+        - ["Gap analysis menemukan studi, konsultasi atau keterbukaan yang kurang", Supplementary ESIA, ESIA tambahan dan rencana yang diperbarui]
+        - [Aset beroperasi tanpa ekspansi besar, ESDD dengan audit E&S, "Temuan dan rencana tindakan korektif berbiaya dan bertenggat"]
+        - ["Dampak terbatas dan lokal (Category B)", Focused assessment atau IEE, Kajian terarah sesuai lingkup yang disepakati lender]
+        - ["Pinjaman sudah diteken, ESAP sedang berjalan", Pemantauan independen, Status tiap butir ESAP dan ketidakpatuhan]
+      after: ESDD berjalan berdampingan dengan pekerjaan untuk klien. Ekspansi baru pada aset lama tidak tercakup audit dan perlu kajian sendiri.
+    - h: Alur kerja per penugasan
+      p: Mulai dari daftar pengecualian, karena kegiatan yang dikecualikan menghentikan proyek sebelum standar apa pun berlaku.
+      ol:
+        - "Exclusions: cek kegiatan proyek terhadap daftar tiap lender."
+        - "Use Case, lender: centang hanya lender yang terlibat. Default-nya IFC PS dan ADB ESF."
+        - "Project type: pilih yang paling dekat. Untuk pabrik di lahan baru, pilih greenfield, bukan brownfield."
+        - 'Assignment: pilih dari tabel di atas. Biarkan tema "Screen" pada Yes.'
+        - "Konteks lokasi: perlakukan tema Screen sebagai wajib bila data lokasi menunjukkannya, misalnya habitat kritis atau klaim adat."
+        - "Catalogue: buka setiap paragraf yang akan dikutip, lalu cocokkan dengan teks resmi."
+        - "Copy markdown: tempel ke dokumen Anda, hapus butir yang tidak relevan, lalu tambahkan persyaratan nasional."
+      after: Latar belakang proyek yang Anda ketik tetap di browser dan hilang saat halaman dimuat ulang.
+    - h: Fungsi tiap tab
+      links: [catalogue, crosswalk, exclusions, ehs, sector, esdd, esia, studies, scoping, about]
+      head: [Tab, Buka saat Anda perlu]
+      rows:
+        - [Catalogue, "Membaca requirement, rujukan paragraf, pertanyaan dan bukti"]
+        - [Crosswalk, Melihat standar tiap lender yang mencakup suatu tema]
+        - [Exclusions, Memastikan proyek boleh dibiayai]
+        - [EHS Guidelines, Mencari batas dan praktik baik World Bank Group]
+        - [Sector standards, "Mengecek standar sektor, yang mengikat bila dirujuk pinjaman, komitmen atau hukum"]
+        - [ESDD, "Melihat tema, risiko dan red flag per jenis proyek"]
+        - [ESIA, Melihat struktur laporan dan periode keterbukaan]
+        - [Technical studies, "Mengecek pemicu, lingkup, durasi dan musim sebuah studi"]
+        - [Use Case, Menyusun lingkup kerja sebuah proyek]
+        - [About, Mengecek edisi dan status tiap framework]
+    - h: Kontrol mutu sebelum dikirim
+      p: Salinan mentah dari Use Case belum layak dikirim ke klien.
+      ul:
+        - "Lender dan edisi sesuai proyek. ADB: SPS bila concept note disetujui sebelum 1 Januari 2026, selain itu ESF."
+        - Untuk AIIB dengan kofinansir, sudah ditanyakan kebijakan mana yang berlaku.
+        - Kategori ditulis sebagai indikatif sampai dikonfirmasi lender.
+        - Daftar pengecualian sudah dicek.
+        - Setiap tema Screen diputuskan dengan alasan tertulis.
+        - Setiap paragraf yang dikutip sudah dicek ke teks resmi.
+        - Daftar dokumen dipangkas sesuai lokasi dan fase proyek.
+        - "Jadwal memperhitungkan musim survei, izin, keterlambatan dokumen dan putaran komentar lender."
+        - Persyaratan nasional ditambahkan.
+        - "Untuk pemantauan independen, konflik kepentingan sudah dicek."
+    - h: Risiko dan yang tidak dicakup
+      p: Risiko terbesar adalah hasil yang terlihat rapi lalu dipercaya tanpa diperiksa.
+      head: [Risiko, Akibat, Cara menanganinya]
+      rows:
+        - [Kesalahan ringkasan atau rujukan, Saran ke klien keliru, Cek teks resmi untuk setiap kutipan]
+        - [Lender memperbarui framework, Edisi lama terpakai, Cek tab About dan situs lender sebelum proposal]
+        - ['Tema "Screen" dimatikan', Dokumen keanekaragaman hayati dan masyarakat adat bisa hilang, "Biarkan Yes, lalu hapus manual dengan alasan"]
+        - [ADB SPS tanpa rujukan di daftar dokumen, Paragraf SPS tidak tampil, Cari paragraf SPS sendiri]
+        - [Rujukan EP4 di daftar dokumen hanya untuk pemantauan, Pengguna bank komersial tidak melihat prinsip EP4 di assignment lain, Cocokkan lewat Catalogue]
+        - [Daftar dokumen belum diuji kasus nyata, Butir berlebih atau terlewat, Bandingkan dengan daftar penugasan lama]
+        - [Situs dan berkas sumbernya terbuka untuk umum, Data klien bisa bocor, Jangan masukkan nama atau data klien]
