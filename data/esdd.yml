@@ -19,6 +19,30 @@ rating_scale:
 
 esap_fields: [ID, Standard / theme, Gap finding, Corrective action, Deliverable / evidence of completion, Responsibility, Deadline (e.g. before first disbursement / COD), Priority, Status]
 
+# Blank ESAP tracking table for independent monitoring. columns: name = heading, fill = what to write. Not lender text.
+esap_tracker:
+  columns:
+    - { name: ID, fill: Number in the agreed ESAP }
+    - { name: Agreed action, fill: Wording of the agreed ESAP }
+    - { name: Standard, fill: Standard and paragraph }
+    - { name: Evidence required, fill: What the ESAP accepts as completion }
+    - { name: Responsible, fill: Person or unit at the client }
+    - { name: Deadline, fill: "Agreed date or milestone, and any agreed extension" }
+    - { name: Status, fill: One status from the key }
+    - { name: Evidence seen, fill: "Document, date, site visit or interview" }
+    - { name: Next step, fill: "Action, owner and date" }
+  statuses:
+    - { name: Completed, means: the evidence was seen and meets the agreed action }
+    - { name: Reported complete, means: "the client says it is done, but the evidence is missing or not yet checked" }
+    - { name: On track, means: open and expected by the deadline }
+    - { name: At risk, means: open and unlikely to meet the deadline }
+    - { name: Overdue, means: the deadline has passed without completion or an agreed extension }
+    - { name: Not due, means: the milestone that starts the action has not been reached }
+  notes:
+    - Copy the actions from the signed ESAP. Do not reword them or change a deadline without the agreement of the lenders.
+    - List new non-compliances in a separate table. They are not ESAP items until the lenders and the client agree.
+    - Where the loan agreement defines the statuses, use those.
+
 report_outline:
   - Executive summary (key findings, red flags, categorization recommendation)
   - Project description and E&S context

@@ -695,6 +695,10 @@
     if (ssFor(p.id).length) out.push(`<div class="panel" id="sSector"><h4>Sector standards</h4>${ssPanel(p.id)}</div>`);
     out.push(`<div class="panel"><h4>Document request list${withScreen ? '' : ' (C/L themes)'}</h4><p class="kv">${docNote(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`)}</p>${docGroups.map(([h, l]) => (h ? `<p><b>${esc(h)}</b></p>` : '') + docList(l)).join('')}</div>`);
 
+    const trk = D.esdd.esap_tracker;
+    if (monitoring) out.push(`<div class="panel" id="sEsap"><h4>ESAP tracking table</h4><p class="kv">Blank template of this catalogue, not a lender form. The markdown export adds empty rows.</p><div class="scroll"><table aria-label="ESAP tracking table"><thead><tr>${trk.columns.map(c => `<th scope="col">${esc(c.name)}</th>`).join('')}</tr></thead><tbody><tr>${trk.columns.map(c => `<td class="kv">${esc(c.fill)}</td>`).join('')}</tr></tbody></table></div>
+      <p><b>Status key</b></p><ul class="tight">${trk.statuses.map(s => `<li><b>${esc(s.name)}:</b> ${esc(s.means)}</li>`).join('')}</ul><p><b>How to use it</b></p><ul class="tight">${trk.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`);
+
     // markdown
     const md = [];
     md.push(`# Scope of Work — ${name}`, '', `> **${SCOPE_NOTE}**`, '', `**Assignment:** ${as.name}  `, `**Sector:** ${p.sector}  `, `**Project type:** ${p.name}  `, `**Lender framework(s):** ${fwIds.map(f => `${IDX.fw[f].institution} ${IDX.fw[f].short} ${IDX.fw[f].edition}`).join('; ')}  `, `**Indicative categorization:** ${fwIds.map(f => `${fwShort(f)}: ${p.typical_category[f] || 'n/a'}`).join('; ')}`, '');
@@ -717,7 +721,11 @@
     md.push('', '## 5. Key risks and red flags', ''); p.key_risks.forEach(k => md.push(`- ${k}`)); p.red_flags.forEach(k => md.push(`- **Red flag:** ${k}`));
     md.push('', '## 6. Document request list', '', docNote(x => `[${x.name}](${x.url})`));
     docGroups.forEach(([h, l]) => md.push('', ...(h ? [`**${h}**`, ''] : []), ...l.map(x => `- [${x.t}] ${x.d}${x.ref ? ` (${x.ref})` : ''}`)));
-    md.push('', '## 7. Assumptions', '', '- Applicability levels are defaults for this project type and will be confirmed at screening.', ...(['supp', 'gap'].includes(as.id) ? ['- National regulatory requirements are scoped separately from the national regulation catalogue.'] : []), '- Durations are indicative and exclude client document delays and permit timelines.');
+    if (monitoring) {
+      const row = cells => `| ${cells.join(' | ')} |`;
+      md.push('', '## 7. ESAP tracking table', '', '_Blank template of this catalogue, not a lender form. The first row says what to write; delete it before use._', '', row(trk.columns.map(c => c.name)), row(trk.columns.map(() => '---')), row(trk.columns.map(c => `_${c.fill}_`)), ...Array(5).fill(row(trk.columns.map(() => ' '))), '', '**Status key**', '', ...trk.statuses.map(s => `- **${s.name}:** ${s.means}`), '', '**How to use it**', '', ...trk.notes.map(x => `- ${x}`));
+    }
+    md.push('', `## ${monitoring ? 8 : 7}. Assumptions`, '', '- Applicability levels are defaults for this project type and will be confirmed at screening.', ...(['supp', 'gap'].includes(as.id) ? ['- National regulatory requirements are scoped separately from the national regulation catalogue.'] : []), '- Durations are indicative and exclude client document delays and permit timelines.');
     window.__scopeMd = md.join('\n');
     out.push(`<div class="panel"><h4>Markdown export</h4><pre class="md">${esc(window.__scopeMd)}</pre></div>`);
     $('#sOut').innerHTML = out.join('');
