@@ -224,6 +224,7 @@ for key in ("document_requests", "design_inputs", "review_inputs", "monitoring_i
         for x in items:
             for pid in (x.get("types", []) if isinstance(x, dict) else []):
                 if pid not in {p["id"] for p in pt.get("project_types", [])}: errors.append(f"esdd.{key} {t}: unknown project type {pid}")
+            if isinstance(x, dict) and x.get("phase", "operation") not in ("construction", "operation"): errors.append(f"esdd.{key} {t}: unknown phase {x['phase']}")
             for a in (x.get("for", []) if isinstance(x, dict) else []):
                 if a not in ("esdd", "gap", "audit", "supp", "focused"): errors.append(f"esdd.{key} {t}: unknown assignment {a}")
             for f, ref in (x.get("refs", {}) if isinstance(x, dict) else {}).items():

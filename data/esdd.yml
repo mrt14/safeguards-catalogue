@@ -78,17 +78,17 @@ document_requests:
     - { d: "Worker accommodation standards", refs: { wb-esf-2018: "ESS2 para. 28", ifc-ps-2012: "PS2 para. 12", adb-esf-2024: "ESS2 para. 16", aiib-esf-2024: "ESS1 sec. 52", ebrd-esp-2024: "ESR4 paras. 55-56" } }
     - { d: "Contractor and supplier codes of conduct", refs: { ifc-ps-2012: "PS2 paras. 24-25", adb-esf-2024: "ESS2 para. 36", aiib-esf-2024: "ESS1 sec. 3", ebrd-esp-2024: "ESR2 paras. 41-42", wb-esf-2018: "ESS2 paras. 31-32" } }
   T03:
-    - { d: "Emission and effluent monitoring data", records: true, refs: { ifc-ps-2012: "PS3 paras. 10-11", adb-esf-2024: "ESS3 paras. 17-18", aiib-esf-2024: "ESS1 sec. 38", jica-gl-2022: "App. 7", ebrd-esp-2024: "ESR3 paras. 15-17", wb-esf-2018: "ESS3 para. 11" } }
+    - { d: "Emission and effluent monitoring data", records: true, phase: operation, refs: { ifc-ps-2012: "PS3 paras. 10-11", adb-esf-2024: "ESS3 paras. 17-18", aiib-esf-2024: "ESS1 sec. 38", jica-gl-2022: "App. 7", ebrd-esp-2024: "ESR3 paras. 15-17", wb-esf-2018: "ESS3 para. 11" } }
     - { d: "Hazardous waste manifests and licences", records: true, refs: { ifc-ps-2012: "PS3 para. 12", adb-esf-2024: "ESS3 paras. 24-26", aiib-esf-2024: "ESS1 sec. 38", jica-gl-2022: "App. 7", ebrd-esp-2024: "ESR3 paras. 13-14", wb-esf-2018: "ESS3 paras. 17-18" } }
     - { d: "Water abstraction permits and consumption data", records: true, refs: { ifc-ps-2012: "PS3 para. 9", adb-esf-2024: "ESS3 para. 13", aiib-esf-2024: "ESS1 sec. 39", jica-gl-2022: "App. 7", ebrd-esp-2024: "ESR3 paras. 10-11", wb-esf-2018: "ESS3 paras. 7-8" } }
-    - { d: "GHG data / energy consumption", records: true, refs: { ifc-ps-2012: "PS3 paras. 6, 8", adb-esf-2024: "ESS9 para. 9", aiib-esf-2024: "ESS1 secs. 39, 41", jica-gl-2022: "App. 1, 6.1", ebrd-esp-2024: "ESR3 paras. 24-25", wb-esf-2018: "ESS3 para. 16" } }
+    - { d: "GHG data / energy consumption", records: true, phase: operation, refs: { ifc-ps-2012: "PS3 paras. 6, 8", adb-esf-2024: "ESS9 para. 9", aiib-esf-2024: "ESS1 secs. 39, 41", jica-gl-2022: "App. 1, 6.1", ebrd-esp-2024: "ESR3 paras. 24-25", wb-esf-2018: "ESS3 para. 16" } }
     - { d: "Hazardous materials inventory and SDS", refs: { ifc-ps-2012: "PS3 para. 13", adb-esf-2024: "ESS3 para. 28", aiib-esf-2024: "ESS1 sec. 38", ebrd-esp-2024: "ESR3 para. 26", wb-esf-2018: "ESS3 paras. 19-20" } }
   T04:
     - { d: "Emergency response plan and drill records", records: true, refs: { ifc-ps-2012: "PS1 paras. 20-21", adb-esf-2024: "ESS4 paras. 42-44", aiib-esf-2024: "ESS1 sec. 51", ebrd-esp-2024: "ESR4 para. 46", wb-esf-2018: "ESS4 paras. 19-22" } }
     - { d: "Community H&S risk assessment", output: true, refs: { wb-esf-2018: "ESS4 para. 5", ifc-ps-2012: "PS4 para. 5", adb-esf-2024: "ESS4 para. 20", aiib-esf-2024: "ESS1 sec. 51", jica-gl-2022: "App. 1, 3.1", ebrd-esp-2024: "ESR4 para. 19" } }
     - { d: "Traffic management plan", output: true, refs: { wb-esf-2018: "ESS4 para. 10", ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 para. 35", aiib-esf-2024: "ESS1 sec. 55", ebrd-esp-2024: "ESR4 para. 38" } }
     - { d: "Security arrangements and contracts (incl. MoUs with public security forces)", refs: { wb-esf-2018: "ESS4 para. 24", ifc-ps-2012: "PS4 para. 12", adb-esf-2024: "ESS4 paras. 45-46", aiib-esf-2024: "ESS1 secs. 56-57", jica-gl-2022: "Sec. 2.5.3", ebrd-esp-2024: "ESR4 paras. 49-50" } }
-    - { d: "Dam and tailings safety documentation", types: [PT-HYDRO, PT-NICKEL], refs: { ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 Annex paras. 1-5", aiib-esf-2024: "ESS1 secs. 63-67", ebrd-esp-2024: "ESR4 paras. 25, 28", wb-esf-2018: "ESS4 Annex 1 paras. 1-14" } }
+    - { d: "Dam and tailings safety documentation", monitor: true, types: [PT-HYDRO, PT-NICKEL], refs: { ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 Annex paras. 1-5", aiib-esf-2024: "ESS1 secs. 63-67", ebrd-esp-2024: "ESR4 paras. 25, 28", wb-esf-2018: "ESS4 Annex 1 paras. 1-14" } }
   T05:
     - { d: "Land acquisition records and maps", scope: true, first: "1.1", refs: { wb-esf-2018: "ESS1 para. 28(b)", ifc-ps-2012: "PS5 para. 5", adb-esf-2024: "ESS5 paras. 18-19", aiib-esf-2024: "ESS2 sec. 10", ebrd-esp-2024: "ESR5 paras. 7, 26" } }
     - { d: "Valuation reports (licensed appraiser)", refs: { wb-esf-2018: "ESS5 Annex 1 para. 10", ifc-ps-2012: "PS5 para. 9", adb-esf-2024: "ESS5 paras. 23-24", aiib-esf-2024: "ESS2 sec. 20", jica-gl-2022: "App. 1, 8.2", ebrd-esp-2024: "ESR5 para. 30" } }
@@ -115,7 +115,7 @@ document_requests:
     - { d: "Community grievance mechanism and log", monitor: true, refs: { ifc-ps-2012: "PS1 para. 35", adb-esf-2024: "ESS10 para. 28", aiib-esf-2024: "ESS1 sec. 24", jica-gl-2022: "App. 1, 11", ebrd-esp-2024: "ESR10 para. 35", wb-esf-2018: "ESS10 para. 26" } }
     - { d: "CSR / community development program", review_only: true }
   T10:
-    - { d: "GHG inventory", records: true, refs: { ifc-ps-2012: "PS3 para. 8", adb-esf-2024: "ESS9 para. 9", aiib-esf-2024: "ESS1 sec. 41", jica-gl-2022: "App. 1, 6.1", ebrd-esp-2024: "ESR3 para. 25", wb-esf-2018: "ESS3 para. 16" } }
+    - { d: "GHG inventory", records: true, phase: operation, refs: { ifc-ps-2012: "PS3 para. 8", adb-esf-2024: "ESS9 para. 9", aiib-esf-2024: "ESS1 sec. 41", jica-gl-2022: "App. 1, 6.1", ebrd-esp-2024: "ESR3 para. 25", wb-esf-2018: "ESS3 para. 16" } }
     - { d: "Climate risk assessment", output: true, refs: { wb-esf-2018: "ESS1 para. 28(a)", ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS9 para. 12", aiib-esf-2024: "ESS1 sec. 40", ebrd-esp-2024: "ESR4 para. 42" } }
     - { d: "Design criteria for climate hazards", refs: { ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 para. 27", aiib-esf-2024: "ESS1 sec. 40", ebrd-esp-2024: "ESR4 paras. 25, 42" } }
   T11:
@@ -171,6 +171,7 @@ review_inputs:
     - { d: Resettlement action plan (if available), first: "1.1", refs: { ifc-ps-2012: "PS5 paras. 19, 25", adb-esf-2024: "ESS5 paras. 26-27", aiib-esf-2024: "ESS2 sec. 11", jica-gl-2022: "App. 1, 8.5", ebrd-esp-2024: "ESR5 paras. 51-52", wb-esf-2018: "ESS5 para. 21" } }
 
 # Independent monitoring for the lenders after financial close. agreed = what performance is checked against, listed first.
+# phase = construction or operation (none = both); used only here.
 # Added to these: every item with `records` and every item with `monitor` in document_requests.
 monitoring_inputs:
   T01:
@@ -183,12 +184,21 @@ monitoring_inputs:
     - { d: "Permit status, regulator notices and fines", refs: { ep4-2020: "Principle 8", ifc-ps-2012: "PS1 para. 22", jica-gl-2022: "App. 7" } }
     - { d: "Design, route or construction changes since the last report", refs: { ifc-ps-2012: "PS1 para. 16", adb-esf-2024: "ESS1 para. 47", aiib-esf-2024: "ESS1 sec. 13", ebrd-esp-2024: "ESR1 para. 39", wb-esf-2018: "ESS1 para. 44" } }
     - { d: "Environmental and social performance records of contractors", refs: { ifc-ps-2012: "PS2 para. 25", adb-esf-2024: "ESS1 para. 64", aiib-esf-2024: "ESS1 sec. 3", ebrd-esp-2024: "ESR1 para. 32", wb-esf-2018: "ESS1 Annex 3" } }
+    - { d: "Handover from construction to operation: responsible staff, permits and open actions", phase: operation }
   T02:
     - { d: "Incident and accident records with investigation reports", refs: { ifc-ps-2012: "PS2 para. 23", adb-esf-2024: "ESS4 para. 22", aiib-esf-2024: "ESS1 sec. 51", ebrd-esp-2024: "ESR1 para. 38", wb-esf-2018: "ESS2 para. 25" } }
+    - { d: "Construction workforce numbers, recruitment records and list of subcontractors", phase: construction, refs: { ifc-ps-2012: "PS2 paras. 11, 24", adb-esf-2024: "ESS2 paras. 36, 42", ebrd-esp-2024: "ESR2 paras. 8, 20" } }
+    - { d: "Inspection records of worker accommodation (if provided)", phase: construction, refs: { ifc-ps-2012: "PS2 para. 12", adb-esf-2024: "ESS2 para. 16", aiib-esf-2024: "ESS1 sec. 52", ebrd-esp-2024: "ESR4 paras. 55-56", wb-esf-2018: "ESS2 para. 28" } }
+  T03:
+    - { d: "Construction monitoring data: dust, noise, runoff and waste", phase: construction, refs: { ifc-ps-2012: "PS3 paras. 10-12", adb-esf-2024: "ESS3 paras. 17-18", aiib-esf-2024: "ESS1 sec. 38", jica-gl-2022: "App. 7", ebrd-esp-2024: "ESR3 paras. 15-17", wb-esf-2018: "ESS3 para. 11" } }
+  T04:
+    - { d: "Construction traffic and road accident records", phase: construction, refs: { ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 para. 36", aiib-esf-2024: "ESS1 sec. 55", ebrd-esp-2024: "ESR4 para. 38", wb-esf-2018: "ESS4 paras. 10-11" } }
   T05:
     - { d: "Progress reports on resettlement and livelihood restoration (if applicable)", refs: { ifc-ps-2012: "PS5 paras. 14-15", adb-esf-2024: "ESS5 paras. 33-38", aiib-esf-2024: "ESS2 sec. 29", jica-gl-2022: "App. 7", wb-esf-2018: "ESS5 paras. 23-24" } }
   T06:
     - { d: "Biodiversity monitoring results (if applicable)", refs: { ifc-ps-2012: "PS6 para. 17", adb-esf-2024: "ESS6 para. 32", jica-gl-2022: "App. 7" } }
+  T08:
+    - { d: "Chance find records", phase: construction, refs: { ifc-ps-2012: "PS8 para. 8", adb-esf-2024: "ESS8 para. 22", aiib-esf-2024: "ESS1 sec. 50", ebrd-esp-2024: "ESR8 para. 25", wb-esf-2018: "ESS8 para. 11" } }
 
 # Official texts behind `refs`. also = parts cited besides the standards (ADB Part IV, AIIB policy, JICA sections and appendices, EBRD policy, EP4 principles);
 # only = shown for these assignments.

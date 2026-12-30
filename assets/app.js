@@ -626,10 +626,12 @@
     // References of the selected lenders. EP4 applies the IFC PS; a lender without references falls back to the World Bank text.
     const basis = Object.fromEntries(Object.entries(D.esdd.esia_basis).filter(([, b]) => !b.only || b.only.includes(as.id))), picked = Object.keys(basis).filter(f => fwIds.includes(f) || (f === 'ifc-ps-2012' && fwIds.includes('ep4-2020')));
     const refFw = picked.length ? picked : ['wb-esf-2018'], noRef = fwIds.filter(f => !basis[f] && f !== 'ep4-2020').map(fwShort);
+    // A financial intermediary builds nothing itself, so its monitoring has no phases.
+    const phased = monitoring && p.id !== 'PT-FI';
     const refOf = x => refFw.filter(f => x.refs?.[f]).map(f => `${{ 'World Bank': 'WB', 'Equator Principles': 'EP4' }[IDX.fw[f].institution] || IDX.fw[f].institution} ${x.refs[f]}`).join('; ');
     // ESIA work also asks for "Screen" themes: the baseline must cover them before they can be ruled out.
     const wanted = themes.filter(t => withScreen || p.applicability[t.id] !== 'S').flatMap(t => [...(extra[t.id] || []), ...(D.esdd.document_requests[t.id] || []).filter(x => !monitoring || x.records || x.monitor)]
-      .map(x => ({ t: t.id, ...(typeof x === 'string' ? { d: x } : x) }))).filter(x => (!x.types || x.types.includes(p.id)) && (!x.for || x.for.includes(as.id)) && (reviewing || !x.review_only))
+      .map(x => ({ t: t.id, ...(typeof x === 'string' ? { d: x } : x) }))).filter(x => (!x.types || x.types.includes(p.id)) && (!x.for || x.for.includes(as.id)) && (reviewing || !x.review_only) && !(monitoring && !phased && !x.records && x.phase))
       .map(x => ({ ...x, d: !reviewing && x.output ? `${x.d} (if already available)` : x.d, ref: [reviewing && x.first && `FIRST ${x.first}`, refOf(x)].filter(Boolean).join('; ') }));
     const screened = x => p.applicability[x.t] === 'S';
     // A supplementary ESIA builds on what exists, so that comes first.
@@ -637,8 +639,10 @@
     // An audit covers assets that already operate, so their records come first and carry no condition.
     const docGroups = (monitoring ? [
       ['What was agreed', wanted.filter(x => x.agreed)],
-      ['Performance since the last report', wanted.filter(x => !x.agreed && !screened(x))],
-      ['Only if the theme applies to this project ("Screen" themes)', wanted.filter(x => !x.agreed && screened(x))],
+      [phased ? 'Performance since the last report: both phases' : 'Performance since the last report', wanted.filter(x => !x.agreed && !screened(x) && !(phased && x.phase))],
+      ['During construction', phased ? wanted.filter(x => x.phase === 'construction' && !screened(x)) : []],
+      ['During operation', phased ? wanted.filter(x => x.phase === 'operation' && !screened(x)) : []],
+      ['Only if the theme applies to this project ("Screen" themes)', wanted.filter(x => !x.agreed && screened(x)).map(x => (phased && x.phase ? { ...x, d: `${x.d} (${x.phase} only)` } : x))],
     ] : as.id === 'audit' ? [
       ['Operating records', wanted.filter(x => x.records && !screened(x))],
       ['Other documents', wanted.filter(x => !x.records && !screened(x))],
@@ -653,7 +657,7 @@
       ['To confirm during scoping, and only if already operating or under construction', onlyScreened ? wanted.filter(x => x.records && screened(x)) : []],
     ]).filter(([, l]) => l.length);
     const docList = l => `<ul class="tight">${l.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}${x.ref ? ` <span class="kv">${esc(x.ref)}</span>` : ''}</li>`).join('')}</ul>`;
-    const docNote = link => `Indicative list, not a lender requirement. ${reviewing ? `FIRST marks items from ${link(D.esdd.request_guideline)}, a practice guide written for Category A projects (the number is its section). ` : ''}`
+    const docNote = link => `Indicative list, not a lender requirement. ${phased ? 'Ask only for the current phase, or for both when part of the project already operates while the rest is being built. The split by phase is catalogue judgement. ' : ''}${reviewing ? `FIRST marks items from ${link(D.esdd.request_guideline)}, a practice guide written for Category A projects (the number is its section). ` : ''}`
       + `${reviewing ? 'Lender references' : 'References'} show the paragraph or section that covers the topic in the ${refFw.map(f => link(basis[f])).join(' and the ').replace(/ and the (?=.* and the )/g, ', ')}. These texts do not list documents to request.`
       + `${noRef.length ? ` ${noRef.join(' and ')} has no references here yet${picked.length ? '' : ', so the World Bank text is shown for comparison'}.` : ''} Items without a reference are catalogue judgement.${reviewing ? ` So are the Core, Likely and Screen levels${withScreen ? '' : '; documents of "Screen" themes are not listed'}.` : ''}`;
 
