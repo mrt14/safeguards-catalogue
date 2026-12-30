@@ -35,7 +35,7 @@ report_outline:
 # first = section of the FIRST guideline; refs = paragraph on the topic per lender framework, shown for the selected lenders;
 # output = normally produced by the ESIA itself, so requested only if it exists; review_only = left out of ESIA work;
 # for = only for these assignments (esdd, gap, audit, supp, focused); existing = part of the existing assessment, listed first for a supplementary ESIA (supp);
-# scope = asked first in a focused assessment, to confirm the category and the scope.
+# scope = asked first in a focused assessment, to confirm the category and the scope; monitor = also asked in independent monitoring.
 document_requests:
   T01:
     - { d: "National EIA and environmental approval", scope: true, existing: true, first: "1.1", refs: { wb-esf-2018: "ESS1 para. 26(a)", ifc-ps-2012: "PS1 para. 11", adb-esf-2024: "ESS1 paras. 37, 39", aiib-esf-2024: "ESP sec. 28", jica-gl-2022: "Sec. 3.2.1 (1)", ebrd-esp-2024: "ESR1 para. 12" } }
@@ -68,7 +68,7 @@ document_requests:
   T05:
     - { d: "Land acquisition records and maps", scope: true, first: "1.1", refs: { wb-esf-2018: "ESS1 para. 28(b)", ifc-ps-2012: "PS5 para. 5", adb-esf-2024: "ESS5 paras. 18-19", aiib-esf-2024: "ESS2 sec. 10", ebrd-esp-2024: "ESR5 paras. 7, 26" } }
     - { d: "Valuation reports (licensed appraiser)", refs: { wb-esf-2018: "ESS5 Annex 1 para. 10", ifc-ps-2012: "PS5 para. 9", adb-esf-2024: "ESS5 paras. 23-24", aiib-esf-2024: "ESS2 sec. 20", jica-gl-2022: "App. 1, 8.2", ebrd-esp-2024: "ESR5 para. 30" } }
-    - { d: "Compensation payment records", refs: { ifc-ps-2012: "PS5 para. 9", adb-esf-2024: "ESS5 para. 47", aiib-esf-2024: "ESS2 sec. 23", jica-gl-2022: "App. 1, 8.2-8.3", ebrd-esp-2024: "ESR5 para. 36", wb-esf-2018: "ESS5 para. 15" } }
+    - { d: "Compensation payment records", monitor: true, refs: { ifc-ps-2012: "PS5 para. 9", adb-esf-2024: "ESS5 para. 47", aiib-esf-2024: "ESS2 sec. 23", jica-gl-2022: "App. 1, 8.2-8.3", ebrd-esp-2024: "ESR5 para. 36", wb-esf-2018: "ESS5 para. 15" } }
     - { d: "Census / affected household list", refs: { wb-esf-2018: "ESS5 Annex 1 para. 6", ifc-ps-2012: "PS5 para. 12", adb-esf-2024: "ESS5 para. 20", aiib-esf-2024: "ESS2 secs. 10-11", jica-gl-2022: "App. 1, 8.5", ebrd-esp-2024: "ESR5 para. 25" } }
     - { d: "Land-related grievances and disputes", refs: { ifc-ps-2012: "PS5 para. 11", adb-esf-2024: "ESS5 para. 17", aiib-esf-2024: "ESS2 sec. 18", jica-gl-2022: "App. 1, 11", ebrd-esp-2024: "ESR5 para. 50", wb-esf-2018: "ESS5 para. 19" } }
     - { d: "Government land acquisition documents where applicable", refs: { ifc-ps-2012: "PS5 paras. 30-31", adb-esf-2024: "ESS5 para. 30", aiib-esf-2024: "ESS2 sec. 30", ebrd-esp-2024: "ESR5 paras. 58-60", wb-esf-2018: "ESS5 para. 37" } }
@@ -80,15 +80,15 @@ document_requests:
   T07:
     - { d: "Social baseline / mapping of Indigenous Peoples and customary communities", scope: true, refs: { ifc-ps-2012: "PS7 para. 8", adb-esf-2024: "ESS7 paras. 11-12", aiib-esf-2024: "ESS3 sec. 4", jica-gl-2022: "App. 4, question 7", ebrd-esp-2024: "ESR7 paras. 8-9", wb-esf-2018: "ESS7 para. 11" } }
     - { d: "Consultation records with IP communities", refs: { ifc-ps-2012: "PS7 para. 10", adb-esf-2024: "ESS7 paras. 17, 20", aiib-esf-2024: "ESS3 sec. 12", jica-gl-2022: "App. 1, 9.3", ebrd-esp-2024: "ESR7 para. 12", wb-esf-2018: "ESS7 para. 23" } }
-    - { d: "Agreements with customary institutions", refs: { ifc-ps-2012: "PS7 para. 12", adb-esf-2024: "ESS7 para. 40", aiib-esf-2024: "ESS3 sec. 16", jica-gl-2022: "App. 1, 9.2", ebrd-esp-2024: "ESR7 para. 16", wb-esf-2018: "ESS7 paras. 25, 28" } }
+    - { d: "Agreements with customary institutions", monitor: true, refs: { ifc-ps-2012: "PS7 para. 12", adb-esf-2024: "ESS7 para. 40", aiib-esf-2024: "ESS3 sec. 16", jica-gl-2022: "App. 1, 9.2", ebrd-esp-2024: "ESR7 para. 16", wb-esf-2018: "ESS7 paras. 25, 28" } }
   T08:
     - { d: "Cultural heritage survey", output: true, refs: { wb-esf-2018: "ESS8 para. 8", ifc-ps-2012: "PS8 paras. 7-8", adb-esf-2024: "ESS8 para. 8", aiib-esf-2024: "ESS1 sec. 50", jica-gl-2022: "App. 1, 3.1", ebrd-esp-2024: "ESR8 para. 22" } }
     - { d: "Chance find procedure", output: true, refs: { ifc-ps-2012: "PS8 para. 8", adb-esf-2024: "ESS8 para. 22", aiib-esf-2024: "ESS1 sec. 50", ebrd-esp-2024: "ESR8 para. 25", wb-esf-2018: "ESS8 para. 11" } }
     - { d: "Records of grave or sacred site relocation", refs: { adb-esf-2024: "ESS8 paras. 30-31", aiib-esf-2024: "ESS1 sec. 50", ebrd-esp-2024: "ESR8 para. 10" } }
   T09:
     - { d: "Stakeholder engagement plan", output: true, first: "1.1", refs: { wb-esf-2018: "ESS10 para. 13", ifc-ps-2012: "PS1 para. 27", adb-esf-2024: "ESS10 para. 12", aiib-esf-2024: "ESP sec. 32", jica-gl-2022: "App. 5", ebrd-esp-2024: "ESR10 para. 16" } }
-    - { d: "Consultation and socialization records", scope: true, first: "1.1", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(j)", ifc-ps-2012: "PS1 para. 30", adb-esf-2024: "ESS1 Annex A-1 part I", aiib-esf-2024: "ESP sec. 70", jica-gl-2022: "App. 2", ebrd-esp-2024: "ESR10 para. 25" } }
-    - { d: "Community grievance mechanism and log", refs: { ifc-ps-2012: "PS1 para. 35", adb-esf-2024: "ESS10 para. 28", aiib-esf-2024: "ESS1 sec. 24", jica-gl-2022: "App. 1, 11", ebrd-esp-2024: "ESR10 para. 35", wb-esf-2018: "ESS10 para. 26" } }
+    - { d: "Consultation and socialization records", scope: true, monitor: true, first: "1.1", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(j)", ifc-ps-2012: "PS1 para. 30", adb-esf-2024: "ESS1 Annex A-1 part I", aiib-esf-2024: "ESP sec. 70", jica-gl-2022: "App. 2", ebrd-esp-2024: "ESR10 para. 25" } }
+    - { d: "Community grievance mechanism and log", monitor: true, refs: { ifc-ps-2012: "PS1 para. 35", adb-esf-2024: "ESS10 para. 28", aiib-esf-2024: "ESS1 sec. 24", jica-gl-2022: "App. 1, 11", ebrd-esp-2024: "ESR10 para. 35", wb-esf-2018: "ESS10 para. 26" } }
     - { d: "CSR / community development program", review_only: true }
   T10:
     - { d: "GHG inventory", records: true, refs: { ifc-ps-2012: "PS3 para. 8", adb-esf-2024: "ESS9 para. 9", aiib-esf-2024: "ESS1 sec. 41", jica-gl-2022: "App. 1, 6.1", ebrd-esp-2024: "ESR3 para. 25", wb-esf-2018: "ESS3 para. 16" } }
@@ -146,9 +146,31 @@ review_inputs:
   T05:
     - { d: Resettlement action plan (if available), first: "1.1", refs: { ifc-ps-2012: "PS5 paras. 19, 25", adb-esf-2024: "ESS5 paras. 26-27", aiib-esf-2024: "ESS2 sec. 11", jica-gl-2022: "App. 1, 8.5", ebrd-esp-2024: "ESR5 paras. 51-52", wb-esf-2018: "ESS5 para. 21" } }
 
-# Official texts behind `refs`. also = parts cited besides the standards (ADB Part IV, AIIB policy, JICA sections and appendices, EBRD policy).
+# Independent monitoring for the lenders after financial close. agreed = what performance is checked against, listed first.
+# Added to these: every item with `records` and every item with `monitor` in document_requests.
+monitoring_inputs:
+  T01:
+    - { d: "Final ESAP and later amendments", agreed: true, refs: { ep4-2020: "Principle 4", ifc-ps-2012: "PS1 para. 16", adb-esf-2024: "ESS1 para. 45", aiib-esf-2024: "ESS1 sec. 15", ebrd-esp-2024: "Policy para. 7.23", wb-esf-2018: "ESS1 para. 36" } }
+    - { d: "Environmental and social clauses of the loan agreement", agreed: true, refs: { ep4-2020: "Principle 8", adb-esf-2024: "ESS1 para. 45", aiib-esf-2024: "ESP sec. 83", ebrd-esp-2024: "Policy para. 7.22", wb-esf-2018: "ESS1 para. 36" } }
+    - { d: "Management plan and sub-plans in force", agreed: true, refs: { ep4-2020: "Principle 8", ifc-ps-2012: "PS1 paras. 13-16", adb-esf-2024: "ESS1 Annex A-2", aiib-esf-2024: "ESS1 sec. 12", jica-gl-2022: "App. 1, 2.2", ebrd-esp-2024: "ESR1 paras. 25-28", wb-esf-2018: "ESS1 Annex 1 para. 14" } }
+    - { d: "Earlier independent monitoring reports and their open findings", agreed: true, refs: { ep4-2020: "Principle 9", ifc-ps-2012: "PS1 para. 22", aiib-esf-2024: "ESP sec. 83.5", ebrd-esp-2024: "Policy para. 7.23" } }
+    - { d: "Status of each ESAP item with evidence of completion", refs: { ep4-2020: "Principle 8", ifc-ps-2012: "PS1 para. 22", adb-esf-2024: "ESS1 paras. 49-51", aiib-esf-2024: "ESP sec. 83", ebrd-esp-2024: "Policy para. 7.23", wb-esf-2018: "ESS1 paras. 45-47" } }
+    - { d: "Periodic environmental and social reports of the client to the lenders", refs: { ep4-2020: "Principle 8", adb-esf-2024: "ESS1 paras. 49-51", aiib-esf-2024: "ESP sec. 83", jica-gl-2022: "Sec. 3.2.2", ebrd-esp-2024: "Policy para. 7.23", wb-esf-2018: "ESS1 paras. 45-47" } }
+    - { d: "Permit status, regulator notices and fines", refs: { ep4-2020: "Principle 8", ifc-ps-2012: "PS1 para. 22", jica-gl-2022: "App. 7" } }
+    - { d: "Design, route or construction changes since the last report", refs: { ifc-ps-2012: "PS1 para. 16", adb-esf-2024: "ESS1 para. 47", aiib-esf-2024: "ESS1 sec. 13", ebrd-esp-2024: "ESR1 para. 39", wb-esf-2018: "ESS1 para. 44" } }
+    - { d: "Environmental and social performance records of contractors", refs: { ifc-ps-2012: "PS2 para. 25", adb-esf-2024: "ESS1 para. 64", aiib-esf-2024: "ESS1 sec. 3", ebrd-esp-2024: "ESR1 para. 32", wb-esf-2018: "ESS1 Annex 3" } }
+  T02:
+    - { d: "Incident and accident records with investigation reports", refs: { ifc-ps-2012: "PS2 para. 23", adb-esf-2024: "ESS4 para. 22", aiib-esf-2024: "ESS1 sec. 51", ebrd-esp-2024: "ESR1 para. 38", wb-esf-2018: "ESS2 para. 25" } }
+  T05:
+    - { d: "Progress reports on resettlement and livelihood restoration (if applicable)", refs: { ifc-ps-2012: "PS5 paras. 14-15", adb-esf-2024: "ESS5 paras. 33-38", aiib-esf-2024: "ESS2 sec. 29", jica-gl-2022: "App. 7", wb-esf-2018: "ESS5 paras. 23-24" } }
+  T06:
+    - { d: "Biodiversity monitoring results (if applicable)", refs: { ifc-ps-2012: "PS6 para. 17", adb-esf-2024: "ESS6 para. 32", jica-gl-2022: "App. 7" } }
+
+# Official texts behind `refs`. also = parts cited besides the standards (ADB Part IV, AIIB policy, JICA sections and appendices, EBRD policy, EP4 principles);
+# only = shown for these assignments.
 # They set what the assessment covers, not a list of documents to request.
 esia_basis:
+  ep4-2020: { name: Equator Principles (EP4), url: "https://equator-principles.com/app/uploads/The-Equator-Principles_EP4_July2020.pdf", also: [Principle], only: [monitor] }
   ifc-ps-2012: { name: IFC Performance Standards, url: "https://www.ifc.org/en/insights-reports/2012/ifc-performance-standards" }
   adb-esf-2024: { name: ADB Environmental and Social Framework, url: "https://www.adb.org/who-we-are/safeguards/environmental-social-framework", also: [Part] }
   aiib-esf-2024: { name: AIIB Environmental and Social Framework, url: "https://www.aiib.org/en/policies-strategies/framework-agreements/environmental-social-framework.html", also: [ESP] }

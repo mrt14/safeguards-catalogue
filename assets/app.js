@@ -489,6 +489,7 @@
     { id: 'gap', name: 'Gap analysis only (national EIA vs lender standards)', studyMode: 'review' },
     { id: 'audit', name: 'ESDD with E&S audit and corrective action plan (existing assets)', studyMode: 'review' },
     { id: 'focused', name: 'Focused assessment or IEE (limited impacts)', studyMode: 'focused' },
+    { id: 'monitor', name: 'Independent E&S monitoring for lenders (ESAP, after financial close)', studyMode: 'monitor' },
   ];
 
   // Which assignment fits: [situation, assignment id (none = not offered by the builder), label, basis].
@@ -499,6 +500,7 @@
     ['The gap analysis shows missing studies, consultation or disclosure', 'supp', 'Supplementary ESIA', 'ADB ESS1 para. 39; WB ESS1 para. 17'],
     ['Existing assets, no major new expansion', 'audit', 'ESDD with E&S audit and corrective action plan', 'ADB ESS1 para. 20; ADB SPS SR1 para. 10; IFC PS1 para. 7'],
     ['Limited, site-specific impacts (Category B). Category C needs screening or a short review only.', 'focused', 'Focused assessment or IEE, scope agreed with the lender', 'IFC PS1 para. 7; ADB SPS paras. 49–52; JICA sec. 1.3'],
+    ['The loan is signed and the client is carrying out the ESAP', 'monitor', 'Independent E&S monitoring for the lenders', 'EP4 Principle 9; IFC PS1 para. 22; AIIB ESP sec. 83.5; EBRD Policy para. 7.23'],
   ];
   // What each piece of work involves: [name, question, commissioned by, main work, output, not enough when]. Consulting practice, not lender definitions.
   const WORK = [
@@ -507,6 +509,7 @@
     ['Supplementary ESIA', 'How are those gaps closed to the lender standard?', 'Client', 'Further baseline studies, impact assessment, consultation and disclosure for the missing parts; reuse what is adequate', 'Supplementary ESIA with an updated management plan and any resettlement or Indigenous Peoples plan', 'The existing assessment is too weak or the design has changed so much that little can be reused'],
     ['Full ESIA', 'What impacts will the project have, and how are they avoided, reduced or compensated?', 'Client', 'Scoping, baseline (with seasons where needed), alternatives, impact and cumulative assessment, consultation, disclosure', 'ESIA report, management plan and thematic plans', 'The assets already operate and nothing major is added: an audit fits better'],
     ['E&S audit', 'Is the existing operation compliant, and what damage or liability is already there?', 'Client, often at the lender\'s request', 'Site inspection, records of monitoring and incidents, permits, interviews, sampling where contamination is suspected', 'Findings and a costed, dated corrective action plan', 'New or expanded components have significant impacts: they need their own assessment'],
+    ['Independent monitoring', 'Does the client do what the ESAP and the loan agreement require?', 'Lenders, usually paid by the borrower', 'Site visits, client reports, evidence for each ESAP item, incident and grievance records, interviews with contractors and communities', 'Monitoring report with the status of each ESAP item, non-compliances and dated actions', 'The project changes or an impact was never assessed: the client needs a further assessment'],
   ];
   const STEPS = [
     ['Screen', 'check the lender exclusion lists and set a provisional category (A, B or C).'],
@@ -514,7 +517,7 @@
     ['Choose the work', 'nothing yet: full or focused assessment. An assessment exists: gap analysis, then a supplementary ESIA if needed. Assets operate: E&S audit.'],
     ['Disclose and consult', 'allow for the lender disclosure period before its Board or signing (see the ESIA tab).'],
     ['Lender decision', 'ESDD confirms the category and turns open gaps into dated actions in the loan documents.'],
-    ['Monitor', 'the client reports against the action plan and management plans.'],
+    ['Monitor', 'the client reports against the action plan and management plans. For Category A, and Category B where appropriate, EP4 banks also require independent monitoring.'],
   ];
   const workHtml = () => `<details class="how"><summary>Typical order and what each piece of work involves</summary><h3>Typical order</h3>
       <ol class="tight">${STEPS.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ol>
@@ -552,6 +555,7 @@
   };
 
   const SCOPE_NOTE = 'Compiled from the lender standards in this catalogue. Applicability levels, study lists and durations are indicative defaults of the catalogue, not lender requirements.';
+  const NO_STUDIES = 'None by default. If monitoring finds a project change or an impact that was never assessed, the client commissions the study.';
   const ANALYSIS_WEEKS = [6, 10]; // impact assessment, ESMP and reporting after the last core study; excludes disclosure
 
   // Longest chain of core studies, honouring depends_on. i = 0 for min durations, 1 for max.
@@ -583,6 +587,7 @@
   function buildTimeline(as, p, fwIds, coreS) {
     if (as.studyMode === 'review') return { min: 5, max: 9, steps: [], notes: ['Desk review + 1 site visit + reporting; excludes client document delays and lender comment rounds beyond one.'] };
     if (as.studyMode === 'focused') return { min: null, max: null, steps: [], notes: ['No duration is given: it depends on the scope agreed with the lender. See the disclosure rules in the ESIA tab.'] };
+    if (as.studyMode === 'monitor') return { min: null, max: null, steps: [], notes: ['No duration is given: the loan agreement sets the visits and reports. Under EP4 the client reports at least once a year, and independent monitoring lasts as long as the loan (Principles 8 and 9).'] };
     const red = as.studyMode === 'conduct-gap' ? 0.7 : 1; // reuse of national EIA baseline where adequate
     const lo = longestChain(coreS, 0), hi = longestChain(coreS, 1);
     const studies = [Math.round(lo.weeks * red), Math.round(hi.weeks * red)];
@@ -615,22 +620,26 @@
     const condS = p.studies.conditional.map(id => IDX.study[id]).filter(Boolean);
     const plans = D.esia.management_plans.filter(m => m.themes.some(t => ['C', 'L'].includes(p.applicability[t])));
     // Request what fits the assignment and the project type: a planned project has no operating records yet.
-    const planned = ['esia', 'focused'].includes(as.id), reviewing = as.studyMode === 'review';
+    const planned = ['esia', 'focused'].includes(as.id), reviewing = as.studyMode === 'review', monitoring = as.id === 'monitor';
     const withScreen = !reviewing || incS; // A review must not miss a risk only because its theme is rated "Screen" by default.
-    const extra = reviewing ? D.esdd.review_inputs : D.esdd.design_inputs;
+    const extra = monitoring ? D.esdd.monitoring_inputs : reviewing ? D.esdd.review_inputs : D.esdd.design_inputs;
     // References of the selected lenders. EP4 applies the IFC PS; a lender without references falls back to the World Bank text.
-    const basis = D.esdd.esia_basis, picked = Object.keys(basis).filter(f => fwIds.includes(f) || (f === 'ifc-ps-2012' && fwIds.includes('ep4-2020')));
+    const basis = Object.fromEntries(Object.entries(D.esdd.esia_basis).filter(([, b]) => !b.only || b.only.includes(as.id))), picked = Object.keys(basis).filter(f => fwIds.includes(f) || (f === 'ifc-ps-2012' && fwIds.includes('ep4-2020')));
     const refFw = picked.length ? picked : ['wb-esf-2018'], noRef = fwIds.filter(f => !basis[f] && f !== 'ep4-2020').map(fwShort);
-    const refOf = x => refFw.filter(f => x.refs?.[f]).map(f => `${IDX.fw[f].institution === 'World Bank' ? 'WB' : IDX.fw[f].institution} ${x.refs[f]}`).join('; ');
+    const refOf = x => refFw.filter(f => x.refs?.[f]).map(f => `${{ 'World Bank': 'WB', 'Equator Principles': 'EP4' }[IDX.fw[f].institution] || IDX.fw[f].institution} ${x.refs[f]}`).join('; ');
     // ESIA work also asks for "Screen" themes: the baseline must cover them before they can be ruled out.
-    const wanted = themes.filter(t => withScreen || p.applicability[t.id] !== 'S').flatMap(t => [...(extra[t.id] || []), ...(D.esdd.document_requests[t.id] || [])]
+    const wanted = themes.filter(t => withScreen || p.applicability[t.id] !== 'S').flatMap(t => [...(extra[t.id] || []), ...(D.esdd.document_requests[t.id] || []).filter(x => !monitoring || x.records || x.monitor)]
       .map(x => ({ t: t.id, ...(typeof x === 'string' ? { d: x } : x) }))).filter(x => (!x.types || x.types.includes(p.id)) && (!x.for || x.for.includes(as.id)) && (reviewing || !x.review_only))
       .map(x => ({ ...x, d: !reviewing && x.output ? `${x.d} (if already available)` : x.d, ref: [reviewing && x.first && `FIRST ${x.first}`, refOf(x)].filter(Boolean).join('; ') }));
     const screened = x => p.applicability[x.t] === 'S';
     // A supplementary ESIA builds on what exists, so that comes first.
     const supp = as.id === 'supp', onlyScreened = reviewing || supp, opening = wanted.filter(x => !x.records && !screened(x));
     // An audit covers assets that already operate, so their records come first and carry no condition.
-    const docGroups = (as.id === 'audit' ? [
+    const docGroups = (monitoring ? [
+      ['What was agreed', wanted.filter(x => x.agreed)],
+      ['Performance since the last report', wanted.filter(x => !x.agreed && !screened(x))],
+      ['Only if the theme applies to this project ("Screen" themes)', wanted.filter(x => !x.agreed && screened(x))],
+    ] : as.id === 'audit' ? [
       ['Operating records', wanted.filter(x => x.records && !screened(x))],
       ['Other documents', wanted.filter(x => !x.records && !screened(x))],
       ['To confirm during scoping ("Screen" themes)', wanted.filter(screened)],
@@ -657,6 +666,9 @@
       fwIds.includes('aiib-esf-2024') && fwIds.length > 1 && { text: 'AIIB can apply the policy of a cofinancing multilateral development bank, bilateral development organization (such as JICA) or development finance institution instead of its own ESF. Ask AIIB which policy governs the project. The AIIB disclosure rules apply in both cases.' },
       as.id === 'audit' && { text: 'Audit scope: site inspection, monitoring and incident records, permits, interviews, and sampling where contamination is suspected. Output: findings with a costed, dated corrective action plan.' },
       as.id === 'audit' && { text: 'New or expanded components with significant impacts are not covered by an audit. They need their own assessment.' },
+      monitoring && { text: 'Covers the time after financial close. Reviewing the assessment and proposing the action plan before that is an ESDD.' },
+      monitoring && { text: 'Independence: under EP4 the consultant is not directly tied to the client and must be acceptable to the bank. Check conflicts before bidding, for example if your firm prepared the ESIA or the management plans.' },
+      monitoring && { text: 'Agree in the contract to whom the duty of care is owed, who sees the draft report first and who pays. Common practice is a duty to the lenders and a fee paid by the borrower; this is not a lender rule.' },
       as.id === 'focused' && { text: 'Agree the scope with the lender first. The study and document lists below are the full defaults for this project type, so narrow them to the impacts that apply.' },
       as.id === 'focused' && { text: 'If the first documents show critical habitat, significant resettlement or impacts on Indigenous Peoples, the project may not be Category B and may need a full ESIA. Go back to the lender before continuing.' },
       as.id === 'focused' && fwIds.length && !fwIds.some(f => /\bB\b|Moderate|Low/.test(p.typical_category[f] || '')) && { text: 'The catalogue lists no Category B or Moderate case for this project type under the selected lenders. A focused assessment is unlikely to be accepted: check the category first.' },
@@ -672,8 +684,8 @@
     if (fwIds.length) out.push(`<div class="panel" id="sExc"><h4>Exclusions to check first</h4><p class="kv">An excluded activity stops the project before any standard applies. "Not listed" does not mean that the lender will finance it. <a href="#exclusions">Full list and sources</a></p>${excNoList(fwIds).map(x => `<p>${esc(x)}</p>`).join('')}${excFws(fwIds).length ? excTable(exc, excFws(fwIds)) : ''}</div>`);
     out.push(`<div class="panel"><h4>Applicable standards</h4>${levelLegend()}<div class="scroll"><table aria-label="Applicable standards by framework"><thead><tr><th scope="col">Theme</th><th scope="col">Level</th>${fwIds.map(f => `<th scope="col">${esc(fwShort(f))}</th>`).join('')}</tr></thead><tbody>${themes.map(t => `<tr><th scope="row">${themeTag(t.id)}</th><td style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fwIds.map(f => `<td>${stdCodesFor(t.id, f).join(', ')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`);
     out.push(`<div class="grid g3">
-      <div class="panel"><h4>Studies: ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
-        <b>Conditional (if screening triggers)</b><ul class="tight">${condS.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul></div>
+      ${monitoring ? `<div class="panel"><h4>Studies</h4><p>${esc(NO_STUDIES)}</p></div>` : `<div class="panel"><h4>Studies: ${esc(verb)}</h4><b>Core</b><ul class="tight">${coreS.map(s => `<li>${esc(s.name)} <span class="kv">(${s.duration_weeks[0]}–${s.duration_weeks[1]} wk${s.season_constraint ? ', <span class="season">seasonal</span>' : ''})</span></li>`).join('')}</ul>
+        <b>Conditional (if screening triggers)</b><ul class="tight">${condS.map(s => `<li>${esc(s.name)}</li>`).join('')}</ul></div>`}
       <div class="panel"><h4>Indicative timeline</h4><p><b>${span}</b></p>${timeline.steps.length ? `<ul class="tight">${timeline.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${timeline.crit?.length ? `<p class="kv">Seasonal drivers: ${timeline.crit.map(esc).join('; ')}</p>` : ''}${timeline.notes.map(x => `<p class="kv">${esc(x)}</p>`).join('')}
         <h4>ESMP sub-plans</h4><ul class="tight">${plans.map(m => `<li>${esc(m.name)}</li>`).join('')}</ul></div>
       <div class="panel"><h4>Red flags to test early</h4><ul class="tight">${p.red_flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -696,9 +708,9 @@
     }
     md.push('## 1. Applicable standards', '', `| Theme | Level | ${fwIds.map(fwShort).join(' | ')} |`, `|---|---|${fwIds.map(() => '---').join('|')}|`);
     themes.forEach(t => md.push(`| ${t.id} ${t.short} | ${p.applicability[t.id]} | ${fwIds.map(f => stdCodesFor(t.id, f).join(', ')).join(' | ')} |`));
-    md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `**WBG EHS Guidelines:** General EHS Guidelines (2007)${ehsSummary(p.id, true)}`, ...(ehsNote ? ['', ehsNote] : []), ...ssFor(p.id).flatMap(d => ['', `**Sector standard:** ${d.name} (${d.edition}). ${d.applies_when}`]), '', `## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**');
-    coreS.forEach(s => md.push(`- ${s.name} — ${s.scope} _(${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks${s.season_constraint ? ', seasonal' : ''})_`));
-    md.push('', '**Conditional (subject to screening)**'); condS.forEach(s => md.push(`- ${s.name}`));
+    md.push('', '_Level: C core, L likely, S screen (to be confirmed at scoping)._', '', `**WBG EHS Guidelines:** General EHS Guidelines (2007)${ehsSummary(p.id, true)}`, ...(ehsNote ? ['', ehsNote] : []), ...ssFor(p.id).flatMap(d => ['', `**Sector standard:** ${d.name} (${d.edition}). ${d.applies_when}`]), '', ...(monitoring ? ['## 2. Technical studies', '', NO_STUDIES] : [`## 2. Technical studies (${verb.toLowerCase()})`, '', '**Core**']));
+    if (!monitoring) coreS.forEach(s => md.push(`- ${s.name} — ${s.scope} _(${s.duration_weeks[0]}–${s.duration_weeks[1]} weeks${s.season_constraint ? ', seasonal' : ''})_`));
+    if (!monitoring) { md.push('', '**Conditional (subject to screening)**'); condS.forEach(s => md.push(`- ${s.name}`)); }
     md.push('', '## 3. Management plans', ''); plans.forEach(m => md.push(`- ${m.name}`));
     md.push('', '## 4. Indicative timeline', '', `**${span}**`, '', ...timeline.steps.map(x => `- ${x}`), ...timeline.notes.map(x => `- _${x}_`));
     if (timeline.crit?.length) md.push(`- Seasonal drivers: ${timeline.crit.join('; ')}.`);
