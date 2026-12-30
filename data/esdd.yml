@@ -33,7 +33,8 @@ report_outline:
 # Document request list per theme (used to build the request letter in Scoping).
 # Item keys: records = exists only once the project is built or operating; types = only for these project types;
 # first = section of the FIRST guideline; refs = paragraph on the topic per lender framework, shown for the selected lenders;
-# output = normally produced by the ESIA itself, so requested only if it exists; review_only = left out of ESIA work.
+# output = normally produced by the ESIA itself, so requested only if it exists; review_only = left out of ESIA work;
+# for = only for these review assignments (esdd, gap, audit).
 document_requests:
   T01:
     - { d: "National EIA and environmental approval", first: "1.1", refs: { wb-esf-2018: "ESS1 para. 26(a)", ifc-ps-2012: "PS1 para. 11", adb-esf-2024: "ESS1 paras. 37, 39", aiib-esf-2024: "ESP sec. 28", jica-gl-2022: "Sec. 3.2.1 (1)", ebrd-esp-2024: "ESR1 para. 12" } }
@@ -123,9 +124,17 @@ request_guideline:
 review_inputs:
   T01:
     - { d: Project report, first: "1.1", refs: { ifc-ps-2012: "PS1 para. 8", adb-esf-2024: "ESS1 para. 31", aiib-esf-2024: "ESP sec. 32", jica-gl-2022: "App. 2", wb-esf-2018: "ESS1 para. 24" } }
-    - { d: Environmental screening report (if available), first: "1.1", refs: { ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 para. 25", jica-gl-2022: "App. 4", ebrd-esp-2024: "ESR1 para. 12" } }
+    - { d: Environmental screening report (if available), for: [esdd, gap], first: "1.1", refs: { ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 para. 25", jica-gl-2022: "App. 4", ebrd-esp-2024: "ESR1 para. 12" } }
     - { d: Environmental management plan (if separate from the EIA), first: "1.1", refs: { ifc-ps-2012: "PS1 paras. 13-16", adb-esf-2024: "ESS1 Annex A-2", aiib-esf-2024: "ESS1 sec. 12", jica-gl-2022: "App. 1, 2.2", ebrd-esp-2024: "ESR1 paras. 25-28", wb-esf-2018: "ESS1 Annex 1 para. 14" } }
     - { d: Contracts that assign environmental and social responsibilities, first: "1.1", refs: { ifc-ps-2012: "PS1 para. 14", adb-esf-2024: "ESS1 para. 64", aiib-esf-2024: "ESS1 sec. 3", ebrd-esp-2024: "ESR1 para. 32", wb-esf-2018: "ESS1 Annex 3" } }
+    - { d: "EIA annexes with baseline data and supporting studies, with their sources and dates", for: [gap], refs: { ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 Annex A-1 part D", aiib-esf-2024: "ESP sec. 32", jica-gl-2022: "App. 2", ebrd-esp-2024: "ESR1 para. 12", wb-esf-2018: "ESS1 Annex 1 para. 13(d)" } }
+    - { d: "Conditions of the environmental approval and how each one is met", for: [gap], refs: { ifc-ps-2012: "PS1 para. 22", jica-gl-2022: "App. 7" } }
+    - { d: "Regulator notices, sanctions and fines", for: [audit], records: true, refs: { ifc-ps-2012: "PS1 para. 22" } }
+    - { d: "Status of earlier corrective actions", for: [audit], records: true, refs: { ifc-ps-2012: "PS1 para. 23", adb-esf-2024: "ESS1 para. 52", aiib-esf-2024: "ESS1 sec. 26", ebrd-esp-2024: "ESR1 para. 36", wb-esf-2018: "ESS1 para. 48" } }
+  T02:
+    - { d: "Incident and accident records with investigation reports", for: [audit], records: true, refs: { ifc-ps-2012: "PS2 para. 23", adb-esf-2024: "ESS4 para. 22", aiib-esf-2024: "ESS1 sec. 51", ebrd-esp-2024: "ESR1 para. 38", wb-esf-2018: "ESS2 para. 25" } }
+  T03:
+    - { d: "Soil and groundwater contamination data (if contamination is known or suspected)", for: [audit], records: true, refs: { ifc-ps-2012: "PS3 para. 10", adb-esf-2024: "ESS3 para. 20", aiib-esf-2024: "ESS1 sec. 38", wb-esf-2018: "ESS3 para. 12" } }
   T05:
     - { d: Resettlement action plan (if available), first: "1.1", refs: { ifc-ps-2012: "PS5 paras. 19, 25", adb-esf-2024: "ESS5 paras. 26-27", aiib-esf-2024: "ESS2 sec. 11", jica-gl-2022: "App. 1, 8.5", ebrd-esp-2024: "ESR5 paras. 51-52", wb-esf-2018: "ESS5 para. 21" } }
 
