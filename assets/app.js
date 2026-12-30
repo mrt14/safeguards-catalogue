@@ -442,7 +442,7 @@
   // Core and optional ESDD questions (IFC PS) for one project type. Rules: header of data/esdd-questions.yml.
   function esddQuestions(p) {
     const lv = r => p.applicability[r.theme] || 'N';
-    const rows = D.esddQ.questions.filter(q => !q.only || q.only.includes(p.id)).map(q => {
+    const rows = D.esddQ.questions.filter(q => (!q.only || q.only.includes(p.id)) && !(q.not_for || []).includes(p.id)).map(q => {
       const r = IDX.req[q.req], l = lv(r);
       return { q, r, l, core: l === 'S' ? !!q.screen : l !== 'N' && (!q.when || (q.core_for || []).includes(p.id)) };
     }).filter(x => x.l !== 'N' || x.q.screen);

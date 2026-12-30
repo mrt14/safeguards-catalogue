@@ -22,7 +22,7 @@ esdd.yml ── document_requests per tema
 | `project-types.yml` | Tipe proyek tipikal ESDD | `applicability {T01..T11: C/L/S/N}`, `typical_category`, `key_risks`, `red_flags`, `studies.core/conditional` |
 | `studies.yml` | Studi teknis | `domain`, `themes`, `when`, `scope`, `duration_weeks [min,max]`, `season_constraint`, `depends_on`, `esia_sections` |
 | `esia.yml` | Bab ESIA, sub-plan ESMP, aturan disclosure | `chapters[].themes`, `disclosure[].days {kategori: hari atau [min, max]}` dan `timeline_note` (hari sebelum Board; dipakai timeline Scoping, kosongkan bila belum terverifikasi) |
-| `esdd-questions.yml` | Pertanyaan ESDD inti dan opsional per jenis proyek (IFC PS) | `req`, `checks`, `when`, `core_for`, `only`, `screen`; teks pertanyaan dan bukti tetap diambil dari `standards/ifc-ps-2012.yml` |
+| `esdd-questions.yml` | Pertanyaan ESDD inti dan opsional per jenis proyek (IFC PS) | `req`, `checks`, `when`, `core_for`, `only`, `not_for`, `screen`; teks pertanyaan dan bukti tetap diambil dari `standards/ifc-ps-2012.yml` |
 | `guide.yml` | Isi tab Guide, dua bahasa | `en`, `id` dengan susunan yang sama (dicek validator) |
 | `esdd.yml` | Metode ESDD | `stages`, `rating_scale`, `esap_fields`, `esap_tracker` (tabel pelacak ESAP pada pemantauan independen), `report_outline`, `document_requests{tema: [...]}`, `design_inputs` (ESIA), `review_inputs` (ESDD, gap, audit), `monitoring_inputs` (pemantauan independen untuk lender; `phase` = construction atau operation); arti kunci butir ada di komentar berkas |
 

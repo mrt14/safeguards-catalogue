@@ -250,10 +250,11 @@ seen = [q.get("req") for q in eq["questions"]]
 for i in sorted(ifc_ids - set(seen)): errors.append(f"esdd-questions: {i} is missing")
 for i in sorted({x for x in seen if seen.count(x) > 1 or x not in ifc_ids}, key=str): errors.append(f"esdd-questions: {i} is duplicated or unknown")
 for q in eq["questions"]:
-    if set(q) - {"req", "checks", "evidence", "if_missing", "specialist", "when", "core_for", "only", "screen"}: errors.append(f"esdd-questions: {q['req']}: unknown key")
-    for p in q.get("core_for", []) + q.get("only", []):
+    if set(q) - {"req", "checks", "evidence", "if_missing", "specialist", "when", "core_for", "only", "not_for", "screen"}: errors.append(f"esdd-questions: {q['req']}: unknown key")
+    for p in q.get("core_for", []) + q.get("only", []) + q.get("not_for", []):
         if p not in pt_ids: errors.append(f"esdd-questions: {q['req']}: unknown project type {p}")
     if q.get("core_for") and not q.get("when"): errors.append(f"esdd-questions: {q['req']}: core_for needs when")
+    if set(q.get("not_for", [])) & set(q.get("core_for", [])): errors.append(f"esdd-questions: {q['req']}: same project type in core_for and not_for")
     if q.get("only") and set(q.get("core_for", [])) - set(q["only"]): errors.append(f"esdd-questions: {q['req']}: core_for outside only")
 for p in eq["notes"]:
     if p not in pt_ids: errors.append(f"esdd-questions: note for unknown project type {p}")
