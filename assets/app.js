@@ -619,7 +619,7 @@
     const extra = reviewing ? D.esdd.review_inputs : D.esdd.design_inputs;
     // References of the selected lenders. EP4 applies the IFC PS; a lender without references falls back to the World Bank text.
     const basis = D.esdd.esia_basis, picked = Object.keys(basis).filter(f => fwIds.includes(f) || (f === 'ifc-ps-2012' && fwIds.includes('ep4-2020')));
-    const refFw = picked.length ? picked : ['wb-esf-2018'];
+    const refFw = picked.length ? picked : ['wb-esf-2018'], noRef = fwIds.filter(f => !basis[f] && f !== 'ep4-2020').map(fwShort);
     const refOf = x => refFw.filter(f => x.refs?.[f]).map(f => `${IDX.fw[f].institution === 'World Bank' ? 'WB' : IDX.fw[f].institution} ${x.refs[f]}`).join('; ');
     // ESIA work also asks for "Screen" themes: the baseline must cover them before they can be ruled out.
     const wanted = themes.filter(t => !reviewing || p.applicability[t.id] !== 'S').flatMap(t => [...(extra[t.id] || []), ...(D.esdd.document_requests[t.id] || [])]
@@ -635,7 +635,7 @@
     const docSrc = reviewing ? [D.esdd.request_guideline] : refFw.map(f => basis[f]);
     const docNote = link => reviewing
       ? `Indicative list, not a lender requirement. Items marked FIRST come from ${link(docSrc[0])}, a practice guide written for Category A projects (the number is its section). The other items are catalogue judgement.`
-      : `Indicative list, not a lender requirement. References show the paragraph that covers the topic in the ${docSrc.map(link).join(' and the ').replace(/ and the (?=.* and the )/g, ', ')}. These texts do not list documents to request.${picked.length ? '' : ' The selected lender has no references here yet, so the World Bank text is shown for comparison.'} Items without a reference are catalogue judgement.`;
+      : `Indicative list, not a lender requirement. References show the paragraph or section that covers the topic in the ${docSrc.map(link).join(' and the ').replace(/ and the (?=.* and the )/g, ', ')}. These texts do not list documents to request.${noRef.length ? ` ${noRef.join(' and ')} has no references here yet${picked.length ? '' : ', so the World Bank text is shown for comparison'}.` : ''} Items without a reference are catalogue judgement.`;
 
     const timeline = buildTimeline(as, p, fwIds, coreS);
 

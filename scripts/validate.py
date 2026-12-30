@@ -217,7 +217,7 @@ def cut_names(o, where):
             cut_names(v, where)
 
 for f in sorted(ROOT.glob("data/**/*.yml")): cut_names(load(f.relative_to(ROOT).as_posix()), f.name)
-ref_codes = {f: {s["code"] for s in load(f"data/standards/{f}.yml")["standards"]} for f in ed.get("esia_basis", {})}
+ref_codes = {f: {s["code"] for s in load(f"data/standards/{f}.yml")["standards"]} | set(b.get("also", [])) for f, b in ed.get("esia_basis", {}).items()}
 for key in ("document_requests", "design_inputs", "review_inputs"):
     for t, items in ed.get(key, {}).items():
         if t not in theme_ids: errors.append(f"esdd.{key}: unknown theme {t}")
