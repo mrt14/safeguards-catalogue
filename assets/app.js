@@ -617,10 +617,14 @@
     // Request what fits the assignment and the project type: a planned project has no operating records yet.
     const planned = ['esia', 'focused'].includes(as.id), reviewing = as.studyMode === 'review';
     const extra = reviewing ? D.esdd.review_inputs : D.esdd.design_inputs;
+    // References of the selected lenders. EP4 applies the IFC PS; a lender without references falls back to the World Bank text.
+    const basis = D.esdd.esia_basis, picked = Object.keys(basis).filter(f => fwIds.includes(f) || (f === 'ifc-ps-2012' && fwIds.includes('ep4-2020')));
+    const refFw = picked.length ? picked : ['wb-esf-2018'];
+    const refOf = x => refFw.filter(f => x.refs?.[f]).map(f => `${IDX.fw[f].institution === 'World Bank' ? 'WB' : IDX.fw[f].institution} ${x.refs[f]}`).join('; ');
     // ESIA work also asks for "Screen" themes: the baseline must cover them before they can be ruled out.
     const wanted = themes.filter(t => !reviewing || p.applicability[t.id] !== 'S').flatMap(t => [...(extra[t.id] || []), ...(D.esdd.document_requests[t.id] || [])]
       .map(x => ({ t: t.id, ...(typeof x === 'string' ? { d: x } : x) }))).filter(x => (!x.types || x.types.includes(p.id)) && (reviewing || !x.review_only))
-      .map(x => ({ ...x, d: !reviewing && x.output ? `${x.d} (if already available)` : x.d, ref: reviewing ? x.first && `FIRST ${x.first}` : x.esf }));
+      .map(x => ({ ...x, d: !reviewing && x.output ? `${x.d} (if already available)` : x.d, ref: reviewing ? x.first && `FIRST ${x.first}` : refOf(x) }));
     const screened = x => p.applicability[x.t] === 'S';
     const docGroups = [
       [null, wanted.filter(x => !x.records && !screened(x))],
@@ -628,10 +632,10 @@
       ['Only if the project is already operating or under construction', planned ? [] : wanted.filter(x => x.records)],
     ].filter(([, l]) => l.length);
     const docList = l => `<ul class="tight">${l.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}${x.ref ? ` <span class="kv">${esc(x.ref)}</span>` : ''}</li>`).join('')}</ul>`;
-    const docSrc = reviewing ? D.esdd.request_guideline : D.esdd.esia_basis;
+    const docSrc = reviewing ? [D.esdd.request_guideline] : refFw.map(f => basis[f]);
     const docNote = link => reviewing
-      ? `Indicative list, not a lender requirement. Items marked FIRST come from ${link}, a practice guide written for Category A projects (the number is its section). The other items are catalogue judgement.`
-      : `Indicative list, not a lender requirement. References show the paragraph of the ${link} that covers the topic; it does not list documents to request, and it binds World Bank projects only. Items without a reference are catalogue judgement.`;
+      ? `Indicative list, not a lender requirement. Items marked FIRST come from ${link(docSrc[0])}, a practice guide written for Category A projects (the number is its section). The other items are catalogue judgement.`
+      : `Indicative list, not a lender requirement. References show the paragraph that covers the topic in the ${docSrc.map(link).join(' and the ').replace(/ and the (?=.* and the )/g, ', ')}. These texts do not list documents to request.${picked.length ? '' : ' The selected lender has no references here yet, so the World Bank text is shown for comparison.'} Items without a reference are catalogue judgement.`;
 
     const timeline = buildTimeline(as, p, fwIds, coreS);
 
@@ -665,7 +669,7 @@
     const ehsNote = D.ehsSectors.project_type_notes[p.id];
     out.push(`<div class="panel"><h4>WBG EHS Guidelines</h4><p><a href="#ehs/${esc(p.id)}">General${esc(ehsSummary(p.id, true))}</a></p>${ehsNote ? `<p class="kv">${esc(ehsNote)}</p>` : ''}</div>`);
     if (ssFor(p.id).length) out.push(`<div class="panel" id="sSector"><h4>Sector standards</h4>${ssPanel(p.id)}</div>`);
-    out.push(`<div class="panel"><h4>Document request list${reviewing ? ' (C/L themes)' : ''}</h4><p class="kv">${docNote(`<a href="${esc(docSrc.url)}" target="_blank" rel="noopener">${esc(docSrc.name)}</a>`)}</p>${docGroups.map(([h, l]) => (h ? `<p><b>${esc(h)}</b></p>` : '') + docList(l)).join('')}</div>`);
+    out.push(`<div class="panel"><h4>Document request list${reviewing ? ' (C/L themes)' : ''}</h4><p class="kv">${docNote(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`)}</p>${docGroups.map(([h, l]) => (h ? `<p><b>${esc(h)}</b></p>` : '') + docList(l)).join('')}</div>`);
 
     // markdown
     const md = [];
@@ -687,7 +691,7 @@
     md.push('', '## 4. Indicative timeline', '', `**${span}**`, '', ...timeline.steps.map(x => `- ${x}`), ...timeline.notes.map(x => `- _${x}_`));
     if (timeline.crit?.length) md.push(`- Seasonal drivers: ${timeline.crit.join('; ')}.`);
     md.push('', '## 5. Key risks and red flags', ''); p.key_risks.forEach(k => md.push(`- ${k}`)); p.red_flags.forEach(k => md.push(`- **Red flag:** ${k}`));
-    md.push('', '## 6. Document request list', '', docNote(`[${docSrc.name}](${docSrc.url})`));
+    md.push('', '## 6. Document request list', '', docNote(x => `[${x.name}](${x.url})`));
     docGroups.forEach(([h, l]) => md.push('', ...(h ? [`**${h}**`, ''] : []), ...l.map(x => `- [${x.t}] ${x.d}${x.ref ? ` (${x.ref})` : ''}`)));
     md.push('', '## 7. Assumptions', '', '- Applicability levels are defaults for this project type and will be confirmed at screening.', ...(['supp', 'gap'].includes(as.id) ? ['- National regulatory requirements are scoped separately from the national regulation catalogue.'] : []), '- Durations are indicative and exclude client document delays and permit timelines.');
     window.__scopeMd = md.join('\n');

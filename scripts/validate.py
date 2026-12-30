@@ -217,12 +217,16 @@ def cut_names(o, where):
             cut_names(v, where)
 
 for f in sorted(ROOT.glob("data/**/*.yml")): cut_names(load(f.relative_to(ROOT).as_posix()), f.name)
+ref_codes = {f: {s["code"] for s in load(f"data/standards/{f}.yml")["standards"]} for f in ed.get("esia_basis", {})}
 for key in ("document_requests", "design_inputs", "review_inputs"):
     for t, items in ed.get(key, {}).items():
         if t not in theme_ids: errors.append(f"esdd.{key}: unknown theme {t}")
         for x in items:
             for pid in (x.get("types", []) if isinstance(x, dict) else []):
                 if pid not in {p["id"] for p in pt.get("project_types", [])}: errors.append(f"esdd.{key} {t}: unknown project type {pid}")
+            for f, ref in (x.get("refs", {}) if isinstance(x, dict) else {}).items():
+                if f not in ed.get("esia_basis", {}): errors.append(f"esdd.{key} {t}: no source for {f}"); continue
+                if ref.split()[0] not in ref_codes[f]: errors.append(f"esdd.{key} {t}: {f} has no standard {ref.split()[0]}")
 
 n_rev = 0
 for w in warnings: print("WARN ", w)

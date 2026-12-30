@@ -32,35 +32,86 @@ report_outline:
 
 # Document request list per theme (used to build the request letter in Scoping).
 # Item keys: records = exists only once the project is built or operating; types = only for these project types;
-# first = section of the FIRST guideline; esf = World Bank ESF paragraph on the topic, shown for ESIA work;
+# first = section of the FIRST guideline; refs = paragraph on the topic per lender framework, shown for ESIA work;
 # output = normally produced by the ESIA itself, so requested only if it exists; review_only = left out of ESIA work.
 document_requests:
-  T01: [{ d: National EIA and environmental approval, esf: "ESS1 26(a)", first: "1.1" }, { d: "Permits register (land use, environmental, building, operating)", esf: "ESS1 26(a)", first: "1.1" }, Corporate E&S policy and ESMS manual, { d: "E&S organogram and staff CVs", esf: "ESS1 Annex 1, 15(c)" }, { d: "Environmental monitoring reports submitted to regulators", records: true, first: "1.4" }, { d: "Previous audits and lender reports", records: true }, { d: "Associated facilities list", esf: "ESS1 32" }]
-  T02: [{ d: "HR policy and employee handbook", review_only: true }, Collective labor agreement / company work regulations, "Workforce profile (direct, contractor, foreign workers)", { d: "Worker grievance mechanism and log", records: true }, { d: "OHS management system and statistics (LTIFR, fatalities)", records: true }, { d: "Worker accommodation standards", esf: "ESS2 28" }, Contractor and supplier codes of conduct]
-  T03: [{ d: "Emission and effluent monitoring data", records: true }, { d: "Hazardous waste manifests and licences", records: true }, { d: "Water abstraction permits and consumption data", records: true }, { d: "GHG data / energy consumption", records: true }, Hazardous materials inventory and SDS]
-  T04: [{ d: "Emergency response plan and drill records", records: true }, { d: "Community H&S risk assessment", esf: "ESS4 5", output: true }, { d: "Traffic management plan", esf: "ESS4 10", output: true }, { d: "Security arrangements and contracts (incl. MoUs with public security forces)", esf: "ESS4 24" }, { d: Dam and tailings safety documentation, types: [PT-HYDRO, PT-NICKEL] }]
-  T05: [{ d: Land acquisition records and maps, esf: "ESS1 28(b)", first: "1.1" }, { d: "Valuation reports (licensed appraiser)", esf: "ESS5 Annex 1, 10" }, Compensation payment records, { d: "Census / affected household list", esf: "ESS5 Annex 1, 6" }, Land-related grievances and disputes, Government land acquisition documents where applicable]
-  T06: [{ d: "Biodiversity baseline studies", esf: "ESS1 Annex 1, 13(d)" }, { d: "Protected area / KBA overlay maps", esf: "ESS1 28(a)" }, Forest land status and forest use permits, { d: "Biodiversity management or offset plans", output: true }]
-  T07: [Social baseline / mapping of Indigenous Peoples and customary communities, Consultation records with IP communities, Agreements with customary institutions]
-  T08: [{ d: "Cultural heritage survey", esf: "ESS8 8", output: true }, { d: "Chance find procedure", output: true }, Records of grave or sacred site relocation]
-  T09: [{ d: Stakeholder engagement plan, esf: "ESS10 13", output: true, first: "1.1" }, { d: Consultation and socialization records, esf: "ESS1 Annex 1, 13(j)", first: "1.1" }, Community grievance mechanism and log, { d: "CSR / community development program", review_only: true }]
-  T10: [{ d: "GHG inventory", records: true }, { d: "Climate risk assessment", esf: "ESS1 28(a)", output: true }, Design criteria for climate hazards]
-  T11: [FI ESMS manual, Exclusion list, Portfolio breakdown by sector and risk, E&S staff and training records]
+  T01:
+    - { d: "National EIA and environmental approval", first: "1.1", refs: { wb-esf-2018: "ESS1 para. 26(a)", ifc-ps-2012: "PS1 para. 11", adb-esf-2024: "ESS1 paras. 37, 39" } }
+    - { d: "Permits register (land use, environmental, building, operating)", first: "1.1", refs: { wb-esf-2018: "ESS1 para. 26(a)", ifc-ps-2012: "PS1 para. 15", adb-esf-2024: "ESS1 paras. 37, 39" } }
+    - { d: "Corporate E&S policy and ESMS manual", refs: { ifc-ps-2012: "PS1 paras. 5-6" } }
+    - { d: "E&S organogram and staff CVs", refs: { wb-esf-2018: "ESS1 Annex 1 para. 15(c)", ifc-ps-2012: "PS1 paras. 17-18", adb-esf-2024: "ESS1 para. 40" } }
+    - { d: "Environmental monitoring reports submitted to regulators", records: true, first: "1.4" }
+    - { d: "Previous audits and lender reports", records: true }
+    - { d: "Associated facilities list", refs: { wb-esf-2018: "ESS1 para. 32", ifc-ps-2012: "PS1 para. 8", adb-esf-2024: "ESS1 paras. 15, 31" } }
+  T02:
+    - { d: "HR policy and employee handbook", review_only: true }
+    - { d: "Collective labor agreement / company work regulations", refs: { ifc-ps-2012: "PS2 para. 10", adb-esf-2024: "ESS2 para. 17" } }
+    - { d: "Workforce profile (direct, contractor, foreign workers)", refs: { ifc-ps-2012: "PS2 paras. 11, 24", adb-esf-2024: "ESS2 paras. 36, 42" } }
+    - { d: "Worker grievance mechanism and log", records: true }
+    - { d: "OHS management system and statistics (LTIFR, fatalities)", records: true }
+    - { d: "Worker accommodation standards", refs: { wb-esf-2018: "ESS2 para. 28", ifc-ps-2012: "PS2 para. 12", adb-esf-2024: "ESS2 para. 16" } }
+    - { d: "Contractor and supplier codes of conduct", refs: { ifc-ps-2012: "PS2 paras. 24-25", adb-esf-2024: "ESS2 para. 36" } }
+  T03:
+    - { d: "Emission and effluent monitoring data", records: true }
+    - { d: "Hazardous waste manifests and licences", records: true }
+    - { d: "Water abstraction permits and consumption data", records: true }
+    - { d: "GHG data / energy consumption", records: true }
+    - { d: "Hazardous materials inventory and SDS", refs: { ifc-ps-2012: "PS3 para. 13", adb-esf-2024: "ESS3 para. 28" } }
+  T04:
+    - { d: "Emergency response plan and drill records", records: true }
+    - { d: "Community H&S risk assessment", output: true, refs: { wb-esf-2018: "ESS4 para. 5", ifc-ps-2012: "PS4 para. 5", adb-esf-2024: "ESS4 para. 20" } }
+    - { d: "Traffic management plan", output: true, refs: { wb-esf-2018: "ESS4 para. 10", ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 para. 35" } }
+    - { d: "Security arrangements and contracts (incl. MoUs with public security forces)", refs: { wb-esf-2018: "ESS4 para. 24", ifc-ps-2012: "PS4 para. 12", adb-esf-2024: "ESS4 paras. 45-46" } }
+    - { d: "Dam and tailings safety documentation", types: [PT-HYDRO, PT-NICKEL], refs: { ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 Annex paras. 1-5" } }
+  T05:
+    - { d: "Land acquisition records and maps", first: "1.1", refs: { wb-esf-2018: "ESS1 para. 28(b)", ifc-ps-2012: "PS5 para. 5", adb-esf-2024: "ESS5 paras. 18-19" } }
+    - { d: "Valuation reports (licensed appraiser)", refs: { wb-esf-2018: "ESS5 Annex 1 para. 10", ifc-ps-2012: "PS5 para. 9", adb-esf-2024: "ESS5 paras. 23-24" } }
+    - { d: "Compensation payment records", refs: { ifc-ps-2012: "PS5 para. 9", adb-esf-2024: "ESS5 para. 47" } }
+    - { d: "Census / affected household list", refs: { wb-esf-2018: "ESS5 Annex 1 para. 6", ifc-ps-2012: "PS5 para. 12", adb-esf-2024: "ESS5 para. 20" } }
+    - { d: "Land-related grievances and disputes", refs: { ifc-ps-2012: "PS5 para. 11", adb-esf-2024: "ESS5 para. 17" } }
+    - { d: "Government land acquisition documents where applicable", refs: { ifc-ps-2012: "PS5 paras. 30-31", adb-esf-2024: "ESS5 para. 30" } }
+  T06:
+    - { d: "Biodiversity baseline studies", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(d)", ifc-ps-2012: "PS6 para. 6", adb-esf-2024: "ESS6 para. 15" } }
+    - { d: "Protected area / KBA overlay maps", refs: { wb-esf-2018: "ESS1 para. 28(a)", ifc-ps-2012: "PS6 para. 20", adb-esf-2024: "ESS6 para. 26" } }
+    - "Forest land status and forest use permits"
+    - { d: "Biodiversity management or offset plans", output: true, refs: { ifc-ps-2012: "PS6 paras. 7, 10", adb-esf-2024: "ESS6 para. 28" } }
+  T07:
+    - { d: "Social baseline / mapping of Indigenous Peoples and customary communities", refs: { ifc-ps-2012: "PS7 para. 8", adb-esf-2024: "ESS7 paras. 11-12" } }
+    - { d: "Consultation records with IP communities", refs: { ifc-ps-2012: "PS7 para. 10", adb-esf-2024: "ESS7 paras. 17, 20" } }
+    - { d: "Agreements with customary institutions", refs: { ifc-ps-2012: "PS7 para. 12", adb-esf-2024: "ESS7 para. 40" } }
+  T08:
+    - { d: "Cultural heritage survey", output: true, refs: { wb-esf-2018: "ESS8 para. 8", ifc-ps-2012: "PS8 paras. 7-8", adb-esf-2024: "ESS8 para. 8" } }
+    - { d: "Chance find procedure", output: true, refs: { ifc-ps-2012: "PS8 para. 8", adb-esf-2024: "ESS8 para. 22" } }
+    - { d: "Records of grave or sacred site relocation", refs: { adb-esf-2024: "ESS8 paras. 30-31" } }
+  T09:
+    - { d: "Stakeholder engagement plan", output: true, first: "1.1", refs: { wb-esf-2018: "ESS10 para. 13", ifc-ps-2012: "PS1 para. 27", adb-esf-2024: "ESS10 para. 12" } }
+    - { d: "Consultation and socialization records", first: "1.1", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(j)", ifc-ps-2012: "PS1 para. 30", adb-esf-2024: "ESS1 Annex A-1 part I" } }
+    - { d: "Community grievance mechanism and log", refs: { ifc-ps-2012: "PS1 para. 35", adb-esf-2024: "ESS10 para. 28" } }
+    - { d: "CSR / community development program", review_only: true }
+  T10:
+    - { d: "GHG inventory", records: true }
+    - { d: "Climate risk assessment", output: true, refs: { wb-esf-2018: "ESS1 para. 28(a)", ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS9 para. 12" } }
+    - { d: "Design criteria for climate hazards", refs: { ifc-ps-2012: "PS4 para. 6", adb-esf-2024: "ESS4 para. 27" } }
+  T11:
+    - "FI ESMS manual"
+    - "Exclusion list"
+    - "Portfolio breakdown by sector and risk"
+    - "E&S staff and training records"
 
 # Added to the request when the work assesses a planned project (full or supplementary ESIA, focused assessment).
 # Consulting guidance written for this catalogue, not lender text.
 design_inputs:
   T01:
-    - { d: "Project description, layout and component coordinates", esf: "ESS1 Annex 1, 13(c)" }
-    - { d: "Design basis and construction schedule", esf: "ESS1 Annex 1, 13(h)" }
-    - { d: "Site selection and alternatives studies", esf: "ESS1 Annex 1, 13(g)" }
-    - { d: "Existing baseline data and earlier studies, with their sources and dates", esf: "ESS1 Annex 1, 13(d)" }
-    - { d: "Other existing and planned developments in the area", esf: "ESS1 Annex 1, 13(d)" }
-    - { d: "E&S requirements of other funders", esf: "ESS1 Annex 1, 13(b)" }
-    - { d: "List of primary suppliers", esf: "ESS1 Annex 1, 13(c)" }
-    - { d: Module and polysilicon supply chain traceability records, esf: "ESS2 39", types: [PT-SOLAR] }
+    - { d: "Project description, layout and component coordinates", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(c)", ifc-ps-2012: "PS1 para. 8", adb-esf-2024: "ESS1 Annex A-1 part C" } }
+    - { d: "Design basis and construction schedule", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(h)" } }
+    - { d: "Site selection and alternatives studies", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(g)", ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 para. 33" } }
+    - { d: "Existing baseline data and earlier studies, with their sources and dates", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(d)", ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 Annex A-1 part D" } }
+    - { d: "Other existing and planned developments in the area", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(d)", ifc-ps-2012: "PS1 para. 8", adb-esf-2024: "ESS1 Annex A-1 part D" } }
+    - { d: "E&S requirements of other funders", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(b)", adb-esf-2024: "ESS1 Annex A-1 part B" } }
+    - { d: "List of primary suppliers", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(c)", ifc-ps-2012: "PS1 para. 10", adb-esf-2024: "ESS1 Annex A-1 part C" } }
+    - { d: "Module and polysilicon supply chain traceability records", types: [PT-SOLAR], refs: { wb-esf-2018: "ESS2 para. 39", ifc-ps-2012: "PS2 para. 27", adb-esf-2024: "ESS2 para. 43" } }
   T02:
-    - { d: "Estimated construction workforce and accommodation plan", esf: "ESS2 9, 28" }
+    - { d: "Estimated construction workforce and accommodation plan", refs: { wb-esf-2018: "ESS2 paras. 9, 28", ifc-ps-2012: "PS2 para. 12", adb-esf-2024: "ESS2 para. 16" } }
 
 # Source for items marked `first`: the value is the section of the guideline that asks for the document.
 # A practice guide for lender due diligence of Category A projects, not a lender requirement. It does not cover ESIA preparation.
@@ -78,7 +129,8 @@ review_inputs:
   T05:
     - { d: Resettlement action plan (if available), first: "1.1" }
 
-# Source for items marked `esf`. It sets what the assessment covers, not a list of documents to request.
+# Official texts behind `refs`. They set what the assessment covers, not a list of documents to request.
 esia_basis:
-  name: World Bank Environmental and Social Framework
-  url: "https://thedocs.worldbank.org/en/doc/837721522762050108-0290022018/original/ESFFramework.pdf"
+  ifc-ps-2012: { name: IFC Performance Standards, url: "https://www.ifc.org/en/insights-reports/2012/ifc-performance-standards" }
+  adb-esf-2024: { name: ADB Environmental and Social Framework, url: "https://www.adb.org/who-we-are/safeguards/environmental-social-framework" }
+  wb-esf-2018: { name: World Bank Environmental and Social Framework, url: "https://thedocs.worldbank.org/en/doc/837721522762050108-0290022018/original/ESFFramework.pdf" }
