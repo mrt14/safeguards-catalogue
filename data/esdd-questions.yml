@@ -180,18 +180,19 @@ questions:
     evidence: ["Security services contract"]
   - req: IFC-PS4-CHS-09
     when: "an emergency at the project could reach communities"
-    core_for: [PT-HYDRO, PT-GEO, PT-PORT, PT-AIRPORT, PT-RAIL, PT-NICKEL, PT-OILGAS, PT-WASTE]
+    core_for: [PT-SOLAR, PT-HYDRO, PT-GEO, PT-PORT, PT-AIRPORT, PT-RAIL, PT-NICKEL, PT-OILGAS, PT-WASTE]
     checks: ["Can local government respond, and what does the client do where it cannot?", "Was the right information disclosed to communities and agencies?"]
   - req: IFC-PS4-CHS-05
     when: "hazardous materials or waste pass near or through communities"
-    core_for: [PT-GEO, PT-PORT, PT-AIRPORT, PT-NICKEL, PT-OILGAS, PT-MFG, PT-MFG-NEW, PT-WASTE, PT-HEALTH]
+    core_for: [PT-SOLAR, PT-GEO, PT-PORT, PT-AIRPORT, PT-NICKEL, PT-OILGAS, PT-MFG, PT-MFG-NEW, PT-WASTE, PT-HEALTH]
     checks: ["Are deliveries to the project and hazardous waste leaving it both covered?"]
   - req: IFC-PS4-CHS-02
     when: "the public will enter new buildings, or a structure could harm people nearby"
-    core_for: [PT-HYDRO, PT-ROAD, PT-PORT, PT-AIRPORT, PT-RAIL, PT-TOURISM, PT-HEALTH]
+    core_for: [PT-SOLAR, PT-HYDRO, PT-ROAD, PT-PORT, PT-AIRPORT, PT-RAIL, PT-TOURISM, PT-HEALTH]
     checks: ["Do buildings open to the public meet national and international fire and life safety requirements?", "Did a competent authority or professional certify the structures?"]
     evidence: ["Fire and life safety review"]
   - req: IFC-PS4-CHS-03
+    only: [PT-HYDRO, PT-GEO, PT-NICKEL, PT-OILGAS, PT-AGRI, PT-CROPS, PT-AQUA, PT-MFG, PT-MFG-NEW, PT-WASTE, PT-WATER, PT-FI]
     when: "there is a dam, tailings dam, ash pond or similar structure whose failure could reach people"
     core_for: [PT-HYDRO, PT-NICKEL]
   - req: IFC-PS4-CHS-08
@@ -199,13 +200,14 @@ questions:
     core_for: [PT-HYDRO, PT-GEO, PT-ROAD, PT-RAIL, PT-NICKEL, PT-OILGAS]
   - req: IFC-PS4-CHS-07
     when: "the project creates standing water, changes drainage or could spread disease"
-    core_for: [PT-HYDRO, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-WASTE, PT-WATER, PT-HEALTH]
+    core_for: [PT-SOLAR, PT-HYDRO, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-WASTE, PT-WATER, PT-HEALTH]
   - req: IFC-PS4-CHS-06
     when: "clearing, drainage or water changes affect services that communities rely on"
     core_for: [PT-HYDRO, PT-NICKEL, PT-AGRI, PT-FOREST]
     checks: ["Were both provisioning services (such as food and water) and regulating services (such as flood protection) assessed?"]
   - req: IFC-PS4-SEC-02
     when: "guards carry weapons, or the community has complained about security"
+    core_for: [PT-SOLAR]
   - req: IFC-PS4-SEC-03
     when: "police or military protect the project"
     checks: ["Did the client try to apply the same checks, training and grievance route as for private guards?"]
