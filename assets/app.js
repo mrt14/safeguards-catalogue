@@ -17,6 +17,7 @@
     exclusions: 'data/exclusions.yml',
     sectorStd: 'data/sector-standards.yml',
     guide: 'data/guide.yml',
+    esddQ: 'data/esdd-questions.yml',
   };
 
   const D = {};          // loaded data
@@ -422,7 +423,7 @@
     const body = pts.map(p => `<tr data-pt="${p.id}" class="${UI.ptSel === p.id ? 'sel' : ''}"><th scope="row"><button type="button" class="link" aria-pressed="${UI.ptSel === p.id}">${esc(p.name)}</button><br><span class="kv">${esc(p.sector)}</span></th>${th.map(t => { const l = p.applicability[t.id] || 'N'; return `<td class="lv" style="${lvStyle(l)}" title="${esc(lv[l]?.label)}">${l}</td>`; }).join('')}</tr>`).join('');
     const e = D.esdd;
     $('#view').innerHTML = `<h2>ESDD applicability by project type</h2>
-      <p class="lead">Default applicability by theme and project type. Click a row for key risks, red flags, typical categorization and the standards per framework.</p>
+      <p class="lead">Default applicability by theme and project type. Click a row for key risks, red flags, core and optional ESDD questions, typical categorization and the standards per framework.</p>
       <div class="warn">These are <b>priors for scoping</b>, not determinations. Site context (habitat, land history, presence of Indigenous Peoples, security context) overrides the default level. Record the override and the reason in the ESDD report.</div>
       ${levelLegend()}
       <div class="panel scroll tall" tabindex="0" role="region" aria-label="Scrollable table"><table class="matrix pin" aria-label="Applicability of each theme by project type"><thead>${head}</thead><tbody id="ptBody">${body}</tbody></table></div>
@@ -438,6 +439,38 @@
     if (UI.ptSel) renderPtDetail(UI.ptSel);
   };
 
+  // Core and optional ESDD questions (IFC PS) for one project type. Rules: header of data/esdd-questions.yml.
+  function esddQuestions(p) {
+    const lv = r => p.applicability[r.theme] || 'N';
+    const rows = D.esddQ.questions.filter(q => !q.only || q.only.includes(p.id)).map(q => {
+      const r = IDX.req[q.req], l = lv(r);
+      return { q, r, l, core: l === 'S' ? !!q.screen : l !== 'N' && (!q.when || (q.core_for || []).includes(p.id)) };
+    }).filter(x => x.l !== 'N' || x.q.screen);
+    const item = ({ q, r, l, core }) => {
+      const cut = r.ref.lastIndexOf(' - ');
+      const when = core ? '' : q.when ? `Ask if ${q.when}.` : l === 'S' ? 'Ask if screening shows that this topic applies.' : '';
+      return `<div class="req"><div class="ref"><b>${esc(cut < 0 ? r.ref : r.ref.slice(0, cut))}</b><span>${esc(r.id)}</span></div><div class="body">
+        <div class="t">${esc(r.title)}</div>${when ? `<div class="when">${esc(when)}</div>` : ''}<dl>
+        <dt>ESDD question</dt><dd>${esc(r.esdd_question)}</dd>
+        ${q.checks ? `<dt>Also check</dt><dd><ul>${q.checks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></dd>` : ''}
+        <dt>Evidence</dt><dd>${[...r.evidence, ...(q.evidence || [])].map(esc).join('; ')}</dd>
+        ${q.if_missing ? `<dt>If missing</dt><dd>${esc(q.if_missing)}</dd>` : ''}
+        ${q.specialist ? '<dt>Specialist</dt><dd>Use a qualified consultant for this topic.</dd>' : ''}</dl></div></div>`;
+    };
+    const stds = [...new Set(rows.map(x => x.r.standard))].map(sid => {
+      const s = IDX.std[sid], l = p.applicability[s.theme] || 'N', all = rows.filter(x => x.r.standard === sid), core = all.filter(x => x.core), opt = all.filter(x => !x.core);
+      const note = l === 'N' ? 'Not typical for this project type. Ask the screening question once and record why the topic does not apply.' : l === 'S' ? 'Screen this topic first. Ask the rest only if it applies.' : '';
+      return `<details class="cat"><summary>${esc(s.code)}. ${esc(s.title)} <span class="count">${core.length} core, ${opt.length} optional${l === 'S' ? ', screen first' : l === 'N' ? ', not typical' : ''}</span></summary>
+        ${note ? `<p class="kv">${note}</p>` : ''}${core.length ? `<h5>Core questions</h5>${core.map(item).join('')}` : ''}
+        ${!opt.length ? '' : core.length ? `<details class="opt"><summary>Optional questions (${opt.length})</summary>${opt.map(item).join('')}</details>` : opt.map(item).join('')}</details>`;
+    }).join('');
+    const n = rows.filter(x => x.core).length, src = D.esddQ.source;
+    return `<section class="esddq" aria-labelledby="esddqH"><h4 id="esddqH">ESDD questions and evidence, IFC Performance Standards <span class="kv">${n} core, ${rows.length - n} optional</span></h4>
+      <p>Ask the core questions by default for this project type. Ask an optional question when its condition is met. This split is a judgement of this catalogue, not an IFC rule.</p>
+      ${D.esddQ.notes[p.id] ? `<p>${esc(D.esddQ.notes[p.id])}</p>` : ''}${stds}
+      <p class="kv">Source of the extra checks: ${esc(src.name)}. ${esc(src.note)}</p></section>`;
+  }
+
   function renderPtDetail(id) {
     const p = D.projectTypes.project_types.find(x => x.id === id); if (!p) return;
     const fws = D.frameworks.frameworks;
@@ -449,6 +482,7 @@
         <div><b>Typical categorization</b> <span class="kv">(indicative)</span><ul class="tight">${Object.entries(p.typical_category).map(([f, c]) => `<li>${esc(fwShort(f))}: <b>${esc(c)}</b></li>`).join('')}</ul>
         <b>Studies</b><div>Core: ${p.studies.core.map(studyTag).join('') || '—'}</div><div>Conditional: ${p.studies.conditional.map(studyTag).join('') || '—'}</div></div>
       </div>
+      ${esddQuestions(p)}
       <h4>Applicable standards by framework</h4>
       <div class="scroll"><table aria-label="Applicable standards by framework"><thead><tr><th scope="col">Theme</th><th scope="col">Level</th>${fws.map(f => `<th scope="col">${esc(f.short)}</th>`).join('')}</tr></thead><tbody>
       ${trig.map(t => `<tr><th scope="row">${themeTag(t.id)}</th><td class="lv" style="${lvStyle(p.applicability[t.id])};text-align:center;font-weight:700">${p.applicability[t.id]}</td>${fws.map(f => `<td>${stdCodesFor(t.id, f.id).join(', ')}</td>`).join('')}</tr>`).join('')}

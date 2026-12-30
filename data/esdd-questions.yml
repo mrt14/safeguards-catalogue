@@ -1,0 +1,393 @@
+# Core and optional ESDD questions per project type (ESDD tab, project type detail). IFC Performance Standards only.
+#
+# Question, reference and evidence are NOT stored here: they come from data/standards/ifc-ps-2012.yml by `req`,
+# so the Catalogue stays the single source. This file adds:
+#   checks       extra points to ask, paraphrased from the DD guide named in `source` (not a quote)
+#   evidence     extra documents to request, on top of the evidence of the requirement
+#   if_missing   PS1 only: suggested ESAP response from the DD guide
+#   specialist   true = the DD guide advises a qualified consultant for this topic
+# Core or optional (judgement of this catalogue, not an IFC rule):
+#   no `when`    core where the theme is Core or Likely for the project type
+#   when         optional: the text completes "Ask if ..."
+#   core_for     project types where an optional question becomes core (theme Core or Likely)
+#   only         project types where the question is shown at all
+#   screen       true = the question that screens the topic; stays core when the theme is only Screen
+# Order in this file is the order on the page. Every IFC requirement appears once (scripts/validate.py checks this).
+source:
+  name: "IFC training tip sheets for ESDD, PS1 to PS8 (2015)"
+  note: "Extra checks are paraphrased from the tip sheets. Where a tip sheet differs from the 2012 Performance Standards, the Performance Standards are followed."
+notes:
+  PT-FI: "For a financial intermediary, ask the PS1 questions about its own management system and the PS2 questions about its own staff. Ask the other questions about the borrowers or investees where the Performance Standards apply."
+questions:
+  # ---------- PS1 management system ----------
+  - req: IFC-PS1-ESMS-01
+    checks: ["Has senior management endorsed the policy?", "Does it refer to standards or certification schemes that matter for the business, for example RSPO or FSC?"]
+    if_missing: "Put the development of a policy in the ESAP."
+  - req: IFC-PS1-ESMS-02
+    checks: ["Is there a written procedure to identify risks and impacts across PS1 to PS8 and national law?", "In a high-risk sector or area, does it also cover supply chains and disadvantaged or vulnerable groups?"]
+    evidence: ["Risk identification procedure"]
+    if_missing: "Put a written identification process in the ESAP."
+  - req: IFC-PS1-ESMS-03
+    checks: ["Does the program list both routine duties (such as monthly sampling) and one-off actions from permits, legal agreements and public commitments?", "Does more than one person know how to run it?"]
+    evidence: ["Register of permit conditions and commitments"]
+    if_missing: "Put a written management program in the ESAP."
+  - req: IFC-PS1-ESMS-04
+    checks: ["Are E&S duties written into job descriptions and shown on the organization chart?", "For a high-risk project, do external consultants support the staff?"]
+    evidence: ["E&S job descriptions"]
+    if_missing: "Consider requiring the client to retain this expertise before investment."
+  - req: IFC-PS1-ESMS-05
+    checks: ["Does the plan match the current facility and its surroundings?", "Were communities and local authorities consulted where needed?", "Are there resources to carry it out, and is it reviewed and trained regularly?"]
+    if_missing: "Not yet built: ESAP item due before operations, for example 6 months before. Operating with low to medium risk: ESAP item, as soon as possible. Operating with high risk: may be required before investment."
+  - req: IFC-PS1-ESMS-06
+    checks: ["Does E&S performance information reach senior management regularly?", "What did management change because of monitoring results?", "Were there significant incidents or fatalities, and what followed?"]
+    evidence: ["Monitoring procedure"]
+    if_missing: "Put a written monitoring procedure in the ESAP."
+  - req: IFC-PS1-ESMS-08
+    when: "the assessment looks too light for the project, or relies on older studies"
+  - req: IFC-PS1-ESMS-12
+    when: "the project is high risk, or the quality of the assessment is in doubt"
+  - req: IFC-PS1-ESMS-07
+    when: "the client says it has a full ESMS or a certified management system"
+  - req: IFC-PS1-ESMS-10
+    when: "vulnerable or disadvantaged groups live in the area of influence"
+  - req: IFC-PS1-ESMS-11
+    when: "an ESAP or action plan already exists"
+  - req: IFC-PS1-ESMS-09
+    when: "other operators, government works or associated facilities cause part of the risk"
+  # ---------- PS1 stakeholder engagement ----------
+  - req: IFC-PS1-SE-01
+    screen: true
+    checks: ["Is there a working engagement process for affected communities, not only a document?"]
+    if_missing: "Put a written stakeholder engagement process in the ESAP."
+  - req: IFC-PS1-SE-02
+    checks: ["Was consultation timely and suited to local culture?", "Is it still going on? Check again during supervision."]
+  - req: IFC-PS1-SE-05
+    checks: ["Do the technical level, language and place of disclosure suit the communities?"]
+  - req: IFC-PS1-SE-03
+    checks: ["Is there a process to screen a complaint and decide the response?", "Is there evidence that communities know about the mechanism?"]
+    evidence: ["Proof that the mechanism was publicized"]
+    if_missing: "Put a grievance mechanism for affected communities in the ESAP."
+  - req: IFC-PS1-SE-08
+    checks: ["Is there a process to assess the issues raised by the public and decide how to respond?"]
+    if_missing: "Put an external communication procedure in the ESAP."
+  - req: IFC-PS1-SE-09
+    when: "affected communities face ongoing risks or impacts"
+  - req: IFC-PS1-SE-04
+    when: "engagement relies on community representatives, or the site is not yet known"
+  - req: IFC-PS1-SE-07
+    when: "government led the consultation, for example under the national EIA"
+    core_for: [PT-HYDRO, PT-TL, PT-ROAD, PT-RAIL, PT-PORT, PT-AIRPORT]
+  - req: IFC-PS1-SE-06
+    when: "Indigenous Peoples may be affected (see PS7)"
+  # ---------- PS2 ----------
+  - req: IFC-PS2-WC-01
+    screen: true
+  - req: IFC-PS2-WC-02
+    checks: ["Can employees easily find and understand the HR policy?", "Does it explain their rights under national labor law?"]
+  - req: IFC-PS2-WC-03
+    checks: ["Do the terms follow any collective agreement and national law?"]
+  - req: IFC-PS2-WC-06
+    checks: ["If national law restricts workers' organizations, what other way do workers have to raise concerns and protect their rights?"]
+  - req: IFC-PS2-WC-07
+    checks: ["Do recruitment, discipline and performance procedures keep decisions free of personal characteristics unrelated to the job?"]
+    evidence: ["Recruitment, discipline and performance procedures"]
+  - req: IFC-PS2-WC-10
+    checks: ["How do workers learn about it, and can contracted workers use it?", "Are concerns answered promptly, clearly and without retribution?"]
+  - req: IFC-PS2-PW-01
+    checks: ["Does the client bind contractors and suppliers not to use child labor?"]
+    evidence: ["Child labor clause in contractor and supplier contracts"]
+  - req: IFC-PS2-PW-02
+    checks: ["Is unacceptable prison labor excluded?", "Does the client bind contractors and suppliers not to use forced labor?"]
+    evidence: ["Forced labor clause in contractor and supplier contracts"]
+  - req: IFC-PS2-OHS-01
+    checks: ["What has the client done to prevent accidents, injury and disease, beyond identifying hazards?"]
+  - req: IFC-PS2-OHS-02
+    checks: ["Are workers trained in health and safety?", "Are accidents, diseases and incidents recorded and reported?", "Is there an emergency arrangement for workers?"]
+  - req: IFC-PS2-TP-01
+    checks: ["Do the third parties have their own system to comply with labor standards?"]
+  - req: IFC-PS2-TP-02
+    checks: ["Is there a procedure to manage and monitor third-party employers?"]
+  - req: IFC-PS2-TP-03
+    when: "contractors or agencies supply workers"
+    core_for: [PT-SOLAR, PT-WIND, PT-HYDRO, PT-GEO, PT-TL, PT-ROAD, PT-PORT, PT-AIRPORT, PT-RAIL, PT-NICKEL, PT-OILGAS, PT-MFG-NEW]
+  - req: IFC-PS2-SC-01
+    when: "the country or sector has a high risk of child labor, forced labor or serious safety problems among primary suppliers"
+    core_for: [PT-SOLAR, PT-NICKEL, PT-AGRI, PT-CROPS, PT-AQUA, PT-FOREST]
+    checks: ["Which suppliers provide materials essential to the core process on an ongoing basis?", "If cases were found, what was done to remedy them?", "Do suppliers act to prevent or correct life-threatening situations?"]
+    evidence: ["List of primary suppliers"]
+  - req: IFC-PS2-WC-05
+    when: "the client or its contractors house workers"
+    core_for: [PT-HYDRO, PT-GEO, PT-ROAD, PT-RAIL, PT-NICKEL, PT-OILGAS, PT-AGRI, PT-FOREST]
+  - req: IFC-PS2-WC-04
+    when: "migrant workers are employed, directly or by contractors"
+  - req: IFC-PS2-WC-08
+    when: "a significant number of employees may lose their jobs"
+    checks: ["Were people selected on non-discriminatory grounds?", "Were workers consulted, and are the adverse impacts mitigated?"]
+  - req: IFC-PS2-WC-09
+    when: "a retrenchment or collective dismissal has already happened"
+  # ---------- PS3 ----------
+  - req: IFC-PS3-GEN-02
+    screen: true
+    checks: ["Are project emissions to air and water compared with the General and sector EHS Guidelines?", "If a less strict level is used, does the justification show that health and the environment stay protected?"]
+  - req: IFC-PS3-RE-02
+    checks: ["Which efficiency measures are in the design, and which are in operation?"]
+  - req: IFC-PS3-PP-01
+    checks: ["Which releases were avoided, and which were only reduced?"]
+  - req: IFC-PS3-PP-03
+    checks: ["Is the project in a degraded airshed?", "If so, were another site, technology, fuel or emission offsets considered?"]
+  - req: IFC-PS3-PP-04
+    checks: ["Does waste management follow the order avoid, reduce, recover, reuse, then dispose?"]
+  - req: IFC-PS3-PP-06
+    checks: ["Are releases controlled at every stage: production, transport, handling, storage and use?", "If a chemical under an international ban or phase-out is used, why can it not be avoided?"]
+  - req: IFC-PS3-PP-05
+    when: "third parties take hazardous waste"
+    core_for: [PT-GEO, PT-PORT, PT-AIRPORT, PT-NICKEL, PT-OILGAS, PT-MFG, PT-MFG-NEW, PT-WASTE, PT-HEALTH]
+    checks: ["Are the contractors reputable and licensed, with chain of custody records to the final destination?"]
+  - req: IFC-PS3-RE-01
+    when: "emissions may exceed 25,000 tonnes of CO2 equivalent a year"
+    core_for: [PT-HYDRO, PT-GEO, PT-AIRPORT, PT-NICKEL, PT-OILGAS, PT-AGRI, PT-CROPS, PT-LIVESTOCK, PT-FOREST, PT-MFG, PT-MFG-NEW, PT-WASTE]
+    checks: ["Does the figure include indirect emissions from purchased electricity?", "Which feasible reduction options were put in place?"]
+  - req: IFC-PS3-RE-03
+    when: "the project may use so much water that others lose access"
+    core_for: [PT-HYDRO, PT-GEO, PT-NICKEL, PT-TOURISM, PT-AGRI, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-MFG, PT-MFG-NEW, PT-WATER]
+    checks: ["Which measures avoid or reduce water use?"]
+  - req: IFC-PS3-PP-02
+    when: "the site had earlier industrial, mining, fuel or waste use"
+    core_for: [PT-PORT, PT-AIRPORT, PT-NICKEL, PT-OILGAS, PT-MFG, PT-WASTE]
+    checks: ["If the project is responsible, is remediation under way?"]
+  - req: IFC-PS3-GEN-01
+    when: "the design is still open, or technology choice drives the impacts"
+  - req: IFC-PS3-PP-07
+    when: "pesticides or herbicides are used, for crops, vegetation or vectors"
+    core_for: [PT-AGRI, PT-CROPS, PT-FOREST]
+    checks: ["Does pesticide selection follow good international practice?"]
+  - req: IFC-PS3-PP-08
+    when: "pesticides or herbicides are used"
+    core_for: [PT-AGRI, PT-CROPS, PT-FOREST]
+    checks: ["Are products labeled, stored and disposed of correctly, and are users trained?"]
+  - req: IFC-PS3-PP-09
+    when: "pesticides or herbicides are used"
+    core_for: [PT-AGRI, PT-CROPS, PT-FOREST]
+    checks: ["Was it shown that the chosen chemical is the most suitable one?"]
+  # ---------- PS4 ----------
+  - req: IFC-PS4-CHS-01
+    screen: true
+    checks: ["Was the assessment compared with the community health and safety part of the EHS Guidelines?", "Are the communities more exposed because of climate change, conflict or other vulnerability?"]
+  - req: IFC-PS4-CHS-04
+    checks: ["How are the public protected when equipment and hazardous materials move on public roads?"]
+  - req: IFC-PS4-SEC-01
+    checks: ["Was the security company itself checked, and are PS4 requirements in its contract?"]
+    evidence: ["Security services contract"]
+  - req: IFC-PS4-CHS-09
+    when: "an emergency at the project could reach communities"
+    core_for: [PT-HYDRO, PT-GEO, PT-PORT, PT-AIRPORT, PT-RAIL, PT-NICKEL, PT-OILGAS, PT-WASTE]
+    checks: ["Can local government respond, and what does the client do where it cannot?", "Was the right information disclosed to communities and agencies?"]
+  - req: IFC-PS4-CHS-05
+    when: "hazardous materials or waste pass near or through communities"
+    core_for: [PT-GEO, PT-PORT, PT-AIRPORT, PT-NICKEL, PT-OILGAS, PT-MFG, PT-MFG-NEW, PT-WASTE, PT-HEALTH]
+    checks: ["Are deliveries to the project and hazardous waste leaving it both covered?"]
+  - req: IFC-PS4-CHS-02
+    when: "the public will enter new buildings, or a structure could harm people nearby"
+    core_for: [PT-HYDRO, PT-ROAD, PT-PORT, PT-AIRPORT, PT-RAIL, PT-TOURISM, PT-HEALTH]
+    checks: ["Do buildings open to the public meet national and international fire and life safety requirements?", "Did a competent authority or professional certify the structures?"]
+    evidence: ["Fire and life safety review"]
+  - req: IFC-PS4-CHS-03
+    when: "there is a dam, tailings dam, ash pond or similar structure whose failure could reach people"
+    core_for: [PT-HYDRO, PT-NICKEL]
+  - req: IFC-PS4-CHS-08
+    when: "many workers come from outside the area"
+    core_for: [PT-HYDRO, PT-GEO, PT-ROAD, PT-RAIL, PT-NICKEL, PT-OILGAS]
+  - req: IFC-PS4-CHS-07
+    when: "the project creates standing water, changes drainage or could spread disease"
+    core_for: [PT-HYDRO, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-WASTE, PT-WATER, PT-HEALTH]
+  - req: IFC-PS4-CHS-06
+    when: "clearing, drainage or water changes affect services that communities rely on"
+    core_for: [PT-HYDRO, PT-NICKEL, PT-AGRI, PT-FOREST]
+    checks: ["Were both provisioning services (such as food and water) and regulating services (such as flood protection) assessed?"]
+  - req: IFC-PS4-SEC-02
+    when: "guards carry weapons, or the community has complained about security"
+  - req: IFC-PS4-SEC-03
+    when: "police or military protect the project"
+    checks: ["Did the client try to apply the same checks, training and grievance route as for private guards?"]
+  - req: IFC-PS4-SEC-04
+    when: "there are allegations against security personnel"
+  # ---------- PS5 ----------
+  - req: IFC-PS5-GEN-03
+    screen: true
+    checks: ["Does the project evict people without recognizable rights, or restrict access to land or natural resources?", "Is physical or economic displacement possible, even if small?"]
+  - req: IFC-PS5-GEN-04
+    checks: ["Which feasible alternatives were considered to avoid or reduce displacement?"]
+  - req: IFC-PS5-GEN-02
+    specialist: true
+    checks: ["Does the census record the legal status of each household?", "Does the plan mitigate impacts, set entitlements for everyone affected and identify development opportunities?"]
+  - req: IFC-PS5-GEN-01
+    checks: ["Were the same rules applied to everyone affected?", "Were people able to move to the new site before the land was taken?"]
+  - req: IFC-PS5-GEN-06
+    checks: ["Was all relevant information disclosed, and could affected people take part in the decisions?"]
+  - req: IFC-PS5-GEN-07
+  - req: IFC-PS5-GEN-09
+    checks: ["Is there a monitoring and evaluation mechanism with results so far?"]
+  - req: IFC-PS5-GEN-05
+    when: "compensation has been set or paid"
+  - req: IFC-PS5-DISP-01
+    when: "households are displaced"
+  - req: IFC-PS5-DISP-02
+    when: "people must move home (physical displacement)"
+    specialist: true
+  - req: IFC-PS5-DISP-03
+    when: "people must move home (physical displacement)"
+    specialist: true
+    checks: ["Do the options match each household's status and entitlement?"]
+  - req: IFC-PS5-DISP-04
+    when: "people with legal or recognizable rights must move home"
+  - req: IFC-PS5-DISP-05
+    when: "people without a recognizable claim must move home"
+  - req: IFC-PS5-DISP-07
+    when: "any eviction has taken place or is planned"
+  - req: IFC-PS5-DISP-08
+    when: "people lose income or assets (economic displacement)"
+    core_for: [PT-HYDRO, PT-ROAD, PT-RAIL, PT-NICKEL, PT-AGRI]
+    specialist: true
+    checks: ["Are there few obvious ways to restore livelihoods? Then involve a specialist."]
+  - req: IFC-PS5-DISP-09
+    when: "businesses, crops or other assets are lost"
+  - req: IFC-PS5-DISP-10
+    when: "livelihoods depend on land or natural resources"
+    checks: ["Was replacement land offered to people who live from the land?"]
+  - req: IFC-PS5-DISP-11
+    when: "affected people need time to rebuild their income"
+  - req: IFC-PS5-DISP-06
+    when: "a cut-off date was set or is disputed"
+  - req: IFC-PS5-GEN-08
+    when: "someone refused the compensation offer"
+  - req: IFC-PS5-GEN-10
+    when: "displacement is significant, or resettlement is nearly complete"
+  - req: IFC-PS5-GEN-11
+    when: "the exact land take is not yet known"
+  - req: IFC-PS5-GOV-01
+    when: "government acquires the land or manages the resettlement"
+    core_for: [PT-HYDRO, PT-TL, PT-ROAD, PT-RAIL, PT-PORT, PT-AIRPORT]
+    specialist: true
+    checks: ["Did the client add to the government measures where they fall short of PS5?"]
+  - req: IFC-PS5-GOV-02
+    when: "government measures leave gaps with PS5"
+    specialist: true
+  # ---------- PS6 ----------
+  - req: IFC-PS6-HAB-09
+    screen: true
+    checks: ["Is the site in modified, natural or critical habitat, and how was this decided?", "Does modified habitat hold significant biodiversity value, and were impacts on it minimized?"]
+  - req: IFC-PS6-HAB-03
+    screen: true
+    specialist: true
+    checks: ["Is the project legally permitted there and consistent with the management plan?", "Were area managers, communities and Indigenous Peoples consulted?"]
+    evidence: ["Permit to operate in the area"]
+  - req: IFC-PS6-HAB-05
+  - req: IFC-PS6-HAB-06
+    checks: ["Does mitigation follow the order avoid, minimize, restore, then offset?"]
+  - req: IFC-PS6-HAB-01
+    when: "the project is in natural habitat"
+    core_for: [PT-WIND, PT-HYDRO, PT-GEO, PT-NICKEL, PT-OILGAS, PT-AGRI, PT-AQUA, PT-FOREST]
+    specialist: true
+    checks: ["Is there no viable alternative on modified habitat in the region?", "Were stakeholders consulted on the conversion?"]
+  - req: IFC-PS6-HAB-10
+    when: "threatened, endemic, migratory or congregating species, or unique ecosystems, may be present"
+    core_for: [PT-WIND, PT-HYDRO, PT-NICKEL, PT-OILGAS, PT-AGRI, PT-AQUA, PT-FOREST]
+    specialist: true
+  - req: IFC-PS6-HAB-02
+    when: "critical habitat is confirmed or suspected"
+    specialist: true
+    checks: ["Did external experts with experience in the region help with the assessment and mitigation?"]
+  - req: IFC-PS6-HAB-07
+    when: "the project is in natural or critical habitat"
+  - req: IFC-PS6-HAB-08
+    when: "biodiversity offsets are proposed"
+    checks: ["Is it shown that the offset covers the significant residual impacts?"]
+  - req: IFC-PS6-HAB-04
+    when: "the project brings in species, plants or soil, or invasive species are already nearby"
+    core_for: [PT-PORT, PT-AGRI, PT-CROPS, PT-AQUA, PT-FOREST]
+    specialist: true
+    checks: ["Is each introduction allowed by the regulator, risk-assessed and free of high invasive risk?", "Where invasive species are already present, is further spread prevented?"]
+  - req: IFC-PS6-ES-01
+    when: "communities or the project itself depend on ecosystem services"
+    core_for: [PT-HYDRO, PT-NICKEL, PT-AGRI, PT-CROPS, PT-AQUA, PT-FOREST]
+    checks: ["Where communities are affected, did they help decide which services are a priority?", "Where the project depends on a service, such as water, what efficiency measures are in place?"]
+  - req: IFC-PS6-LNR-01
+    only: [PT-AGRI, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-FOREST]
+    checks: ["Is the project on unforested or already converted land, where feasible?"]
+  - req: IFC-PS6-LNR-02
+    only: [PT-AGRI, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-FOREST]
+    when: "a credible standard exists but the client is not certified"
+  - req: IFC-PS6-LNR-03
+    only: [PT-AGRI, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-FOREST]
+    when: "no credible standard exists for the product"
+  - req: IFC-PS6-SC-01
+    only: [PT-AGRI, PT-CROPS, PT-LIVESTOCK, PT-AQUA, PT-FOREST, PT-MFG, PT-MFG-NEW, PT-TOURISM, PT-FI]
+    when: "the client buys crops, livestock, fish or timber from regions where habitat is being converted"
+    core_for: [PT-AGRI]
+    checks: ["Which verification of primary suppliers is in place?"]
+  # ---------- PS7 ----------
+  - req: IFC-PS7-GEN-02
+    screen: true
+    checks: ["Does the ESIA identify them, and were impacts avoided where possible?"]
+  - req: IFC-PS7-GEN-01
+    screen: true
+    specialist: true
+  - req: IFC-PS7-FPIC-01
+    specialist: true
+  - req: IFC-PS7-GEN-04
+  - req: IFC-PS7-GEN-03
+    specialist: true
+    checks: ["Which alternatives would avoid the impacts?", "Do the measures follow the order minimize, restore, then compensate?"]
+  - req: IFC-PS7-MIT-01
+    specialist: true
+    checks: ["Do the measures respect the institutions, customs and preferences of the community?"]
+  - req: IFC-PS7-FPIC-02
+    when: "an FPIC trigger applies"
+    specialist: true
+    checks: ["Were the talks held in good faith, with both the process and the agreement documented?"]
+  - req: IFC-PS7-FPIC-03
+    when: "customary land or natural resources are affected"
+    core_for: [PT-HYDRO, PT-NICKEL, PT-AGRI, PT-CROPS, PT-FOREST]
+    specialist: true
+    checks: ["Were alternatives documented, and was the community told of its land rights?", "Do communities keep access where possible and share fairly in the benefits?"]
+  - req: IFC-PS7-FPIC-04
+    when: "Indigenous households may have to move"
+    specialist: true
+  - req: IFC-PS7-FPIC-05
+    when: "sacred sites, critical cultural heritage or traditional knowledge are affected or used"
+    specialist: true
+  - req: IFC-PS7-MIT-02
+    when: "compensation is planned or paid"
+  - req: IFC-PS7-MIT-03
+    when: "development benefits are offered"
+  - req: IFC-PS7-GOV-01
+    when: "government manages Indigenous Peoples issues for the project"
+    checks: ["Did the client work with the agency as far as it allows?"]
+  - req: IFC-PS7-GOV-02
+    when: "government measures leave gaps with PS7"
+  # ---------- PS8 ----------
+  - req: IFC-PS8-PROT-02
+    screen: true
+  - req: IFC-PS8-PROT-01
+  - req: IFC-PS8-PROT-03
+    checks: ["Do the surveys cover the whole area of influence?", "Does the project follow national law on the protection of cultural heritage?"]
+  - req: IFC-PS8-PROT-04
+    checks: ["Were the views of people who used the heritage within living memory included in the decision?"]
+  - req: IFC-PS8-PROT-05
+    when: "communities use a cultural site on or near the project land"
+  - req: IFC-PS8-PROT-06
+    when: "replicable heritage may be moved or damaged"
+    checks: ["Was leaving it in place considered first?", "If it cannot be restored, were the communities that use it compensated?"]
+  - req: IFC-PS8-PROT-07
+    when: "unique (non-replicable) heritage may be removed"
+    specialist: true
+  - req: IFC-PS8-PROT-08
+    when: "internationally recognized or legally protected heritage is in the area of influence"
+    checks: ["If impacts cannot be avoided, is there a good faith negotiation with a documented outcome?", "Were external experts retained?"]
+  - req: IFC-PS8-PROT-09
+    when: "the site is in a protected heritage area or its buffer zone"
+    specialist: true
+    checks: ["Does the project also meet the requirements for critical cultural heritage?"]
+  - req: IFC-PS8-USE-01
+    when: "the project uses cultural knowledge or practices commercially"
+    checks: ["Were communities told their rights, the scope of the use and its consequences?", "Does the outcome share benefits fairly?"]

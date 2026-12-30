@@ -242,6 +242,22 @@ for s in guide["en"]["sections"]:
     if any(len(r) != len(s["head"]) for r in s.get("rows", [])): errors.append(f"guide: {s['h']}: a row does not match the table head")
     if "links" in s and len(s["links"]) != len(s["rows"]): errors.append(f"guide: {s['h']}: links and rows differ in number")
 
+# ESDD questions: every IFC requirement once, known keys and project types only
+eq = load("data/esdd-questions.yml")
+ifc_ids = {r["id"] for s in load("data/standards/ifc-ps-2012.yml")["standards"] for c in s["categories"] for r in c["requirements"]}
+pt_ids = {p["id"] for p in load("data/project-types.yml")["project_types"]}
+seen = [q.get("req") for q in eq["questions"]]
+for i in sorted(ifc_ids - set(seen)): errors.append(f"esdd-questions: {i} is missing")
+for i in sorted({x for x in seen if seen.count(x) > 1 or x not in ifc_ids}, key=str): errors.append(f"esdd-questions: {i} is duplicated or unknown")
+for q in eq["questions"]:
+    if set(q) - {"req", "checks", "evidence", "if_missing", "specialist", "when", "core_for", "only", "screen"}: errors.append(f"esdd-questions: {q['req']}: unknown key")
+    for p in q.get("core_for", []) + q.get("only", []):
+        if p not in pt_ids: errors.append(f"esdd-questions: {q['req']}: unknown project type {p}")
+    if q.get("core_for") and not q.get("when"): errors.append(f"esdd-questions: {q['req']}: core_for needs when")
+    if q.get("only") and set(q.get("core_for", [])) - set(q["only"]): errors.append(f"esdd-questions: {q['req']}: core_for outside only")
+for p in eq["notes"]:
+    if p not in pt_ids: errors.append(f"esdd-questions: note for unknown project type {p}")
+
 n_rev = 0
 for w in warnings: print("WARN ", w)
 for e in errors: print("ERROR", e)

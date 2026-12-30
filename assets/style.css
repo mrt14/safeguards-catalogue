@@ -224,3 +224,21 @@ textarea{width:100%;padding:8px 10px;border:1px solid #7b868f;border-radius:6px;
 .guide .xtog{margin-bottom:12px}
 /* On phones the columns share the width, so no table needs sideways scrolling. */
 @media (max-width:600px){.guide .scroll table{min-width:0!important}.guide table{table-layout:fixed;overflow-wrap:break-word;hyphens:auto}.guide th,.guide td{padding:6px;min-width:0}}
+/* ESDD tab: core and optional questions per project type. */
+.esddq{margin:18px 0;border-bottom:1px solid var(--line);padding-bottom:4px}
+.esddq>p{max-width:80ch;margin:6px 0 10px}
+.esddq h5{margin:4px 0 6px;font-size:14px}
+.esddq .req{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0}
+.esddq .ref b{display:block;color:var(--accent);font-size:13px}
+.esddq .ref span{display:block;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.esddq .when{font-size:13px;margin-top:2px;color:var(--warn)}
+.esddq .req dl{grid-template-columns:110px minmax(0,1fr)}
+.esddq dd{margin:0;max-width:80ch}
+.esddq dd ul{margin:0;padding-left:18px}
+.esddq .opt{border-top:1px solid var(--line);margin-bottom:10px}
+.esddq .opt>summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14px;color:var(--accent)}
+@media (max-width:860px){
+  .esddq .req{grid-template-columns:minmax(0,1fr);gap:4px}
+  .esddq .ref b,.esddq .ref span{display:inline;margin-right:8px}
+  .esddq .req dl{grid-template-columns:minmax(0,1fr)}
+}
