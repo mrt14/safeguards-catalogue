@@ -616,7 +616,7 @@
     const plans = D.esia.management_plans.filter(m => m.themes.some(t => ['C', 'L'].includes(p.applicability[t])));
     // Request what fits the assignment and the project type: a planned project has no operating records yet.
     const planned = ['esia', 'focused'].includes(as.id), reviewing = as.studyMode === 'review';
-    const withScreen = !reviewing || (as.id === 'audit' && incS); // An audit must not miss an old liability, so "Screen" themes stay in.
+    const withScreen = !reviewing || incS; // A review must not miss a risk only because its theme is rated "Screen" by default.
     const extra = reviewing ? D.esdd.review_inputs : D.esdd.design_inputs;
     // References of the selected lenders. EP4 applies the IFC PS; a lender without references falls back to the World Bank text.
     const basis = D.esdd.esia_basis, picked = Object.keys(basis).filter(f => fwIds.includes(f) || (f === 'ifc-ps-2012' && fwIds.includes('ep4-2020')));
@@ -635,7 +635,8 @@
     ] : [
       [null, wanted.filter(x => !x.records && !screened(x))],
       ['To confirm during scoping ("Screen" themes)', wanted.filter(x => !x.records && screened(x))],
-      ['Only if the project is already operating or under construction', planned ? [] : wanted.filter(x => x.records)],
+      ['Only if the project is already operating or under construction', planned ? [] : wanted.filter(x => x.records && !(reviewing && screened(x)))],
+      ['To confirm during scoping, and only if already operating or under construction', reviewing ? wanted.filter(x => x.records && screened(x)) : []],
     ]).filter(([, l]) => l.length);
     const docList = l => `<ul class="tight">${l.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}${x.ref ? ` <span class="kv">${esc(x.ref)}</span>` : ''}</li>`).join('')}</ul>`;
     const docNote = link => `Indicative list, not a lender requirement. ${reviewing ? `FIRST marks items from ${link(D.esdd.request_guideline)}, a practice guide written for Category A projects (the number is its section). ` : ''}`
