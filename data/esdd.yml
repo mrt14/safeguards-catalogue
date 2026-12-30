@@ -34,10 +34,10 @@ report_outline:
 # Item keys: records = exists only once the project is built or operating; types = only for these project types;
 # first = section of the FIRST guideline; refs = paragraph on the topic per lender framework, shown for the selected lenders;
 # output = normally produced by the ESIA itself, so requested only if it exists; review_only = left out of ESIA work;
-# for = only for these review assignments (esdd, gap, audit).
+# for = only for these assignments (esdd, gap, audit, supp); existing = part of the existing assessment, listed first for a supplementary ESIA (supp).
 document_requests:
   T01:
-    - { d: "National EIA and environmental approval", first: "1.1", refs: { wb-esf-2018: "ESS1 para. 26(a)", ifc-ps-2012: "PS1 para. 11", adb-esf-2024: "ESS1 paras. 37, 39", aiib-esf-2024: "ESP sec. 28", jica-gl-2022: "Sec. 3.2.1 (1)", ebrd-esp-2024: "ESR1 para. 12" } }
+    - { d: "National EIA and environmental approval", existing: true, first: "1.1", refs: { wb-esf-2018: "ESS1 para. 26(a)", ifc-ps-2012: "PS1 para. 11", adb-esf-2024: "ESS1 paras. 37, 39", aiib-esf-2024: "ESP sec. 28", jica-gl-2022: "Sec. 3.2.1 (1)", ebrd-esp-2024: "ESR1 para. 12" } }
     - { d: "Permits register (land use, environmental, building, operating)", first: "1.1", refs: { wb-esf-2018: "ESS1 para. 26(a)", ifc-ps-2012: "PS1 para. 15", adb-esf-2024: "ESS1 paras. 37, 39", aiib-esf-2024: "ESP sec. 28", jica-gl-2022: "App. 4, question 6", ebrd-esp-2024: "ESR1 para. 12" } }
     - { d: "Corporate E&S policy and ESMS manual", refs: { ifc-ps-2012: "PS1 paras. 5-6", aiib-esf-2024: "ESP sec. 56", ebrd-esp-2024: "ESR1 paras. 9-10" } }
     - { d: "E&S organogram and staff CVs", refs: { wb-esf-2018: "ESS1 Annex 1 para. 15(c)", ifc-ps-2012: "PS1 paras. 17-18", adb-esf-2024: "ESS1 para. 40", aiib-esf-2024: "ESS1 sec. 3", ebrd-esp-2024: "ESR1 paras. 29-30" } }
@@ -103,16 +103,22 @@ document_requests:
 # Consulting guidance written for this catalogue, not lender text.
 design_inputs:
   T01:
+    - { d: "Gap analysis report or gap table against the lender standards", for: [supp], existing: true, refs: { adb-esf-2024: "ESS1 para. 39", aiib-esf-2024: "ESP sec. 28", wb-esf-2018: "ESS1 Annex 1 para. 9" } }
+    - { d: "Design changes since the national EIA was approved", for: [supp], existing: true, refs: { ifc-ps-2012: "PS1 para. 16", adb-esf-2024: "ESS1 para. 47", aiib-esf-2024: "ESS1 sec. 13", ebrd-esp-2024: "ESR1 para. 39", wb-esf-2018: "ESS1 para. 44" } }
+    - { d: "Environmental management plan under the national EIA", for: [supp], existing: true, refs: { ifc-ps-2012: "PS1 paras. 13-16", adb-esf-2024: "ESS1 Annex A-2", aiib-esf-2024: "ESS1 sec. 12", jica-gl-2022: "App. 1, 2.2", ebrd-esp-2024: "ESR1 paras. 25-28", wb-esf-2018: "ESS1 Annex 1 para. 14" } }
+    - { d: "Conditions of the environmental approval and how each one is met", for: [supp], existing: true, refs: { ifc-ps-2012: "PS1 para. 22", jica-gl-2022: "App. 7" } }
     - { d: "Project description, layout and component coordinates", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(c)", ifc-ps-2012: "PS1 para. 8", adb-esf-2024: "ESS1 Annex A-1 part C", aiib-esf-2024: "ESP sec. 32", jica-gl-2022: "App. 2" } }
     - { d: "Design basis and construction schedule", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(h)" } }
     - { d: "Site selection and alternatives studies", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(g)", ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 para. 33", aiib-esf-2024: "ESS1 sec. 9", jica-gl-2022: "App. 1, 2.1", ebrd-esp-2024: "ESR1 para. 18" } }
-    - { d: "Existing baseline data and earlier studies, with their sources and dates", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(d)", ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 Annex A-1 part D", aiib-esf-2024: "ESP sec. 32", jica-gl-2022: "App. 2", ebrd-esp-2024: "ESR1 para. 12" } }
+    - { d: "Existing baseline data and earlier studies, with their sources and dates", existing: true, refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(d)", ifc-ps-2012: "PS1 para. 7", adb-esf-2024: "ESS1 Annex A-1 part D", aiib-esf-2024: "ESP sec. 32", jica-gl-2022: "App. 2", ebrd-esp-2024: "ESR1 para. 12" } }
     - { d: "Other existing and planned developments in the area", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(d)", ifc-ps-2012: "PS1 para. 8", adb-esf-2024: "ESS1 Annex A-1 part D", aiib-esf-2024: "ESS1 sec. 8", jica-gl-2022: "App. 2", ebrd-esp-2024: "ESR1 paras. 7, 13" } }
     - { d: "E&S requirements of other funders", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(b)", adb-esf-2024: "ESS1 Annex A-1 part B", aiib-esf-2024: "ESP sec. 10", ebrd-esp-2024: "Policy para. 2.15" } }
     - { d: "List of primary suppliers", refs: { wb-esf-2018: "ESS1 Annex 1 para. 13(c)", ifc-ps-2012: "PS1 para. 10", adb-esf-2024: "ESS1 Annex A-1 part C", ebrd-esp-2024: "ESR1 para. 21" } }
     - { d: "Module and polysilicon supply chain traceability records", types: [PT-SOLAR], refs: { wb-esf-2018: "ESS2 para. 39", ifc-ps-2012: "PS2 para. 27", adb-esf-2024: "ESS2 para. 43", ebrd-esp-2024: "ESR2 para. 44" } }
   T02:
     - { d: "Estimated construction workforce and accommodation plan", refs: { wb-esf-2018: "ESS2 paras. 9, 28", ifc-ps-2012: "PS2 para. 12", adb-esf-2024: "ESS2 para. 16", aiib-esf-2024: "ESS1 secs. 52-53", ebrd-esp-2024: "ESR4 paras. 55-56" } }
+  T05:
+    - { d: "Resettlement plan already prepared (if available)", for: [supp], existing: true, refs: { ifc-ps-2012: "PS5 paras. 19, 25", adb-esf-2024: "ESS5 paras. 26-27", aiib-esf-2024: "ESS2 sec. 11", jica-gl-2022: "App. 1, 8.5", ebrd-esp-2024: "ESR5 paras. 51-52", wb-esf-2018: "ESS5 para. 21" } }
 
 # Source for items marked `first`: the value is the section of the guideline that asks for the document.
 # A practice guide for lender due diligence of Category A projects, not a lender requirement. It does not cover ESIA preparation.

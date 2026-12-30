@@ -627,16 +627,18 @@
       .map(x => ({ t: t.id, ...(typeof x === 'string' ? { d: x } : x) }))).filter(x => (!x.types || x.types.includes(p.id)) && (!x.for || x.for.includes(as.id)) && (reviewing || !x.review_only))
       .map(x => ({ ...x, d: !reviewing && x.output ? `${x.d} (if already available)` : x.d, ref: [reviewing && x.first && `FIRST ${x.first}`, refOf(x)].filter(Boolean).join('; ') }));
     const screened = x => p.applicability[x.t] === 'S';
+    // A supplementary ESIA builds on what exists, so that comes first.
+    const supp = as.id === 'supp', onlyScreened = reviewing || supp, opening = wanted.filter(x => !x.records && !screened(x));
     // An audit covers assets that already operate, so their records come first and carry no condition.
     const docGroups = (as.id === 'audit' ? [
       ['Operating records', wanted.filter(x => x.records && !screened(x))],
       ['Other documents', wanted.filter(x => !x.records && !screened(x))],
       ['To confirm during scoping ("Screen" themes)', wanted.filter(screened)],
     ] : [
-      [null, wanted.filter(x => !x.records && !screened(x))],
+      ...(supp ? [['Existing assessment', opening.filter(x => x.existing)], ['For the further studies: keep what the gap analysis calls for', opening.filter(x => !x.existing)]] : [[null, opening]]),
       ['To confirm during scoping ("Screen" themes)', wanted.filter(x => !x.records && screened(x))],
-      ['Only if the project is already operating or under construction', planned ? [] : wanted.filter(x => x.records && !(reviewing && screened(x)))],
-      ['To confirm during scoping, and only if already operating or under construction', reviewing ? wanted.filter(x => x.records && screened(x)) : []],
+      ['Only if the project is already operating or under construction', planned ? [] : wanted.filter(x => x.records && !(onlyScreened && screened(x)))],
+      ['To confirm during scoping, and only if already operating or under construction', onlyScreened ? wanted.filter(x => x.records && screened(x)) : []],
     ]).filter(([, l]) => l.length);
     const docList = l => `<ul class="tight">${l.map(x => `<li><span class="tag">${x.t}</span> ${esc(x.d)}${x.ref ? ` <span class="kv">${esc(x.ref)}</span>` : ''}</li>`).join('')}</ul>`;
     const docNote = link => `Indicative list, not a lender requirement. ${reviewing ? `FIRST marks items from ${link(D.esdd.request_guideline)}, a practice guide written for Category A projects (the number is its section). ` : ''}`
