@@ -108,14 +108,25 @@
       <label for="fSector">Sector</label><select id="fSector"><option value="">All sectors</option>${sectors.map(s => `<option ${UI.sector === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
       <label for="fPt">Project type</label><select id="fPt"><option value="">All project types</option>${pts.map(p => `<option value="${p.id}" ${UI.pt === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       ${UI.sector ? `<label for="fLvl">Applicability</label><select id="fLvl">${[['C', 'Core only'], ['CL', 'Core and likely'], ['CLS', 'Core, likely and screen']].map(([v, n]) => `<option value="${v}" ${UI.lvl === v ? 'selected' : ''}>${n}</option>`).join('')}</select>` : ''}
-      <div class="flabel" id="fwL">Frameworks</div><div class="checks" id="fwchips" role="group" aria-labelledby="fwL">${fws.map(f => check('fw', f.id, UI.fw.has(f.id), `${f.short} ${f.edition}`)).join('')}</div>
+      <div class="flabel" id="fwL">Frameworks</div><div class="checks" id="fwchips" role="group" aria-labelledby="fwL"><label class="chk all"><input type="checkbox" id="fwAll"> All</label>${fws.map(f => check('fw', f.id, UI.fw.has(f.id), `${f.short} ${f.edition}`)).join('')}</div>
       <label for="fTheme">Theme</label><select id="fTheme"><option value="">All themes</option>${D.themes.themes.map(t => `<option value="${t.id}" ${UI.theme === t.id ? 'selected' : ''}>${t.id} ${esc(t.short)}</option>`).join('')}</select>
       <label for="fStatus">Status</label><select id="fStatus"><option value="">Any</option>${['draft', 'source-checked', 'reviewed'].filter(s => IDX.reqs.some(r => r.status === s)).map(s => `<option value="${s}" ${UI.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
       </details>
       <div class="kv stats">${statsLine()}</div>
     </aside><section id="catList"></section></div>`);
     $('#view').innerHTML = html.join('');
-    $('#fwchips').onclick = e => { const id = e.target.dataset.fw; if (!id) return; UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id); renderCatList(); };
+    // "All" is ticked when every framework is, and shows a dash when only some are.
+    const syncAll = () => { const a = $('#fwAll'); a.checked = UI.fw.size === fws.length; a.indeterminate = UI.fw.size > 0 && !a.checked; };
+    syncAll();
+    $('#fwchips').onclick = e => {
+      const id = e.target.dataset.fw;
+      if (e.target.id === 'fwAll') {
+        fws.forEach(f => (e.target.checked ? UI.fw.add(f.id) : UI.fw.delete(f.id)));
+        document.querySelectorAll('#fwchips [data-fw]').forEach(c => (c.checked = e.target.checked));
+      } else if (id) UI.fw.has(id) ? UI.fw.delete(id) : UI.fw.add(id);
+      else return;
+      syncAll(); renderCatList();
+    };
     $('#fSector').onchange = e => { UI.sector = e.target.value; UI.pt = ''; views.catalogue(); };
     $('#fPt').onchange = e => { UI.pt = e.target.value; if (UI.pt) UI.sector = IDX.pt[UI.pt].sector; views.catalogue(); };
     if ($('#fLvl')) $('#fLvl').onchange = e => { UI.lvl = e.target.value; renderCatList(); };

@@ -172,6 +172,7 @@ a.tag{min-height:24px;line-height:22px}
 .checks{grid-template-columns:1fr 1fr;column-gap:10px}
 .checks .chk{min-height:26px;gap:6px;white-space:nowrap}
 .checks .chk input{margin:0}
+.checks .chk.all{grid-column:1/-1}
 .which th[scope=row]{width:48%}
 .which .scroll{margin-top:8px}
 .which p{margin:8px 0 0}
