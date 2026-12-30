@@ -225,7 +225,7 @@ for key in ("document_requests", "design_inputs", "review_inputs"):
             for pid in (x.get("types", []) if isinstance(x, dict) else []):
                 if pid not in {p["id"] for p in pt.get("project_types", [])}: errors.append(f"esdd.{key} {t}: unknown project type {pid}")
             for a in (x.get("for", []) if isinstance(x, dict) else []):
-                if a not in ("esdd", "gap", "audit", "supp"): errors.append(f"esdd.{key} {t}: unknown assignment {a}")
+                if a not in ("esdd", "gap", "audit", "supp", "focused"): errors.append(f"esdd.{key} {t}: unknown assignment {a}")
             for f, ref in (x.get("refs", {}) if isinstance(x, dict) else {}).items():
                 if f not in ed.get("esia_basis", {}): errors.append(f"esdd.{key} {t}: no source for {f}"); continue
                 if ref.split()[0] not in ref_codes[f]: errors.append(f"esdd.{key} {t}: {f} has no standard {ref.split()[0]}")

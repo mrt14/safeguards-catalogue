@@ -634,6 +634,9 @@
       ['Operating records', wanted.filter(x => x.records && !screened(x))],
       ['Other documents', wanted.filter(x => !x.records && !screened(x))],
       ['To confirm during scoping ("Screen" themes)', wanted.filter(screened)],
+    ] : as.id === 'focused' ? [
+      ['First request: confirm the category and the scope', wanted.filter(x => x.scope && !x.records)],
+      ['Only for topics in the agreed scope', wanted.filter(x => !x.scope && !x.records)],
     ] : [
       ...(supp ? [['Existing assessment', opening.filter(x => x.existing)], ['For the further studies: keep what the gap analysis calls for', opening.filter(x => !x.existing)]] : [[null, opening]]),
       ['To confirm during scoping ("Screen" themes)', wanted.filter(x => !x.records && screened(x))],
@@ -654,7 +657,8 @@
       fwIds.includes('aiib-esf-2024') && fwIds.length > 1 && { text: 'AIIB can apply the policy of a cofinancing multilateral development bank, bilateral development organization (such as JICA) or development finance institution instead of its own ESF. Ask AIIB which policy governs the project. The AIIB disclosure rules apply in both cases.' },
       as.id === 'audit' && { text: 'Audit scope: site inspection, monitoring and incident records, permits, interviews, and sampling where contamination is suspected. Output: findings with a costed, dated corrective action plan.' },
       as.id === 'audit' && { text: 'New or expanded components with significant impacts are not covered by an audit. They need their own assessment.' },
-      as.id === 'focused' && { text: 'Agree the scope with the lender first. The study list below is the full default for this project type, so narrow it to the impacts that apply.' },
+      as.id === 'focused' && { text: 'Agree the scope with the lender first. The study and document lists below are the full defaults for this project type, so narrow them to the impacts that apply.' },
+      as.id === 'focused' && { text: 'If the first documents show critical habitat, significant resettlement or impacts on Indigenous Peoples, the project may not be Category B and may need a full ESIA. Go back to the lender before continuing.' },
       as.id === 'focused' && fwIds.length && !fwIds.some(f => /\bB\b|Moderate|Low/.test(p.typical_category[f] || '')) && { text: 'The catalogue lists no Category B or Moderate case for this project type under the selected lenders. A focused assessment is unlikely to be accepted: check the category first.' },
     ].filter(Boolean);
 
