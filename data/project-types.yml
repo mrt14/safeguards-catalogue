@@ -188,6 +188,15 @@ project_types:
     red_flags: [Repeated exceedances in regulatory monitoring reports, No fire life safety review]
     studies: { core: [SOC-LAB, ENV-WASTE], conditional: [ENV-SOIL, ENV-AQ, ENV-WQ, ENV-GHG, ENV-NV] }
 
+  - id: PT-MFG-NEW
+    name: Manufacturing / industrial (greenfield)
+    sector: Manufacturing
+    applicability: { T01: C, T02: C, T03: C, T04: L, T05: L, T06: S, T07: S, T08: S, T09: C, T10: L, T11: N }
+    typical_category: { ifc-ps-2012: "B (A if large land take, resettlement or IPs)", wb-esf-2018: Moderate-Substantial, adb-esf-2024: Moderate-Substantial, aiib-esf-2024: "B (A if large land take, resettlement or IPs)", ep4-2020: "B (A if large land take, resettlement or IPs)", jica-gl-2022: "B (A for large-scale industrial development)", ebrd-esp-2024: "B (A for listed plants, such as integrated chemicals, primary steel, pulp or large paper mills)" }
+    key_risks: [Land acquisition and displacement, Habitat conversion, Air and effluent emissions, Construction labor and OHS, Hazardous materials and fire safety, Truck traffic through communities]
+    red_flags: [Land bought from an industrial estate or an intermediary with no record of how it was acquired, Site clearing before the assessment is complete, Shared estate utilities or wastewater treatment left out of the assessment]
+    studies: { core: [ENV-AQ, ENV-WQ, ENV-WASTE, BIO-HAB, SOC-SIA, SOC-SEP, SOC-LAB], conditional: [SOC-LARP, SOC-LRP, SOC-LAGAP, SOC-IP, SOC-CH, SOC-INF, BIO-CHA, ENV-NV, ENV-TRAFFIC, ENV-HYD, ENV-GHG, ENV-CCRA, ENV-SOIL] }
+
   - id: PT-WASTE
     name: Waste-to-energy / sanitary landfill
     sector: Urban services

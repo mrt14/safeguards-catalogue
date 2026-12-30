@@ -34,7 +34,7 @@ Lapisan acuan teknis, **bukan framework**: tidak masuk crosswalk, jumlah require
 - `requirements[]` = requirement lender yang memakai section itu; tampil dua arah. Requirement baru dengan lensa `X04` harus ditautkan di sini (validator memberi peringatan).
 - `ehs-sectors.yml` memuat panduan sektor. Bentuk section sama, tetapi langsung di `documents[].sections[]` (tanpa `chapters`), ditambah `project_types[]`, `group`, dan `scope`. ID: `EHS-MINE-1.1a`; huruf = pemecahan buatan katalog ini, bukan nomor resmi.
 - `project_type_notes` menjelaskan tipe proyek tanpa panduan final sendiri. Setiap `PT-*` wajib punya panduan atau catatan (dicek validator).
-- `choose_by_product` = tipe proyek yang memilih panduan menurut produk atau kegiatan (`PT-MFG`, `PT-OILGAS`), bukan menerapkan semuanya sekaligus.
+- `choose_by_product` = tipe proyek yang memilih panduan menurut produk atau kegiatan (`PT-MFG`, `PT-MFG-NEW`, `PT-OILGAS`), bukan menerapkan semuanya sekaligus.
 - `other_guidelines` = daftar tautan ke panduan resmi yang tidak dirangkum. Saat ini kosong (`[]`) karena semuanya sudah dirangkum; isi lagi bila WBG menerbitkan panduan baru.
 - `general_requirements` = requirement tentang EHS Guidelines secara umum (level mana yang berlaku).
 

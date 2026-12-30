@@ -220,7 +220,7 @@ topics:
   - id: EXC-WEAPONS
     name: "Weapons and munitions"
     group: Products
-    project_types: [PT-MFG, PT-FI]
+    project_types: [PT-MFG, PT-MFG-NEW, PT-FI]
     rules:
       ifc-ps-2012:
         - { s: excluded, t: "Production or trade. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
@@ -238,7 +238,7 @@ topics:
   - id: EXC-ALCOHOL
     name: "Alcoholic drinks"
     group: Products
-    project_types: [PT-MFG, PT-AGRI, PT-FI]
+    project_types: [PT-MFG, PT-MFG-NEW, PT-AGRI, PT-FI]
     rules:
       ifc-ps-2012:
         - { s: excluded, t: "Production or trade. Beer and wine are allowed. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
@@ -255,7 +255,7 @@ topics:
   - id: EXC-TOBACCO
     name: "Tobacco"
     group: Products
-    project_types: [PT-MFG, PT-AGRI, PT-FI, PT-CROPS]
+    project_types: [PT-MFG, PT-MFG-NEW, PT-AGRI, PT-FI, PT-CROPS]
     rules:
       ifc-ps-2012:
         - { s: excluded, t: "Production or trade. Exception: the sponsor is only marginally involved, as a side activity.", src: IFC-LIST }
@@ -306,7 +306,7 @@ topics:
   - id: EXC-ASBESTOS
     name: "Asbestos"
     group: Products
-    project_types: [PT-MFG, PT-HEALTH, PT-WATER, PT-FI]
+    project_types: [PT-MFG, PT-MFG-NEW, PT-HEALTH, PT-WATER, PT-FI]
     rules:
       ifc-ps-2012:
         - { s: excluded, t: "Production or trade of unbonded asbestos fibers. Bonded cement sheets with less than 20% asbestos may be bought and used.", src: IFC-LIST }
@@ -400,7 +400,7 @@ topics:
   - id: EXC-COALPOWER
     name: "Coal-fired power and heat"
     group: Energy
-    project_types: [PT-NICKEL, PT-MFG, PT-FI]
+    project_types: [PT-NICKEL, PT-MFG, PT-MFG-NEW, PT-FI]
     rules:
       ifc-ps-2012:
         - { s: restricted, t: "New coal power only in rare circumstances. Captive power and heat for industry are outside the scope of this text, so ask IFC.", src: WBG-ENERGY-2013, p: 33 }

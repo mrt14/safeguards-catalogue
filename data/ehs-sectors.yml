@@ -2583,7 +2583,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2022/2022-cement-lime-manufacturing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Cement and lime plants, from raw meal and kiln to grinding and packing. Asbestos cement is excluded."
     use:
       - "Quarries for limestone and clay are covered by the Construction Materials Extraction guideline."
@@ -2721,7 +2721,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-ceramic-tile-sanitary-ware-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Factories for ceramic tiles and sanitary ware."
     use:
       - "Clay and sand extraction is covered by the Construction Materials Extraction guideline."
@@ -2807,7 +2807,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-foundries-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Foundries that cast iron, steel and non-ferrous metals such as aluminum, copper, zinc, lead, magnesium and titanium."
     use:
       - "Several limits depend on the metal and the furnace. Read the second column before you use a value."
@@ -2926,7 +2926,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-glass-manufacturing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Glass factories, for example flat glass, containers and tableware. Extraction of raw materials is excluded."
     use:
       - "Dust is limited to 20 mg/Nm³ where toxic metals are present, whatever the fuel (p. 9)."
@@ -3014,7 +3014,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-integrated-steel-mills-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Pig iron and raw or low-alloy steel from iron ore and iron-based alloys, with coke making, sintering, blast furnace, converter, electric arc furnace, casting and rolling."
     use:
       - "The text covers raw and low-alloy steel. It has no separate limits for stainless steel or nickel pig iron."
@@ -3150,7 +3150,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-metal-plastic-rubber-products-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Shaping, surface treatment, coating and joining of metal, and forming of plastic and rubber products."
     use:
       - "Casting of metal is covered by the Foundries guideline. Production of the polymers themselves has its own guideline in the list of other guidelines."
@@ -3270,7 +3270,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-printing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Printing facilities and the main technologies: offset, gravure, flexography, screen and letterpress."
     use:
       - "VOC limits depend on the process and on yearly solvent use. Collect solvent data before you choose a row."
@@ -3362,7 +3362,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-semiconductors-electronic-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Semiconductors, printed circuit boards and their assembly, and other electronics."
     use:
       - "Chemicals in this industry change fast and the text dates from 2007. Check PFOS and related substances against current international rules."
@@ -3469,7 +3469,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-tanning-leather-finishing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Tanneries and leather finishing, from raw hide to finished leather."
     use:
       - "Table 2 is taken from US rules for solvent loss and is given per area of leather, not as a concentration."
@@ -3566,7 +3566,7 @@ documents:
     status: in-force
     group: "General manufacturing"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-textiles-manufacturing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Natural, synthetic and regenerated fibers: spinning, weaving, dyeing, printing and finishing."
     use:
       - "Air limits apply to plants that use more than 5 t of solvent per year."
@@ -3693,7 +3693,7 @@ documents:
     status: in-force
     group: "Food and beverage"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-food-and-beverage-processing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Processing of meat, vegetables and fruit into food, and drinks without fermentation."
     use:
       - "Use this guideline when no specific one fits. Beer, dairy, fish, slaughterhouses and sugar have their own guidelines."
@@ -3811,7 +3811,7 @@ documents:
     status: in-force
     group: "Food and beverage"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-breweries-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Beer production from raw material storage to dispatch of filled bottles, cans and kegs."
     use:
       - "BOD5 and COD limits are stricter than in the other food guidelines: 25 and 125 mg/L."
@@ -3925,7 +3925,7 @@ documents:
     status: in-force
     group: "Food and beverage"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-dairy-processing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Receipt, storage and processing of raw milk, and storage of dairy products."
     use:
       - "Dairy farms and milk collection are covered by the Mammalian Livestock Production guideline."
@@ -4028,7 +4028,7 @@ documents:
     status: in-force
     group: "Food and beverage"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-fish-processing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Processing of fish, shellfish and other seafood after harvest, from the sea, fresh water or farms."
     use:
       - "Fishing itself and fish farming are excluded. Aquaculture has its own guideline."
@@ -4145,7 +4145,7 @@ documents:
     status: in-force
     group: "Food and beverage"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-meat-processing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Slaughter of cattle and pigs, from receipt of animals to carcasses ready for sale, with simple processing of by-products."
     use:
       - "Poultry has its own guideline. Farms are covered by the Mammalian Livestock Production guideline."
@@ -4265,7 +4265,7 @@ documents:
     status: in-force
     group: "Food and beverage"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-poultry-processing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Processing of chickens, turkeys and ducks, from receipt of live birds to slaughter, evisceration and simple rendering."
     use:
       - "Poultry farms are covered by the Poultry Production guideline."
@@ -4364,7 +4364,7 @@ documents:
     status: in-force
     group: "Food and beverage"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-sugar-manufacturing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Sugar factories that use cane or beet."
     use:
       - "Cane fields are covered by a separate guideline: Perennial Crop Production (2016), which includes sugarcane. The text still uses its old name, Plantation Crop Production."
@@ -4465,7 +4465,7 @@ documents:
     status: in-force
     group: "Wood and paper"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-sawmilling-wood-products-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Sawmills, furniture and other products from solid wood, with wood treatment."
     use:
       - "Wood that comes from natural forest or from a concession needs its own check. The origin of the wood, not the factory, is often the main risk for the lender."
@@ -4572,7 +4572,7 @@ documents:
     status: in-force
     group: "Wood and paper"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-board-and-particle-based-products-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Plywood, particleboard, MDF, OSB and similar boards."
     use:
       - "Wood that comes from natural forest or from a concession needs its own check. The origin of the wood, not the factory, is often the main risk for the lender."
@@ -4671,7 +4671,7 @@ documents:
     status: in-force
     group: "Wood and paper"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pulp-and-paper-mills-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Pulp mills from wood or other fiber, recycled fiber mills and paper mills."
     use:
       - "Wood that comes from natural forest or from a concession needs its own check. The origin of the wood, not the factory, is often the main risk for the lender."
@@ -5370,7 +5370,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2010/2016-petroleum-refining-ehs-guidelines-en.pdf
-    project_types: [PT-MFG, PT-OILGAS]
+    project_types: [PT-MFG, PT-MFG-NEW, PT-OILGAS]
     scope: "Refining of crude oil into fuels, bitumen, lubricants, wax, sulfur, coke and feedstock for the petrochemical industry."
     use:
       - "Boilers and heaters that burn several fuels follow Table 1 here. Turbines, engines and larger power sources follow the Thermal Power guideline."
@@ -5516,7 +5516,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-natural-gas-processing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG, PT-OILGAS]
+    project_types: [PT-MFG, PT-MFG-NEW, PT-OILGAS]
     scope: "Gas-to-liquids plants, production of methanol, and synthesis gas made from natural gas."
     use:
       - "The name is broader than the text: it covers gas-to-liquids and methanol. Gas fields and LNG plants have their own guidelines."
@@ -5614,7 +5614,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-coal-processing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Conversion of coal into gas, liquid fuels, methanol and other chemicals."
     use:
       - "The text has no carbon limit. Check first if the lender finances coal at all. ADB prohibits coal mining, processing, storage and transport."
@@ -5747,7 +5747,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-petro-organic-chemcials-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Olefins such as ethylene, aromatics such as benzene, and oxygen, nitrogen and chlorine compounds made from them."
     use:
       - "One table covers every product. Pick the substances that the plant makes or uses."
@@ -5879,7 +5879,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-petroleum-polymers-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Production of polymers such as polyethylene, PVC, polystyrene, PET and resins as pellets or granules."
     use:
       - "Rubber (elastomers) and fibers are excluded."
@@ -5990,7 +5990,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-large-vol-inorganic-compounds-coaltar-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Ammonia, acids (nitric, hydrochloric, sulfuric, hydrofluoric, phosphoric), chlorine and caustic soda, soda ash, carbon black and coal tar products."
     use:
       - "Values differ per plant type. Read the first column of each table."
@@ -6138,7 +6138,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-nitrogenous-fertilizers-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Ammonia, urea, nitric acid, ammonium nitrate, calcium ammonium nitrate and mixed nitrogen fertilizers."
     use:
       - "Values differ per plant type. Read the first column of each table."
@@ -6254,7 +6254,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-phosphate-fertilizer-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Phosphoric acid, superphosphates (SSP, TSP) and compound fertilizers (NPK)."
     use:
       - "Phosphogypsum is the deciding issue: 4 to 5 tonnes for each tonne of phosphoric acid. Ask for the storage design and the radioactivity data early."
@@ -6374,7 +6374,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-oleochemicals-manufacturing-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Fatty acids, glycerin and biodiesel made from vegetable or animal oils and fats."
     use:
       - "The guideline does not cover the origin of palm oil. Supply chain rules on deforestation and labor come from the lender standards."
@@ -6477,7 +6477,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pesticides-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Synthesis of active ingredients, and formulation and packaging of pesticides, including biopesticides."
     use:
       - "Check first if the product is allowed: POPs (Stockholm), prior consent (Rotterdam) and WHO hazard classes. IFC and ADB also exclude some pesticides from finance."
@@ -6595,7 +6595,7 @@ documents:
     status: in-force
     group: "Chemicals"
     url: https://www.ifc.org/content/dam/ifc/doc/2000/2007-pharma-biotech-ehs-guidelines-en.pdf
-    project_types: [PT-MFG]
+    project_types: [PT-MFG, PT-MFG-NEW]
     scope: "Active pharmaceutical ingredients, formulation, blending and packaging, and biotechnology research and production."
     use:
       - "The effluent table is inconsistent: ammonia 30 mg/L but total nitrogen 10 mg/L. The lower value governs in practice."
@@ -6741,7 +6741,7 @@ documents:
 # Official guidelines that are linked but not summarized here. Empty: all of them are summarized above.
 other_guidelines: []
 # Project types where the user picks among the listed guidelines instead of applying all of them.
-choose_by_product: [PT-MFG, PT-OILGAS]
+choose_by_product: [PT-MFG, PT-MFG-NEW, PT-OILGAS]
 # Project types without a complete guideline of their own. Every PT must have a document above or a note here.
 project_type_notes:
   PT-SOLAR: "There is no final guideline for solar power. The consultation on a draft Solar Power guideline is closed and the final text is pending (September 2026). Use the General EHS Guidelines and, for the grid connection, the transmission guideline."
@@ -6752,6 +6752,7 @@ project_type_notes:
   PT-LIVESTOCK: "Use the guideline for the animals on the farm: one covers cattle and pigs, the other covers poultry. Slaughterhouses and dairies follow the manufacturing guidelines."
   PT-FOREST: "The Forest Harvesting guideline covers the forest and the logging. Sawmills, board mills and pulp mills follow the manufacturing guidelines."
   PT-MFG: "Choose the guideline(s) that match what the factory makes; they do not all apply together. The General EHS Guidelines always apply. Farms, fish ponds and forests that supply a factory have their own project types. Captive power plants above 50 MWth follow the Thermal Power guideline."
+  PT-MFG-NEW: "Choose the guideline(s) that match what the factory makes; they do not all apply together. The General EHS Guidelines always apply. Farms, fish ponds and forests that supply a factory have their own project types. Captive power plants above 50 MWth follow the Thermal Power guideline."
   PT-OILGAS: "Choose the guideline(s) for the parts of the chain in the project: onshore, offshore, LNG, gas processing, refining, terminals, city gas networks or fuel stations. An integrated project can need several. The General EHS Guidelines always apply. Jetties and dredging follow the Ports guideline."
   PT-PORT: "The Ports guideline always applies. Add the Terminals guideline for oil and fuel storage, the Shipping guideline if the project owns or operates ships, and the Construction Materials Extraction guideline for its own quarry."
   PT-AIRPORT: "The Airports guideline applies to an airport. Add the Airlines guideline only for an airline or an aircraft maintenance hangar."
